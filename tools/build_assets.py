@@ -108,6 +108,14 @@ def find_source():
 
 SRC = find_source()
 
+
+ROOT_FILES = set()
+for _base in (SRC, OUT):
+    try:
+        ROOT_FILES.update(n for n in os.listdir(_base) if os.path.isfile(os.path.join(_base, n)))
+    except OSError:
+        pass
+
 copied = []
 unresolved = []
 stale = []
@@ -197,6 +205,60 @@ def strip_website_only(text):
     return text
 
 
+# Chromium refuses fetch() from a file:// origin, so every JSON loader in the
+# tools rejected and the page quietly used its built-in fallback list - the city
+# pickers showed a stub while the full data sat next to them. XHR is allowed
+# (allowFileAccessFromFileURLs is on in the WebView) and returns the file, so
+# local requests are routed through it. App-only: the website never sees this.
+FETCH_SHIM = """<script data-timerhaven="fetch-shim">
+(function () {
+  if (window.__thFetchShim || typeof fetch !== 'function') return;
+  var native = fetch;
+  function isLocal(url) {
+    return !!url && !/^(?:[a-z]+:)?\\/\\//i.test(url) && !/^(?:data|blob):/i.test(url);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (!isLocal(url)) return native.apply(window, arguments);
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      try { x.open((init && init.method) || 'GET', url, true); }
+      catch (e) { reject(e); return; }
+      x.onload = function () {
+        var body = x.responseText;
+        resolve({
+          ok: x.status >= 200 && x.status < 300,
+          status: x.status,
+          url: url,
+          text: function () { return Promise.resolve(body); },
+          json: function () { return Promise.resolve(JSON.parse(body)); }
+        });
+      };
+      x.onerror = function () { reject(new TypeError('Failed to fetch')); };
+      try { x.send((init && init.body) || null); } catch (e) { reject(e); }
+    });
+  };
+  window.__thFetchShim = true;
+})();
+</script>
+"""
+
+
+def inject_shim(text):
+    """Install the XHR-backed fetch before any page script runs."""
+    if 'data-timerhaven="fetch-shim"' in text:
+        return text
+    i = text.lower().find('</head>')
+    if i >= 0:
+        return text[:i] + FETCH_SHIM + text[i:]
+    i = text.lower().find('<body')
+    if i >= 0:
+        j = text.find('>', i)
+        if j >= 0:
+            return text[:j + 1] + FETCH_SHIM + text[j + 1:]
+    return FETCH_SHIM + text
+
+
 def rewrite_refs(text, page):
     """Make every local ref app-safe: relative, and pointed at content we ship."""
 
@@ -235,14 +297,26 @@ def rewrite_refs(text, page):
             parts.append(mm.group(1) + (mm.group(2) if new is None else new) + mm.group(3))
         return m.group('lead') + m.group('q') + ','.join(parts) + m.group('q')
 
+    def relative_prefix(page_rel, prefix):
+        d = os.path.dirname(page_rel)
+        rel = os.path.relpath('.', d if d else '.').replace(os.sep, '/')
+        return ('' if rel == '.' else rel + '/') + prefix
+
     def literal(m):
         url = m.group('url')
         if not url.startswith('/'):
             return m.group(0)
         target = resolve(page, url)
-        if target is None or not available(target):
-            return m.group(0)
-        return m.group('q') + relative_to(page, target) + tail_of(url) + m.group('q')
+        if target is not None and available(target):
+            return m.group('q') + relative_to(page, target) + tail_of(url) + m.group('q')
+        # A leading-slash *prefix*, as in '/meeting-planner-' + lang + '.html',
+        # names files relative to the site root - the device root in the app, so
+        # language switching sent the WebView to file:///meeting-planner-de.html.
+        # Rebasing it keeps the concatenation working.
+        stem = url[1:-1]
+        if url.endswith('-') and any(n.startswith(stem) for n in ROOT_FILES):
+            return m.group('q') + relative_prefix(page, stem + '-') + m.group('q')
+        return m.group(0)
 
     def css_url(m):
         url = m.group(1)
@@ -302,7 +376,7 @@ def bundle(src_rel):
     if not os.path.isfile(src_path(target)):
         return                                # app-only page (app-articles*): kept as is
     raw = open(src_path(target), encoding='utf-8', errors='replace').read()
-    text = rewrite_refs(strip_website_only(raw), src_rel)
+    text = inject_shim(rewrite_refs(strip_website_only(raw), src_rel))
     dest = out_path(src_rel)
     if not DRY:
         os.makedirs(os.path.dirname(dest), exist_ok=True)

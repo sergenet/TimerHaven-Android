@@ -123,7 +123,7 @@
         const filename = path.split('index.html').pop().toLowerCase();
         if (filename && filename.indexOf('-' + lang + '.html') !== -1) return;
         const localized = path.replace(/(meeting-planner)(\.html)?$/i, '$1-' + lang + '.html');
-        const target = (localized === path) ? ('/meeting-planner-' + lang + '.html') : localized;
+        const target = (localized === path) ? ('meeting-planner-' + lang + '.html') : localized;
         if (target && (target !== location.pathname + location.search + location.hash)) {
           location.replace(target + location.search + location.hash);
         }
@@ -159,6 +159,37 @@
   
   
   <!-- th-pwa:end -->
+<script data-timerhaven="fetch-shim">
+(function () {
+  if (window.__thFetchShim || typeof fetch !== 'function') return;
+  var native = fetch;
+  function isLocal(url) {
+    return !!url && !/^(?:[a-z]+:)?\/\//i.test(url) && !/^(?:data|blob):/i.test(url);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (!isLocal(url)) return native.apply(window, arguments);
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      try { x.open((init && init.method) || 'GET', url, true); }
+      catch (e) { reject(e); return; }
+      x.onload = function () {
+        var body = x.responseText;
+        resolve({
+          ok: x.status >= 200 && x.status < 300,
+          status: x.status,
+          url: url,
+          text: function () { return Promise.resolve(body); },
+          json: function () { return Promise.resolve(JSON.parse(body)); }
+        });
+      };
+      x.onerror = function () { reject(new TypeError('Failed to fetch')); };
+      try { x.send((init && init.body) || null); } catch (e) { reject(e); }
+    });
+  };
+  window.__thFetchShim = true;
+})();
+</script>
 </head>
 <body>
     <div class="main-container">
@@ -601,7 +632,7 @@ window.addEventListener('storage', function(e){
       const supported = ['es','fr','de','ru','el','ar'];
       if (supported.indexOf(lang) !== -1) {
         const localized = location.pathname.replace(/(meeting-planner)(\.html)?$/i, '$1-' + lang + '.html');
-        const target = (localized === location.pathname) ? ('/meeting-planner-' + lang + '.html') : localized;
+        const target = (localized === location.pathname) ? ('meeting-planner-' + lang + '.html') : localized;
         if (target && (target !== location.pathname + location.search + location.hash)) {
           location.replace(target + location.search + location.hash);
         }

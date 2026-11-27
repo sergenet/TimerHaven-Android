@@ -146,6 +146,37 @@
   
   
   <!-- th-pwa:end -->
+<script data-timerhaven="fetch-shim">
+(function () {
+  if (window.__thFetchShim || typeof fetch !== 'function') return;
+  var native = fetch;
+  function isLocal(url) {
+    return !!url && !/^(?:[a-z]+:)?\/\//i.test(url) && !/^(?:data|blob):/i.test(url);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (!isLocal(url)) return native.apply(window, arguments);
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      try { x.open((init && init.method) || 'GET', url, true); }
+      catch (e) { reject(e); return; }
+      x.onload = function () {
+        var body = x.responseText;
+        resolve({
+          ok: x.status >= 200 && x.status < 300,
+          status: x.status,
+          url: url,
+          text: function () { return Promise.resolve(body); },
+          json: function () { return Promise.resolve(JSON.parse(body)); }
+        });
+      };
+      x.onerror = function () { reject(new TypeError('Failed to fetch')); };
+      try { x.send((init && init.body) || null); } catch (e) { reject(e); }
+    });
+  };
+  window.__thFetchShim = true;
+})();
+</script>
 </head>
 <body>
     <main class="main-container" role="main">
