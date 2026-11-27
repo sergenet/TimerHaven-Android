@@ -33,18 +33,6 @@
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"TechArticle",
-    "headline":"Focus Music — Music and ambient sounds to aid concentration",
-    "description":"Focus Music provides curated playlists and ambient sounds to help you concentrate. Stream playlists, enable loop, and use audio controls for a better work session.",
-    "author":{"@type":"Person","name":"Serge Shammas","url":"https://timerhaven.com/authors/serge-shammas"},
-    "datePublished":"2025-10-06",
-    "dateModified":"2026-01-06",
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/focus-music-en.html"}
-  }
-  </script>
   <style>
     body { background: #f4f7fb; font-family: 'Montserrat', Arial, sans-serif; font-display: swap; color:var(--text-dark,#102a43); }
     .main-container { max-width: 1200px; margin: 2rem auto; padding:0 1rem; display:flex; justify-content:center; align-items:flex-start; min-height:90vh; box-sizing:border-box; }
@@ -102,10 +90,10 @@
   <main class="main-container" role="main">
     <section class="tool-card" aria-labelledby="tool-title">
       <a href="index.html" class="back-link" id="back-link" style="color:var(--brand,#0d6efd) !important;">← Back to Main Menu</a>
-      <div class="mobile-summary">Play focus music — <a href="en/focus-music/focus-music-index.html">Read full guide</a></div>
+      <div class="mobile-summary">Play focus music — <a href="app-articles.html">Read full guide</a></div>
       <div id="tool-title" class="tool-title"><i class="fa fa-music"></i> Focus Music</div>
       <!-- Fixed: point to /en/focus-music/focus-music-index.html -->
-      <a id="read-guide-btn" class="read-guide" href="en/focus-music/focus-music-index.html" role="button"
+      <a id="read-guide-btn" class="read-guide" href="app-articles.html" role="button"
          style="background:var(--brand,#0d6efd) !important; border-color:var(--brand,#0d6efd) !important; color:#fff !important;">
         Read full guide
       </a>
@@ -172,7 +160,7 @@
           <li><b>Does this work offline?</b> No — tracks stream from remote servers, so an internet connection is required.</li>
           <li><b>Can I add my own music?</b> Not yet. If you'd like this feature, tell us and we'll evaluate adding user uploads or playlist imports.</li>`,
         "howto-article-btn": "Read full guide",
-        "howto-article-link": "/en/focus-music/focus-music-index.html"
+        "howto-article-link": "app-articles.html"
       }
     };
     function getLang() {
@@ -216,7 +204,7 @@
       const faqList = document.getElementById('faq-list');
       if (faqList) faqList.innerHTML = t['faq-list'] || '';
       const readBtn = document.getElementById('read-guide-btn');
-      if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'Read full guide'; readBtn.href = t['howto-article-link'] || '/en/focus-music/focus-music-index.html'; }
+      if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'Read full guide'; readBtn.href = t['howto-article-link'] || 'app-articles.html'; }
     }
     window.addEventListener('storage', function(e) {
       if (e.key === 'timerhavenLang') applyLanguage((e.newValue || 'en').slice(0,2));

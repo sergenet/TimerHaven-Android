@@ -240,22 +240,7 @@
   <meta name="twitter:description" content="Проверьте погоду в городах по всему миру мгновенно.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ذںر€ذ¾ذ³ذ½ذ¾ذ· ذ؟ذ¾ذ³ذ¾ذ´ر‹",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "ذکذ½رپر‚ر€رƒذ¼ذµذ½ر‚ ذ؟ر€ذ¾ذ³ذ½ذ¾ذ·ذ° ذ؟ذ¾ذ³ذ¾ذ´ر‹ ذ؟ر€ذµذ´ذ¾رپر‚ذ°ذ²ذ»رڈرµر‚ ذ°ر‚ذ¼ذ¾رپر„ذµر€ذ½ر‹ذµ ذ´ذ°ذ½ذ½ر‹ذµ ذ² ر€ذµذ°ذ»رŒذ½ذ¾ذ¼ ذ²ر€ذµذ¼ذµذ½ذ¸, ذ؟ذ¾ذ¼ذ¾ذ³ذ°رڈ ذ²ذ°ذ¼ ذ؟ذ»ذ°ذ½ذ¸ر€ذ¾ذ²ذ°ر‚رŒ ذ´ذµذ½رŒ ذ² ذ·ذ°ذ²ذ¸رپذ¸ذ¼ذ¾رپر‚ذ¸ ذ¾ر‚ ر‚ذµذ¼ذ؟ذµر€ذ°ر‚رƒر€ر‹, ذ¾رپذ°ذ´ذ؛ذ¾ذ² ذ¸ ذ²ذµر‚ر€ذ°.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -544,7 +529,7 @@
       }).catch(() => fetchBackendCity(city));
     }
     // UI wiring
-    const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+    const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
     const FALLBACK_CITIES = ["Москва", "Санкт-Петербург", "Новосибирск", "Екатеринбург", "Казань", "Нижний Новгород", "Челябинск", "Самара"];
     let CITIES_DATA = null;
     async function loadCitiesData() {

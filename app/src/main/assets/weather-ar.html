@@ -279,22 +279,7 @@
   <meta name="twitter:description" content="تحقق من الطقس لمدن حول العالم فورًا.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ط£ط¯ط§ط© طھظˆظ‚ط¹ط§طھ ط§ظ„ط·ظ‚ط³",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "طھظˆظپط± ط£ط¯ط§ط© ط§ظ„ط·ظ‚ط³ ط¨ظٹط§ظ†ط§طھ ط¬ظˆظٹط© ظˆطھظˆظ‚ط¹ط§طھ ظپظٹ ط§ظ„ظˆظ‚طھ ط§ظ„ظپط¹ظ„ظٹطŒ ظ…ظ…ط§ ظٹط³ط§ط¹ط¯ظƒ ط¹ظ„ظ‰ طھط®ط·ظٹط· ظٹظˆظ…ظƒ ط¨ظ†ط§ط،ً ط¹ظ„ظ‰ ط¯ط±ط¬ط© ط§ظ„ط­ط±ط§ط±ط© ظˆط§ظ„ط±ظٹط§ط­.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -479,7 +464,7 @@
         }).slice(0, 7);
         // Sort days so Monday -> Sunday (ISO), so when rendered RTL top-right is Monday.
         days.sort((a, b) => {
-          const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+          const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
           const da = new Date(a.date), db = new Date(b.date);
           const wa = da.getDay() === 0 ? 7 : da.getDay(); // JS: 0=Sun -> 7
           const wb = db.getDay() === 0 ? 7 : db.getDay();
@@ -633,7 +618,7 @@
       (function () {
         const select = document.getElementById('cityDropdown');
         if (!select) return;
-        const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+        const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
         function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
         async function tryFetchPaths(paths) {
           for (const p of paths) {

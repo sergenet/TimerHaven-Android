@@ -13,23 +13,6 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
     content="TimerHaven offers the best free online Pomodoro timer, world clock, meeting planner, and 15 free productivity tools. No sign-up and no account needed — open a tool and focus.">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "TimerHaven",
-    "url": "https://timerhaven.com/"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "TimerHaven",
-    "url": "https://timerhaven.com/",
-    "logo": "https://timerhaven.com/assets/images/social-share-image.webp"
-  }
-  </script>
   <!-- Performance & Fonts -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" as="style">
@@ -896,7 +879,7 @@
               <span class="read-time" id="feat-time-1">⏱️ 15 min read</span>
             </div>
           </a>
-          <a href="en/habit-tracker/habit-tracker-index.html" class="article-card"
+          <a href="app-articles.html" class="article-card"
             data-tool="habit-tracker/habit-tracker-index">
             <div class="article-tag" id="feat-tag-2">Biology</div>
             <h3 id="feat-h-2">The Science of Habit Change</h3>
@@ -913,7 +896,7 @@
               <span class="read-time" id="feat-time-3">⏱️ 9 min read</span>
             </div>
           </a>
-          <a href="en/notes/notes-index.html" class="article-card" data-tool="notes/notes-index">
+          <a href="app-articles.html" class="article-card" data-tool="notes/notes-index">
             <div class="article-tag" id="feat-tag-4">Systems</div>
             <h3 id="feat-h-4">Actionable Note-Taking</h3>
             <p id="feat-p-4">Stop just collecting information. Learn how to turn your notes into a second brain that works for you.</p>
@@ -999,7 +982,7 @@
             <div class="card-body">
               <h3 class="card-title h5" id="art-notes-title" style="color: #43cea2;">Actionable Notetaking</h3>
               <p class="card-text small" id="art-notes-desc">Turn fleeting ideas into finished work with professional capturing and tagging systems.</p>
-              <a href="en/notes/notes-index.html" class="btn btn-sm btn-outline-primary fw-bold" id="art-notes-link"
+              <a href="app-articles.html" class="btn btn-sm btn-outline-primary fw-bold" id="art-notes-link"
                 data-tool="notes/notes-index">Read Guide</a>
         </div>
       </div>
@@ -2043,11 +2026,11 @@
             if (!tool) return;
             // Always append selected language code to produce tool-<lang>.html
             let newHref = '';
-            if (tool.indexOf('/') !== -1) {
+            if (tool.indexOf('index.html') !== -1) {
               // it's a nested guide, e.g. "task-timer/task-timer-index"
               // target is /{lang}/task-timer/timer.html
               // On file:// protocol, avoid leading slash to remain relative
-              newHref = (location.protocol === 'file:' ? '' : '/') + lang + '/' + tool + '.html';
+              newHref = (location.protocol === 'file:' ? '' : 'index.html') + lang + 'index.html' + tool + '.html';
             } else {
               // it's a root-level tool, e.g. "timer" -> "timer-fr.html"
               newHref = `${tool}-${lang}.html`;
@@ -2058,7 +2041,7 @@
 
             // Only force absolute URL if NOT on file:// protocol
             if (location.protocol !== 'file:') {
-              a.href = newHref.startsWith('/') ? newHref : (location.origin.replace(/\/$/, '') + '/' + newHref);
+              a.href = newHref.startsWith('index.html') ? newHref : (location.origin.replace(/\/$/, '') + 'index.html' + newHref);
             }
           } catch (e) {
             // ignore per-anchor errors
@@ -2075,11 +2058,11 @@
         const lang = getStoredLang() || 'en';
         const replacements = {
           'currency.html': `currency-${lang}.html`,
-          '/currency.html': `currency-${lang}.html`,
-          'currency-how-to.html': `currency-how-to-${lang}.html`,
-          '/currency-how-to.html': `currency-how-to-${lang}.html`,
-          'currency-tips.html': `currency-tips-${lang}.html`,
-          '/currency-tips.html': `currency-tips-${lang}.html`
+          'currency.html': `currency-${lang}.html`,
+          'app-articles.html': `currency-how-to-${lang}.html`,
+          'app-articles.html': `currency-how-to-${lang}.html`,
+          'app-articles.html': `currency-tips-${lang}.html`,
+          'app-articles.html': `currency-tips-${lang}.html`
         };
         Object.keys(replacements).forEach(function (key) {
           const nodes = document.querySelectorAll('a[href="' + key + '"]');
@@ -2096,9 +2079,9 @@
             if (attr.match(/(^|\/)currency(\.html)?($|\?)/i)) {
               a.href = 'index.html' + replacements['currency.html'];
             } else if (attr.match(/(^|\/)currency-how-to(\.html)?($|\?)/i)) {
-              a.href = 'index.html' + replacements['currency-how-to.html'];
+              a.href = 'index.html' + replacements['app-articles.html'];
             } else if (attr.match(/(^|\/)currency-tips(\.html)?($|\?)/i)) {
-              a.href = 'index.html' + replacements['currency-tips.html'];
+              a.href = 'index.html' + replacements['app-articles.html'];
             }
           } catch (e) { }
         });

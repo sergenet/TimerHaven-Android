@@ -44,22 +44,7 @@
   <meta name="twitter:description" content="Measure elapsed time for any activity.">
   <meta name="twitter:image" content="https://timerhaven.com/images/social-banner.webp">
 
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Online Stopwatch",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A stopwatch is a precision timekeeper used to measure the amount of time that elapses between its activation and deactivation.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
 
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
@@ -87,7 +72,7 @@
           </ol>
         </div>
         <!-- default hrefs kept for safety; script will rewrite to language-specific files on load -->
-        <a id="howto-link" href="en/stopwatch/stopwatch-index.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
+        <a id="howto-link" href="app-articles.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
       </div>
 
       <div class="tool-card" role="region" aria-labelledby="sw-title">
@@ -125,7 +110,7 @@
           </ul>
         </div>
         <!-- default href; will be rewritten to language-specific variant on load -->
-        <a id="tips-link" href="en/stopwatch/stopwatch-index.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
+        <a id="tips-link" href="app-articles.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
       </div>
     </div>
   </div>
@@ -350,33 +335,33 @@
         const lang = getLang() || 'en';
         const suffix = `-${lang}`;
         const mappings = {
-          'en/stopwatch/stopwatch-index.html': `stopwatch-how-to${suffix}.html`,
-          'en/stopwatch/stopwatch-index.html': `stopwatch-tips${suffix}.html`
+          'app-articles.html': `stopwatch-how-to${suffix}.html`,
+          'app-articles.html': `stopwatch-tips${suffix}.html`
         };
 
         // Update specific anchors with known ids
         const howto = document.getElementById('howto-link');
         if (howto) {
-          const newHref = mappings['en/stopwatch/stopwatch-index.html'];
+          const newHref = mappings['app-articles.html'];
           howto.setAttribute('href', newHref);
-          howto.href = location.origin.replace(/\/$/,'') + '/' + newHref;
+          howto.href = location.origin.replace(/\/$/,'') + 'index.html' + newHref;
         }
         const tips = document.getElementById('tips-link');
         if (tips) {
-          const newHref = mappings['en/stopwatch/stopwatch-index.html'];
+          const newHref = mappings['app-articles.html'];
           tips.setAttribute('href', newHref);
-          tips.href = location.origin.replace(/\/$/,'') + '/' + newHref;
+          tips.href = location.origin.replace(/\/$/,'') + 'index.html' + newHref;
         }
 
         // Update any other anchors that reference these two generic files
         document.querySelectorAll('a[href]').forEach(a => {
           try {
             const raw = (a.getAttribute('href') || '').toLowerCase();
-            const file = raw.split('/').pop();
+            const file = raw.split('index.html').pop();
             if (!file) return;
             if (mappings[file]) {
-              a.setAttribute('href', '/' + mappings[file]);
-              a.href = location.origin.replace(/\/$/,'') + '/' + mappings[file];
+              a.setAttribute('href', 'index.html' + mappings[file]);
+              a.href = location.origin.replace(/\/$/,'') + 'index.html' + mappings[file];
             }
           } catch (e) { /* ignore per-anchor errors */ }
         });

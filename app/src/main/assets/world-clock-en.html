@@ -140,22 +140,7 @@
   <meta name="twitter:description" content="Track global time zones instantly with our digital nomad dual timezone clock. Build your own multi-city dashboard for remote work and travel.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="digital nomad dual timezone clock, multi timezone dashboard, remote work clock, travel timezone tracker, global clock web app">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "World Clock & Time Zones",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A World Clock displays the current time for various locations around the globe, accounting for the complex web of international time zones and daylight saving adjustments.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -170,7 +155,7 @@
     <main class="main-container" role="main">
     <section class="tool-card" aria-labelledby="tool-title">
       <a href="index.html" class="back-link">&larr; Back to main menu</a>
-      <div class="mobile-summary">Quick world clock — <a href="en/world-clock/world-clock-index.html">Read full
+      <div class="mobile-summary">Quick world clock — <a href="app-articles.html">Read full
           guide</a></div>
       <div class="tool-intro" id="tool-help" data-preserve="true"
         style="margin-bottom:.8rem;color:#374151;line-height:1.5;">
@@ -181,9 +166,9 @@
         <p style="margin-top:.5rem;color:#51606b;font-size:.95rem;"><strong>By Serge Shammas ·</strong> · Last updated:
           Jan 6, 2026</p>
         <p style="margin-top:.5rem;font-size:.95rem;color:#51606b;">Full guide and best practices: <a
-            href="en/world-clock/world-clock-index.html">World Clock — How to schedule across time zones</a>.</p>
+            href="app-articles.html">World Clock — How to schedule across time zones</a>.</p>
       </div>
-      <a id="read-guide-btn" class="read-guide" href="en/world-clock/world-clock-index.html" role="button"
+      <a id="read-guide-btn" class="read-guide" href="app-articles.html" role="button"
         style="display:inline-block;margin:.35rem 0 .8rem 0;padding:.45rem .7rem;border-radius:8px;background:#0d6efd;color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;">
         Read full guide
       </a>
@@ -248,7 +233,7 @@
       const dropdown = document.getElementById('cityDropdown');
       const input = document.getElementById('cityInput');
       const lang = pageLang();
-      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      const PATHS = ['world-cities.json', '/assets/data/world-cities.json', 'world-cities.json?cachebust=' + Date.now()];
       async function tryFetchPaths(paths) {
         for (const p of paths) {
           try {

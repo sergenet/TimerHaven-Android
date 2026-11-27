@@ -55,22 +55,7 @@
 
   <meta name="keywords" content="online notepad, privacy-first notes, quick notes app, minimalist writer, productivity tools, privacy-first, no login">
 
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Notes & Quick Memo",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A lightweight digital notepad for capturing thoughts, lists, and reminders instantly.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
 
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
@@ -94,7 +79,7 @@
 <h2 style="color:#185a9d;"><i class="fa fa-note-sticky"></i> <span id="howto-title"></span></h2>
           <ol id="howto-list" aria-live="polite"></ol>
         </div>
-        <a id="howto-link" href="en/notes/notes-index.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;"></a>
+        <a id="howto-link" href="app-articles.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;"></a>
       </div>
 
       <!-- Tool card (middle) - removed the extra "How to Use" and "Tips" blocks from here -->
@@ -122,7 +107,7 @@
           <h2 style="color:#185a9d;"><i class="fa fa-lightbulb" style="color:#43cea2;"></i> <span id="tips-title"></span></h2>
           <ul id="tips-list"></ul>
         </div>
-        <a id="tips-link" href="en/notes/notes-index.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;"></a>
+        <a id="tips-link" href="app-articles.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;"></a>
       </div>
     </div>
   </div>
@@ -349,13 +334,13 @@
       document.getElementById('howto-title').innerHTML = t.howtoTitle || '';
       document.getElementById('howto-list').innerHTML = (t.howtoSteps || []).map(s => `<li>${s}</li>`).join('');
       document.getElementById('howto-link').innerHTML = t.howtoLink || '';
-      document.getElementById('howto-link').href = (lang === 'en') ? 'en/notes/notes-index.html' : `notes-how-to-${lang}.html`;
+      document.getElementById('howto-link').href = (lang === 'en') ? 'app-articles.html' : `notes-how-to-${lang}.html`;
 
       // Article 2 (right)
       document.getElementById('tips-title').innerHTML = t.tipsTitle || '';
       document.getElementById('tips-list').innerHTML = (t.tipsItems || []).map(s => `<li>${s}</li>`).join('');
       document.getElementById('tips-link').innerHTML = t.tipsLink || '';
-      document.getElementById('tips-link').href = (lang === 'en') ? 'en/notes/notes-index.html' : `notes-tips-${lang}.html`;
+      document.getElementById('tips-link').href = (lang === 'en') ? 'app-articles.html' : `notes-tips-${lang}.html`;
 
       // Tool card (middle) � no HowTo or Tips blocks here anymore
       document.getElementById('back-main').innerHTML = t.backMain || '';

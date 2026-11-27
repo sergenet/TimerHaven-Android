@@ -256,22 +256,7 @@
   <meta name="twitter:description" content="Consultez la météo des villes du monde instantanément.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Outil de Prأ©visions Mأ©tأ©orologiques",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "Un outil mأ©tأ©o fournit des donnأ©es atmosphأ©riques et des prأ©visions en temps rأ©el, vous aidant أ  planifier votre journأ©e en fonction de la tempأ©rature, des prأ©cipitations et du vent.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -508,7 +493,7 @@
         .then(r => r.json())
         .then(data => {
           if (!data || (data.cod && parseInt(data.cod, 10) !== 200)) {
-            const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+            const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
             const err = (data && (data.error || data.message)) || t('NOT_FOUND_TEMPLATE', { city });
             resultEl.innerHTML = `<span style="color:#b00;">${err}</span>`;
             return null;
@@ -561,7 +546,7 @@
       }).catch(() => fetchBackendCity(city));
     }
     // UI wiring
-    const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+    const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
     const FALLBACK_CITIES = ["Paris", "Lyon", "Marseille", "Toulouse", "Bordeaux", "Lille", "Nantes", "Strasbourg"];
     let CITIES_DATA = null;
     async function loadCitiesData() {

@@ -35,18 +35,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <script src="assets/js/syncManager.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"TechArticle",
-    "headline":"Habit Tracker — Track daily habits and build routines",
-    "description":"Habit Tracker helps you track daily habits, see streaks, archive or delete habits and export progress in the browser.",
-    "author":{"@type":"Person","name":"Serge Shammas","url":"https://timerhaven.com/authors/serge-shammas"},
-    "datePublished":"2026-01-07",
-    "dateModified":"2026-01-07",
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/habit-tracker-en.html"}
-  }
-  </script>
   <style>
     body {
       background: #f4f7fb;
@@ -248,11 +236,11 @@
     <section class="tool-card" aria-labelledby="tool-title">
       <a href="index.html" class="back-link" id="back-link" style="color:var(--brand,#0d6efd) !important;">← Back to
         Main Menu</a>
-      <div class="mobile-summary">Track daily habits — <a href="en/habit-tracker/habit-tracker-index.html">Read full
+      <div class="mobile-summary">Track daily habits — <a href="app-articles.html">Read full
           guide</a></div>
       <div id="tool-title" class="tool-title"><i class="fa fa-check-double"></i> Habit Tracker</div>
       <!-- UPDATED: use the standard per-tool guide URL pattern -->
-      <a id="read-guide-btn" class="read-guide" href="en/habit-tracker/habit-tracker-index.html" role="button"
+      <a id="read-guide-btn" class="read-guide" href="app-articles.html" role="button"
         style="background:var(--brand,#0d6efd) !important; border-color:var(--brand,#0d6efd) !important; color:#fff !important;">
         Read full guide
       </a>
@@ -318,13 +306,13 @@
           <li><b>Repeat daily:</b> Return each day to update and track your progress.</li>`,
         "howto-article-btn": "Read full guide",
         /* canonical per-tool guide URL pattern (matches your site convention) */
-        "howto-article-link": "/en/habit-tracker/habit-tracker-index.html",
+        "howto-article-link": "app-articles.html",
         "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Habit Productivity Tips',
         "tips-list": `<li><b>Start small:</b> Begin with easy, achievable habits to build momentum.</li>
           <li><b>Track daily:</b> Consistency is key—mark habits done every day.</li>
           <li><b>Celebrate progress:</b> Recognize small wins to stay motivated.</li>`,
         "tips-article-btn": "Read full guide",
-        "tips-article-link": "en/habit-tracker/habit-tracker-index.html",
+        "tips-article-link": "app-articles.html",
         "faq-title": "FAQs",
         "faq-list": `<li><b>Are habits saved?</b> Yes, in your browser until you clear them.</li>
           <li><b>Can I track multiple habits?</b> Yes! Add as many habits as you like.</li>
@@ -387,7 +375,7 @@
         }
       }
       const readBtn = document.getElementById('read-guide-btn');
-      if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'Read full guide'; readBtn.href = t['howto-article-link'] || '/en/habit-tracker/habit-tracker-index.html'; }
+      if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'Read full guide'; readBtn.href = t['howto-article-link'] || 'app-articles.html'; }
     }
     function resetHabitsIfNeeded() {
       const today = getTodayStr();

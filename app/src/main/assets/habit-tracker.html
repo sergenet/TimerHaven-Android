@@ -26,7 +26,7 @@
         const lang = (raw && raw.toString().slice(0,2).toLowerCase()) || '';
         if (!lang || lang === 'en') return;
         const path = location.pathname || '';
-        const filename = path.split('/').pop().toLowerCase();
+        const filename = path.split('index.html').pop().toLowerCase();
         // if already on localized page, do nothing
         if (filename && filename.indexOf('-' + lang + '.html') !== -1) return;
         // build localized filename
@@ -131,22 +131,7 @@
 
   <meta name="keywords" content="free habit tracker no account, daily routine tracker, habitify alternative, simple habit tracking, productivity tools, privacy-first, no login">
 
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Habit Tracker",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A behavioral science tool designed to help you build and maintain positive routines through consistency and self-monitoring.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
 
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
@@ -223,13 +208,13 @@
           <li><b>Remove habits:</b> Delete or archive habits you no longer want to track.</li>
           <li><b>Repeat daily:</b> Return each day to update and track your progress.</li>`,
         "howto-article-btn": "Read Full Article",
-        "howto-article-link": "en/habit-tracker/habit-tracker-index.html",
+        "howto-article-link": "app-articles.html",
         "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Habit Productivity Tips',
         "tips-list": `<li><b>Start small:</b> Begin with easy, achievable habits to build momentum.</li>
           <li><b>Track daily:</b> Consistency is key—mark habits done every day.</li>
           <li><b>Celebrate progress:</b> Recognize small wins to stay motivated.</li>`,
         "tips-article-btn": "Read Full Article",
-        "tips-article-link": "en/habit-tracker/habit-tracker-index.html",
+        "tips-article-link": "app-articles.html",
         "tips-mobile-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Tips',
         "tips-mobile-list": `<li><b>Start small:</b> Build new habits gradually for best results.</li>
           <li><b>Track consistency:</b> Review your streaks to stay motivated.</li>
@@ -264,13 +249,13 @@
           <li><b>Supprimer/archiver :</b> Supprimez ou archivez les habitudes non suivies.</li>
           <li><b>Répétez chaque jour :</b> Revenez chaque jour pour suivre vos progrès.</li>`,
         "howto-article-btn": "Lire l'article complet",
-        "howto-article-link": "habit-how-to-fr.html",
+        "howto-article-link": "app-articles.html",
         "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Conseils pour les Habitudes',
         "tips-list": `<li><b>Commencez petit :</b> Débutez avec des habitudes faciles pour progresser.</li>
           <li><b>Suivez chaque jour :</b> La constance est la clé !</li>
           <li><b>Célébrez :</b> Valorisez les petits progrès.</li>`,
         "tips-article-btn": "Lire l'article complet",
-        "tips-article-link": "habit-tips-fr.html",
+        "tips-article-link": "app-articles.html",
         "tips-mobile-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Conseils',
         "tips-mobile-list": `<li><b>Commencez petit :</b> Construisez progressivement.</li>
           <li><b>Suivez la régularité :</b> Regardez vos séries pour rester motivé.</li>
@@ -295,22 +280,22 @@
     // mapping for localized how-to and tips pages per language
     const localizedArticles = {
       howto: {
-        en: 'en/habit-tracker/habit-tracker-index.html',
-        fr: 'habit-how-to-fr.html',
-        es: 'habit-how-to-es.html',
-        de: 'habit-how-to-de.html',
-        ru: 'habit-how-to-ru.html',
-        el: 'habit-how-to-el.html',
-        ar: 'habit-how-to-ar.html'
+        en: 'app-articles.html',
+        fr: 'app-articles.html',
+        es: 'app-articles.html',
+        de: 'app-articles.html',
+        ru: 'app-articles.html',
+        el: 'app-articles.html',
+        ar: 'app-articles.html'
       },
       tips: {
-        en: 'en/habit-tracker/habit-tracker-index.html',
-        fr: 'habit-tips-fr.html',
-        es: 'habit-tips-es.html',
-        de: 'habit-tips-de.html',
-        ru: 'habit-tips-ru.html',
-        el: 'habit-tips-el.html',
-        ar: 'habit-tips-ar.html'
+        en: 'app-articles.html',
+        fr: 'app-articles.html',
+        es: 'app-articles.html',
+        de: 'app-articles.html',
+        ru: 'app-articles.html',
+        el: 'app-articles.html',
+        ar: 'app-articles.html'
       }
     };
 

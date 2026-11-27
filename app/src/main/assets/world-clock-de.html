@@ -174,22 +174,7 @@
   <meta name="twitter:description" content="Sehen Sie die Uhrzeit überall auf der Welt sofort.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="world clock, global time zones, current time world, city time converter, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Weltuhr & Zeitzonen",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "Eine Weltuhr zeigt die aktuelle Zeit fأ¼r verschiedene Orte auf der ganzen Welt an und berأ¼cksichtigt das komplexe Geflecht internationaler Zeitzonen und Sommerzeitumstellungen.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -206,7 +191,7 @@
       <a href="index.html" class="back-link">← Zurück zum Hauptmenü</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Weltuhr</div>
       <p style="margin:0 0 .6rem 0;">
-        <a id="read-guide-btn" class="read-guide" href="de/world-clock/world-clock-index.html" role="button"
+        <a id="read-guide-btn" class="read-guide" href="app-articles-de.html" role="button"
           aria-label="Ganzen Artikel lesen">Ganzen Artikel lesen</a>
       </p>
       <p class="lead">Sehen Sie die Uhrzeit überall auf der Welt sofort.</p>
@@ -329,7 +314,7 @@
       const dropdown = document.getElementById('cityDropdown');
       const input = document.getElementById('cityInput');
       const lang = pageLang();
-      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      const PATHS = ['world-cities.json', '/assets/data/world-cities.json', 'world-cities.json?cachebust=' + Date.now()];
       async function tryFetchPaths(paths) {
         for (const p of paths) {
           try {

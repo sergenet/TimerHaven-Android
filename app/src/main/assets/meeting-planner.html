@@ -120,7 +120,7 @@
         const supported = ['es','fr','de','ru','el','ar'];
         if (!lang || lang === 'en' || supported.indexOf(lang) === -1) return;
         const path = location.pathname || '';
-        const filename = path.split('/').pop().toLowerCase();
+        const filename = path.split('index.html').pop().toLowerCase();
         if (filename && filename.indexOf('-' + lang + '.html') !== -1) return;
         const localized = path.replace(/(meeting-planner)(\.html)?$/i, '$1-' + lang + '.html');
         const target = (localized === path) ? ('/meeting-planner-' + lang + '.html') : localized;
@@ -148,22 +148,7 @@
   <meta name="twitter:description" content="">
   <meta name="twitter:image" content="https://timerhaven.com/images/meeting-planner-hero.webp">
 
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Meeting Planner & Time Zone Coordinator",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A coordination tool for finding the best overlapping time for meetings across multiple global time zones.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
 
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
@@ -270,7 +255,7 @@ const translations = {
       {"bold": "Share details:", "text": "Send the final meeting time to participants."}
     ],
     "howto-article-btn": "Read Full Article",
-    "howto-article-link": "en/meeting-planner/meeting-planner-index.html",
+    "howto-article-link": "app-articles.html",
     "faq-title": "FAQs",
     "faq-list": [
       {"bold": "How many participants?", "text": "Add as many as you need."},
@@ -284,7 +269,7 @@ const translations = {
       {"bold": "Double-check zones:", "text": "Confirm each participant's local time."}
     ],
     "tips-article-btn": "Read Full Article",
-    "tips-article-link": "en/meeting-planner/meeting-planner-index.html",
+    "tips-article-link": "app-articles.html",
     "city-options": [
       {value:"", label:"Choose a city/time zone"},
       {value:"America/New_York", label:"New York 🇺🇸"},
@@ -332,22 +317,22 @@ const translations = {
 /* mapping for localized how-to and tips pages */
 const localizedArticles = {
   howto: {
-    en: 'en/meeting-planner/meeting-planner-index.html',
-    fr: 'meeting-how-to-fr.html',
-    es: 'meeting-how-to-es.html',
-    de: 'meeting-how-to-de.html',
-    ru: 'meeting-how-to-ru.html',
-    el: 'meeting-how-to-el.html',
-    ar: 'meeting-how-to-ar.html'
+    en: 'app-articles.html',
+    fr: 'app-articles.html',
+    es: 'app-articles.html',
+    de: 'app-articles.html',
+    ru: 'app-articles.html',
+    el: 'app-articles.html',
+    ar: 'app-articles.html'
   },
   tips: {
-    en: 'en/meeting-planner/meeting-planner-index.html',
-    fr: 'meeting-tips-fr.html',
-    es: 'meeting-tips-es.html',
-    de: 'meeting-tips-de.html',
-    ru: 'meeting-tips-ru.html',
-    el: 'meeting-tips-el.html',
-    ar: 'meeting-tips-ar.html'
+    en: 'app-articles.html',
+    fr: 'app-articles.html',
+    es: 'app-articles.html',
+    de: 'app-articles.html',
+    ru: 'app-articles.html',
+    el: 'app-articles.html',
+    ar: 'app-articles.html'
   }
 };
 

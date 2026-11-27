@@ -208,22 +208,7 @@
   <meta name="twitter:title" content="Meeting-Planer — TimerHaven">
   <meta name="twitter:description" content="Finde die beste Meeting‑Zeit für alle – überall auf der Welt.">
   <meta name="twitter:image" content="https://timerhaven.com/images/meeting-planner-hero.webp">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Meeting-Planer & Zeitzonen-Koordinator",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "Ein Tool zur Koordination von Meetings أ¼ber mehrere Zeitzonen hinweg.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -378,7 +363,7 @@
     };
     const localizedArticles = {
       howto: { de: 'https://timerhaven.com/de/meeting-planner/meeting-planner-index.html' },
-      tips: { de: 'de/meeting-planner/meeting-planner-index.html' }
+      tips: { de: 'app-articles-de.html' }
     };
     function getLang() { try { const l = localStorage.getItem('timerhavenLang') || 'de'; return (l && l.slice(0, 2)) || 'de'; } catch (e) { return 'de'; } }
     function applyLanguage(lang) {
@@ -426,7 +411,7 @@
       const filterInput = document.getElementById('participantCityFilter');
       const orgFilterInput = document.getElementById('organizerTzFilter');
       if (!sel || !orgSel) return;
-      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      const PATHS = ['world-cities.json', '/assets/data/world-cities.json', 'world-cities.json?cachebust=' + Date.now()];
       async function tryFetchPaths(paths) {
         for (const p of paths) {
           try {

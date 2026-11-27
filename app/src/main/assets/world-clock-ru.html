@@ -174,22 +174,7 @@
   <meta name="twitter:description" content="Смотрите время в любой точке мира мгновенно.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="world clock, global time zones, current time world, city time converter, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ذœذ¸ر€ذ¾ذ²ذ¾ذµ ذ²ر€ذµذ¼رڈ ذ¸ ر‡ذ°رپذ¾ذ²ر‹ذµ ذ؟ذ¾رڈرپذ°",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "ذœذ¸ر€ذ¾ذ²ر‹ذµ ر‡ذ°رپر‹ ذ¾ر‚ذ¾ذ±ر€ذ°ذ¶ذ°رژر‚ ر‚ذµذ؛رƒر‰ذµذµ ذ²ر€ذµذ¼رڈ ذ² ر€ذ°ذ·ذ½ر‹ر… ر‚ذ¾ر‡ذ؛ذ°ر… ذ·ذµذ¼ذ½ذ¾ذ³ذ¾ رˆذ°ر€ذ°, رƒر‡ذ¸ر‚ر‹ذ²ذ°رڈ رپذ»ذ¾ذ¶ذ½رƒرژ رپذµر‚رŒ ذ¼ذµذ¶ذ´رƒذ½ذ°ر€ذ¾ذ´ذ½ر‹ر… ر‡ذ°رپذ¾ذ²ر‹ر… ذ؟ذ¾رڈرپذ¾ذ² ذ¸ ذ؟ذµر€ذµر…ذ¾ذ´ ذ½ذ° ذ»ذµر‚ذ½ذµذµ ذ²ر€ذµذ¼رڈ.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -206,7 +191,7 @@
       <a href="index.html" class="back-link">← Вернуться в главное меню</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Мировые часы</div>
       <p style="margin:0 0 .6rem 0;">
-        <a id="read-guide-btn" class="read-guide" href="ru/world-clock/world-clock-index.html" role="button"
+        <a id="read-guide-btn" class="read-guide" href="app-articles-ru.html" role="button"
           aria-label="Читать полностью">Читать полностью</a>
       </p>
       <p class="lead">Смотрите время в любой точке мира мгновенно.</p>
@@ -332,7 +317,7 @@
       const dropdown = document.getElementById('cityDropdown');
       const input = document.getElementById('cityInput');
       const lang = pageLang();
-      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      const PATHS = ['world-cities.json', '/assets/data/world-cities.json', 'world-cities.json?cachebust=' + Date.now()];
       async function tryFetchPaths(paths) {
         for (const p of paths) {
           try {

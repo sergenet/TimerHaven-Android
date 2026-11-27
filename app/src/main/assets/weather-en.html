@@ -32,18 +32,6 @@
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"TechArticle",
-    "headline":"Global Weather — Check weather worldwide",
-    "description":"Lightweight weather lookup for quick local forecasts with optional geolocation support and mobile-friendly UX.",
-    "author":{"@type":"Person","name":"Serge Shammas","url":"https://timerhaven.com/authors/serge-shammas"},
-    "datePublished":"2025-10-10",
-    "dateModified":"2026-01-06",
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/weather-en.html"}
-  }
-  </script>
   <style>
     :root {
       --brand: #0d6efd;
@@ -323,9 +311,9 @@
     <article class="card" aria-labelledby="title">
       <a href="index.html" class="back-link">&larr; Back to main menu</a>
       <div id="title" class="tool-title"><i class="fa fa-cloud-sun"></i> Global Weather</div>
-      <div class="mobile-summary">Quick forecast — <a href="en/weather/weather-index.html">Read full guide</a></div>
+      <div class="mobile-summary">Quick forecast — <a href="app-articles.html">Read full guide</a></div>
       <div class="read-guide-wrap">
-        <a id="read-guide-btn" class="read-guide" href="en/weather/weather-index.html" target="_blank"
+        <a id="read-guide-btn" class="read-guide" href="app-articles.html" target="_blank"
           rel="noopener">Read full guide</a>
       </div>
       <!-- Server-rendered editorial intro with data-preserve="true" so scripts won't overwrite it. -->
@@ -377,7 +365,7 @@
       const select = document.getElementById('cityDropdown');
       if (!select) return;
       // Try these paths (covers both locations you may have uploaded to)
-      const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+      const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
       function escapeHtml(s) {
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }

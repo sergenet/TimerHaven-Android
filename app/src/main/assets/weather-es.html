@@ -256,22 +256,7 @@
   <meta name="twitter:description" content="Consulta el clima de ciudades del mundo al instante.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Herramienta de Pronóstico del Tiempo",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "Una herramienta meteorológica proporciona datos atmosféricos y pronósticos en tiempo real, ayudándole a planificar su día en función de la temperatura, la precipitación y las condiciones del viento.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -612,7 +597,7 @@
         if (!resultEl) return;
         resultEl.innerHTML = isError ? ('<span style="color:#b00;">' + msg + '</span>') : msg;
       }
-      const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+      const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
       const FALLBACK_CITIES = ["Madrid", "Barcelona", "Mexico City", "Buenos Aires", "Bogotá"];
       let CITIES_DATA = null;
       async function loadCitiesData() {

@@ -16,7 +16,7 @@
         const lang = (langRaw || '').toString().slice(0,2).toLowerCase();
         if (!lang || lang === 'en') return;
         const path = location.pathname || '';
-        const filename = path.split('/').pop().toLowerCase();
+        const filename = path.split('index.html').pop().toLowerCase();
         if (filename && filename.includes('-' + lang + '.html')) return;
         const localized = path.replace(/(clipboard-manager)(\.html)?$/i, '$1-' + lang + '.html');
         const localizedUrl = (localized === path) ? ('/clipboard-manager-' + lang + '.html') : localized;
@@ -118,22 +118,7 @@
 
   <meta name="keywords" content="online clipboard, clipboard history manager, copy paste tool, productivity tools, privacy-first, no login">
 
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Clipboard Manager",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A productivity tool that extends the default clipboard by storing a history of copied items, making them searchable and reusable.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
 
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
@@ -164,7 +149,7 @@
               </ol>
             </header>
             <div class="card-actions">
-              <a id="left-article-btn" class="btn btn-outline-primary w-100" href="en/clipboard-manager/clipboard-manager-index.html">Read Full Article</a>
+              <a id="left-article-btn" class="btn btn-outline-primary w-100" href="app-articles.html">Read Full Article</a>
             </div>
           </div>
         </article>
@@ -223,7 +208,7 @@
             </header>
 
             <div class="card-actions">
-              <a id="right-article-btn" class="btn btn-outline-primary w-100" href="en/clipboard-manager/clipboard-manager-index.html">Read Full Article</a>
+              <a id="right-article-btn" class="btn btn-outline-primary w-100" href="app-articles.html">Read Full Article</a>
             </div>
           </div>
         </aside>
@@ -292,8 +277,8 @@
   <script>
     // update article links based on timerhavenLang (unchanged mapping approach)
     const articleMap = {
-      howto: { en:'en/clipboard-manager/clipboard-manager-index.html', fr:'clipboard-how-to-fr.html', de:'clipboard-how-to-de.html', es:'clipboard-how-to-es.html', ru:'clipboard-how-to-ru.html', el:'clipboard-how-to-el.html', ar:'clipboard-how-to-ar.html' },
-      tips:  { en:'en/clipboard-manager/clipboard-manager-index.html',     fr:'clipboard-tips-fr.html',    de:'clipboard-tips-de.html',    es:'clipboard-tips-es.html',    ru:'clipboard-tips-ru.html',    el:'clipboard-tips-el.html',    ar:'clipboard-tips-ar.html' }
+      howto: { en:'app-articles.html', fr:'app-articles.html', de:'app-articles.html', es:'app-articles.html', ru:'app-articles.html', el:'app-articles.html', ar:'app-articles.html' },
+      tips:  { en:'app-articles.html',     fr:'app-articles.html',    de:'app-articles.html',    es:'app-articles.html',    ru:'app-articles.html',    el:'app-articles.html',    ar:'app-articles.html' }
     };
 
     function getLang(){ try { return (localStorage.getItem('timerhavenLang')||'en').slice(0,2); } catch(e){ return 'en'; } }

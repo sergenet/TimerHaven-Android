@@ -64,6 +64,29 @@ ATTR_RE = re.compile(r'(?P<lead>\b(?:href|src)\s*=\s*)(?P<q>["\'])(?P<url>[^"\']
 SRCSET_RE = re.compile(r'(?P<lead>\b(?:srcset|imagesrcset)\s*=\s*)(?P<q>["\'])(?P<list>[^"\']*)(?P=q)', re.I)
 HREFLANG_ALT_RE = re.compile(r'<link[^>]*\bhreflang=[^>]*>\s*', re.I)
 CANONICAL_RE = re.compile(r'<link[^>]*\brel=["\']canonical["\'][^>]*>\s*', re.I)
+# Structured data is written for search engines reading timerhaven.com. In a
+# local file it is inert, and it is the last place web-root-relative image paths
+# survive, so it goes with the canonical and hreflang annotations.
+LDJSON_RE = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>[\s\S]*?</script>\s*', re.I)
+
+# Root-relative paths written as string literals rather than attributes, e.g.
+# fetch('/world-cities.json') or this.src='/assets/images/x.webp'. The attribute
+# pass never sees these, and a leading slash resolves against the device root
+# under file:///android_asset, so the request fails and the tool quietly falls
+# back to a stub list - the city pickers in world clock, weather and meeting
+# planner were all degraded this way while their markup looked clean.
+LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>/(?![/*])[^"\'<>\s]*)(?P=q)')
+CSS_URL_RE = re.compile(r'url\(\s*["\']?(/[^"\')]*)["\']?\s*\)', re.I)
+# Long-form guide pages in the locale folders (es/task-timer/task-timer-index.html
+# and the other 100-odd of them) are articles, like blog posts: they belong on
+# the website, and inside the app a link to one lands on app-articles*.html.
+GUIDE_RE = re.compile(r'^(?:en|ar|de|el|es|fr|ru)/[a-z0-9-]+/[a-z0-9-]+-index\.html$')
+# Guide links held in translation tables rather than attributes. They point at
+# the website's articles, so they get the same in-app destination as an <a>.
+ARTICLE_LITERAL_RE = re.compile(
+    r'(?P<q>["\'])'
+    r'(?P<url>[^"\'<>\s]*(?:/[a-z0-9-]+-index|[a-z0-9-]+-(?:how-to|tips)(?:-[a-z]{2})?)\.html)'
+    r'(?P=q)')
 
 SUFFIX_RE = re.compile(r'-(ar|de|el|es|fr|ru)\.html$')
 
@@ -108,7 +131,8 @@ def is_article(target):
     """Content that belongs to the website, not the app."""
     return bool(re.search(r'(^|/)blog/', target)
                 or target.startswith('recommendations/')
-                or re.search(r'-(how-to|tips)\.html$', target))
+                or re.search(r'-(how-to|tips)(?:-[a-z]{2})?\.html$', target)
+                or GUIDE_RE.match(target))
 
 
 def resolve(page, url):
@@ -164,6 +188,12 @@ def strip_website_only(text):
     # app does not serve.
     text = HREFLANG_ALT_RE.sub('', text)
     text = CANONICAL_RE.sub('', text)
+    text = LDJSON_RE.sub('', text)
+    # The newsletter form posts to a confirmation page that only exists on the
+    # website. Sent to the absolute URL it still works from the app; left
+    # relative it would submit to a file the bundle does not contain.
+    text = re.sub(r'(<form\b[^>]*\baction\s*=\s*["\'])(?!https?:)/?([^"\']*newsletter/[^"\']*)',
+                  r'\1https://timerhaven.com/\2', text, flags=re.I)
     return text
 
 
@@ -205,8 +235,33 @@ def rewrite_refs(text, page):
             parts.append(mm.group(1) + (mm.group(2) if new is None else new) + mm.group(3))
         return m.group('lead') + m.group('q') + ','.join(parts) + m.group('q')
 
+    def literal(m):
+        url = m.group('url')
+        if not url.startswith('/'):
+            return m.group(0)
+        target = resolve(page, url)
+        if target is None or not available(target):
+            return m.group(0)
+        return m.group('q') + relative_to(page, target) + tail_of(url) + m.group('q')
+
+    def css_url(m):
+        url = m.group(1)
+        target = resolve(page, url)
+        if target is None or not available(target):
+            return m.group(0)
+        return 'url(' + relative_to(page, target) + tail_of(url) + ')'
+
+    def article_literal(m):
+        target = resolve(page, m.group('url'))
+        if target is None or not is_article(target):
+            return m.group(0)
+        return m.group('q') + relative_to(page, articles_page(page)) + m.group('q')
+
     text = ATTR_RE.sub(attr, text)
-    return SRCSET_RE.sub(srcset, text)
+    text = SRCSET_RE.sub(srcset, text)
+    text = ARTICLE_LITERAL_RE.sub(article_literal, text)
+    text = CSS_URL_RE.sub(css_url, text)
+    return LITERAL_RE.sub(literal, text)
 
 
 def extract_refs(text):
@@ -220,6 +275,12 @@ def extract_refs(text):
                 refs.append(url)
     for m in re.finditer(r'url\(\s*[\'"]?([^\'")]+)[\'"]?\s*\)', text, re.I):
         refs.append(m.group(1))
+    for m in LITERAL_RE.finditer(text):
+        url = m.group('url')
+        # Data files only: a script literal naming a page is a fallback candidate
+        # in a try-list, so an absent one is expected rather than broken.
+        if not url.split('#')[0].split('?')[0].endswith('.html'):
+            refs.append(url)
     return refs
 
 
@@ -315,6 +376,36 @@ if not DRY:
         except OSError:
             pass
 
+def self_check():
+    """Confirm the tree really is app-safe: no ref may point at the device root.
+
+    Attributes and stylesheet urls are the classes that break rendering and must
+    be empty. Script fallback lists are listed but not fatal: their entries are
+    tried in order, and one that resolves to nothing is dead on the website too.
+    """
+    bad_attrs, bad_literals = [], []
+    for dirpath, _, filenames in os.walk(OUT):
+        for name in filenames:
+            if not name.endswith('.html'):
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), OUT).replace(os.sep, '/')
+            with open(os.path.join(dirpath, name), encoding='utf-8', errors='replace') as fh:
+                text = fh.read()
+            for m in ATTR_RE.finditer(text):
+                if m.group('url').startswith('/'):
+                    bad_attrs.append('%s: %s' % (rel, m.group('url')[:60]))
+            for m in SRCSET_RE.finditer(text):
+                for part in m.group('list').split(','):
+                    url = part.strip().split()[0] if part.strip() else ''
+                    if url.startswith('/'):
+                        bad_attrs.append('%s: %s' % (rel, url[:60]))
+            for m in CSS_URL_RE.finditer(text):
+                bad_attrs.append('%s: %s' % (rel, m.group(0)[:60]))
+            for m in LITERAL_RE.finditer(text):
+                bad_literals.append('%s: %s' % (rel, m.group('url')[:60]))
+    return bad_attrs, bad_literals
+
+
 print('%sAndroid asset build' % ('[dry-run] ' if DRY else ''))
 print('  source checkout            : %s' % SRC)
 print('  pages generated            : %d' % len(copied))
@@ -324,6 +415,12 @@ print('  entry pages missing from site: %d %s' % (len(missing_entries), missing_
 print('  unresolved references      : %d' % len(unresolved))
 for u in sorted(set(unresolved))[:15]:
     print('    - %s' % u)
+if not DRY:
+    bad_attrs, bad_literals = self_check()
+    print('  root-relative refs left    : %d' % len(bad_attrs))
+    for b in sorted(set(bad_attrs))[:10]:
+        print('    ! %s' % b)
+    print('  script fallbacks left      : %d (dead outside the app too)' % len(bad_literals))
 if VERBOSE:
     for s in stale:
         print('  stale', s)

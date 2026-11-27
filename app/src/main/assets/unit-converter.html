@@ -46,22 +46,7 @@
 
   <meta name="keywords" content="online unit converter, metric to imperial converter, unit conversion tool, productivity tools, privacy-first, no login">
 
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Unit Converter",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "A unit converter is a tool used to change a measurement from one unit to another without altering the actual quantity. It is essential for science, engineering, and everyday life.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
 
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
@@ -88,7 +73,7 @@
             <li data-i18n="howTo3"><b>Enter value:</b> Type in the number, and see the result instantly.</li>
           </ol>
         </div>
-        <a href="en/unit-converter/unit-converter-index.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
+        <a href="app-articles.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
       </div>
 
       <div class="tool-card" role="region" aria-labelledby="uc-title">
@@ -132,7 +117,7 @@
             <li data-i18n="tip3"><b>Compare values:</b> Quickly switch units to see differences.</li>
           </ul>
         </div>
-        <a href="en/unit-converter/unit-converter-index.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
+        <a href="app-articles.html" class="btn btn-outline-primary btn-sm" style="margin-bottom:0;" data-i18n="readFull">Read Full Article</a>
       </div>
     </div>
   </div>
@@ -252,18 +237,18 @@
         const lang = (localStorage.getItem('timerhavenLang') || 'en').slice(0,2);
         const suffix = `-${lang}`;
         const map = {
-          'en/unit-converter/unit-converter-index.html': `unit-how-to${suffix}.html`,
-          'en/unit-converter/unit-converter-index.html': `unit-tips${suffix}.html`
+          'app-articles.html': `unit-how-to${suffix}.html`,
+          'app-articles.html': `unit-tips${suffix}.html`
         };
         document.querySelectorAll('a[href]').forEach(a => {
           try {
             const raw = (a.getAttribute('href') || '').toLowerCase();
-            const file = raw.split('/').pop();
+            const file = raw.split('index.html').pop();
             if (!file) return;
             if (map[file]) {
               // keep the link relative to site root for consistency
-              a.setAttribute('href', '/' + map[file]);
-              a.href = location.origin.replace(/\/$/,'') + '/' + map[file];
+              a.setAttribute('href', 'index.html' + map[file]);
+              a.href = location.origin.replace(/\/$/,'') + 'index.html' + map[file];
             }
           } catch (e) { /* ignore per-anchor errors */ }
         });

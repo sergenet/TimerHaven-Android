@@ -179,22 +179,7 @@
   <meta name="twitter:description" content="شاهد الوقت في أي مكان بالعالم فورًا.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="world clock, global time zones, current time world, city time converter, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "ط§ظ„ط³ط§ط¹ط© ط§ظ„ط¹ط§ظ„ظ…ظٹط© ظˆط§ظ„ظ†ط·ط§ظ‚ط§طھ ط§ظ„ط²ظ…ظ†ظٹط©",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "طھط¹ط±ط¶ ط§ظ„ط³ط§ط¹ط© ط§ظ„ط¹ط§ظ„ظ…ظٹط© ط§ظ„ظˆظ‚طھ ط§ظ„ط­ط§ظ„ظٹ ظپظٹ ظ…ظˆط§ظ‚ط¹ ظ…ط®طھظ„ظپط© ط­ظˆظ„ ط§ظ„ط¹ط§ظ„ظ…طŒ ظ…ط¹ ظ…ط±ط§ط¹ط§ط© ط§ظ„طھظˆظ‚ظٹطھ ط§ظ„طµظٹظپظٹ ظˆط§ظ„ط§ط®طھظ„ط§ظپط§طھ ط§ظ„ط²ظ…ظ†ظٹط©.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -211,7 +196,7 @@
       <a href="index.html" class="back-link">← العودة إلى القائمة الرئيسية</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-globe"></i> الوقت العالمي</div>
       <p style="margin:0 0 .6rem 0; text-align:right;">
-        <a id="read-guide-btn" class="read-guide" href="ar/world-clock/world-clock-index.html" role="button"
+        <a id="read-guide-btn" class="read-guide" href="app-articles-ar.html" role="button"
           aria-label="اقرأ المقال كاملًا">اقرأ المقال كاملًا</a>
       </p>
       <p class="lead">شاهد الوقت في أي مكان بالعالم فورًا.</p>
@@ -336,7 +321,7 @@
       const dropdown = document.getElementById('cityDropdown');
       const input = document.getElementById('cityInput');
       const lang = pageLang();
-      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      const PATHS = ['world-cities.json', '/assets/data/world-cities.json', 'world-cities.json?cachebust=' + Date.now()];
       async function tryFetchPaths(paths) {
         for (const p of paths) {
           try {

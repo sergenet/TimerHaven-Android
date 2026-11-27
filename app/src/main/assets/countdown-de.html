@@ -68,22 +68,7 @@
   <meta name="twitter:description" content="Stellen Sie einen Countdown für Deadlines, Events oder Meetings ein.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="event countdown timer, online countdown, days until counter, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Countdown-Timer",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "Ein Werkzeug, das von einer bestimmten Zeit rückwärts zählt, um den Beginn oder das Ende eines Ereignisses zu signalisieren.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -106,7 +91,7 @@
       <a class="back-link" href="index.html" id="back-link"></a>
       <h3 id="tool-title"></h3>
       <!-- Fixed: point Read Full Article to the existing guide path -->
-      <a id="read-guide" class="read-guide" href="de/countdown/countdown-index.html" role="button"></a>
+      <a id="read-guide" class="read-guide" href="app-articles-de.html" role="button"></a>
       <div class="help-section" id="tool-help"></div>
       <div class="countdown-section">
         <div class="inputs">
@@ -136,8 +121,8 @@
 </div>
 <script>
   const countdownTranslations = {
-    en: {"back-link":"Back to Main Menu","tool-title":"Countdown Timer","tool-help":"Set a countdown timer for deadlines, events, or meetings.","hours":"Hours","minutes":"Minutes","seconds":"Seconds","start":"Start","pause":"Pause","resume":"Resume","reset":"Reset","display":"00:00","alert-end":"Time's up!","faq-title":"FAQs","faq-list":"<li><b>Will the timer keep running if I switch tabs?</b> Yes.</li><li><b>Can I set a timer for hours?</b> Enter minutes up to any value you need.</li><li><b>Can I pause the timer?</b> Yes, use the \"Pause\" button.</li>","howto-article-btn":"Read Full Article","howto-article-link":"/de/countdown/countdown-index.html","stop-beep":"Stop beep"},
-    de: {"back-link":"Zurück zum Hauptmenü","tool-title":"Countdown-Timer","tool-help":"Stellen Sie einen Countdown für Deadlines, Events oder Meetings ein.","hours":"Stunden","minutes":"Minuten","seconds":"Sekunden","start":"Start","pause":"Pause","resume":"Fortsetzen","reset":"Zurücksetzen","display":"00:00","alert-end":"Zeit ist abgelaufen!","faq-title":"Häufig gestellte Fragen","faq-list":"<li><b>Läuft der Timer weiter, wenn ich den Tab wechsle?</b> Ja, solange die Seite geöffnet ist.</li><li><b>Kann ich einen Timer für Stunden einstellen?</b> Geben Sie Stunden oder Minuten ein.</li><li><b>Kann ich den Timer pausieren?</b> Ja, nutzen Sie den \"Pause\"-Button.</li>","howto-article-btn":"Vollständigen Artikel lesen","howto-article-link":"/de/countdown/countdown-index.html","stop-beep":"Ton stoppen"}
+    en: {"back-link":"Back to Main Menu","tool-title":"Countdown Timer","tool-help":"Set a countdown timer for deadlines, events, or meetings.","hours":"Hours","minutes":"Minutes","seconds":"Seconds","start":"Start","pause":"Pause","resume":"Resume","reset":"Reset","display":"00:00","alert-end":"Time's up!","faq-title":"FAQs","faq-list":"<li><b>Will the timer keep running if I switch tabs?</b> Yes.</li><li><b>Can I set a timer for hours?</b> Enter minutes up to any value you need.</li><li><b>Can I pause the timer?</b> Yes, use the \"Pause\" button.</li>","howto-article-btn":"Read Full Article","howto-article-link":"app-articles-de.html","stop-beep":"Stop beep"},
+    de: {"back-link":"Zurück zum Hauptmenü","tool-title":"Countdown-Timer","tool-help":"Stellen Sie einen Countdown für Deadlines, Events oder Meetings ein.","hours":"Stunden","minutes":"Minuten","seconds":"Sekunden","start":"Start","pause":"Pause","resume":"Fortsetzen","reset":"Zurücksetzen","display":"00:00","alert-end":"Zeit ist abgelaufen!","faq-title":"Häufig gestellte Fragen","faq-list":"<li><b>Läuft der Timer weiter, wenn ich den Tab wechsle?</b> Ja, solange die Seite geöffnet ist.</li><li><b>Kann ich einen Timer für Stunden einstellen?</b> Geben Sie Stunden oder Minuten ein.</li><li><b>Kann ich den Timer pausieren?</b> Ja, nutzen Sie den \"Pause\"-Button.</li>","howto-article-btn":"Vollständigen Artikel lesen","howto-article-link":"app-articles-de.html","stop-beep":"Ton stoppen"}
   };
   function getLang() {
     try {
@@ -151,7 +136,7 @@
     document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
     const back = document.getElementById('back-link'); if (back) back.textContent = t['back-link'] || '';
     const toolTitle = document.getElementById('tool-title'); if (toolTitle) toolTitle.innerHTML = `<i class="fa-solid fa-stopwatch"></i> ${t['tool-title'] || ''}`;
-    const readGuide = document.getElementById('read-guide'); if (readGuide) { readGuide.textContent = t['howto-article-btn'] || ''; readGuide.href = t['howto-article-link'] || '/de/countdown/countdown-index.html'; }
+    const readGuide = document.getElementById('read-guide'); if (readGuide) { readGuide.textContent = t['howto-article-btn'] || ''; readGuide.href = t['howto-article-link'] || 'app-articles-de.html'; }
     const help = document.getElementById('tool-help'); if (help) help.textContent = t['tool-help'] || '';
     const hrs = document.getElementById('hours'); const mins = document.getElementById('minutes'); const secs = document.getElementById('seconds');
     if (hrs) hrs.placeholder = t['hours'] || '';

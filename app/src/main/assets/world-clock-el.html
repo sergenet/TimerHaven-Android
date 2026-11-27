@@ -174,22 +174,7 @@
   <meta name="twitter:description" content="Δείτε την ώρα σε όλο τον κόσμο άμεσα.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="world clock, global time zones, current time world, city time converter, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "خ خ±خ³خ؛دŒدƒخ¼خ¹خ؟ خ،خ؟خ»دŒخ¹ & خ–دژخ½خµد‚ خŒدپخ±د‚",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "خˆخ½خ± د€خ±خ³خ؛دŒدƒخ¼خ¹خ؟ دپخ؟خ»دŒخ¹ خ´خµخ¯د‡خ½خµخ¹ د„خ·خ½ د„دپخ­د‡خ؟د…دƒخ± دژدپخ± dخ¹خ¬د†خ؟دپد‰خ½ د€خµدپخ¹خ؟د‡دژخ½ دƒد„خ؟خ½ خ؛دŒدƒخ¼خ؟.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -206,7 +191,7 @@
       <a href="index.html" class="back-link">← Επιστροφή στο κύριο μενού</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Παγκόσμιο Ρολόι</div>
       <p style="margin:0 0 .6rem 0;">
-        <a id="read-guide-btn" class="read-guide" href="el/world-clock/world-clock-index.html" role="button"
+        <a id="read-guide-btn" class="read-guide" href="app-articles-el.html" role="button"
           aria-label="Διαβάστε το πλήρες άρθρο">Διαβάστε το πλήρες άρθρο</a>
       </p>
       <p class="lead">Δείτε την ώρα σε όλο τον κόσμο άμεσα.</p>
@@ -321,7 +306,7 @@
       const dropdown = document.getElementById('cityDropdown');
       const input = document.getElementById('cityInput');
       const lang = pageLang();
-      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      const PATHS = ['world-cities.json', '/assets/data/world-cities.json', 'world-cities.json?cachebust=' + Date.now()];
       async function tryFetchPaths(paths) {
         for (const p of paths) {
           try {

@@ -255,22 +255,7 @@
   <meta name="twitter:description" content="Prüfen Sie das Wetter für Städte weltweit sofort.">
   <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Wetter-Vorhersage",
-    "applicationCategory": "ProductivityApplication",
-    "operatingSystem": "Web",
-    "description": "Ein Wetter-Tool liefert atmosphأ¤rische Daten und Vorhersagen in Echtzeit und hilft Ihnen, Ihren Tag basierend auf Temperatur, Niederschlag und Wind zu planen.",
-    "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-    }
-}
-    </script>
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
   
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
@@ -559,7 +544,7 @@
       }).catch(() => fetchBackendCity(city));
     }
     // UI wiring
-    const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+    const TRY_PATHS = ['world-cities.json', '/cities.json', 'assets/data/cities.json'];
     const FALLBACK_CITIES = ["Berlin", "München", "Hamburg", "Frankfurt", "Köln", "Leipzig", "Stuttgart", "Düsseldorf"];
     let CITIES_DATA = null;
     async function loadCitiesData() {

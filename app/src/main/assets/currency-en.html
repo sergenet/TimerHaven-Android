@@ -33,18 +33,6 @@
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"TechArticle",
-    "headline":"Currency Converter — Convert currencies using live rates",
-    "description":"Convert currencies quickly using live exchange rates and follow practical tips for travel and budgeting.",
-    "author":{"@type":"Person","name":"Serge Shammas","url":"https://timerhaven.com/authors/serge-shammas"},
-    "datePublished":"2025-10-10",
-    "dateModified":"2026-01-06",
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/currency-en.html"}
-  }
-  </script>
   <style>
     body { background: #f4f7fb; font-family: 'Montserrat', Arial, sans-serif; font-display: swap; color:var(--text-dark,#102a43); }
     .main-container { max-width: 1200px; margin: 2rem auto; padding:0 1rem; display:flex; justify-content:center; align-items:flex-start; min-height:90vh; box-sizing:border-box; }
@@ -99,8 +87,8 @@
     <section class="tool-card" aria-labelledby="tool-title">
       <a href="index.html" class="back-link" id="back-link" style="color:var(--brand,#0d6efd) !important;">← Back to Main Menu</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-dollar-sign"></i> Currency Converter</div>
-      <div class="mobile-summary">Quick currency checks — <a href="en/currency-converter/currency-index.html">Read full guide</a></div>
-      <a id="read-guide-btn" class="read-guide" href="en/currency-converter/currency-index.html" role="button"
+      <div class="mobile-summary">Quick currency checks — <a href="app-articles.html">Read full guide</a></div>
+      <a id="read-guide-btn" class="read-guide" href="app-articles.html" role="button"
          style="background:var(--brand,#0d6efd) !important; border-color:var(--brand,#0d6efd) !important; color:#fff !important;">
         Read full guide
       </a>
@@ -151,7 +139,7 @@
                    <li><b>Can I convert between any currency?</b> Most global currencies are supported.</li>
                    <li><b>Is this free?</b> Yes, all tools on TimerHaven are free.</li>`,
       "howto-article-btn":"Read Full Article",
-      "howto-article-link":"/en/currency-converter/currency-index.html"
+      "howto-article-link":"app-articles.html"
     }
   };
   function $id(id){ return document.getElementById(id); }
@@ -188,7 +176,7 @@
         if ($id('faq-title')) $id('faq-title').textContent = t['faq-title'] || '';
         if ($id('faq-list')) $id('faq-list').innerHTML = t['faq-list'] || '';
         if ($id('read-guide-btn')) {
-          $id('read-guide-btn').href = t['howto-article-link'] || '/en/currency-converter/currency-index.html';
+          $id('read-guide-btn').href = t['howto-article-link'] || 'app-articles.html';
           $id('read-guide-btn').textContent = t['howto-article-btn'] || 'Read full guide';
         }
       }
