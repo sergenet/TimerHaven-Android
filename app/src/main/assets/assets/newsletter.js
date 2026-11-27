@@ -16,7 +16,7 @@ function initNewsletter() {
             const lang = document.documentElement.lang || 'en';
             data.append('lang', lang);
 
-            fetch('/api/subscribe.php', {
+            fetch('https://timerhaven.com/api/subscribe.php', {
                 method: 'POST',
                 body: data
             })

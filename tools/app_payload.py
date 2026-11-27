@@ -41,6 +41,7 @@ shared code:
 """
 
 import filecmp
+import hashlib
 import io
 import json
 import os
@@ -62,6 +63,11 @@ TARGETS = {
         'write_manifest': True,      # register every file for Metro
         'copy_dirs': ['assets/css', 'assets/js', 'assets/data'],
         'extra_entries': ['privacy.html', 'contact.html', 'pricing.html'],
+        # The promo banner and hero badges send people to a store. Inside the iOS
+        # app the only store they offered was Google Play, which cannot install
+        # an iOS build: the banner's sole action was a dead end and its badge
+        # fetched a Play-hosted image from a WebView that cannot open Play.
+        'drop_play_store': True,
     },
     'android': {
         'label': 'Android asset tree',
@@ -71,6 +77,7 @@ TARGETS = {
         'write_manifest': False,
         'copy_dirs': [],
         'extra_entries': ['privacy.html', 'contact.html', 'support.html', 'terms.html'],
+        'drop_play_store': False,
     },
 }
 
@@ -145,6 +152,20 @@ DATA_NAMES_RE = re.compile(r'(?P<q>["\'])(?P<url>(?:assets/data/)?(?:world-)?cit
 # Server endpoints. A payload loaded from file:// has no PHP, so shipping one
 # would only put an executable file in the app bundle for nothing.
 SKIP_EXT = {'.mp4', '.mov', '.zip', '.jar', '.php', '.asp', '.aspx', '.cgi'}
+
+# A payload has no PHP behind it, so a script calling fetch('/api/...') got no
+# answer at all: the newsletter widget in the app failed silently while the form
+# action beside it was already being made absolute. The endpoint lives on the
+# website, so the call is pointed there.
+ENDPOINT_RE = re.compile(r'(["\'])(/api/[^"\'\s]*)\1')
+
+# Google Play promotion, removed from the iOS payload only.
+PROMO_BANNER_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\bapp-promo-banner\b[^"\']*["\'][^>]*>', re.I)
+PLAY_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*\bhref=["\']https?://play\.google\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
+PLAY_IMAGE_RE = re.compile(
+    r'<img\b[^>]*\bsrc=["\']https?://play\.google\.com/[^"\']*["\'][^>]*>\s*', re.I)
 
 # The tip jar is a website widget: it is kept when the payload ships the script it
 # loads, and dropped when it does not, so the tag never points at nothing.
@@ -341,6 +362,45 @@ def strip_website_only(text):
     return text
 
 
+def absolutise_endpoints(text):
+    """Point /api/... calls at the website, which is the only place they exist."""
+    return ENDPOINT_RE.sub(
+        lambda m: m.group(1) + 'https://timerhaven.com' + m.group(2) + m.group(1), text)
+
+
+def remove_div_block(text, opener_re):
+    """Remove the first element an opener pattern matches, contents and all.
+
+    A regex cannot reliably match a nested element, so the div depth is counted
+    from the opening tag. Returns the text unchanged when the opener is absent.
+    """
+    opener = opener_re.search(text)
+    if not opener:
+        return text
+    tag_re = re.compile(r'</?div\b', re.I)
+    depth = 0
+    pos = opener.start()
+    while True:
+        tag = tag_re.search(text, pos)
+        if not tag:
+            return text                      # unbalanced: leave it alone
+        closing = text[tag.start():tag.start() + 6].lower() == '</div'
+        depth += -1 if closing else 1
+        pos = tag.end()
+        if depth == 0:
+            end = text.find('>', pos)
+            if end == -1:
+                return text
+            return text[:opener.start()] + text[end + 1:]
+
+
+def drop_play_store(text):
+    """Remove the Google Play promotion from a page bundled into the iOS app."""
+    text = remove_div_block(text, PROMO_BANNER_RE)
+    text = PLAY_ANCHOR_RE.sub('', text)
+    return PLAY_IMAGE_RE.sub('', text)
+
+
 def inject_shim(text):
     """Install the XHR-backed fetch before any page script runs."""
     if 'data-timerhaven="fetch-shim"' in text:
@@ -518,10 +578,25 @@ def copy_asset(build, rel, from_rel):
 
     dest_rel = build.out_rel(base)
     dest = build.out_path(dest_rel)
+
+    # A script is rewritten on the way in, so its copy is compared as text and
+    # not with filecmp.
+    payload = None
+    if ext == '.js':
+        # newline='' keeps the file's own line endings: reading in text mode would
+        # translate every CRLF to LF, so a script whose only change is one URL
+        # would show up as a whole-file rewrite.
+        with io.open(source, encoding='utf-8', errors='replace', newline='') as fh:
+            payload = absolutise_endpoints(fh.read())
+
     must_copy = True
     if os.path.isfile(dest):
         try:
-            must_copy = not filecmp.cmp(source, dest, shallow=False)
+            if payload is None:
+                must_copy = not filecmp.cmp(source, dest, shallow=False)
+            else:
+                with io.open(dest, 'rb') as fh:
+                    must_copy = fh.read() != payload.encode('utf-8')
         except OSError:
             must_copy = True
     if must_copy:
@@ -529,17 +604,21 @@ def copy_asset(build, rel, from_rel):
             print('  asset', dest_rel)
         if not build.dry:
             os.makedirs(os.path.dirname(dest), exist_ok=True)
-            if dest_rel == base:
+            if payload is None:
                 shutil.copyfile(source, dest)
             else:
-                shutil.copyfile(source, dest)
+                with io.open(dest, 'w', encoding='utf-8', newline='') as fh:
+                    fh.write(payload)
         build.assets.append(dest_rel)
 
     # A stylesheet's url() and a script's asset literals are resolved against the
     # asset's own directory, not the page that loaded it.
     if ext in ('.css', '.js'):
-        with io.open(source, encoding='utf-8', errors='replace') as fh:
-            text = fh.read()
+        if payload is not None:
+            text = payload
+        else:
+            with io.open(source, encoding='utf-8', errors='replace') as fh:
+                text = fh.read()
         for ref in extract_refs(text):
             target = build.resolve(base, ref)
             if target is None:
@@ -571,6 +650,8 @@ def bundle(build, rel):
 
     before = len(re.findall(r'googletagmanager|adsbygoogle|gtag\s*\(', raw, re.I))
     text = strip_website_only(raw)
+    if build.cfg['drop_play_store']:
+        text = drop_play_store(text)
     if not build.available('ko-fi-widget.js'):
         text = KO_FI_RE.sub('', text)
     text = inject_shim(rewrite_refs(build, text, rel))
@@ -814,6 +895,11 @@ COPIES = [
     (os.path.join('TimerHaven-App', 'timerhavenNewApp-Android'), os.path.join('tools', 'app_payload.py')),
 ]
 
+# A copy carries the hash of the canonical file it came from. CI checks one app
+# repo at a time and cannot see the other checkouts, so without this a drift
+# check there could only ever pass.
+PIN_NAME = 'app_payload.sha256'
+
 
 def projects_root():
     """The directory holding the sibling checkouts, derived from this file."""
@@ -832,10 +918,34 @@ def copy_targets():
     return found
 
 
+def digest(path):
+    with open(path, 'rb') as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+def pin_path(copy_path):
+    return os.path.join(os.path.dirname(copy_path), PIN_NAME)
+
+
+def read_pin(copy_path):
+    path = pin_path(copy_path)
+    if not os.path.isfile(path):
+        return None
+    with io.open(path, encoding='utf-8') as fh:
+        parts = fh.read().split()
+    return parts[0] if parts else None
+
+
+def write_pin(copy_path, value):
+    with io.open(pin_path(copy_path), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write('%s  %s\n' % (value, os.path.basename(copy_path)))
+
+
 def install():
     me = os.path.abspath(__file__)
     with io.open(me, encoding='utf-8') as fh:
         mine = fh.read()
+    mine_digest = digest(me)
     targets = copy_targets()
     if not targets:
         raise SystemExit('no app checkout found beside %s' % projects_root())
@@ -845,30 +955,57 @@ def install():
         same = os.path.isfile(dest) and filecmp.cmp(me, dest, shallow=False)
         with io.open(dest, 'w', encoding='utf-8', newline='') as fh:
             fh.write(mine)
+        write_pin(dest, mine_digest)
         print('%s %s' % ('unchanged' if same else 'wrote   ', dest))
 
 
 def check():
+    """Fail when a vendored copy is not the pinned canonical generator.
+
+    Beside the website checkout the canonical file is the reference. On its own -
+    in CI, or in a clone of a single app repo - a copy cannot see the canonical,
+    so it is compared with the hash recorded when it was vendored. That is the
+    drift this guards: the rules being edited here instead of in the website
+    repo, or a vendored copy left behind by a sync.
+    """
     me = os.path.abspath(__file__)
-    targets = copy_targets()
-    if not targets:
-        print('no app checkout beside %s - nothing to compare' % projects_root())
-        return 0
+    mine = digest(me)
+    copies = [d for d in copy_targets() if os.path.abspath(d) != me]
+
+    if not copies:
+        pinned = read_pin(me)
+        if pinned is None:
+            print('no %s beside %s - cannot verify this copy' % (PIN_NAME, os.path.basename(me)))
+            print('Re-vendor it from the website repo: python scripts/build_app_payload.py --install')
+            return 2
+        if pinned == mine:
+            print('in sync  %s (pinned %s)' % (os.path.basename(me), mine[:12]))
+            return 0
+        print('MODIFIED %s: %s, pinned %s' % (me, mine[:12], pinned[:12]))
+        print('\nThis copy no longer matches the canonical generator it came from.')
+        print('Edit the rules in the website repo, then re-vendor:')
+        print('  python scripts/build_app_payload.py --install')
+        return 2
+
     bad = 0
-    for dest in targets:
-        if os.path.abspath(dest) == me:
-            continue
+    for dest in copies:
         if not os.path.isfile(dest):
             print('MISSING  %s' % dest)
             bad += 1
             continue
-        if filecmp.cmp(me, dest, shallow=False):
-            print('in sync  %s' % dest)
-        else:
+        if not filecmp.cmp(me, dest, shallow=False):
             print('DIFFERS  %s' % dest)
             bad += 1
+            continue
+        pinned = read_pin(dest)
+        if pinned != mine:
+            print('PIN STALE %s (%s, expected %s)' % (dest, pinned, mine[:12]))
+            bad += 1
+            continue
+        print('in sync  %s' % dest)
+
     if bad:
-        print('\nThe vendored generator differs from the canonical copy.')
+        print('\nA vendored generator is not the canonical copy.')
         print('Run: python scripts/build_app_payload.py --install')
         return 2
     return 0

@@ -1,0 +1,36 @@
+name: Payload generator
+
+# The Android asset tree and the iOS payload are produced by one generator, so a
+# rule fixed for one app is fixed for both. That generator lives in the website
+# repo (scripts/build_app_payload.py) and is vendored here as
+# tools/app_payload.py, because the build must not depend on another checkout.
+#
+# Vendoring is only safe if drift is loud. tools/app_payload.sha256 records the
+# hash of the canonical file this copy came from; --check compares the two and
+# fails on a mismatch. Running here, with no website checkout beside it, that is
+# the drift this can see: the copy being edited in place. The complementary
+# check runs where the canonical file is, and fails when a vendored copy there
+# is behind it.
+#
+# To fix a failure: edit the rules in the website repo, run
+#   python scripts/build_app_payload.py --install
+# and commit the refreshed copy and pin here.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pinned:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Vendored generator matches the canonical version it was pinned to
+        run: python tools/app_payload.py --check
