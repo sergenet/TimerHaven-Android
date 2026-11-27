@@ -23,6 +23,8 @@ untouched; assets the pages need are copied in when they are missing.
 Usage:
     python tools/build_assets.py [--dry-run] [--src PATH] [--verbose]
 """
+import filecmp
+import json
 import os
 import re
 import shutil
@@ -89,6 +91,11 @@ ARTICLE_LITERAL_RE = re.compile(
     r'(?P=q)')
 
 SUFFIX_RE = re.compile(r'-(ar|de|el|es|fr|ru)\.html$')
+# Relative data files the tools fetch at runtime ('world-cities.json',
+# 'assets/data/cities.json'). The attribute pass never sees them and LITERAL_RE
+# only matches root-relative strings, so they were copied once and never
+# refreshed: the app's city list stayed at 474 entries while the site served 490.
+DATA_LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>(?!/)[^"\'<>\s]*?cities\.json)(?P=q)')
 
 
 def find_source():
@@ -185,6 +192,23 @@ def relative_to(page, target):
     return os.path.relpath(target, d if d else '.').replace(os.sep, '/')
 
 
+def en_twin(target):
+    """The -en page the website serves for a bare tool page, if there is one.
+
+    .htaccess 301s /weather.html to /weather-en.html. The app has no server to
+    redirect, so a link left as weather.html opened a retired variant - and the
+    retired variants carry curated stub city lists, which is why the weather and
+    meeting planner pickers showed 36 and 33 entries instead of the full list.
+    """
+    if '/' in target or not target.endswith('.html') or SUFFIX_RE.search(target):
+        return None
+    stem = target[:-len('.html')]
+    if stem not in TOOLS or stem in NO_EN_TWIN:
+        return None
+    twin = '%s-en.html' % stem
+    return twin if available(twin) else None
+
+
 def strip_website_only(text):
     """Drop tags that only mean something on timerhaven.com."""
     text = re.sub(r'<script\b[\s\S]*?</script>', lambda m: '' if THIRD_PARTY_RE.search(m.group(0)) else m.group(0), text, flags=re.I)
@@ -274,6 +298,9 @@ def rewrite_refs(text, page):
             if url.startswith('/') and available(target):
                 return relative_to(page, target) + tail
             return None
+        twin = en_twin(target)
+        if twin:
+            return relative_to(page, twin) + tail
         if re.match(r'^(%s)/index\.html$' % '|'.join(LANGS), target):
             lang = target.split('/')[0]
             if available('index-%s.html' % lang):
@@ -349,6 +376,8 @@ def extract_refs(text):
                 refs.append(url)
     for m in re.finditer(r'url\(\s*[\'"]?([^\'")]+)[\'"]?\s*\)', text, re.I):
         refs.append(m.group(1))
+    for m in DATA_LITERAL_RE.finditer(text):
+        refs.append(m.group('url'))
     for m in LITERAL_RE.finditer(text):
         url = m.group('url')
         # Data files only: a script literal naming a page is a fallback candidate
@@ -391,14 +420,17 @@ def bundle(src_rel):
             if is_article(nxt):
                 continue                      # repointed at app-articles already
             want(nxt)
-        elif not os.path.isfile(out_path(nxt)):
-            # Asset the page needs and the tree does not have yet.
-            if os.path.isfile(src_path(nxt)):
-                if VERBOSE:
-                    print('  asset', nxt)
-                if not DRY:
-                    os.makedirs(os.path.dirname(out_path(nxt)), exist_ok=True)
-                    shutil.copyfile(src_path(nxt), out_path(nxt))
+        elif os.path.isfile(src_path(nxt)) and (
+                not os.path.isfile(out_path(nxt))
+                or not filecmp.cmp(src_path(nxt), out_path(nxt), shallow=False)):
+            # Asset the page needs, missing from the tree or out of date. Data
+            # files used to be copied only when absent, so world-cities.json sat
+            # at 474 entries in the app while the site served 490.
+            if VERBOSE:
+                print('  asset', nxt)
+            if not DRY:
+                os.makedirs(os.path.dirname(out_path(nxt)), exist_ok=True)
+                shutil.copyfile(src_path(nxt), out_path(nxt))
 
 
 # The app's privacy link must open a policy that describes the app, as on iOS.
@@ -410,9 +442,9 @@ entries = ['index.html']
 for lang in LANGS:
     entries.append('index-%s.html' % lang)
 for tool in TOOLS:
-    if tool not in NO_EN_TWIN:
-        entries.append('%s-en.html' % tool)
-    entries.append('%s.html' % tool)
+    # Only the page the website actually serves is an entry point: the -en twin
+    # where one exists, and the bare page for alarm, which never had a twin.
+    entries.append('%s.html' % tool if tool in NO_EN_TWIN else '%s-en.html' % tool)
     for lang in LANGS:
         entries.append('%s-%s.html' % (tool, lang))
 entries.extend(UTILITY)
@@ -457,9 +489,20 @@ def self_check():
     be empty. Script fallback lists are listed but not fatal: their entries are
     tried in order, and one that resolves to nothing is dead on the website too.
     """
-    bad_attrs, bad_literals = [], []
+    bad_attrs, bad_literals, bad_json = [], [], []
     for dirpath, _, filenames in os.walk(OUT):
         for name in filenames:
+            # A data file that does not parse is worse than a missing one: the
+            # request succeeds, json() throws, and the page silently shows a stub.
+            if name.endswith('.json'):
+                path = os.path.join(dirpath, name)
+                try:
+                    with open(path, encoding='utf-8') as fh:
+                        json.load(fh)
+                except Exception as e:                             # noqa: BLE001
+                    bad_json.append('%s: %s'
+                                    % (os.path.relpath(path, OUT).replace(os.sep, '/'), e))
+                continue
             if not name.endswith('.html'):
                 continue
             rel = os.path.relpath(os.path.join(dirpath, name), OUT).replace(os.sep, '/')
@@ -477,7 +520,7 @@ def self_check():
                 bad_attrs.append('%s: %s' % (rel, m.group(0)[:60]))
             for m in LITERAL_RE.finditer(text):
                 bad_literals.append('%s: %s' % (rel, m.group('url')[:60]))
-    return bad_attrs, bad_literals
+    return bad_attrs, bad_literals, bad_json
 
 
 print('%sAndroid asset build' % ('[dry-run] ' if DRY else ''))
@@ -490,11 +533,18 @@ print('  unresolved references      : %d' % len(unresolved))
 for u in sorted(set(unresolved))[:15]:
     print('    - %s' % u)
 if not DRY:
-    bad_attrs, bad_literals = self_check()
+    bad_attrs, bad_literals, bad_json = self_check()
     print('  root-relative refs left    : %d' % len(bad_attrs))
     for b in sorted(set(bad_attrs))[:10]:
+        print('    ! %s' % b)
+    print('  unparseable data files     : %d' % len(bad_json))
+    for b in bad_json:
         print('    ! %s' % b)
     print('  script fallbacks left      : %d (dead outside the app too)' % len(bad_literals))
 if VERBOSE:
     for s in stale:
         print('  stale', s)
+if not DRY and bad_json:
+    # A data file the page cannot parse is a broken tool, so the build stops here
+    # rather than shipping it.
+    sys.exit('unparseable data file(s): %s' % ', '.join(bad_json))
