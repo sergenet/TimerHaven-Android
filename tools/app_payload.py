@@ -191,6 +191,15 @@ PLAY_ANCHOR_RE = re.compile(
     r'<a\b[^>]*\bhref=["\']https?://play\.google\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
 PLAY_IMAGE_RE = re.compile(
     r'<img\b[^>]*\bsrc=["\']https?://play\.google\.com/[^"\']*["\'][^>]*>\s*', re.I)
+# The Play badge is an image on play.google.com. A file:// WebView cannot use
+# it: Chromium withholds the cross-origin response (ERR_BLOCKED_BY_ORB), so the
+# promo section drew an empty box at any width where its media query did not
+# hide it. Targets that keep Play point the badge at the copy shipped inside the
+# payload instead of at the network.
+PLAY_BADGE_LOCAL = 'assets/images/store/google-play-badge.png'
+PLAY_BADGE_RE = re.compile(
+    r'https?://play\.google\.com/[^"\'\s>]*/badges/[^"\'\s>]*\.(?:webp|png)', re.I)
+
 APPLE_ANCHOR_RE = re.compile(
     r'<a\b[^>]*\bhref=["\']https?://apps\.apple\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
 APPLE_IMAGE_RE = re.compile(
@@ -432,6 +441,10 @@ def drop_store_promos(text, cfg):
         text = remove_div_block(text, PROMO_HERO_RE)
         text = PLAY_ANCHOR_RE.sub('', text)
         text = PLAY_IMAGE_RE.sub('', text)
+    else:
+        # This target keeps Play, so keep its badge - but serve it from the
+        # payload, not from a host the WebView cannot read.
+        text = PLAY_BADGE_RE.sub(PLAY_BADGE_LOCAL, text)
     if cfg['drop_app_store']:
         text = APPLE_ANCHOR_RE.sub('', text)
         text = APPLE_IMAGE_RE.sub('', text)
