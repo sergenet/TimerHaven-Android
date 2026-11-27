@@ -1,0 +1,910 @@
+#!/usr/bin/env python3
+"""build_app_payload.py - the single generator for both app payloads.
+
+The iOS app (TimerHavenApp) and the Android app (timerhavenNewApp-Android) both
+ship a small copy of the website that a WebView loads from file://. Until now
+each app had its own generator implementing the same rules twice:
+
+    TimerHavenApp/scripts/build-app-bundle.js      (Node)
+    timerhavenNewApp-Android/tools/build_assets.py (Python)
+
+They drifted, as duplicated rules do. The Android copy learned to repoint
+article links, to retarget bare tool pages at the -en twin the website serves,
+and to refresh data files; the iOS copy learned to ship scripts once as
+.js.asset so Metro copies them. Each fix landed on one side only, so the two
+apps kept diverging in what they bundled and which links they left dead.
+
+This file is that one implementation. It is canonical here, in the website
+repo, because the website is the input both payloads are built from. Each app
+repo runs a byte-identical vendored copy referenced by its own entry point:
+
+    android: python tools/build_assets.py
+    ios:     npm run build:app   ->  node scripts/build-app-bundle.js
+
+Vendoring is deliberate: the iOS build has to work from a clone of the app repo
+alone, with no website checkout beside it. To stop the copies drifting, sync
+and verify them with this same file:
+
+    python scripts/build_app_payload.py --install   # write the copies
+    python scripts/build_app_payload.py --check     # fail if any copy differs
+
+Usage:
+    python scripts/build_app_payload.py --target ios|android --src DIR --out DIR
+                                       [--dry-run] [--verbose]
+
+Target differences are I/O policy, not rules - the link and asset rewriting is
+shared code:
+
+    ios      fresh output, .js as <name>.js.asset, .json as <name>.json.asset,
+             a Metro require() manifest, and the whole of assets/css|js|data
+    android  merge into the checked-in tree, plain .js/.json, stale .html pruned
+"""
+
+import filecmp
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import urllib.parse
+
+# --------------------------------------------------------------------------- #
+# Targets
+# --------------------------------------------------------------------------- #
+
+TARGETS = {
+    'ios': {
+        'label': 'iOS payload',
+        'fresh': True,               # build the output tree from scratch
+        'script_asset': True,        # Metro needs scripts as .js.asset
+        'json_asset': True,          # ... and data files as .json.asset
+        'write_manifest': True,      # register every file for Metro
+        'copy_dirs': ['assets/css', 'assets/js', 'assets/data'],
+        'extra_entries': ['privacy.html', 'contact.html', 'pricing.html'],
+    },
+    'android': {
+        'label': 'Android asset tree',
+        'fresh': False,              # tree also holds the app's own files
+        'script_asset': False,
+        'json_asset': False,
+        'write_manifest': False,
+        'copy_dirs': [],
+        'extra_entries': ['privacy.html', 'contact.html', 'support.html', 'terms.html'],
+    },
+}
+
+# --------------------------------------------------------------------------- #
+# Site layout
+# --------------------------------------------------------------------------- #
+
+# Locale suffixes used on filenames and as folder names (fr/x/x-index.html).
+LANGS = ['ar', 'de', 'el', 'es', 'fr', 'ru']
+
+# Tools the apps offer. 'alarm' is the only tool whose English page is not an
+# -en twin: alarm-en.html never existed, alarm.html is the published page.
+TOOLS = ['alarm', 'calendar', 'clipboard-manager', 'countdown', 'currency', 'focus-music',
+         'habit-tracker', 'meeting-planner', 'notes', 'password-generator', 'pomodoro',
+         'stopwatch', 'timer', 'unit-converter', 'weather', 'world-clock']
+NO_EN_TWIN = {'alarm'}
+
+# Pages whose bundled copy comes from a different source file: the app's privacy
+# link must open a policy that describes the app, while timerhaven.com keeps its
+# website policy at /privacy.html.
+PAGE_OVERRIDES = {'privacy.html': 'app-privacy.html'}
+
+# Website-only scripts. The site serves from timerhaven.com, where ads and
+# analytics are legitimate; in the app they would run from a local file:// origin.
+SKIP_FILES = {'assets/js/consent.js'}
+
+THIRD_PARTY_RE = re.compile(
+    r'googletagmanager|googlesyndication|adsbygoogle|dataLayer|gtag\s*\(|'
+    r'assets/js/consent\.js|__timerhaven_ad_client|ca-pub-\d+', re.I)
+WEBSITE_ONLY_RE = re.compile(
+    r'/manifests/[^"\']+|/assets/css/install\.css|/assets/js/install\.js|'
+    r'/assets/icons/[^"\']+|/assets/images/(?:social-share-image|[a-z-]+-share-image|app-icon)\.webp|'
+    r'/assets/css/tool-directory\.css|/assets/js/tool-directory\.js', re.I)
+
+ATTR_RE = re.compile(r'(?P<lead>\b(?:href|src)\s*=\s*)(?P<q>["\'])(?P<url>[^"\']*)(?P=q)', re.I)
+SRCSET_RE = re.compile(r'(?P<lead>\b(?:srcset|imagesrcset)\s*=\s*)(?P<q>["\'])(?P<list>[^"\']*)(?P=q)', re.I)
+HREFLANG_ALT_RE = re.compile(r'<link[^>]*\bhreflang=[^>]*>\s*', re.I)
+CANONICAL_RE = re.compile(r'<link[^>]*\brel=["\']canonical["\'][^>]*>\s*', re.I)
+# Structured data is written for search engines reading timerhaven.com. In a
+# local file it is inert, and it is the last place web-root-relative image paths
+# survive, so it goes with the canonical and hreflang annotations.
+LDJSON_RE = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>[\s\S]*?</script>\s*', re.I)
+
+# Root-relative paths written as string literals rather than attributes, e.g.
+# fetch('/world-cities.json') or this.src='/assets/images/x.webp'. The attribute
+# pass never sees these, and a leading slash resolves against the device root
+# under file:///android_asset, so the request fails and the tool quietly falls
+# back to a stub list - the city pickers in world clock, weather and meeting
+# planner were all degraded this way while their markup looked clean.
+LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>/(?![/*])[^"\'<> \t]*)(?P=q)')
+CSS_URL_RE = re.compile(r'url\(\s*["\']?(/[^"\')]*)["\']?\s*\)', re.I)
+# Long-form guide pages in the locale folders (es/task-timer/task-timer-index.html
+# and the other 100-odd of them) are articles, like blog posts: they belong on
+# the website, and inside the app a link to one lands on app-articles*.html.
+GUIDE_RE = re.compile(r'^(?:en|ar|de|el|es|fr|ru)/[a-z0-9-]+/[a-z0-9-]+-index\.html$')
+# Guide links held in translation tables rather than attributes. They point at
+# the website's articles, so they get the same in-app destination as an <a>.
+ARTICLE_LITERAL_RE = re.compile(
+    r'(?P<q>["\'])'
+    r'(?P<url>[^"\'<> \t]*(?:/[a-z0-9-]+-index|[a-z0-9-]+-(?:how-to|tips)(?:-[a-z]{2})?)\.html)'
+    r'(?P=q)')
+
+SUFFIX_RE = re.compile(r'-(ar|de|el|es|fr|ru)\.html$')
+# Relative data files the tools fetch at runtime ('world-cities.json',
+# 'assets/data/cities.json'). The attribute pass never sees them and LITERAL_RE
+# only matches root-relative strings, so they were copied once and never
+# refreshed: the app's city list stayed at 474 entries while the site served 490.
+DATA_LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>(?!/)[^"\'<> \t]*?cities\.json)(?P=q)')
+# The data files themselves, wherever a page names them.
+DATA_NAMES_RE = re.compile(r'(?P<q>["\'])(?P<url>(?:assets/data/)?(?:world-)?cities\.json)(?P=q)')
+
+# Server endpoints. A payload loaded from file:// has no PHP, so shipping one
+# would only put an executable file in the app bundle for nothing.
+SKIP_EXT = {'.mp4', '.mov', '.zip', '.jar', '.php', '.asp', '.aspx', '.cgi'}
+
+# The tip jar is a website widget: it is kept when the payload ships the script it
+# loads, and dropped when it does not, so the tag never points at nothing.
+KO_FI_RE = re.compile(
+    r'<script\b[^>]*\bsrc=["\'][^"\']*ko-fi[^"\']*["\'][^>]*>\s*</script>\s*', re.I)
+
+MANIFEST_EXTS = {'.html', '.htm', '.css', '.asset', '.woff2', '.woff', '.ttf', '.otf',
+                 '.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif'}
+
+
+# Chromium refuses fetch() from a file:// origin and WKWebView refuses it without
+# its file-access preferences, so every JSON loader in the tools rejected and the
+# page quietly used its built-in fallback list - the city pickers showed a stub
+# while the full data sat next to them. XHR is allowed over the granted read
+# access on both platforms, so local requests are routed through it.
+FETCH_SHIM = """<script data-timerhaven="fetch-shim">
+(function () {
+  if (window.__thFetchShim || typeof fetch !== 'function') return;
+  var native = fetch;
+  function isLocal(url) {
+    return !!url && !/^(?:[a-z]+:)?\\/\\//i.test(url) && !/^(?:data|blob):/i.test(url);
+  }
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (!isLocal(url)) return native.apply(window, arguments);
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      try { x.open((init && init.method) || 'GET', url, true); }
+      catch (e) { reject(e); return; }
+      x.onload = function () {
+        var body = x.responseText;
+        resolve({
+          ok: x.status >= 200 && x.status < 300,
+          status: x.status,
+          url: url,
+          text: function () { return Promise.resolve(body); },
+          json: function () { return Promise.resolve(JSON.parse(body)); }
+        });
+      };
+      x.onerror = function () { reject(new TypeError('Failed to fetch')); };
+      try { x.send((init && init.body) || null); } catch (e) { reject(e); }
+    });
+  };
+  window.__thFetchShim = true;
+})();
+</script>
+"""
+
+
+class Build:
+    """One payload build: source tree -> output tree, for one target."""
+
+    def __init__(self, target, src, out, dry=False, verbose=False):
+        self.target = target
+        self.cfg = TARGETS[target]
+        self.src = src
+        self.out = out
+        self.dry = dry
+        self.verbose = verbose
+
+        self.copied = []        # pages written
+        self.assets = []        # assets copied or refreshed
+        self.asset_seen = set()  # assets already walked (stylesheets can cycle)
+        self.unresolved = []
+        self.stale = []
+        self.stripped = []
+        self.queue = []
+        self.seen = set()
+
+        self.root_files = set()
+        for base in (self.src, self.out):
+            try:
+                self.root_files.update(
+                    n for n in os.listdir(base) if os.path.isfile(os.path.join(base, n)))
+            except OSError:
+                pass
+
+    # -- paths ------------------------------------------------------------- #
+
+    def src_path(self, rel):
+        return os.path.join(self.src, rel.replace('/', os.sep))
+
+    def out_path(self, rel):
+        return os.path.join(self.out, rel.replace('/', os.sep))
+
+    def out_rel(self, rel):
+        """Where `rel` lands in the output: script/data files get .asset on iOS."""
+        if self.cfg['script_asset'] and rel.endswith('.js'):
+            return rel + '.asset'
+        if self.cfg['json_asset'] and rel.endswith('.json'):
+            return rel + '.asset'
+        return rel
+
+    def available(self, rel):
+        """Will this site-root-relative target exist in the payload?"""
+        return os.path.isfile(self.src_path(rel)) or os.path.isfile(self.out_path(rel))
+
+    # -- language and content class ---------------------------------------- #
+
+    def lang_of(self, rel):
+        head = rel.split('/')[0]
+        if '/' in rel and head in LANGS:
+            return head
+        if '/' in rel and head == 'en':
+            return 'en'
+        m = SUFFIX_RE.search(rel)
+        return m.group(1) if m else 'en'
+
+    def articles_page(self, rel):
+        lang = self.lang_of(rel)
+        return 'app-articles%s.html' % ('' if lang == 'en' else '-' + lang)
+
+    @staticmethod
+    def is_article(target):
+        """Content that belongs to the website, not the app."""
+        return bool(re.search(r'(^|/)blog/', target)
+                    or target.startswith('recommendations/')
+                    or re.search(r'-(?:how-to|tips)(?:-[a-z]{2})?\.html$', target)
+                    or GUIDE_RE.match(target))
+
+    def en_twin(self, target):
+        """The -en page the website serves for a bare tool page, if there is one.
+
+        .htaccess 301s /weather.html to /weather-en.html. The app has no server to
+        redirect, so a link left as weather.html opened a retired variant - and the
+        retired variants carry curated stub city lists, which is why the weather and
+        meeting planner pickers showed 36 and 33 entries instead of the full list.
+        """
+        if '/' in target or not target.endswith('.html') or SUFFIX_RE.search(target):
+            return None
+        stem = target[:-len('.html')]
+        if stem not in TOOLS or stem in NO_EN_TWIN:
+            return None
+        twin = '%s-en.html' % stem
+        return twin if self.available(twin) else None
+
+    # -- reference resolution ---------------------------------------------- #
+
+    @staticmethod
+    def resolve(page, url):
+        """Site-root-relative target for a ref on `page`, or None if not local."""
+        if not url or url.startswith('#'):
+            return None
+        if re.match(r'^(?:[a-z]+:)?//', url, re.I):
+            return None
+        if re.match(r'^(?:data|mailto|tel|javascript|blob):', url, re.I):
+            return None
+        cut = min([i for i in (url.find('#'), url.find('?')) if i != -1], default=-1)
+        pathpart = urllib.parse.unquote(url if cut == -1 else url[:cut])
+        if not pathpart:
+            return None
+        if pathpart == '/':
+            return 'index.html'          # "href=/" means the home page, not the device root
+        if pathpart.startswith('/'):
+            return pathpart.lstrip('/')
+        return os.path.normpath(os.path.join(os.path.dirname(page), pathpart)).replace(os.sep, '/')
+
+    @staticmethod
+    def tail_of(url):
+        cut = min([i for i in (url.find('#'), url.find('?')) if i != -1], default=-1)
+        return '' if cut == -1 else url[cut:]
+
+    @staticmethod
+    def relative_to(page, target):
+        d = os.path.dirname(page)
+        return os.path.relpath(target, d if d else '.').replace(os.sep, '/')
+
+
+# --------------------------------------------------------------------------- #
+# Transforms
+# --------------------------------------------------------------------------- #
+
+def strip_website_only(text):
+    """Drop everything that only means something on timerhaven.com."""
+    text = re.sub(r'<script\b[\s\S]*?</script>',
+                  lambda m: '' if THIRD_PARTY_RE.search(m.group(0)) else m.group(0), text, flags=re.I)
+    text = re.sub(r'<ins\b[^>]*adsbygoogle[^>]*>[\s\S]*?</ins>\s*', '', text, flags=re.I)
+    text = re.sub(r'<script\b[^>]*>\s*</script>',
+                  lambda m: '' if WEBSITE_ONLY_RE.search(m.group(0)) else m.group(0), text, flags=re.I)
+    text = re.sub(r'<link\b[^>]*>',
+                  lambda m: '' if WEBSITE_ONLY_RE.search(m.group(0)) else m.group(0), text, flags=re.I)
+    text = re.sub(r'<link\b[^>]*\brel=["\']manifest["\'][^>]*>\s*', '', text, flags=re.I)
+    # Canonical and hreflang describe the website's URL space. Inside the app the
+    # pages are local files, so the annotations would only advertise copies the
+    # app does not serve.
+    text = HREFLANG_ALT_RE.sub('', text)
+    text = CANONICAL_RE.sub('', text)
+    text = LDJSON_RE.sub('', text)
+    # The newsletter form posts to a confirmation page that only exists on the
+    # website. Sent to the absolute URL it still works from the app; left
+    # relative it would submit to a file the payload does not contain.
+    text = re.sub(r'(<form\b[^>]*\baction\s*=\s*["\'])(?!https?:)/?([^"\']*newsletter/[^"\']*)',
+                  r'\1https://timerhaven.com/\2', text, flags=re.I)
+    return text
+
+
+def inject_shim(text):
+    """Install the XHR-backed fetch before any page script runs."""
+    if 'data-timerhaven="fetch-shim"' in text:
+        return text
+    i = text.lower().find('</head>')
+    if i >= 0:
+        return text[:i] + FETCH_SHIM + text[i:]
+    i = text.lower().find('<body')
+    if i >= 0:
+        j = text.find('>', i)
+        if j >= 0:
+            return text[:j + 1] + FETCH_SHIM + text[j + 1:]
+    return FETCH_SHIM + text
+
+
+def rewrite_refs(build, text, page):
+    """Make every local ref app-safe: relative, and pointed at content we ship."""
+
+    def one(url):
+        target = build.resolve(page, url)
+        if target is None:
+            return None
+        if target.endswith('.asset'):        # already rewritten by an earlier pass
+            target = target[:-len('.asset')]
+        tail = build.tail_of(url)
+        if build.is_article(target):
+            return build.relative_to(page, build.articles_page(page)) + tail
+        if not target.endswith('.html'):
+            # Root-relative asset paths are meaningless under file:///android_asset.
+            if url.startswith('/') and build.available(target):
+                return build.relative_to(page, build.out_rel(target)) + tail
+            return None
+        twin = build.en_twin(target)
+        if twin:
+            return build.relative_to(page, twin) + tail
+        if re.match(r'^(%s)/index\.html$' % '|'.join(LANGS), target):
+            lang = target.split('/')[0]
+            if build.available('index-%s.html' % lang):
+                return build.relative_to(page, 'index-%s.html' % lang) + tail
+        if url.startswith('/') and build.available(target):
+            return build.relative_to(page, target) + tail
+        return None
+
+    def attr(m):
+        url = m.group('url')
+        new = one(url)
+        if new is None and build.cfg['script_asset'] and url.endswith('.js'):
+            # Metro will not copy a .js file as an asset, so a local script is
+            # referenced at its .asset copy. This is what lets a vendor script
+            # ship once instead of being inlined into every page that loads it.
+            target = build.resolve(page, url)
+            if target and not target.startswith('/') and os.path.isfile(build.src_path(target)):
+                new = build.relative_to(page, target) + '.asset' + build.tail_of(url)
+        return m.group(0) if new is None else m.group('lead') + m.group('q') + new + m.group('q')
+
+    def srcset(m):
+        parts = []
+        for part in m.group('list').split(','):
+            mm = re.match(r'^(\s*)(\S+)([\s\S]*)$', part)
+            if not mm:
+                parts.append(part)
+                continue
+            new = one(mm.group(2))
+            parts.append(mm.group(1) + (mm.group(2) if new is None else new) + mm.group(3))
+        return m.group('lead') + m.group('q') + ','.join(parts) + m.group('q')
+
+    def relative_prefix(page_rel, prefix):
+        d = os.path.dirname(page_rel)
+        rel = os.path.relpath('.', d if d else '.').replace(os.sep, '/')
+        return ('' if rel == '.' else rel + '/') + prefix
+
+    def literal(m):
+        url = m.group('url')
+        if not url.startswith('/'):
+            return m.group(0)
+        target = build.resolve(page, url)
+        if target is not None and build.available(target):
+            return m.group('q') + build.relative_to(page, build.out_rel(target)) + build.tail_of(url) + m.group('q')
+        # A leading-slash *prefix*, as in '/meeting-planner-' + lang + '.html',
+        # names files relative to the site root - the device root in the app, so
+        # language switching sent the WebView to file:///meeting-planner-de.html.
+        # Rebasing it keeps the concatenation working.
+        stem = url[1:-1]
+        if url.endswith('-') and any(n.startswith(stem) for n in build.root_files):
+            return m.group('q') + relative_prefix(page, stem + '-') + m.group('q')
+        return m.group(0)
+
+    def css_url(m):
+        url = m.group(1)
+        target = build.resolve(page, url)
+        if target is None or not build.available(target):
+            return m.group(0)
+        return 'url(' + build.relative_to(page, build.out_rel(target)) + build.tail_of(url) + ')'
+
+    def article_literal(m):
+        target = build.resolve(page, m.group('url'))
+        if target is None or not build.is_article(target):
+            return m.group(0)
+        return m.group('q') + build.relative_to(page, build.articles_page(page)) + m.group('q')
+
+    def data_literal(m):
+        target = build.resolve(page, m.group('url'))
+        if target is None or not build.available(target):
+            return m.group(0)
+        return m.group('q') + build.relative_to(page, build.out_rel(target)) + m.group('q')
+
+    text = ATTR_RE.sub(attr, text)
+    text = SRCSET_RE.sub(srcset, text)
+    text = ARTICLE_LITERAL_RE.sub(article_literal, text)
+    text = CSS_URL_RE.sub(css_url, text)
+    if build.cfg['json_asset']:
+        text = DATA_NAMES_RE.sub(data_literal, text)
+    return LITERAL_RE.sub(literal, text)
+
+
+def extract_refs(text):
+    """Every local reference in a file's text, by type."""
+    refs = []
+    for m in ATTR_RE.finditer(text):
+        refs.append(m.group('url'))
+    for m in SRCSET_RE.finditer(text):
+        for part in m.group('list').split(','):
+            url = part.strip().split()[0] if part.strip() else ''
+            if url:
+                refs.append(url)
+    for m in re.finditer(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', text, re.I):
+        refs.append(m.group(1))
+    for m in DATA_LITERAL_RE.finditer(text):
+        refs.append(m.group('url'))
+    for m in LITERAL_RE.finditer(text):
+        url = m.group('url')
+        # Data files only: a script literal naming a page is a fallback candidate
+        # in a try-list, so an absent one is expected rather than broken.
+        if not url.split('#')[0].split('?')[0].endswith('.html'):
+            refs.append(url)
+    return refs
+
+
+# --------------------------------------------------------------------------- #
+# The walk
+# --------------------------------------------------------------------------- #
+
+def want(build, rel):
+    rel = os.path.normpath(rel).replace(os.sep, '/')
+    if rel in build.seen:
+        return
+    build.seen.add(rel)
+    if not build.available(rel):
+        build.unresolved.append(rel)
+        return
+    build.queue.append(rel)
+
+
+def copy_asset(build, rel, from_rel):
+    """Copy one referenced asset, and pull in whatever it references itself."""
+    base = rel[:-len('.asset')] if rel.endswith('.asset') else rel
+    if base in SKIP_FILES:
+        return
+    # Pages are written by bundle(), which transforms them. Copying one here would
+    # overwrite that with the raw source: newsletter.js and i18n.js both name
+    # index.html, and the verbatim copy dropped the fetch shim from the launcher.
+    if base.endswith('.html') or base.endswith('.htm'):
+        return
+    # Stylesheets and scripts refer to each other (a font stack, a l10n bundle),
+    # so the walk needs a visited set or it recurses until the stack dies.
+    if base in build.asset_seen:
+        return
+    build.asset_seen.add(base)
+    source = build.src_path(base)
+    if not os.path.isfile(source):
+        return
+    ext = os.path.splitext(base)[1].lower()
+    if ext in SKIP_EXT:
+        return
+
+    dest_rel = build.out_rel(base)
+    dest = build.out_path(dest_rel)
+    must_copy = True
+    if os.path.isfile(dest):
+        try:
+            must_copy = not filecmp.cmp(source, dest, shallow=False)
+        except OSError:
+            must_copy = True
+    if must_copy:
+        if build.verbose:
+            print('  asset', dest_rel)
+        if not build.dry:
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            if dest_rel == base:
+                shutil.copyfile(source, dest)
+            else:
+                shutil.copyfile(source, dest)
+        build.assets.append(dest_rel)
+
+    # A stylesheet's url() and a script's asset literals are resolved against the
+    # asset's own directory, not the page that loaded it.
+    if ext in ('.css', '.js'):
+        with io.open(source, encoding='utf-8', errors='replace') as fh:
+            text = fh.read()
+        for ref in extract_refs(text):
+            target = build.resolve(base, ref)
+            if target is None:
+                continue
+            if target.endswith('.asset'):
+                target = target[:-len('.asset')]
+            if target.endswith('.html') or target.endswith('.htm'):
+                if not build.is_article(target):
+                    want(build, target)
+            elif build.available(target):
+                copy_asset(build, target, base)
+            elif ref.startswith('/') and re.search(r'\.[a-z0-9]{1,5}$', ref, re.I):
+                # An absolute path inside a stylesheet or script is a website
+                # root path; the payload resolves them against the device root.
+                # Only real filenames are reported: a minified regex ends in
+                # things like '/g,' and is not a missing asset.
+                build.unresolved.append('%s -> %s (absolute path, broken in WebView)' % (base, ref))
+
+
+def bundle(build, rel):
+    """Write one HTML page (transformed) and pull in everything it references."""
+    source_rel = PAGE_OVERRIDES.get(rel, rel)
+    source = build.src_path(source_rel)
+    if not os.path.isfile(source):
+        return                                  # app-only page: kept as it is
+
+    with io.open(source, encoding='utf-8', errors='replace') as fh:
+        raw = fh.read()
+
+    before = len(re.findall(r'googletagmanager|adsbygoogle|gtag\s*\(', raw, re.I))
+    text = strip_website_only(raw)
+    if not build.available('ko-fi-widget.js'):
+        text = KO_FI_RE.sub('', text)
+    text = inject_shim(rewrite_refs(build, text, rel))
+    if before:
+        build.stripped.append(rel)
+
+    dest = build.out_path(rel)
+    if not build.dry:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with io.open(dest, 'w', encoding='utf-8', newline='') as fh:
+            fh.write(text)
+    build.copied.append(rel)
+
+    for ref in extract_refs(text):
+        target = build.resolve(rel, ref)
+        if target is None:
+            continue
+        if target.endswith('.asset'):
+            target = target[:-len('.asset')]
+        if target.endswith('.html'):
+            if build.is_article(target):
+                continue                        # repointed at app-articles already
+            want(build, target)
+        else:
+            copy_asset(build, target, rel)
+
+
+def write_manifest(build):
+    """Register every payload file with Metro.
+
+    Metro only ships files that are require()d - `assetBundlePatterns` no longer
+    does anything in current SDKs - so every page and runtime file the WebView
+    can reach is listed here. Without it the app shipped index.html alone and
+    every tool tile opened a blank page.
+    """
+    files = []
+    for dirpath, _, filenames in os.walk(build.out):
+        for name in sorted(filenames):
+            if os.path.splitext(name)[1].lower() not in MANIFEST_EXTS:
+                continue
+            rel = os.path.relpath(os.path.join(dirpath, name), build.out).replace(os.sep, '/')
+            if rel == 'manifest.js':
+                continue
+            files.append(rel.replace("'", "\\'"))
+    files.sort()
+    body = '\n'.join("  require('./%s')," % f for f in files)
+    text = ('// AUTO-GENERATED by build_app_payload.py - do not edit.\n'
+            '// Metro only bundles assets that are require()d, so every page and runtime\n'
+            '// file reachable from the WebView is registered here.\n'
+            'module.exports = [\n' + body + '\n];\n')
+    if not build.dry:
+        with io.open(os.path.join(build.out, 'manifest.js'), 'w', encoding='utf-8', newline='') as fh:
+            fh.write(text)
+    return len(files)
+
+
+def self_check(build):
+    """Confirm the tree really is app-safe: no ref may point at the device root.
+
+    Attributes and stylesheet urls are the classes that break rendering and must
+    be empty. Script fallback lists are listed but not fatal: their entries are
+    tried in order, and one that resolves to nothing is dead on the website too.
+    """
+    bad_attrs, bad_literals, bad_json = [], [], []
+    for dirpath, _, filenames in os.walk(build.out):
+        for name in filenames:
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, build.out).replace(os.sep, '/')
+            # A data file that does not parse is worse than a missing one: the
+            # request succeeds, json() throws, and the page silently shows a stub.
+            if name.endswith('.json') or name.endswith('.json.asset'):
+                try:
+                    with io.open(path, encoding='utf-8') as fh:
+                        json.load(fh)
+                except Exception as e:                                  # noqa: BLE001
+                    bad_json.append('%s: %s' % (rel, e))
+                continue
+            if not name.endswith('.html'):
+                continue
+            with io.open(path, encoding='utf-8', errors='replace') as fh:
+                text = fh.read()
+            for m in ATTR_RE.finditer(text):
+                if m.group('url').startswith('/'):
+                    bad_attrs.append('%s: %s' % (rel, m.group('url')[:60]))
+            for m in SRCSET_RE.finditer(text):
+                for part in m.group('list').split(','):
+                    url = part.strip().split()[0] if part.strip() else ''
+                    if url.startswith('/'):
+                        bad_attrs.append('%s: %s' % (rel, url[:60]))
+            for m in CSS_URL_RE.finditer(text):
+                bad_attrs.append('%s: %s' % (rel, m.group(0)[:60]))
+            for m in LITERAL_RE.finditer(text):
+                bad_literals.append('%s: %s' % (rel, m.group('url')[:60]))
+    return bad_attrs, bad_literals, bad_json
+
+
+def rmrf(path):
+    if not os.path.isdir(path):
+        return
+    for entry in os.listdir(path):
+        p = os.path.join(path, entry)
+        if os.path.isdir(p) and not os.path.islink(p):
+            rmrf(p)
+        else:
+            try:
+                os.remove(p)
+            except OSError as e:
+                if getattr(e, 'winerror', None) in (32, 5):
+                    raise SystemExit(
+                        'cannot clear %s (file in use).\n'
+                        'Stop anything serving that directory - a dev server or a preview - '
+                        'then build again.' % os.path.relpath(p, path))
+                raise
+    try:
+        os.rmdir(path)
+    except OSError:
+        pass                                    # empty but still held open
+
+
+def entries_for(build):
+    entries = ['index.html']
+    for lang in LANGS:
+        entries.append('index-%s.html' % lang)
+    for tool in TOOLS:
+        # Only the page the website actually serves is an entry point: the -en
+        # twin where one exists, and the bare page for alarm, which never had one.
+        entries.append('%s.html' % tool if tool in NO_EN_TWIN else '%s-en.html' % tool)
+        for lang in LANGS:
+            entries.append('%s-%s.html' % (tool, lang))
+    entries.extend(build.cfg['extra_entries'])
+    return entries
+
+
+def run(target, src, out, dry=False, verbose=False):
+    build = Build(target, src, out, dry=dry, verbose=verbose)
+
+    if not os.path.isdir(src):
+        raise SystemExit('source not found: %s' % src)
+
+    if build.cfg['fresh'] and not dry:
+        rmrf(out)
+
+    if not dry:
+        os.makedirs(out, exist_ok=True)
+
+    entries = entries_for(build)
+    missing = [e for e in entries if not os.path.isfile(build.src_path(e))]
+    for rel in entries:
+        if rel not in missing:
+            want(build, rel)
+
+    i = 0
+    while i < len(build.queue):
+        bundle(build, build.queue[i])
+        i += 1
+
+    # Whole directories the target ships regardless of what links to them: the
+    # iOS payload relies on these being present for runtime-loaded scripts.
+    for directory in build.cfg['copy_dirs']:
+        abs_dir = build.src_path(directory)
+        if not os.path.isdir(abs_dir):
+            continue
+        for name in sorted(os.listdir(abs_dir)):
+            rel = directory + '/' + name
+            if os.path.isfile(build.src_path(rel)):
+                copy_asset(build, rel, directory)
+    if build.cfg['copy_dirs']:
+        # copy_asset only walks css/js refs one level; the loop above already
+        # pulled every top-level file in those directories into the queue.
+        pass
+
+    # Prune pages the walk did not keep. A fresh target is rebuilt from scratch,
+    # so only the merge target (which also holds the app's own files) has any.
+    if not build.cfg['fresh']:
+        keep = set(build.queue) | {'app-articles%s.html' % ('' if l == 'en' else '-' + l)
+                                   for l in ['en'] + LANGS}
+        for dirpath, _, filenames in os.walk(out):
+            for name in filenames:
+                if not name.endswith('.html'):
+                    continue
+                rel = os.path.relpath(os.path.join(dirpath, name), out).replace(os.sep, '/')
+                if rel not in keep:
+                    build.stale.append(rel)
+                    if not dry:
+                        os.remove(os.path.join(dirpath, name))
+        if not dry:
+            for dirpath, _, _ in sorted(os.walk(out), key=lambda t: -t[0].count(os.sep)):
+                if os.path.abspath(dirpath) == os.path.abspath(out):
+                    continue
+                try:
+                    os.rmdir(dirpath)
+                except OSError:
+                    pass
+
+    registered = write_manifest(build) if build.cfg['write_manifest'] else 0
+
+    print('%s' % ('[dry-run] ' if dry else '') + build.cfg['label'])
+    print('  source                     : %s' % src)
+    print('  output                     : %s' % out)
+    print('  pages generated            : %d' % len(build.copied))
+    print('  assets copied or refreshed : %d' % len(set(build.assets)))
+    print('  stale pages removed        : %d' % len(build.stale))
+    print('  entry pages missing        : %d %s' % (len(missing), missing or ''))
+    print('  unresolved references      : %d' % len(build.unresolved))
+    for u in sorted(set(build.unresolved))[:15]:
+        print('    - %s' % u)
+    if registered:
+        print('  registered for Metro       : %d file(s) in manifest.js' % registered)
+    if build.stripped:
+        print('  ad/analytics stripped from : %d page(s)' % len(build.stripped))
+
+    bad_attrs = bad_literals = bad_json = []
+    if not dry:
+        bad_attrs, bad_literals, bad_json = self_check(build)
+        print('  root-relative refs left    : %d' % len(set(bad_attrs)))
+        for b in sorted(set(bad_attrs))[:10]:
+            print('    ! %s' % b)
+        print('  unparseable data files     : %d' % len(bad_json))
+        for b in bad_json:
+            print('    ! %s' % b)
+        print('  script fallbacks left      : %d (dead outside the app too)' % len(set(bad_literals)))
+
+    if not dry and bad_json:
+        raise SystemExit('unparseable data file(s): %s' % ', '.join(bad_json))
+    # A missing tool page is the failure that once shipped a build with seven
+    # blank tools, so it fails the build rather than warning.
+    fatal = [e for e in missing if e.split('-')[0] in TOOLS or e in ('index.html',)]
+    if fatal:
+        raise SystemExit('entry page(s) missing from the source: %s' % ', '.join(fatal))
+    return build
+
+
+# --------------------------------------------------------------------------- #
+# Sharing this file with the app repos
+# --------------------------------------------------------------------------- #
+
+# Where the vendored copies live, relative to a checkout of each app repo, with
+# the repo root found by walking up from this file (website/ -> Projects/).
+COPIES = [
+    (os.path.join('TimerHaven-App', 'TimerHavenApp'), os.path.join('scripts', 'app_payload.py')),
+    (os.path.join('TimerHaven-App', 'timerhavenNewApp-Android'), os.path.join('tools', 'app_payload.py')),
+]
+
+
+def projects_root():
+    """The directory holding the sibling checkouts, derived from this file."""
+    here = os.path.dirname(os.path.abspath(__file__))          # <site>/scripts
+    site = os.path.dirname(here)                              # <site>
+    return os.path.dirname(os.path.dirname(site))             # Projects
+
+
+def copy_targets():
+    root = projects_root()
+    found = []
+    for repo, rel in COPIES:
+        dest = os.path.join(root, repo, rel)
+        if os.path.isdir(os.path.dirname(dest)):
+            found.append(dest)
+    return found
+
+
+def install():
+    me = os.path.abspath(__file__)
+    with io.open(me, encoding='utf-8') as fh:
+        mine = fh.read()
+    targets = copy_targets()
+    if not targets:
+        raise SystemExit('no app checkout found beside %s' % projects_root())
+    for dest in targets:
+        if os.path.abspath(dest) == me:
+            continue
+        same = os.path.isfile(dest) and filecmp.cmp(me, dest, shallow=False)
+        with io.open(dest, 'w', encoding='utf-8', newline='') as fh:
+            fh.write(mine)
+        print('%s %s' % ('unchanged' if same else 'wrote   ', dest))
+
+
+def check():
+    me = os.path.abspath(__file__)
+    targets = copy_targets()
+    if not targets:
+        print('no app checkout beside %s - nothing to compare' % projects_root())
+        return 0
+    bad = 0
+    for dest in targets:
+        if os.path.abspath(dest) == me:
+            continue
+        if not os.path.isfile(dest):
+            print('MISSING  %s' % dest)
+            bad += 1
+            continue
+        if filecmp.cmp(me, dest, shallow=False):
+            print('in sync  %s' % dest)
+        else:
+            print('DIFFERS  %s' % dest)
+            bad += 1
+    if bad:
+        print('\nThe vendored generator differs from the canonical copy.')
+        print('Run: python scripts/build_app_payload.py --install')
+        return 2
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+
+def main(argv):
+    if '--install' in argv:
+        install()
+        return 0
+    if '--check' in argv:
+        return check()
+
+    def opt(name, default=None):
+        for i, arg in enumerate(argv):
+            if arg == name and i + 1 < len(argv):
+                return argv[i + 1]
+            if arg.startswith(name + '='):
+                return arg.split('=', 1)[1]
+        return default
+
+    target = opt('--target')
+    if target not in TARGETS:
+        raise SystemExit('--target must be one of: %s' % ', '.join(TARGETS))
+    src = opt('--src')
+    out = opt('--out')
+    if not src or not out:
+        raise SystemExit('--src and --out are required')
+    run(target,
+        os.path.abspath(src),
+        os.path.abspath(out),
+        dry='--dry-run' in argv,
+        verbose='--verbose' in argv)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

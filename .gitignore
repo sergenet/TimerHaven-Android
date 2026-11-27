@@ -33,3 +33,7 @@ local.properties
 /tmp_meeting_js.txt
 /webview_menu_handlers.txt
 /screenshots/
+
+# Python bytecode left by running tools/build_assets.py
+__pycache__/
+*.pyc
