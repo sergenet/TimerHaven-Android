@@ -1,845 +1,2206 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <link rel="preload" as="image" href="/assets/images/pomodoro-timer-share-image.webp" fetchpriority="high" media="(max-width: 768px)">
+  <link rel="icon" type="image/png" href="/assets/images/social-share-image.webp" />
+
+
   <meta charset="UTF-8">
-  <title>TimerHaven</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#43cea2">
-  <meta name="description" content="Timers, clocks and quiet productivity tools.">
+  <title id="page-title">Free Pomodoro Timer, Meeting Planner & Productivity Tools</title>
+  <link rel="canonical" href="https://timerhaven.com/" />
+  <link rel="alternate" href="https://timerhaven.com/" hreflang="en" />
+  <link rel="alternate" href="https://timerhaven.com/" hreflang="x-default" />
+  <link rel="alternate" href="https://timerhaven.com/index-fr.html" hreflang="fr" />
+  <link rel="alternate" href="https://timerhaven.com/index-es.html" hreflang="es" />
+  <link rel="alternate" href="https://timerhaven.com/index-de.html" hreflang="de" />
+  <link rel="alternate" href="https://timerhaven.com/index-ru.html" hreflang="ru" />
+  <link rel="alternate" href="https://timerhaven.com/index-el.html" hreflang="el" />
+  <link rel="alternate" href="https://timerhaven.com/index-ar.html" hreflang="ar" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description"
+    content="TimerHaven offers the best free online Pomodoro timer, world clock, meeting planner, and 15 free productivity tools. No sign-up and no account needed — open a tool and focus.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "TimerHaven",
+    "url": "https://timerhaven.com/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TimerHaven",
+    "url": "https://timerhaven.com/",
+    "logo": "https://timerhaven.com/assets/images/social-share-image.webp"
+  }
+  </script>
+  <!-- Performance & Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <!-- Open Graph / Social Media Meta Tags -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- Mobile App Prompts -->
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  <meta name="theme-color" content="#185a9d">
+  <link rel="stylesheet" href="assets/css/app-promo.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/tool-directory.css">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
+  <script src="assets/js/seo-metadata.js" defer></script>
   <style>
-    :root {
-      --brand: #185a9d;
-      --accent: #2bb673;
-      --ink: #0b2545;
-      --muted: #5b6b81;
-      --card: #ffffff;
-      --line: #e3ebf4;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #f4f7fb;
-    }
-
+    /* CRITICAL CSS: Above-the-fold rendering */
+    body { font-family: 'Montserrat', Arial, sans-serif; font-display: swap; margin: 0; min-height: 100vh; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); background-clip: border-box; -webkit-background-clip: border-box; }
+    .main-nav { background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin: 0 auto 1.5rem; max-width: 900px; border-radius: 12px; padding: 0 1rem;  min-height: 56px; contain: layout;}
+    .nav-container { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0; }
+    .nav-link { color: #185a9d; text-decoration: none; font-weight: 600; font-size: 0.95em; padding: 0.5rem 1rem; border-radius: 8px; transition: all 0.2s ease; border: 2px solid transparent; }
+    .main-header { text-align: center; margin: 2em 0 1em; color: #222; letter-spacing: 1px;  min-height: 125px; contain: layout;}
+    .main-header h1 { font-size: 2em; font-weight: 700; margin-bottom: 0.2em; background: linear-gradient(90deg, #43cea2, #185a9d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-app-visuals { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 1.5rem auto 2rem; max-width: 900px; }
+    .hero-app-visuals img { max-width: 400px; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    @media (max-width: 600px) { .main-header h1 { font-size: 1.2em; } .main-nav { margin: 0 0.5rem 1rem;  min-height: 56px; contain: layout;} }
+  </style>
+  <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: var(--ink);
-      -webkit-tap-highlight-color: transparent;
-      -webkit-text-size-adjust: 100%;
-      padding-bottom: env(safe-area-inset-bottom);
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
+      margin: 0;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ---------- header ---------- */
-
-    .top {
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
       background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      background-clip: border-box;
+      -webkit-background-clip: border-box;
     }
 
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .language-select {
+      text-align: right;
+      padding: 10px 18px 0 0;
+      margin-bottom: 0.5em;
     }
 
-    .brand {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-      color: #0b3f6e;
+    #language-label {
+      color: #185a9d;
+      font-weight: bold;
+      font-size: 1.08em;
+      margin-right: 0.5em;
+      letter-spacing: 0.02em;
     }
 
-    #lang {
-      appearance: none;
-      border: 1px solid rgba(24, 90, 157, 0.25);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--brand);
-      font-size: 12px;
+    #lang-select {
+      border: 2px solid #43cea2;
+      background: linear-gradient(90deg, #f4f7fb 60%, #e0f7fa 100%);
+      color: #185a9d;
       font-weight: 600;
-      border-radius: 8px;
-      padding: 5px 8px;
-      max-width: 108px;
-    }
-
-    .search {
-      display: block;
-      width: 100%;
-      margin-top: 10px;
-      padding: 12px 14px;
-      font-size: 16px;
-      color: var(--ink);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(11, 37, 69, 0.06);
-    }
-
-    .search::placeholder { color: #94a3b8; }
-    .search:focus {
+      border-radius: 7px;
+      padding: 7px 16px;
+      font-size: 1em;
+      box-shadow: 0 2px 8px #e0e7ef;
       outline: none;
-      border-color: #8ecdf3;
-      box-shadow: 0 0 0 3px rgba(142, 205, 243, 0.28);
+      transition: border 0.2s, background 0.2s;
     }
 
-    /* ---------- content ---------- */
+    #lang-select:focus {
+      border-color: #185a9d;
+      background: linear-gradient(90deg, #e0f7fa 60%, #43cea2 100%);
+    }
 
-    main {
-      padding: 14px 14px 8px;
-      flex: 1 1 auto;
+    /* Navigation Menu (NEW) */
+    .main-nav {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      margin: 0 auto 1.5rem;
+      max-width: 900px;
+      border-radius: 12px;
+      padding: 0 1rem;
+     min-height: 56px; contain: layout;}
+
+    .nav-container {
       display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 0;
-      width: 100%;
-      max-width: 1024px;
-      margin: 0 auto;
-      box-sizing: border-box;
-    }
-
-    .group { margin-bottom: 18px; }
-
-    .group h2 {
-      margin: 0 0 8px 2px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    @media (min-width: 620px) {
-      .grid { grid-template-columns: repeat(5, 1fr); }
-    }
-
-    .tool {
-      display: flex;
-      flex-direction: column;
+      justify-content: center;
       align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      padding: 12px 6px 10px;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
+    }
+
+    .nav-link {
+      color: #185a9d;
       text-decoration: none;
-      color: var(--ink);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      min-height: 88px;
-      transition: transform 0.08s ease, border-color 0.15s ease;
-    }
-
-    .tool:active {
-      transform: scale(0.96);
-      border-color: #bcd8ee;
-    }
-
-    .tool svg {
-      width: 26px;
-      height: 26px;
-      stroke: var(--brand);
-      fill: none;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .tool .name {
-      font-size: 12.5px;
       font-weight: 600;
-      text-align: center;
-      line-height: 1.15;
+      font-size: 0.95em;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
     }
 
-    .tool .hint {
-      font-size: 10px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.2;
+    .nav-link:hover {
+      background: linear-gradient(135deg, #e0f7fa, #d4f4dd);
+      border-color: #43cea2;
+      color: #185a9d;
+      transform: translateY(-2px);
     }
 
-    /* recents */
+    .nav-link-support {
+      background: linear-gradient(135deg, #fef3c7, #fed6e3);
+      font-weight: 700;
+    }
 
-    .recents .grid { grid-template-columns: repeat(5, 1fr); }
+    .nav-link-support:hover {
+      background: linear-gradient(135deg, #fed6e3, #fef3c7);
+      border-color: #f59e0b;
+    }
 
-    .recents .tool {
+    @media (max-width: 600px) {
+      .main-nav {
+        margin: 0 0.5rem 1rem;
+       min-height: 56px; contain: layout;}
+
+      .nav-container {
+        gap: 0.3rem;
+      }
+
+      .nav-link {
+        font-size: 0.85em;
+        padding: 0.4rem 0.7rem;
+      }
+    }
+
+    .main-header {
+      text-align: center;
+      margin: 2em 0 1em;
+      color: #222;
+      letter-spacing: 1px;
+     min-height: 125px; contain: layout;}
+
+    .main-header h1 {
+      font-size: 2em;
+      font-weight: 700;
+      margin-bottom: 0.2em;
+      background: linear-gradient(90deg, #43cea2, #185a9d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .main-header p {
+      font-size: 1em;
+      color: #444;
+      margin-top: 0.1em;
+      font-weight: 400;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      max-width: 900px;
+      margin: 0 auto 2em auto;
+      padding: 0 0.5em;
+    }
+
+    .menu-card {
+      border-radius: 14px;
+      padding: 0.9em 0.3em 0.7em 0.3em;
+      text-align: center;
+      background: #fff;
+      box-shadow: 0 2px 10px #e0e7ef;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+      cursor: pointer;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 2px solid transparent;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 4px 18px #b5c6e0;
+      border-color: #43cea2;
+      z-index: 1;
+    }
+
+    .menu-icon {
+      font-size: 1.7em;
+      margin-bottom: 0.25em;
+      display: inline-block;
+      padding: 0.15em 0.42em;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--card-color1, #43cea2) 40%, var(--card-color2, #185a9d) 100%);
+      color: #fff;
+      box-shadow: 0 1px 4px #c9e2e2;
+    }
+
+    /* Ensure menu titles are visible (explicit color to avoid CSS inheritance issues) */
+    .menu-title {
+      font-size: 0.9em;
+      font-weight: bold;
+      margin-bottom: 0.2em;
+      letter-spacing: 0.1px;
+      color: #0a2540;
+      line-height: 1.1;
+      min-height: 2.3em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow-wrap: break-word;
+      hyphens: auto;
+    }
+
+    .menu-description {
+      color: #555;
+      font-size: 0.82em;
+      margin-bottom: 0.1em;
+      font-weight: 400;
       min-height: 0;
-      padding: 9px 4px;
-      gap: 4px;
-      background: #eef7ff;
-      border-color: #d5e8f8;
     }
 
-    .recents .tool .name { font-size: 11.5px; }
-
-    /* states */
-
-    .empty {
-      padding: 28px 8px 40px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
+    .card-calendar .menu-icon {
+      --card-color1: #a1c4fd;
+      --card-color2: #fd5d47;
     }
 
-    [hidden] { display: none !important; }
+    .card-clipboard .menu-icon {
+      --card-color1: #a1c4fd;
+      --card-color2: #43cea2;
+    }
+
+    .card-countdown .menu-icon {
+      --card-color1: #43cea2;
+      --card-color2: #185a9d;
+    }
+
+    .card-currency .menu-icon {
+      --card-color1: #43cea2;
+      --card-color2: #fcb045;
+    }
+
+    .card-focus .menu-icon {
+      --card-color1: #43cea2;
+      --card-color2: #f857a6;
+    }
+
+    .card-habit .menu-icon {
+      --card-color1: #f857a6;
+      --card-color2: #43cea2;
+    }
+
+    .card-meeting .menu-icon {
+      --card-color1: #c2e9fb;
+      --card-color2: #185a9d;
+    }
+
+    .card-notes .menu-icon {
+      --card-color1: #ff5858;
+      --card-color2: #fcb045;
+    }
+
+    .card-password .menu-icon {
+      --card-color1: #ffb347;
+      --card-color2: #ffcc33;
+    }
+
+    .card-pomodoro .menu-icon {
+      --card-color1: #f857a6;
+      --card-color2: #ff5858;
+    }
+
+    .card-stopwatch .menu-icon {
+      --card-color1: #fcb045;
+      --card-color2: #fd5d47;
+    }
+
+    .card-task .menu-icon {
+      --card-color1: #fd5d47;
+      --card-color2: #fcb045;
+    }
+
+    .card-unit .menu-icon {
+      --card-color1: #fd5d47;
+      --card-color2: #a1c4fd;
+    }
+
+    .card-weather .menu-icon {
+      --card-color1: #a1c4fd;
+      --card-color2: #c2e9fb;
+    }
+
+    .card-world .menu-icon {
+      --card-color1: #185a9d;
+      --card-color2: #43cea2;
+    }
+
+    /* Pomodoro icon styling (tomato emoji + stopwatch) */
+    .pomodoro-emoji {
+      font-size: 1.1em;
+      line-height: 1;
+      margin-right: .25rem;
+      vertical-align: middle;
+    }
+
+    .pomodoro-fa {
+      font-size: 1.0em;
+      color: #e24b3a;
+      margin-right: .25rem;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 800px) {
+      .main-header h1 {
+        font-size: 1.2em;
+      }
+
+      .tool-grid {
+        gap: 8px;
+      }
+
+      .menu-card {
+        min-height: 90px;
+        padding: 0.6em 0.1em;
+      }
+
+      .menu-icon {
+        font-size: 1.3em;
+      }
+
+      .menu-title {
+        font-size: 0.82em;
+      }
+
+      .menu-description {
+        font-size: 0.70em;
+      }
+    }
 
     footer {
-      padding: 4px 16px calc(18px + env(safe-area-inset-bottom));
       text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
+      margin: 1em 0 1em 0;
+      color: #444;
+      font-size: 0.95em;
     }
 
-    footer a {
-      color: var(--brand);
-      text-decoration: none;
-      margin: 0 6px;
+    /* Center the header description text (shows translations) */
+    #header-desc {
+      text-align: center;
     }
-      /* Phones: 4 across instead of 3 so groups of 4 fit one row,
-       and drop the sub-labels so the whole launcher fits one screen. */
-    /* ---------- phones: 5 compact columns, whole launcher on one screen ---------- */
 
-    @media (max-width: 619px) {
-      .top { padding: calc(8px + env(safe-area-inset-top)) 12px 9px; }
-      .brand { font-size: 17px; }
-      #lang { font-size: 11px; padding: 4px 7px; max-width: 96px; }
+    /* Center the header subtitle text (Free Productivity Tools...) */
+    #header-subtitle {
+      text-align: center;
+    }
 
-      .search { margin-top: 7px; padding: 8px 11px; font-size: 15px; border-radius: 10px; }
+    /* responsive reserve for leaderboard-style ad to avoid layout shift */
+    .ad-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-      main { padding: clamp(6px, 1.4vh, 14px) 10px clamp(4px, 1vh, 10px); }
-      .group { margin-bottom: clamp(8px, 4.2vh, 34px); }
-      .group h2 { font-size: 10px; letter-spacing: 0.5px; margin: 0 0 clamp(3px, 0.6vh, 6px) 2px; }
-
-      .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; grid-auto-rows: 1fr; }
-      .recents .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-
-      /* Compact card: 20px icon + up to two 10px label lines = 56px tall.
-         Wider grid gap makes each card narrower without changing the column count. */
-      .tool {
-        min-height: 56px;
-        padding: 6px 2px 5px;
-        gap: 3px;
-        border-radius: 10px;
-        justify-content: center;
-        min-width: 0;
+    /* desktop/tablet reserve */
+    @media (min-width: 900px) {
+      .ad-wrapper {
+        min-height: 90px;
       }
-      .tool svg { width: 20px; height: 20px; }
-      .tool .name { font-size: 10px; line-height: 1.1; overflow-wrap: break-word; }
-      .tool .hint { display: none; }
 
-      .recents .tool { padding: 5px 2px; gap: 2px; border-radius: 9px; }
-      .recents .tool svg { width: 16px; height: 16px; }
-      .recents .tool .name { font-size: 9.5px; }
-
-      footer { font-size: 11px; padding: 6px 0 8px; }
+      /* reserve approx 728x90 leaderboard */
     }
 
+    /* mobile reserve */
+    @media (max-width: 899px) {
+      .ad-wrapper {
+        min-height: 50px;
+      }
 
-    /* ---------- 320dp phones: 4 columns, tighter chrome, still one screen ---------- */
-
-    @media (max-width: 359px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .recents .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-      .top { padding: calc(6px + env(safe-area-inset-top)) 10px 7px; }
-      .brand { font-size: 16px; }
-      .search { margin-top: 6px; padding: 7px 10px; font-size: 14px; }
-
-      main { padding: 6px 8px 4px; }
-      .group { margin-bottom: 7px; }
-      .group h2 { margin-bottom: 3px; }
-
-      .tool { min-height: 52px; padding: 5px 2px 5px; gap: 3px; }
-      .tool svg { width: 19px; height: 19px; }
-      .tool .name { font-size: 9.5px; line-height: 1.1; }
-
-      .recents .tool { padding: 4px 2px; }
-      footer { font-size: 10.5px; padding: 4px 0 6px; }
+      /* reserve approx 320x50 mobile banner */
     }
 
+    /* App Promotion Section Styling */
+    .app-promo-section {
+      background: linear-gradient(135deg, #185a9d 0%, #43cea2 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 3rem 1.5rem;
+      margin: 3rem auto;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(24, 90, 157, 0.25);
+    }
+
+    .app-promo-section h2 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .app-promo-section p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .store-badges {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .store-badge img {
+      height: 48px;
+      transition: transform 0.2s;
+    }
+
+    .store-badge:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Hide app promotion elements on mobile devices (users viewing in-app already have it) */
+    @media (max-width: 768px) {
+
+      #smart-app-banner,
+      .app-promo-banner,
+      .hero-app-promo,
+      .app-promo-section {
+        display: none !important;
+      }
+    }
+
+    /* Featured Articles Section (NEW) */
+    .featured-articles-section {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .featured-container {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .featured-heading {
+      text-align: center;
+      font-size: 2em;
+      font-weight: 700;
+      background: linear-gradient(90deg, #43cea2, #185a9d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .featured-subheading {
+      text-align: center;
+      color: #6b7280;
+      font-size: 1.1em;
+      margin-bottom: 2rem;
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .article-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(67, 206, 162, 0.2);
+      border-color: #43cea2;
+    }
+
+    .article-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75em;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      align-self: flex-start;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .article-card h3 {
+      color: #185a9d;
+      font-size: 1.3em;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .article-card p {
+      color: #4b5563;
+      line-height: 1.6;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+      font-size: 0.95em;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      color: #6b7280;
+      font-size: 0.85em;
+      font-weight: 500;
+    }
+
+    .read-time {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .view-all-container {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    .view-all-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(67, 206, 162, 0.3);
+    }
+
+    .view-all-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(67, 206, 162, 0.4);
+      color: white;
+    }
+
+    /* Tools Section Headings (NEW) */
+    .tools-heading {
+      text-align: center;
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #185a9d;
+      margin: 2rem 0 0.5rem;
+    }
+
+    .tools-subheading {
+      text-align: center;
+      color: #6b7280;
+      font-size: 1em;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .featured-container {
+        padding: 1.5rem 1rem;
+      }
+
+      .featured-heading {
+        font-size: 1.5em;
+      }
+
+      .articles-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .article-card h3 {
+        font-size: 1.1em;
+      }
+
+      .tools-heading {
+        font-size: 1.4em;
+      }
+    }
   </style>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TimerHaven | Best Free Pomodoro Timer, Meeting Planner & Productivity Tools 2026">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TimerHaven | Best Free Pomodoro Timer, Meeting Planner & Productivity Tools 2026">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="/assets/css/consent.css" media="print" onload="this.media='all'">
+  <script src="/assets/js/consent.js" defer></script>
+
+
+
+<!-- th-pwa:begin -->
+  <link rel="manifest" href="/manifests/home-en.json">
+  <meta name="theme-color" content="#185a9d">
+  <link rel="apple-touch-icon" href="/assets/icons/app-192.png">
+  <link rel="stylesheet" href="/assets/css/install.css">
+  <!-- th-pwa:end -->
 </head>
-<body>
 
-  <!-- inline icon sprite: no icon font, no network -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-countdown" viewBox="0 0 24 24">
-      <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/>
-    </symbol>
-    <symbol id="i-pomodoro" viewBox="0 0 24 24">
-      <circle cx="12" cy="13" r="8"/><circle cx="12" cy="13" r="3"/><path d="M12 5V2"/>
-    </symbol>
-    <symbol id="i-stopwatch" viewBox="0 0 24 24">
-      <circle cx="12" cy="14" r="7.5"/><path d="M12 10.5V14l2.5 2M10 2h4M12 2v4.5"/>
-    </symbol>
-    <symbol id="i-tasktimer" viewBox="0 0 24 24">
-      <path d="M7 3h10M7 21h10M8 3c0 4.5 8 4.5 8 9s-8 4.5-8 9M16 3c0 4.5-8 4.5-8 9s8 4.5 8 9"/>
-    </symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24">
-      <rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
-    </symbol>
-    <symbol id="i-habit" viewBox="0 0 24 24">
-      <rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.5l3 3 5-6"/>
-    </symbol>
-    <symbol id="i-meeting" viewBox="0 0 24 24">
-      <circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/>
-      <path d="M16 6.2a3 3 0 0 1 0 5.6M17.5 14.8c2 .6 3.3 2.4 3.3 5.2"/>
-    </symbol>
-    <symbol id="i-clipboard" viewBox="0 0 24 24">
-      <rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4"/>
-    </symbol>
-    <symbol id="i-music" viewBox="0 0 24 24">
-      <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>
-    </symbol>
-    <symbol id="i-notes" viewBox="0 0 24 24">
-      <path d="M6 3.5h9L19 8v12.5H6z"/><path d="M15 3.5V8h4M9 12h6M9 16h4"/>
-    </symbol>
-    <symbol id="i-password" viewBox="0 0 24 24">
-      <circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16.5 5.5l2 2M14 8l2 2"/>
-    </symbol>
-    <symbol id="i-currency" viewBox="0 0 24 24">
-      <path d="M4 8h13l-3-3M20 16H7l3 3"/><path d="M8.5 12h7"/>
-    </symbol>
-    <symbol id="i-unit" viewBox="0 0 24 24">
-      <rect x="2.5" y="8" width="19" height="8" rx="1.5" transform="rotate(-8 12 12)"/><path d="M7 9.2v3M11 8.6v4M15 8v3.4M19 7.4v3"/>
-    </symbol>
-    <symbol id="i-weather" viewBox="0 0 24 24">
-      <circle cx="8.5" cy="8.5" r="3"/><path d="M8.5 2v1.5M2 8.5h1.5M3.6 3.6l1 1M13.4 3.6l-1 1"/>
-      <path d="M8 18h9.5a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.2A3 3 0 0 0 8 18z"/>
-    </symbol>
-    <symbol id="i-world" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5c-2.4-2.4-3.6-5.3-3.6-8.5S9.6 5.9 12 3.5z"/>
-    </symbol>
-  </svg>
-
-  <header class="top">
-    <div class="top-row">
-      <div class="brand">TimerHaven</div>
-      <select id="lang" aria-label="Language">
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="es">Español</option>
-        <option value="de">Deutsch</option>
-        <option value="ru">Русский</option>
-        <option value="el">Ελληνικά</option>
-        <option value="ar">العربية</option>
-      </select>
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="50">
+  <div class="app-promo-banner" id="smart-app-banner">
+    <div class="app-promo-content">
+      <img src="/assets/images/app-icon.webp" alt="TimerHaven Icon" class="app-promo-icon" width="48" height="48" style="width: 48px; height: 48px; border-radius: 10px;">
+      <div class="app-promo-text">
+        <h4 id="app-banner-title">TimerHaven: Focus & Tools</h4>
+        <p id="app-banner-subtitle">Get the best experience on our mobile app</p>
+      </div>
     </div>
-    <input id="q" class="search" type="search" placeholder="Search tools" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search tools">
+    <div class="app-promo-actions">
+      <a href="https://play.google.com/store/apps/details?id=com.sergenet.TimerHavenApp" class="btn-app-store"
+        id="app-banner-btn">
+        <i class="fab fa-google-play"></i> Google Play
+      </a>
+    </div>
+  </div>
+  <div class="language-select">
+    <label for="lang-select"><strong id="language-label">Language:</strong></label>
+    <select id="lang-select">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="de">Deutsch</option>
+      <option value="ru">Русский</option>
+      <option value="el">Ελληνικά</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
+  <!-- Navigation Menu (NEW) -->
+  <nav class="main-nav">
+  <div class="nav-container">
+    <a href="/index.html" class="nav-link" id="nav-home">🏠 Home</a>
+    <a href="app-articles.html" class="nav-link" id="nav-blog">📚 Blog</a>
+    <a href="/guides.html" class="nav-link" id="nav-guides">📖 Guides</a>
+    <a href="app-articles.html" class="nav-link" id="nav-recommendations">🎯 Recommendations</a>
+    <a href="/pricing.html" class="nav-link" id="nav-pricing">🏷️ Pricing</a>
+    <a href="/support.html" class="nav-link nav-link-support" id="nav-support">☕ Support Us</a>
+    <a href="/about.html" class="nav-link" id="nav-about">ℹ️ About</a>
+    <a href="/contact.html" class="nav-link" id="nav-contact">✉️ Contact</a>
+  </div>
+</nav>
+  <header class="main-header">
+    <h1>TimerHaven — Free Online Focus Timers &amp; Productivity Tools</h1>
+    <p id="header-subtitle">Free Productivity Tools, Clocks, &amp; Timers</p>
+    <div class="hero-app-promo">
+      <div class="th-ad-slot" data-ad-placement="in-article" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0467059729557007" data-ad-slot="2835722251" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<h2 id="hero-title">Take Productivity With You</h2>
+      <p id="hero-subtitle">Stay focused and organized on the go with our free Android app.</p>
+      <div class="hero-app-visuals">
+        <img src="/assets/images/countdown-timer-share-image.webp" alt="App Screenshot 1" loading="lazy" decoding="async" fetchpriority="high">
+        <img src="/assets/images/pomodoro-timer-share-image.webp" alt="App Screenshot 2" loading="lazy" decoding="async" fetchpriority="high">
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.sergenet.TimerHavenApp" class="btn btn-primary btn-lg"
+        id="hero-btn">
+        <i class="fab fa-google-play"></i> Download for Android
+      </a>
+    </div>
   </header>
-
+  <p id="header-desc">Choose a tool below to boost your productivity!</p>
+  <!-- Chrome Extension Announcement Banner -->
+  <div class="extension-announcement-banner" style="max-width: 900px; margin: 0 auto 1.5rem auto; padding: 0.85rem 1.25rem; background: linear-gradient(135deg, #185a9d 0%, #43cea2 100%); color: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 15px rgba(24, 90, 157, 0.25);">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-size: 1.6rem;">⚡</span>
+      <div>
+        <div style="font-weight: 700; font-size: 1rem; letter-spacing: 0.02em;">TimerHaven is now live on the Chrome Web Store!</div>
+        <div style="font-size: 0.82rem; opacity: 0.95;">100% Free • Privacy-First Focus & Timers directly in your browser toolbar</div>
+      </div>
+    </div>
+    <a href="https://chromewebstore.google.com/detail/timerhaven-pomodoro-focus/hanaohaanjchdnobojdceammonokodof" target="_blank" rel="noopener" style="background: #ffffff; color: #185a9d; font-weight: 700; font-size: 0.88rem; padding: 0.55rem 1.1rem; border-radius: 25px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: transform 0.15s ease;">
+      <i class="fab fa-chrome" style="color: #4285f4; font-size: 1.1rem;"></i> Add to Chrome — Free
+    </a>
+  </div>
   <main>
-    <section id="recents" class="group recents" hidden>
-      <h2 data-i18n="recent">Recent</h2>
-      <div class="grid" id="recent-grid"></div>
-    </section>
+    <!-- Tools Section (Hero Priority: Instant Access) -->
+    <section class="tools-directory-section" id="tools-section">
+      <h2 class="tools-heading text-center" id="tools-title">🛠️ Free Productivity & Focus Tools</h2>
+      <p class="tools-subheading text-center" id="tools-subtitle">Instant, privacy-first tools with zero sign-ups or trackers</p>
 
-    <section class="group" data-group>
-      <h2 data-i18n="timers">Timers</h2>
-      <div class="grid">
-        <a class="tool" href="countdown-en.html" data-tool="countdown" data-name="Countdown" data-keywords="timer alarm deadline clock">
-          <svg aria-hidden="true"><use href="#i-countdown"/></svg>
-          <span class="name">Countdown</span>
-          <span class="hint">Time limit</span>
+      <!-- Instant Tool Filter & Search Controls -->
+      <div class="tool-filter-wrapper">
+        <div class="tool-search-box">
+          <i class="fa fa-magnifying-glass tool-search-icon" aria-hidden="true"></i>
+          <input type="text" id="tool-search-input" class="tool-search-input" placeholder="Quick find a tool (e.g. Pomodoro, Timer, Password, Habit)..." autocomplete="off" aria-label="Search tools">
+          <button id="tool-search-clear" class="tool-search-clear" type="button" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="category-pills" role="tablist">
+          <button type="button" class="category-pill active" data-category="all">All Tools (15)</button>
+          <button type="button" class="category-pill" data-category="focus">🍅 Focus & Timers</button>
+          <button type="button" class="category-pill" data-category="planning">📅 Planning & Habits</button>
+          <button type="button" class="category-pill" data-category="utilities">🛠️ Daily Utilities</button>
+        </div>
+
+        <div class="quick-launch-bar" id="quick-launch-bar">
+          <span class="quick-launch-label">⭐ Quick Launch:</span>
+          <div class="quick-launch-items" id="quick-launch-items"></div>
+        </div>
+      </div>
+
+      <div class="tool-grid" id="tools">
+        <!-- 1. Focus & Timers Category -->
+        <a href="pomodoro-en.html" class="menu-card card-pomodoro text-decoration-none text-dark" data-category="focus" data-keywords="pomodoro timer focus adhd study interval tomato deep work sessions" data-tool="pomodoro-en">
+          <div class="menu-icon"><span class="pomodoro-emoji" aria-hidden="true">🍅</span><i class="fa fa-stopwatch pomodoro-fa" aria-hidden="true"></i></div>
+          <div class="menu-title" id="tool-pomodoro-title">Pomodoro Timer</div>
+          <div class="menu-description" id="tool-pomodoro-desc">Boost deep work & focus with 25/5 & 50/10 sessions.</div>
         </a>
-        <a class="tool" href="pomodoro-en.html" data-tool="pomodoro" data-name="Pomodoro" data-keywords="focus 25 5 break session timer">
-          <svg aria-hidden="true"><use href="#i-pomodoro"/></svg>
-          <span class="name">Pomodoro</span>
-          <span class="hint">25 / 5 focus</span>
+
+        <a href="timer-en.html" class="menu-card card-task text-decoration-none text-dark" data-category="focus" data-keywords="task timer work sessions focus interval breaks tracker tracking" data-tool="timer-en">
+          <div class="menu-icon"><i class="fa fa-hourglass-half"></i></div>
+          <div class="menu-title" id="tool-task-title">Task Timer</div>
+          <div class="menu-description" id="tool-task-desc">Track work sessions, focus tasks, and breaks.</div>
         </a>
-        <a class="tool" href="stopwatch-en.html" data-tool="stopwatch" data-name="Stopwatch" data-keywords="elapsed lap count up timer">
-          <svg aria-hidden="true"><use href="#i-stopwatch"/></svg>
-          <span class="name">Stopwatch</span>
-          <span class="hint">Count up</span>
+
+        <a href="alarm.html" class="menu-card card-alarm text-decoration-none text-dark" data-category="focus" data-keywords="alarm clock wake up sound snooze daily morning reminder alert" data-tool="alarm">
+          <div class="menu-icon"><i class="fa fa-bell"></i></div>
+          <div class="menu-title" id="tool-alarm-title">Alarm Clock</div>
+          <div class="menu-description" id="tool-alarm-desc">Set online alarms with sound alerts and snooze options.</div>
         </a>
-        <a class="tool" href="timer-en.html" data-tool="timer" data-name="Task Timer" data-keywords="work break session log tasks timer">
-          <svg aria-hidden="true"><use href="#i-tasktimer"/></svg>
-          <span class="name">Task Timer</span>
-          <span class="hint">Log sessions</span>
+
+        <a href="countdown-en.html" class="menu-card card-countdown text-decoration-none text-dark" data-category="focus" data-keywords="countdown timer deadline event meeting reminder clock" data-tool="countdown-en">
+          <div class="menu-icon"><i class="fa fa-stopwatch-20"></i></div>
+          <div class="menu-title" id="tool-countdown-title">Countdown Timer</div>
+          <div class="menu-description" id="tool-countdown-desc">Countdown to deadlines, events, or meetings.</div>
         </a>
+
+        <a href="stopwatch-en.html" class="menu-card card-stopwatch text-decoration-none text-dark" data-category="focus" data-keywords="stopwatch laps chronometer elapsed time speed" data-tool="stopwatch-en">
+          <div class="menu-icon"><i class="fa fa-clock"></i></div>
+          <div class="menu-title" id="tool-stopwatch-title">Stopwatch</div>
+          <div class="menu-description" id="tool-stopwatch-desc">Measure precise elapsed time for any activity.</div>
+        </a>
+
+        <a href="focus-music-en.html" class="menu-card card-focus text-decoration-none text-dark" data-category="focus" data-keywords="focus music ambient sounds binaural beats lofi concentration study white noise" data-tool="focus-music-en">
+          <div class="menu-icon"><i class="fa fa-music"></i></div>
+          <div class="menu-title" id="tool-focus-title">Focus Music</div>
+          <div class="menu-description" id="tool-focus-desc">Ambient audio & soundscapes to enhance concentration.</div>
+        </a>
+
+        <!-- 2. Planning & Habits Category -->
+        <a href="habit-tracker-en.html" class="menu-card card-habit text-decoration-none text-dark" data-category="planning" data-keywords="habit tracker routines streaks goals daily habits checklist accountability" data-tool="habit-tracker-en">
+          <div class="menu-icon"><i class="fa fa-check-double"></i></div>
+          <div class="menu-title" id="tool-habit-title">Habit Tracker</div>
+          <div class="menu-description" id="tool-habit-desc">Track daily habits and build consistent routines.</div>
+        </a>
+
+        <a href="meeting-planner-en.html" class="menu-card card-meeting text-decoration-none text-dark" data-category="planning" data-keywords="meeting planner time zone timezones remote team scheduling global hours" data-tool="meeting-planner-en">
+          <div class="menu-icon"><i class="fa fa-users"></i></div>
+          <div class="menu-title" id="tool-meeting-title">Meeting Planner</div>
+          <div class="menu-description" id="tool-meeting-desc">Coordinate meetings across global time zones seamlessly.</div>
+        </a>
+
+        <a href="calendar-en.html" class="menu-card card-calendar text-decoration-none text-dark" data-category="planning" data-keywords="calendar dates monthly agenda scheduling events schedule" data-tool="calendar-en">
+          <div class="menu-icon"><i class="fa fa-calendar-days"></i></div>
+          <div class="menu-title" id="tool-calendar-title">Calendar</div>
+          <div class="menu-description" id="tool-calendar-desc">View dates and plan events without sign-in.</div>
+        </a>
+
+        <a href="notes-en.html" class="menu-card card-notes text-decoration-none text-dark" data-category="planning" data-keywords="notes notepad scratchpad text quick ideas second brain auto saving" data-tool="notes-en">
+          <div class="menu-icon"><i class="fa fa-note-sticky"></i></div>
+          <div class="menu-title" id="tool-notes-title">Notes</div>
+          <div class="menu-description" id="tool-notes-desc">Distraction-free auto-saving notepad for thoughts.</div>
+        </a>
+
+        <a href="world-clock-en.html" class="menu-card card-world text-decoration-none text-dark" data-category="planning" data-keywords="world clock international timezones cities current time global" data-tool="world-clock-en">
+          <div class="menu-icon"><i class="fa fa-globe"></i></div>
+          <div class="menu-title" id="tool-world-title">World Clock</div>
+          <div class="menu-description" id="tool-world-desc">See real-time clock anywhere in the world instantly.</div>
+        </a>
+
+        <!-- 3. Daily Utilities Category -->
+        <a href="password-generator-en.html" class="menu-card card-password text-decoration-none text-dark" data-category="utilities" data-keywords="password generator security random strong passwords safe credentials privacy" data-tool="password-generator-en">
+          <div class="menu-icon"><i class="fa fa-key"></i></div>
+          <div class="menu-title" id="tool-password-title">Password Generator</div>
+          <div class="menu-description" id="tool-password-desc">Generate strong, random passwords offline & locally.</div>
+        </a>
+
+        <a href="unit-converter-en.html" class="menu-card card-unit text-decoration-none text-dark" data-category="utilities" data-keywords="unit converter length metric imperial temperature weight volume measurements" data-tool="unit-converter-en">
+          <div class="menu-icon"><i class="fa fa-ruler-combined"></i></div>
+          <div class="menu-title" id="tool-unit-title">Unit Converter</div>
+          <div class="menu-description" id="tool-unit-desc">Convert metric, imperial, length, weight, and temp.</div>
+        </a>
+
+        <a href="currency-en.html" class="menu-card card-currency text-decoration-none text-dark" data-category="utilities" data-keywords="currency converter exchange rates money forex travel dollars euros" data-tool="currency-en">
+          <div class="menu-icon"><i class="fa fa-dollar-sign"></i></div>
+          <div class="menu-title" id="tool-currency-title">Currency Converter</div>
+          <div class="menu-description" id="tool-currency-desc">Convert global currencies with live exchange rates.</div>
+        </a>
+
+        <a href="clipboard-manager-en.html" class="menu-card card-clipboard text-decoration-none text-dark" data-category="utilities" data-keywords="clipboard manager clips snippets copy paste text history storage" data-tool="clipboard-manager-en">
+          <div class="menu-icon"><i class="fa fa-clipboard-list"></i></div>
+          <div class="menu-title" id="tool-clipboard-title">Clipboard Manager</div>
+          <div class="menu-description" id="tool-clipboard-desc">Save, organize, and recall text snippets quickly.</div>
+        </a>
+
+        <a href="weather-en.html" class="menu-card card-weather text-decoration-none text-dark" data-category="utilities" data-keywords="weather forecast temperature climate rain conditions local" data-tool="weather-en">
+          <div class="menu-icon"><i class="fa fa-cloud-sun"></i></div>
+          <div class="menu-title" id="tool-weather-title">Weather</div>
+          <div class="menu-description" id="tool-weather-desc">Check current weather and forecasts worldwide.</div>
+        </a>
+      </div>
+
+      <div id="tool-no-results" class="no-results-msg">
+        <p>🔍 No tools found matching your search. Try searching for "Pomodoro", "Timer", or "Habit".</p>
       </div>
     </section>
 
-    <section class="group" data-group>
-      <h2 data-i18n="planning">Planning</h2>
-      <div class="grid">
-        <a class="tool" href="calendar-en.html" data-tool="calendar" data-name="Calendar" data-keywords="date month plan events">
-          <svg aria-hidden="true"><use href="#i-calendar"/></svg>
-          <span class="name">Calendar</span>
-          <span class="hint">Dates</span>
-        </a>
-        <a class="tool" href="habit-tracker-en.html" data-tool="habit-tracker" data-name="Habit Tracker" data-keywords="routine streak daily">
-          <svg aria-hidden="true"><use href="#i-habit"/></svg>
-          <span class="name">Habits</span>
-          <span class="hint">Streaks</span>
-        </a>
-        <a class="tool" href="meeting-planner-en.html" data-tool="meeting-planner" data-name="Meeting Planner" data-keywords="time zones schedule call team">
-          <svg aria-hidden="true"><use href="#i-meeting"/></svg>
-          <span class="name">Meeting</span>
-          <span class="hint">Time zones</span>
-        </a>
+    <!-- Featured Articles Section (Placed directly after tools for SEO & AdSense depth) -->
+    <section class="featured-articles-section mt-5">
+      <div class="featured-container">
+        <h2 class="featured-heading" id="feat-title">📚 Featured Productivity Guides</h2>
+        <p class="featured-subheading" id="feat-subtitle">Expert insights to boost your productivity and focus</p>
+        <div class="articles-grid">
+          <a href="app-articles.html" class="article-card">
+            <div class="article-tag" style="background: #185a9d; color: #fff;">2026 Toolkit</div>
+            <h3>The Ultimate Productivity Toolkit for 2026</h3>
+            <p>Master time management, ultradian rhythms, and deep focus with our complete, science-backed toolkit.</p>
+            <div class="article-meta">
+              <span class="read-time">⏱️ 10 min read</span>
+            </div>
+          </a>
+          <a href="/pomodoro-en.html" class="article-card"
+            data-tool="pomodoro-timer/pomodoro-index">
+            <div class="article-tag" id="feat-tag-1">Technique</div>
+            <h3 id="feat-h-1">Master the Pomodoro Technique</h3>
+            <p id="feat-p-1">The definitive guide to the world's most popular focus system. History, science, and practical recipes.</p>
+            <div class="article-meta">
+              <span class="read-time" id="feat-time-1">⏱️ 15 min read</span>
+            </div>
+          </a>
+          <a href="en/habit-tracker/habit-tracker-index.html" class="article-card"
+            data-tool="habit-tracker/habit-tracker-index">
+            <div class="article-tag" id="feat-tag-2">Biology</div>
+            <h3 id="feat-h-2">The Science of Habit Change</h3>
+            <p id="feat-p-2">How habits are formed in the brain and how to use the Fogg Model to build a life-changing routine.</p>
+            <div class="article-meta">
+              <span class="read-time" id="feat-time-2">⏱️ 12 min read</span>
+            </div>
+          </a>
+          <a href="app-articles.html" class="article-card">
+            <div class="article-tag" id="feat-tag-3">Reading List</div>
+            <h3 id="feat-h-3">10 Essential Productivity Books</h3>
+            <p id="feat-p-3">Our curated reading list for high-performers, including key takeaways from each title.</p>
+            <div class="article-meta">
+              <span class="read-time" id="feat-time-3">⏱️ 9 min read</span>
+            </div>
+          </a>
+          <a href="en/notes/notes-index.html" class="article-card" data-tool="notes/notes-index">
+            <div class="article-tag" id="feat-tag-4">Systems</div>
+            <h3 id="feat-h-4">Actionable Note-Taking</h3>
+            <p id="feat-p-4">Stop just collecting information. Learn how to turn your notes into a second brain that works for you.</p>
+            <div class="article-meta">
+              <span class="read-time" id="feat-time-4">⏱️ 11 min read</span>
+            </div>
+          </a>
+          <a href="app-articles.html" class="article-card">
+            <div class="article-tag" id="feat-tag-5">Focus</div>
+            <h3 id="feat-h-5">Guide to Deep Work</h3>
+            <p id="feat-p-5">How to eliminate distractions and reach a state of flow for your most creative and difficult tasks.</p>
+            <div class="article-meta">
+              <span class="read-time" id="feat-time-5">⏱️ 14 min read</span>
+            </div>
+          </a>
+          <a href="app-articles.html" class="article-card" id="feat-card-6"
+            style="background: #f0fdf4; border-color: #43cea2;">
+            <div class="article-tag" id="feat-tag-6" style="background: #43cea2;">Productivity Gear</div>
+            <h3 id="feat-h-6">Recommended Resources Hub</h3>
+            <p id="feat-p-6">The best physical tools, ergonomic equipment, and resources tested by the TimerHaven team.</p>
+            <div class="article-meta">
+              <span class="read-time" id="feat-time-6">🎯 Curated Picks</span>
+            </div>
+          </a>
+        </div>
+        <div class="view-all-container">
+          <a href="app-articles.html" class="view-all-btn" id="feat-view-all">View All Articles →</a>
+        </div>
       </div>
     </section>
 
-    <section class="group" data-group>
-      <h2 data-i18n="focus">Focus</h2>
-      <div class="grid">
-        <a class="tool" href="clipboard-manager-en.html" data-tool="clipboard-manager" data-name="Clipboard Manager" data-keywords="copy paste snippets text">
-          <svg aria-hidden="true"><use href="#i-clipboard"/></svg>
-          <span class="name">Clipboard</span>
-          <span class="hint">Snippets</span>
-        </a>
-        <a class="tool" href="focus-music-en.html" data-tool="focus-music" data-name="Focus Music" data-keywords="sounds concentration ambient noise">
-          <svg aria-hidden="true"><use href="#i-music"/></svg>
-          <span class="name">Focus Music</span>
-          <span class="hint">Sounds</span>
-        </a>
-        <a class="tool" href="notes-en.html" data-tool="notes" data-name="Notes" data-keywords="write list ideas scratch">
-          <svg aria-hidden="true"><use href="#i-notes"/></svg>
-          <span class="name">Notes</span>
-          <span class="hint">Quick notes</span>
-        </a>
+    <!-- App Promotion Section -->
+    <section class="container" aria-labelledby="app-promo-title">
+      <div class="app-promo-section">
+        <h2 id="app-promo-title">Productivity in Your Pocket</h2>
+        <p id="app-promo-desc">Get the full TimerHaven suite on your mobile device. Works offline, no trackers unless you opt in, 100% focus.</p>
+                <div class="store-badges">
+          <a href="https://chromewebstore.google.com/detail/timerhaven-pomodoro-focus/hanaohaanjchdnobojdceammonokodof" class="store-badge" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; background: #202124; color: #ffffff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+            <i class="fab fa-chrome" style="font-size: 1.6rem; color: #4285f4;"></i>
+            <span style="text-align: left; line-height: 1.2;">
+              <span style="font-size: 0.65rem; text-transform: uppercase; display: block; opacity: 0.8; letter-spacing: 0.05em;">Available in the</span>
+              <span style="font-size: 0.95rem; font-weight: 700;">Chrome Web Store</span>
+            </span>
+          </a>
+          <a href="https://apps.apple.com/app/id6756510490" class="store-badge" target="_blank" rel="noopener">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+              alt="Download on the App Store">
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.sergenet.TimerHavenApp" class="store-badge"
+            target="_blank" rel="noopener">
+            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.webp"
+              alt="Get it on Google Play" style="height: 70px; margin-top: -11px;">
+          </a>
+        </div>
       </div>
     </section>
-
-    <section class="group" data-group>
-      <h2 data-i18n="utilities">Utilities</h2>
-      <div class="grid">
-        <a class="tool" href="currency-en.html" data-tool="currency" data-name="Currency Converter" data-keywords="exchange rate money dollar euro">
-          <svg aria-hidden="true"><use href="#i-currency"/></svg>
-          <span class="name">Currency</span>
-          <span class="hint">Rates</span>
-        </a>
-        <a class="tool" href="password-generator-en.html" data-tool="password-generator" data-name="Password Generator" data-keywords="secure key random passphrase">
-          <svg aria-hidden="true"><use href="#i-password"/></svg>
-          <span class="name">Passwords</span>
-          <span class="hint">Generate</span>
-        </a>
-        <a class="tool" href="unit-converter-en.html" data-tool="unit-converter" data-name="Unit Converter" data-keywords="convert length weight temperature metric">
-          <svg aria-hidden="true"><use href="#i-unit"/></svg>
-          <span class="name">Units</span>
-          <span class="hint">Convert</span>
-        </a>
-        <a class="tool" href="weather-en.html" data-tool="weather" data-name="Weather" data-keywords="forecast temperature city rain">
-          <svg aria-hidden="true"><use href="#i-weather"/></svg>
-          <span class="name">Weather</span>
-          <span class="hint">Forecast</span>
-        </a>
-        <a class="tool" href="world-clock-en.html" data-tool="world-clock" data-name="World Clock" data-keywords="time zone cities gmt utc">
-          <svg aria-hidden="true"><use href="#i-world"/></svg>
-          <span class="name">World Clock</span>
-          <span class="hint">Time zones</span>
-        </a>
+    <!-- Featured Articles / Productivity Blog Section -->
+    <section class="container mt-5 mb-5" aria-labelledby="articles-title">
+      <h2 id="articles-title" class="text-center mb-4" style="color: #185a9d; font-weight: 700;">Productivity Guides & Insights</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+            <div class="card-body">
+              <h3 class="card-title h5" id="art-breaks-title" style="color: #43cea2;">The Science of Breaks</h3>
+              <p class="card-text small" id="art-breaks-desc">Learn why workplace recovery is essential for peak mental performance and creativity.</p>
+              <a href="benefits-of-taking-breaks-en.html" class="btn btn-sm btn-outline-primary fw-bold"
+                id="art-breaks-link" data-tool="benefits-of-taking-breaks">Read Guide</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+            <div class="card-body">
+              <h3 class="card-title h5" id="art-timer-title" style="color: #43cea2;">Task Timing Expert</h3>
+              <p class="card-text small" id="art-timer-desc">Master the Task Timer to identify bottlenecks and improve your planning accuracy.</p>
+              <a href="/timer-en.html" class="btn btn-sm btn-outline-primary fw-bold"
+                id="art-timer-link" data-tool="task-timer/task-timer-index">Read Guide</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0" style="border-radius: 12px; overflow: hidden;">
+            <div class="card-body">
+              <h3 class="card-title h5" id="art-notes-title" style="color: #43cea2;">Actionable Notetaking</h3>
+              <p class="card-text small" id="art-notes-desc">Turn fleeting ideas into finished work with professional capturing and tagging systems.</p>
+              <a href="en/notes/notes-index.html" class="btn btn-sm btn-outline-primary fw-bold" id="art-notes-link"
+                data-tool="notes/notes-index">Read Guide</a>
+        </div>
       </div>
     </section>
-
-    <p id="empty" class="empty" hidden></p>
   </main>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0467059729557007" data-ad-slot="1522640584" data-ad-format="auto" data-full-width-responsive="true"></ins>
+</div>
+<footer class="main-site-footer">
+<div class="newsletter-signup" style="max-width: 1100px; margin: 0 auto 3rem auto;">
+    <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">Get Productivity Tips Delivered</h3>
+        <p class="newsletter-description">
+            Join our newsletter for weekly productivity insights, new tool announcements, and exclusive tips. No spam, unsubscribe anytime.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+            <div class="form-group">
+                <input type="email" name="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email address">
+                <button type="submit" class="newsletter-button">
+                    Subscribe
+                </button>
+            </div>
+            <p id="newsletterMessage" style="margin-top: 1rem; display: none; color: white;"></p>
+            <p class="newsletter-privacy">
+                <small>We respect your privacy. View our <a href="/privacy.html" style="color: white; text-decoration: underline;">Privacy Policy</a>.</small>
+            </p>
+        </form>
+    </div>
+</div>
+<div class="footer-container">
+    <div class="footer-brand">
+      <h3>TimerHaven</h3>
+      <p id="footer-copyright">&copy; 2026 TimerHaven. All tools are free and privacy-friendly.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-column">
+        <h5 id="foot-col-tools">Tools</h5>
+        <a href="/alarm.html">Alarm Clock</a>
+        <a href="/timer.html">Task Timer</a>
+        <a href="/pomodoro.html">Pomodoro</a>
+        <a href="/stopwatch.html">Stopwatch</a>
+        <a href="/world-clock.html">World Clock</a>
+      </div>
+      <div class="footer-column">
+        <h5 id="foot-col-res">Resources</h5>
+        <a href="app-articles.html" id="foot-link-blog">Blog</a>
+        <a href="/guides.html" id="foot-link-guides">Guides</a>
+        <a href="app-articles.html" id="foot-link-gear">Gear</a>
+      </div>
+      <div class="footer-column">
+        <h5 id="foot-col-support">Support</h5>
+        <a href="/about.html" id="foot-link-about">About</a>
+        <a href="/contact.html" id="foot-link-contact">Contact</a>
+        <a href="/pricing.html" id="foot-link-pricing">Pricing</a>
+        <a href="/support.html" id="foot-link-donate">Support Us</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <style>
+    .main-site-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 4rem 1rem 2rem;
+      margin-top: 5rem;
+    }
 
-  <footer>
-    <a href="privacy.html" data-i18n="privacy">Privacy</a>
-    <a href="contact.html" data-i18n="contact">Contact</a>
-  </footer>
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 3rem;
+    }
+
+    .footer-newsletter h4 {
+      color: white;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .footer-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .footer-form input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      color: white;
+      flex: 1;
+    }
+
+    .footer-form button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .footer-form button:hover {
+      background: #2563eb;
+    }
+
+    .footer-links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-column h5 {
+      color: white;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #94a3b8;
+      text-decoration: none;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 2rem auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-legal a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .footer-links-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+  <script>
+    // TRANSLATIONS & INITIALIZATION
+    const translations = {
+      en: {
+        "page-title": "TimerHaven: Productivity Suite",
+        "language-label": "Language:",
+        "header-title": "🕒 TimerHaven Productivity Suite",
+        "header-desc": "Choose a tool below to boost your productivity!",
+        "header-subtitle": "Free Productivity Tools, Clocks, & Timers",
+        "nav-tools": "Tools",
+        "nav-resources": "Resources",
+        "tool-calendar-title": "Calendar",
+        "tool-calendar-desc": "View dates and plan events easily.",
+        "tool-clipboard-title": "Clipboard Manager",
+        "tool-clipboard-desc": "Save and organize text snippets for easy access.",
+        "tool-countdown-title": "Countdown Timer",
+        "tool-countdown-desc": "Countdown to deadlines, events, or meetings.",
+        "tool-currency-title": "Currency Converter",
+        "tool-currency-desc": "Convert currencies using live exchange rates.",
+        "tool-focus-title": "Focus Music",
+        "tool-focus-desc": "Listen to music that helps you concentrate.",
+        "tool-habit-title": "Habit Tracker",
+        "tool-habit-desc": "Track daily habits and build new routines.",
+        "tool-meeting-title": "Meeting Planner",
+        "tool-meeting-desc": "Schedule meetings across time zones with ease.",
+        "tool-notes-title": "Notes",
+        "tool-notes-desc": "Take quick notes and organize your thoughts.",
+        "tool-password-title": "Password Generator",
+        "tool-password-desc": "Create secure, random passwords instantly.",
+        "tool-pomodoro-title": "Pomodoro Timer",
+        "tool-pomodoro-desc": "Boost focus with the Pomodoro technique.",
+        "tool-stopwatch-title": "Stopwatch",
+        "tool-stopwatch-desc": "Measure elapsed time for any activity.",
+        "tool-task-title": "Task Timer",
+        "tool-task-desc": "Track work sessions, focus tasks, and breaks.",
+        "tool-unit-title": "Unit Converter",
+        "tool-unit-desc": "Convert length, weight, temperature, and more units.",
+        "tool-weather-title": "Weather",
+        "tool-weather-desc": "Check current weather anywhere in the world.",
+        "tool-world-title": "World Clock",
+        "tool-world-desc": "See the time anywhere in the world, instantly.",
+        "resources-title": "Recommended Productivity Tools",
+        "resources-timer-desc": "– The best visual countdown timer for work, school, and home.",
+        "resources-book-desc": "– The classic book on focus and productivity.",
+        "resources-planner-desc": "– Organize your life with this legendary paper planner.",
+        "resources-keyboard-desc": "– Write anywhere, stay productive!",
+        "resources-affiliate": "As an Amazon Associate, TimerHaven earns from qualifying purchases. Thanks for your support!",
+        "footer-copyright": "&copy; 2025 TimerHaven. All tools are free and privacy-friendly.",
+        "footer-about": "About",
+        "footer-privacy": "Privacy",
+        "footer-contact": "Contact",
+        "footer-credit": "Built by <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a> | Amazon Partner",
+        "articles-title": "Productivity Guides & Insights",
+        "art-breaks-title": "The Science of Breaks",
+        "art-breaks-desc": "Learn why workplace recovery is essential for peak mental performance and creativity.",
+        "art-breaks-link": "Read Guide",
+        "art-timer-title": "Task Timing Expert",
+        "art-timer-desc": "Master the Task Timer to identify bottlenecks and improve your planning accuracy.",
+        "art-timer-link": "Read Guide",
+        "art-notes-title": "Actionable Notetaking",
+        "art-notes-desc": "Turn fleeting ideas into finished work with professional capturing and tagging systems.",
+        "art-notes-link": "Read Guide",
+        "nav-home": "🏠 Home",
+        "nav-blog": "📚 Blog",
+        "nav-guides": "📖 Guides",
+        "nav-recommendations": "🎯 Recommendations",
+        "nav-support": "☕ Support Us",
+        "nav-about": "ℹ️ About",
+        "nav-contact": "✉️ Contact",
+        "feat-title": "📚 Featured Productivity Guides",
+        "feat-subtitle": "Expert insights to boost your productivity and focus",
+        "feat-tag-1": "Technique",
+        "feat-h-1": "Master the Pomodoro Technique",
+        "feat-p-1": "The definitive guide to the world's most popular focus system. History, science, and practical recipes.",
+        "feat-time-1": "⏱️ 15 min read",
+        "feat-tag-2": "Biology",
+        "feat-h-2": "The Science of Habit Change",
+        "feat-p-2": "How habits are formed in the brain and how to use the Fogg Model to build a life-changing routine.",
+        "feat-time-2": "⏱️ 12 min read",
+        "feat-tag-3": "Reading List",
+        "feat-h-3": "10 Essential Productivity Books",
+        "feat-p-3": "Our curated reading list for high-performers, including key takeaways from each title.",
+        "feat-time-3": "⏱️ 9 min read",
+        "feat-tag-4": "Systems",
+        "feat-h-4": "Actionable Note-Taking",
+        "feat-p-4": "Stop just collecting information. Learn how to turn your notes into a second brain that works for you.",
+        "feat-time-4": "⏱️ 11 min read",
+        "feat-tag-5": "Focus",
+        "feat-h-5": "Guide to Deep Work",
+        "feat-p-5": "How to eliminate distractions and reach a state of flow for your most creative and difficult tasks.",
+        "feat-time-5": "⏱️ 14 min read",
+        "feat-tag-6": "Productivity Gear",
+        "feat-h-6": "Recommended Resources Hub",
+        "feat-p-6": "The best physical tools, ergonomic equipment, and resources tested by the TimerHaven team.",
+        "feat-time-6": "🎯 Curated Picks",
+        "feat-view-all": "View All Articles →",
+        "tools-title": "🛠️ Free Productivity Tools",
+        "tools-subtitle": "Complement your learning with our free, privacy-friendly tools",
+        "foot-news-h": "📩 Stay Productive",
+        "foot-news-p": "Join 5,000+ others receiving weekly productivity insights.",
+        "foot-news-btn": "Join",
+        "foot-col-tools": "Tools",
+        "foot-col-res": "Resources",
+        "foot-col-support": "Support",
+        "foot-link-blog": "Blog",
+        "foot-link-guides": "Guides",
+        "foot-link-gear": "Product Gear",
+        "foot-link-about": "About",
+        "foot-link-contact": "Contact",
+        "foot-link-donate": "Support Us",
+        "app-banner-title": "TimerHaven: Focus & Tools",
+        "app-banner-subtitle": "Get the best experience on our mobile app",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "Take Productivity With You",
+        "hero-subtitle": "Stay focused and organized on the go with our free Android app.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> Download for Android",
+        "app-promo-title": "Productivity in Your Pocket",
+        "app-promo-desc": "Get the full TimerHaven suite on your mobile device. Works offline, no trackers unless you opt in, 100% focus."
+      },
+      fr: {
+        "page-title": "TimerHaven : Suite de Productivité",
+        "language-label": "Langue :",
+        "header-title": "🕒 Suite de Productivité TimerHaven",
+        "header-desc": "Choisissez un outil ci-dessous pour améliorer votre productivité !",
+        "header-subtitle": "Outils de productivité, horloges et minuteurs gratuits",
+        "nav-tools": "Outils",
+        "nav-resources": "Ressources",
+        "tool-calendar-title": "Calendrier",
+        "tool-calendar-desc": "Voir les dates et planifier des événements facilement.",
+        "tool-clipboard-title": "Gestionnaire de Presse-papiers",
+        "tool-clipboard-desc": "Enregistrez et organisez des extraits de texte pour un accès facile.",
+        "tool-countdown-title": "Minuteur de compte à rebours",
+        "tool-countdown-desc": "Compte à rebours jusqu'aux échéances, événements ou réunions.",
+        "tool-currency-title": "Convertisseur de devises",
+        "tool-currency-desc": "Convertissez les devises avec des taux de change en direct.",
+        "tool-focus-title": "Musique de concentration",
+        "tool-focus-desc": "Écoutez de la musique qui aide à vous concentrer.",
+        "tool-habit-title": "Suivi d'habitudes",
+        "tool-habit-desc": "Suivez les habitudes quotidiennes et développez de nouvelles routines.",
+        "tool-meeting-title": "Planificateur de réunions",
+        "tool-meeting-desc": "Planifiez des réunions dans différents fuseaux horaires facilement.",
+        "tool-notes-title": "Notes",
+        "tool-notes-desc": "Prenez des notes rapides et organisez des pensées.",
+        "tool-password-title": "Générateur de mots de passe",
+        "tool-password-desc": "Créez des mots de passe sécurisés et aléatoires instantanément.",
+        "tool-pomodoro-title": "Minuteur Pomodoro",
+        "tool-pomodoro-desc": "Améliorez la concentration avec la technique Pomodoro.",
+        "tool-stopwatch-title": "Chronomètre",
+        "tool-stopwatch-desc": "Mesurez le temps écoulé pour toute activité.",
+        "tool-task-title": "Minuteur de tâches",
+        "tool-task-desc": "Suivez les sessions de travail, les tâches et les pauses.",
+        "tool-unit-title": "Convertisseur d'unités",
+        "tool-unit-desc": "Convertissez la longueur, le poids, la température et plus.",
+        "tool-weather-title": "Météo",
+        "tool-weather-desc": "Consultez la météo actuelle partout dans le monde.",
+        "tool-world-title": "Horloge mondiale",
+        "tool-world-desc": "Voir l'heure partout dans le monde, instantanément.",
+        "resources-title": "Outils de productivité recommandés",
+        "resources-timer-desc": "– Le meilleur minuteur visuel pour le travail, l'école et la maison.",
+        "resources-book-desc": "– Le livre classique sur la concentration et la productivité.",
+        "resources-planner-desc": "– Organisez votre vie avec ce légendaire agenda papier.",
+        "resources-keyboard-desc": "– Écrivez partout, restez productif !",
+        "resources-affiliate": "En tant qu'associé Amazon, TimerHaven gagne sur les achats qualifiés. Merci pour votre soutien !",
+        "footer-copyright": "&copy; 2025 TimerHaven. Tous les outils sont gratuits et respectueux de la vie privée.",
+        "footer-about": "À propos",
+        "footer-privacy": "Confidentialité",
+        "footer-contact": "Contact",
+        "footer-credit": "Développé par <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a> | Partenaire Amazon",
+        "articles-title": "Guides et Insights de Productivité",
+        "art-breaks-title": "La Science des Pauses",
+        "art-breaks-desc": "Découvrez pourquoi la récupération au travail est essentielle pour la performance mentale.",
+        "art-breaks-link": "Lire le Guide",
+        "art-timer-title": "Expert en chronométrage",
+        "art-timer-desc": "Maîtrisez le Task Timer pour identifier les goulots d'étranglement et planifier.",
+        "art-timer-link": "Lire le Guide",
+        "art-notes-title": "Prise de notes exploitable",
+        "art-notes-desc": "Transformez vos idées en travail fini avec des systèmes de capture professionnels.",
+        "art-notes-link": "Lire le guide",
+        "nav-home": "🏠 Accueil",
+        "nav-blog": "📚 Blog",
+        "nav-guides": "📖 Guides",
+        "nav-recommendations": "🎯 Recommandations",
+        "nav-support": "☕ Soutenez-nous",
+        "nav-about": "ℹ️ À propos",
+        "nav-contact": "✉️ Contact",
+        "feat-title": "📚 Guides de productivité en vedette",
+        "feat-subtitle": "Conseils d'experts pour booster votre productivité et votre concentration",
+        "feat-tag-1": "Technique",
+        "feat-h-1": "Maîtrisez la technique Pomodoro",
+        "feat-p-1": "Le guide définitif du système de concentration le plus populaire au monde. Histoire, science et recettes pratiques.",
+        "feat-time-1": "⏱️ 15 min de lecture",
+        "feat-tag-2": "Biologie",
+        "feat-h-2": "La science du changement d'habitude",
+        "feat-p-2": "Comment les habitudes se forment dans le cerveau et comment utiliser le modèle de Fogg pour construire une routine qui change la vie.",
+        "feat-time-2": "⏱️ 12 min de lecture",
+        "feat-tag-3": "Liste de lecture",
+        "feat-h-3": "10 livres de productivité essentiels",
+        "feat-p-3": "Notre liste de lecture organisée pour les plus performants, y compris les points clés de chaque titre.",
+        "feat-time-3": "⏱️ 9 min de lecture",
+        "feat-tag-4": "Systèmes",
+        "feat-h-4": "Prise de notes exploitable",
+        "feat-p-4": "Arrêtez de collecter des informations. Apprenez à transformer vos notes en un second cerveau qui travaille pour vous.",
+        "feat-time-4": "⏱️ 11 min de lecture",
+        "feat-tag-5": "Concentration",
+        "feat-h-5": "Guide du travail en profondeur (Deep Work)",
+        "feat-p-5": "Comment éliminer les distractions et atteindre un état de flux pour vos tâches les plus créatives et difficiles.",
+        "feat-time-5": "⏱️ 14 min de lecture",
+        "feat-tag-6": "Équipement de productivité",
+        "feat-h-6": "Hub de ressources recommandées",
+        "feat-p-6": "Les meilleurs outils physiques, équipements ergonomiques et ressources testés par l'équipe TimerHaven.",
+        "feat-time-6": "🎯 Choix séléctionnés",
+        "feat-view-all": "Voir tous les articles →",
+        "tools-title": "🛠️ Outils de productivité gratuits",
+        "tools-subtitle": "Complétez votre apprentissage avec nos outils gratuits et respectueux de la vie privée",
+        "foot-news-h": "📩 Restez productif",
+        "foot-news-p": "Rejoignez plus de 5 000 personnes recevant des conseils hebdomadaires sur la productivité.",
+        "foot-news-btn": "S'abonner",
+        "foot-col-tools": "Outils",
+        "foot-col-res": "Ressources",
+        "foot-col-support": "Support",
+        "foot-link-blog": "Blog",
+        "foot-link-guides": "Guides",
+        "foot-link-gear": "Équipement",
+        "foot-link-about": "À propos",
+        "foot-link-contact": "Contact",
+        "foot-link-donate": "Soutenez-nous",
+        "app-banner-title": "TimerHaven : Concentration & Outils",
+        "app-banner-subtitle": "Profitez de la meilleure expérience sur notre application mobile",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "Emportez votre productivité partout",
+        "hero-subtitle": "Restez concentré et organisé lors de vos déplacements avec notre application gratuite pour Android.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> Télécharger pour Android",
+        "app-promo-title": "La productivité dans votre poche",
+        "app-promo-desc": "Obtenez la suite complète TimerHaven sur votre appareil mobile. Fonctionne hors ligne, sans traceurs, 100% focus."
+      },
+      es: {
+        "page-title": "TimerHaven: Suite de Productividad",
+        "language-label": "Idioma:",
+        "header-title": "🕒 Suite de Productividad TimerHaven",
+        "header-desc": "¡Elige una herramienta abajo para aumentar tu productividad!",
+        "header-subtitle": "Herramientas de productividad, relojes y temporizadores gratis",
+        "nav-tools": "Herramientas",
+        "nav-resources": "Recursos",
+        "tool-calendar-title": "Calendario",
+        "tool-calendar-desc": "Consulta fechas y planifica eventos fácilmente.",
+        "tool-clipboard-title": "Administrador del Portapapeles",
+        "tool-clipboard-desc": "Guarda y organiza fragmentos de texto para un acceso fácil.",
+        "tool-countdown-title": "Temporizador de cuenta regresiva",
+        "tool-countdown-desc": "Cuenta regresiva para fechas límite, eventos o reuniones.",
+        "tool-currency-title": "Convertidor de moneda",
+        "tool-currency-desc": "Convierte monedas usando tasas de cambio en tiempo real.",
+        "tool-focus-title": "Música de concentración",
+        "tool-focus-desc": "Escucha música que te ayuda a concentrarte.",
+        "tool-habit-title": "Rastreador de hábitos",
+        "tool-habit-desc": "Registra hábitos diarios y crea nuevas rutinas.",
+        "tool-meeting-title": "Planificador de reuniones",
+        "tool-meeting-desc": "Programa reuniones en diferentes zonas horarias fácilmente.",
+        "tool-notes-title": "Notas",
+        "tool-notes-desc": "Toma notas rápidas y organiza tus ideas.",
+        "tool-password-title": "Generador de contraseñas",
+        "tool-password-desc": "Crea contraseñas seguras y aleatorias al instante.",
+        "tool-pomodoro-title": "Temporizador Pomodoro",
+        "tool-pomodoro-desc": "Mejora el enfoque con la técnica Pomodoro.",
+        "tool-stopwatch-title": "Cronómetro",
+        "tool-stopwatch-desc": "Mide el tiempo transcurrido para cualquier actividad.",
+        "tool-task-title": "Temporizador de tareas",
+        "tool-task-desc": "Registra sesiones de trabajo, tareas y descansos.",
+        "tool-unit-title": "Convertidor de unidades",
+        "tool-unit-desc": "Convierte longitud, peso, temperatura y más.",
+        "tool-weather-title": "Clima",
+        "tool-weather-desc": "Consulta el clima actual en cualquier parte del mundo.",
+        "tool-world-title": "Reloj mundial",
+        "tool-world-desc": "Consulta la hora en cualquier lugar del mundo al instante.",
+        "resources-title": "Herramientas de productividad recomendadas",
+        "resources-timer-desc": "– El mejor temporizador visual para trabajo, escuela y hogar.",
+        "resources-book-desc": "– El libro clásico sobre enfoque y productividad.",
+        "resources-planner-desc": "– Organiza tu vida con esta legendaria agenda de papel.",
+        "resources-keyboard-desc": "– ¡Escribe en cualquier lugar, mantente productivo!",
+        "resources-affiliate": "Como asociado de Amazon, TimerHaven gana con compras elegibles. ¡Gracias por tu apoyo!",
+        "footer-copyright": "&copy; 2025 TimerHaven. Todas las herramientas son gratuitas y respetan tu privacidad.",
+        "footer-about": "Acerca de",
+        "footer-privacy": "Privacidad",
+        "footer-contact": "Contacto",
+        "footer-credit": "Creado por <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a>",
+        "articles-title": "Guías e Información de Productividad",
+        "art-breaks-title": "La Ciencia de los Descansos",
+        "art-breaks-desc": "Aprenda por qué la recuperación en el trabajo es esencial para el máximo rendimiento.",
+        "art-breaks-link": "Leer Guía",
+        "art-timer-title": "Experto en Tiempo de Tareas",
+        "art-timer-desc": "Domine el Task Timer para identificar cuellos de botella y mejorar su precisión.",
+        "art-timer-link": "Leer Guía",
+        "art-notes-title": "Notas Accionables",
+        "art-notes-desc": "Convierta ideas fugaces en trabajo terminado con sistemas de captura profesionales.",
+        "art-notes-link": "Guía de lectura",
+        "nav-home": "🏠 Inicio",
+        "nav-blog": "📚 Blog",
+        "nav-guides": "📖 Guías",
+        "nav-recommendations": "🎯 Recomendaciones",
+        "nav-support": "☕ Apóyanos",
+        "nav-about": "ℹ️ Acerca de",
+        "nav-contact": "✉️ Contacto",
+        "feat-title": "📚 Guías de productividad destacadas",
+        "feat-subtitle": "Consejos de expertos para aumentar su productividad y enfoque",
+        "feat-tag-1": "Técnica",
+        "feat-h-1": "Domine la técnica Pomodoro",
+        "feat-p-1": "La guía definitiva del sistema de enfoque más popular del mundo. Historia, ciencia y recetas prácticas.",
+        "feat-time-1": "⏱️ 15 min de lectura",
+        "feat-tag-2": "Biología",
+        "feat-h-2": "La ciencia del cambio de hábitos",
+        "feat-p-2": "Cómo se forman los hábitos en el cerebro y cómo utilizar el modelo de Fogg para crear una rutina que cambie la vida.",
+        "feat-time-2": "⏱️ 12 min de lectura",
+        "feat-tag-3": "Lista de lectura",
+        "feat-h-3": "10 libros de productividad esenciales",
+        "feat-p-3": "Nuestra lista de lectura seleccionada para personas de alto rendimiento, incluidos los puntos clave de cada título.",
+        "feat-time-3": "⏱️ 9 min de lectura",
+        "feat-tag-4": "Sistemas",
+        "feat-h-4": "Toma de notas accionables",
+        "feat-p-4": "Deje de simplemente recopilar información. Aprenda a convertir sus notas en un segundo cerebro que trabaje para usted.",
+        "feat-time-4": "⏱️ 11 min de lectura",
+        "feat-tag-5": "Enfoque",
+        "feat-h-5": "Guía para el trabajo profundo (Deep Work)",
+        "feat-p-5": "Cómo eliminar las distracciones y alcanzar un estado de flujo para tus tareas más creativas y difíciles.",
+        "feat-time-5": "⏱️ 14 min de lectura",
+        "feat-tag-6": "Equipo de productividad",
+        "feat-h-6": "Centro de recursos recomendados",
+        "feat-p-6": "Las mejores herramientas físicas, equipos ergonómicos y recursos probados por el equipo de TimerHaven.",
+        "feat-time-6": "🎯 Selecciones selectas",
+        "feat-view-all": "Ver todos los artículos →",
+        "tools-title": "🛠️ Herramientas de productividad gratuitas",
+        "tools-subtitle": "Complemente su aprendizaje con nuestras herramientas gratuitas y respetuosas con la privacidad",
+        "foot-news-h": "📩 Manténgase productivo",
+        "foot-news-p": "Únase a más de 5,000 personas que reciben semanalmente información sobre productividad.",
+        "foot-news-btn": "Suscribirse",
+        "foot-col-tools": "Herramientas",
+        "foot-col-res": "Recursos",
+        "foot-col-support": "Soporte",
+        "foot-link-blog": "Blog",
+        "foot-link-guides": "Guías",
+        "foot-link-gear": "Equipo",
+        "foot-link-about": "Acerca de",
+        "foot-link-contact": "Contacto",
+        "foot-link-donate": "Apóyanos",
+        "app-banner-title": "TimerHaven: Enfoque y Herramientas",
+        "app-banner-subtitle": "Obtén la mejor experiencia en nuestra aplicación móvil",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "Lleva la productividad contigo",
+        "hero-subtitle": "Mantente enfocado y organizado mientras viajas con nuestra aplicación gratuita para Android.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> Descargar para Android",
+        "app-promo-title": "Productividad en tu bolsillo",
+        "app-promo-desc": "Obtén la suite completa de TimerHaven en tu dispositivo móvil. Funciona sin conexión, sin rastreadores, 100% de enfoque."
+      },
+      de: {
+        "page-title": "TimerHaven: Produktivitätssuite",
+        "language-label": "Sprache:",
+        "header-title": "🕒 TimerHaven Produktivitätssuite",
+        "header-desc": "Wähle unten ein Tool aus, um deine Produktivität zu steigern!",
+        "header-subtitle": "Kostenlose Produktivitäts-Tools, Uhren und Timer",
+        "nav-tools": "Werkzeuge",
+        "nav-resources": "Ressourcen",
+        "tool-calendar-title": "Kalender",
+        "tool-calendar-desc": "Termine anzeigen und Veranstaltungen einfach planen.",
+        "tool-clipboard-title": "Zwischenablage-Manager",
+        "tool-clipboard-desc": "Textausschnitte speichern und für einfachen Zugriff organisieren.",
+        "tool-countdown-title": "Countdown-Timer",
+        "tool-countdown-desc": "Countdown zu Fristen, Veranstaltungen oder Meetings.",
+        "tool-currency-title": "Währungs-rechner",
+        "tool-currency-desc": "Währungen mit aktuellen Wechselkursen umrechnen.",
+        "tool-focus-title": "Konzentrations-musik",
+        "tool-focus-desc": "Höre Musik, die beim Konzentrieren hilft.",
+        "tool-habit-title": "Gewohnheits-tracker",
+        "tool-habit-desc": "Tägliche Gewohnheiten verfolgen und neue Routinen aufbauen.",
+        "tool-meeting-title": "Meeting-Planer",
+        "tool-meeting-desc": "Meetings einfach über verschiedene Zeitzonen hinweg planen.",
+        "tool-notes-title": "Notizen",
+        "tool-notes-desc": "Schnell Notizen machen und Gedanken organisieren.",
+        "tool-password-title": "Passwort-generator",
+        "tool-password-desc": "Sichere, zufällige Passwörter sofort erstellen.",
+        "tool-pomodoro-title": "Pomodoro-Timer",
+        "tool-pomodoro-desc": "Steigere die Konzentration mit der Pomodoro-Technik.",
+        "tool-stopwatch-title": "Stoppuhr",
+        "tool-stopwatch-desc": "Verstrichene Zeit für jede Aktivität messen.",
+        "tool-task-title": "Aufgaben-Timer",
+        "tool-task-desc": "Arbeitssitzungen, Aufgaben und Pausen verfolgen.",
+        "tool-unit-title": "Einheiten-rechner",
+        "tool-unit-desc": "Länge, Gewicht, Temperatur und mehr Einheiten umrechnen.",
+        "tool-weather-title": "Wetter",
+        "tool-weather-desc": "Das aktuelle Wetter überall auf der Welt anzeigen.",
+        "tool-world-title": "Weltuhr",
+        "tool-world-desc": "Die Uhrzeit überall auf der Welt sofort sehen.",
+        "resources-title": "Empfohlene Produktivitätswerkzeuge",
+        "resources-timer-desc": "– Der beste visuelle Timer für Arbeit, Schule und Zuhause.",
+        "resources-book-desc": "– Das klassische Buch über Fokus und Produktivität.",
+        "resources-planner-desc": "– Organisiere dein Leben mit diesem legendären Papierplaner.",
+        "resources-keyboard-desc": "– Überall schreiben, produktiv bleiben!",
+        "resources-affiliate": "Als Amazon-Partner verdient TimerHaven an qualifizierten Käufen. Vielen Dank für deine Unterstützung!",
+        "footer-copyright": "&copy; 2025 TimerHaven. Alle Werkzeuge sind kostenlos und datenschutzfreundlich.",
+        "footer-about": "Über",
+        "footer-privacy": "Datenschutz",
+        "footer-contact": "Kontakt",
+        "footer-credit": "Erstellt von <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a>",
+        "articles-title": "Produktivitäts-Ratgeber & Einblicke",
+        "art-breaks-title": "Die Wissenschaft der Pausen",
+        "art-breaks-desc": "Erfahren Sie, warum Erholung am Arbeitsplatz für geistige Höchstleistung wichtig ist.",
+        "art-breaks-link": "Guide lesen",
+        "art-timer-title": "Experte für Zeiterfassung",
+        "art-timer-desc": "Meistern Sie den Task Timer, um Engpässe zu identifizieren und die Planung zu verbessern.",
+        "art-timer-link": "Guide lesen",
+        "art-notes-title": "Handlungsorientierte Notizen",
+        "art-notes-desc": "Verwandeln Sie flüchtige Ideen in fertige Arbeit mit professionellen Systemen.",
+        "art-notes-link": "Guide lesen",
+        "nav-home": "🏠 Startseite",
+        "nav-blog": "📚 Blog",
+        "nav-guides": "📖 Ratgeber",
+        "nav-recommendations": "🎯 Empfehlungen",
+        "nav-support": "☕ Unterstützen Sie uns",
+        "nav-about": "ℹ️ Über uns",
+        "nav-contact": "✉️ Kontakt",
+        "feat-title": "📚 Empfohlene Produktivitäts-Ratgeber",
+        "feat-subtitle": "Expertenwissen zur Steigerung Ihrer Produktivität und Konzentration",
+        "feat-tag-1": "Technik",
+        "feat-h-1": "Meistern Sie die Pomodoro-Technik",
+        "feat-p-1": "Der ultimative Leitfaden für das weltweit beliebteste Fokussierungssystem. Geschichte, Wissenschaft und praktische Rezepte.",
+        "feat-time-1": "⏱️ 15 Min. Lesezeit",
+        "feat-tag-2": "Biologie",
+        "feat-h-2": "Die Wissenschaft der Gewohnheitsänderung",
+        "feat-p-2": "Wie Gewohnheiten im Gehirn gebildet werden und wie man das Fogg-Modell nutzt, um eine lebensverändernde Routine aufzubauen.",
+        "feat-time-2": "⏱️ 12 Min. Lesezeit",
+        "feat-tag-3": "Leseliste",
+        "feat-h-3": "10 essenzielle Produktivitätsbücher",
+        "feat-p-3": "Unsere kuratierte Leseliste für Leistungsträger, einschließlich der wichtigsten Erkenntnisse aus jedem Titel.",
+        "feat-time-3": "⏱️ 9 Min. Lesezeit",
+        "feat-tag-4": "Systeme",
+        "feat-h-4": "Handlungsorientierte Notizen",
+        "feat-p-4": "Hören Sie auf, nur Informationen zu sammeln. Lernen Sie, wie Sie Ihre Notizen in ein zweites Gehirn verwandeln, das für Sie arbeitet.",
+        "feat-time-4": "⏱️ 11 Min. Lesezeit",
+        "feat-tag-5": "Fokus",
+        "feat-h-5": "Leitfaden für Deep Work",
+        "feat-p-5": "Wie Sie Ablenkungen eliminieren und einen Flow-Zustand für Ihre kreativsten und schwierigsten Aufgaben erreichen.",
+        "feat-time-5": "⏱️ 14 Min. Lesezeit",
+        "feat-tag-6": "Produktivitäts-Ausrüstung",
+        "feat-h-6": "Hub für empfohlene Ressourcen",
+        "feat-p-6": "Die besten physischen Werkzeuge, ergonomischen Geräte und Ressourcen, die vom TimerHaven-Team getestet wurden.",
+        "feat-time-6": "🎯 Kuratierte Auswahl",
+        "feat-view-all": "Alle Artikel ansehen →",
+        "tools-title": "🛠️ Kostenlose Produktivitäts-Tools",
+        "tools-subtitle": "Ergänzen Sie Ihr Lernen mit unseren kostenlosen, datenschutzfreundlichen Tools",
+        "foot-news-h": "📩 Bleiben Sie produktiv",
+        "foot-news-p": "Schließen Sie sich über 5.000 anderen an, die wöchentliche Produktivitäts-Einblicke erhalten.",
+        "foot-news-btn": "Abonnieren",
+        "foot-col-tools": "Tools",
+        "foot-col-res": "Ressourcen",
+        "foot-col-support": "Support",
+        "foot-link-blog": "Blog",
+        "foot-link-guides": "Ratgeber",
+        "foot-link-gear": "Ausrüstung",
+        "foot-link-about": "Über uns",
+        "foot-link-contact": "Kontakt",
+        "foot-link-donate": "Unterstützen",
+        "app-banner-title": "TimerHaven: Fokus & Tools",
+        "app-banner-subtitle": "Holen Sie sich das beste Erlebnis mit unserer mobilen App",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "Produktivität zum Mitnehmen",
+        "hero-subtitle": "Bleiben Sie unterwegs konzentriert und organisiert mit unserer kostenlosen Android-App.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> Für Android herunterladen",
+        "app-promo-title": "Produktivität in Ihrer Tasche",
+        "app-promo-desc": "Holen Sie sich die komplette TimerHaven-Suite auf Ihr Mobilgerät. Funktioniert offline, keine Tracker, 100% Fokus."
+      },
+      ru: {
+        "page-title": "TimerHaven: Набор инструментов для продуктивности",
+        "language-label": "Язык:",
+        "header-title": "🕒 TimerHaven — Набор инструментов для продуктивности",
+        "header-desc": "Выберите нужный инструмент ниже, чтобы повысить вашу продуктивность!",
+        "header-subtitle": "Бесплатные инструменты для продуктивности, часы и таймеры",
+        "nav-tools": "Инструменты",
+        "nav-resources": "Ресурсы",
+        "tool-calendar-title": "Календарь",
+        "tool-calendar-desc": "Просматривайте даты и легко планируйте события.",
+        "tool-clipboard-title": "Менеджер буфера обмена",
+        "tool-clipboard-desc": "Сохраняйте и организуйте текстовые фрагменты для быстрого доступа.",
+        "tool-countdown-title": "Таймер обратного отсчёта",
+        "tool-countdown-desc": "Обратный отсчёт до дедлайнов, событий или встреч.",
+        "tool-currency-title": "Конвертер валют",
+        "tool-currency-desc": "Конвертируйте валюты с использованием актуальных курсов.",
+        "tool-focus-title": "Музыка для концентрации",
+        "tool-focus-desc": "Слушайте музыку, которая помогает сосредоточиться.",
+        "tool-habit-title": "Трекер привычек",
+        "tool-habit-desc": "Отслеживайте ежедневные привычки и вырабатывайте новые.",
+        "tool-meeting-title": "Планировщик встреч",
+        "tool-meeting-desc": "Планируйте встречи в разных часовых поясах легко.",
+        "tool-notes-title": "Заметки",
+        "tool-notes-desc": "Делайте быстрые заметки и организуйте свои мысли.",
+        "tool-password-title": "Генератор паролей",
+        "tool-password-desc": "Создайте безопасные случайные пароли мгновенно.",
+        "tool-pomodoro-title": "Таймер Помодоро",
+        "tool-pomodoro-desc": "Повышайте концентрацию с помощью метода Помодоро.",
+        "tool-stopwatch-title": "Секундомер",
+        "tool-stopwatch-desc": "Измеряйте прошедшее время для любой активности.",
+        "tool-task-title": "Таймер задач",
+        "tool-task-desc": "Отслеживайте рабочие сессии, задачи и перерывы.",
+        "tool-unit-title": "Конвертер единиц",
+        "tool-unit-desc": "Конвертируйте длину, вес, температуру и другие единицы.",
+        "tool-weather-title": "Погода",
+        "tool-weather-desc": "Узнайте актуальную погоду в любом месте мира.",
+        "tool-world-title": "Мировые часы",
+        "tool-world-desc": "Узнайте время в любой точке мира мгновенно.",
+        "resources-title": "Рекомендуемые инструменты для продуктивности",
+        "resources-timer-desc": "– Лучший визуальный таймер для работы, учёбы и дома.",
+        "resources-book-desc": "– Классическая книга о концентрации и продуктивности.",
+        "resources-planner-desc": "– Организуйте свою жизнь с этим легендарным бумажным планером.",
+        "resources-keyboard-desc": "– Работайте где угодно, оставайтесь продуктивными!",
+        "resources-affiliate": "Как партнёр Amazon, TimerHaven получает доход с соответствующих покупок. Спасибо за вашу поддержку!",
+        "footer-copyright": "&copy; 2025 TimerHaven. Все инструменты бесплатны и уважают вашу конфиденциальность.",
+        "footer-about": "О сайте",
+        "footer-privacy": "Конфиденциальность",
+        "footer-contact": "Контакт",
+        "footer-credit": "Создано <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a>",
+        "articles-title": "Руководства и советы по продуктивности",
+        "art-breaks-title": "Наука о перерывах",
+        "art-breaks-desc": "Узнайте, почему отдых на работе важен для пиковой производительности и творчества.",
+        "art-breaks-link": "Читать руководство",
+        "art-timer-title": "Эксперт по учету времени",
+        "art-timer-desc": "Освойте Task Timer, чтобы выявить узкие места и улучшить точность планирования.",
+        "art-timer-link": "Читать руководство",
+        "art-notes-title": "Эффективные заметки",
+        "art-notes-desc": "Превращайте мимолетные идеи в готовую работу с помощью профессиональных систем.",
+        "art-notes-link": "Читать руководство",
+        "nav-home": "🏠 Главная",
+        "nav-blog": "📚 Блог",
+        "nav-guides": "📖 Руководства",
+        "nav-recommendations": "🎯 Рекомендации",
+        "nav-support": "☕ Поддержите нас",
+        "nav-about": "ℹ️ О проекте",
+        "nav-contact": "✉️ Контакты",
+        "feat-title": "📚 Избранные руководства по продуктивности",
+        "feat-subtitle": "Советы экспертов для повышения вашей продуктивности и концентрации",
+        "feat-tag-1": "Техника",
+        "feat-h-1": "Освойте технику Помодоро",
+        "feat-p-1": "Полное руководство по самой популярной в мире системе концентрации. История, наука и практические советы.",
+        "feat-time-1": "⏱️ 15 мин чтения",
+        "feat-tag-2": "Биология",
+        "feat-h-2": "Наука изменения привычек",
+        "feat-p-2": "Как формируются привычки в мозгу и как использовать модель Фогга для построения режима, меняющего жизнь.",
+        "feat-time-2": "⏱️ 12 мин чтения",
+        "feat-tag-3": "Список для чтения",
+        "feat-h-3": "10 важных книг по продуктивности",
+        "feat-p-3": "Наш кураторский список для тех, кто стремится к высоким результатам, включая ключевые выводы из каждой книги.",
+        "feat-time-3": "⏱️ 9 мин чтения",
+        "feat-tag-4": "Системы",
+        "feat-h-4": "Эффективное ведение заметок",
+        "feat-p-4": "Перестаньте просто собирать информацию. Узнайте, как превратить свои заметки во «второй мозг», который работает на вас.",
+        "feat-time-4": "⏱️ 11 мин чтения",
+        "feat-tag-5": "Концентрация",
+        "feat-h-5": "Руководство по глубокой работе (Deep Work)",
+        "feat-p-5": "Как устранить отвлекающие факторы и достичь состояния потока для ваших самых творческих и сложных задач.",
+        "feat-time-5": "⏱️ 14 мин чтения",
+        "feat-tag-6": "Инструменты продуктивности",
+        "feat-h-6": "Центр рекомендуемых ресурсов",
+        "feat-p-6": "Лучшие физические инструменты, эргономичное оборудование и ресурсы, протестированные командой TimerHaven.",
+        "feat-time-6": "🎯 Кураторский выбор",
+        "feat-view-all": "Все статьи →",
+        "tools-title": "🛠️ Бесплатные инструменты продуктивности",
+        "tools-subtitle": "Дополните свое обучение нашими бесплатными инструментами, уважающими конфиденциальность",
+        "foot-news-h": "📩 Оставайтесь продуктивными",
+        "foot-news-p": "Присоединяйтесь к более чем 5000 человек, получающих еженедельные советы по продуктивности.",
+        "foot-news-btn": "Подписаться",
+        "foot-col-tools": "Инструменты",
+        "foot-col-res": "Ресурсы",
+        "foot-col-support": "Поддержка",
+        "foot-link-blog": "Блог",
+        "foot-link-guides": "Руководства",
+        "foot-link-gear": "Оборудование",
+        "foot-link-about": "О нас",
+        "foot-link-contact": "Контакты",
+        "foot-link-donate": "Поддержать нас",
+        "app-banner-title": "TimerHaven: Инструменты и фокус",
+        "app-banner-subtitle": "Лучший опыт в нашем мобильном приложении",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "Возьмите продуктивность с собой",
+        "hero-subtitle": "Оставайтесь сосредоточенными и организованными в дороге с нашим бесплатным приложением для Android.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> Скачать для Android",
+        "app-promo-title": "Продуктивность в вашем кармане",
+        "app-promo-desc": "Получите полный набор инструментов TimerHaven на своем мобильном устройстве. Работает оффлайн, без трекеров, 100% концентрация."
+      },
+      el: {
+        "page-title": "TimerHaven: Σουίτα Παραγωγικότητας",
+        "language-label": "Γλώσσα:",
+        "header-title": "🕒 TimerHaven Σουίτα Παραγωγικότητας",
+        "header-desc": "Επιλέξτε ένα εργαλείο παρακάτω για να αυξήσετε την παραγωγικότητά σας!",
+        "header-subtitle": "Δωρεάν εργαλεία παραγωγικότητας, ρολόγια και χρονόμετρα",
+        "nav-tools": "Εργαλεία",
+        "nav-resources": "Πόροι",
+        "tool-calendar-title": "Ημερολόγιο",
+        "tool-calendar-desc": "Δείτε ημερομηνίες και σχεδιάστε γεγονότα εύκολα.",
+        "tool-clipboard-title": "Διαχειριστής Πρόχειρου",
+        "tool-clipboard-desc": "Αποθηκεύστε και οργανώστε αποσπάσματα κειμένου για εύκολη πρόσβαση.",
+        "tool-countdown-title": "Χρονόμετρο αντίστροφης μέτρησης",
+        "tool-countdown-desc": "Μετρήστε αντίστροφα σε προθεσμίες, γεγονότα ή συναντήσεις.",
+        "tool-currency-title": "Μετατροπέας Νομισμάτων",
+        "tool-currency-desc": "Μετατρέψτε νομίσματα με ζωντανές ισοτιμίες.",
+        "tool-focus-title": "Μουσική Συγκέντρωσης",
+        "tool-focus-desc": "Ακούστε μουσική που βοηθά στη συγκέντρωση.",
+        "tool-habit-title": "Παρακολούθηση Συνηθειών",
+        "tool-habit-desc": "Παρακολουθήστε καθημερινές συνήθειες και χτίστε νέες ρουτίνες.",
+        "tool-meeting-title": "Προγραμματιστής Συναντήσεων",
+        "tool-meeting-desc": "Προγραμματίστε συναντήσεις σε διαφορετικές ζώνες ώρας εύκολα.",
+        "tool-notes-title": "Σημειώσεις",
+        "tool-notes-desc": "Κρατήστε γρήγορες σημειώσεις και οργανώστε τις σκέψεις σας.",
+        "tool-password-title": "Γεννήτρια Κωδικών",
+        "tool-password-desc": "Δημιουργήστε ασφαλείς, τυχαίους κωδικούς άμεσα.",
+        "tool-pomodoro-title": "Χρονόμετρο Pomodoro",
+        "tool-pomodoro-desc": "Αυξήστε την συγκέντρωση με την τεχνική Pomodoro.",
+        "tool-stopwatch-title": "Χρονόμετρο",
+        "tool-stopwatch-desc": "Μετρήστε τον χρόνο που πέρασε για κάθε δραστηριότητα.",
+        "tool-task-title": "Χρονόμετρο Εργασιών",
+        "tool-task-desc": "Παρακολουθήστε συνεδρίες εργασίας, εργασίες και διαλείμματα.",
+        "tool-unit-title": "Μετατροπέας Μονάδων",
+        "tool-unit-desc": "Μετατρέψτε μήκος, βάρος, θερμοκρασία και περισσότερα.",
+        "tool-weather-title": "Καιρός",
+        "tool-weather-desc": "Δείτε τον τρέχοντα καιρό σε όλο τον κόσμο.",
+        "tool-world-title": "Παγκόσμιο Ρολόι",
+        "tool-world-desc": "Δείτε την ώρα σε όλο τον κόσμο αμέσως.",
+        "resources-title": "Προτεινόμενα εργαλεία παραγωγικότητας",
+        "resources-timer-desc": "– Το καλύτερο οπτικό χρονόμετρο για εργασία, σχολείο και σπίτι.",
+        "resources-book-desc": "– Το κλασικό βιβλίο για συγκέντρωση και παραγωγικότητα.",
+        "resources-planner-desc": "– Οργανώστε τη ζωή σας με αυτό το θρυλικό έντυπο ημερολόγιο.",
+        "resources-keyboard-desc": "– Γράψτε παντού, παραμείνετε παραγωγικοί!",
+        "resources-affiliate": "Ως συνεργάτης του Amazon, το TimerHaven κερδίζει από κατάλληλες αγορές. Ευχαριστούμε για την υποστήριξή σας!",
+        "footer-copyright": "&copy; 2025 TimerHaven. Όλα τα εργαλεία είναι δωρεάν και φιλικά προς το απόρρητο.",
+        "footer-about": "Σχετικά",
+        "footer-privacy": "Απόρρητο",
+        "footer-contact": "Επικοινωνία",
+        "footer-credit": "Δημιουργήθηκε από <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a>",
+        "articles-title": "Οδηγοί Παραγωγικότητας & Γνώσεις",
+        "art-breaks-title": "Η Επιστήμη των Διαλειμμάτων",
+        "art-breaks-desc": "Μάθετε γιατί η ανάκαμψη στον χώρο εργασίας είναι απαραίτητη για την απόδοση.",
+        "art-breaks-link": "Διαβάστε τον Οδηγό",
+        "art-timer-title": "Εμπειρογνώμονας Χρονισμού",
+        "art-timer-desc": "Κατακτήστε το Task Timer για να εντοπίσετε εμπόδια και να βελτιώσετε τον σχεδιασμό.",
+        "art-timer-link": "Διαβάστε τον Οδηγό",
+        "art-notes-title": "Αποτελεσματικές Σημειώσεις",
+        "art-notes-desc": "Μετατρέψτε τις φευγαλέες ιδέες σε ολοκληρωμένη εργασία με επαγγελματικά συστήματα.",
+        "art-notes-link": "Διαβάστε τον Οδηγό",
+        "nav-home": "🏠 Αρχική",
+        "nav-blog": "📚 Ιστολόγιο",
+        "nav-guides": "📖 Οδηγοί",
+        "nav-recommendations": "🎯 Προτάσεις",
+        "nav-support": "☕ Υποστηρίξτε μας",
+        "nav-about": "ℹ️ Σχετικά",
+        "nav-contact": "✉️ Επικοινωνία",
+        "feat-title": "📚 Προτεινόμενοι Οδηγοί Παραγωγικότητας",
+        "feat-subtitle": "Συμβουλές ειδικών για να αυξήσετε την παραγωγικότητα και τη συγκέντρωσή σας",
+        "feat-tag-1": "Τεχνική",
+        "feat-h-1": "Κατακτήστε την Τεχνική Pomodoro",
+        "feat-p-1": "Ο οριστικός οδηγός για το πιο δημοφιλές σύστημα συγκέντρωσης στον κόσμο. Ιστορία, επιστήμη και πρακτικές συνταγές.",
+        "feat-time-1": "⏱️ 15 λεπτά ανάγνωση",
+        "feat-tag-2": "Βιολογία",
+        "feat-h-2": "Η Επιστήμη της Αλλαγής Συνηθειών",
+        "feat-p-2": "Πώς σχηματίζονται οι συνήθειες στον εγκέφαλο και πώς να χρησιμοποιήσετε το μοντέλο Fogg για να χτίσετε μια ρουτίνα που αλλάζει τη ζωή.",
+        "feat-time-2": "⏱️ 12 λεπτά ανάγνωση",
+        "feat-tag-3": "Λίστα Ανάγνωσης",
+        "feat-h-3": "10 Απαραίτητα Βιβλία Παραγωγικότητας",
+        "feat-p-3": "Η επιμελημένη λίστα ανάγνωσής μας για άτομα υψηλών επιδόσεων, συμπεριλαμβανομένων βασικών συμπερασμάτων από κάθε τίτλο.",
+        "feat-time-3": "⏱️ 9 λεπτά ανάγνωση",
+        "feat-tag-4": "Συστήματα",
+        "feat-h-4": "Αποτελεσματική Λήψη Σημειώσεων",
+        "feat-p-4": "Σταματήστε απλώς να συλλέγετε πληροφορίες. Μάθετε πώς να μετατρέπετε τις σημειώσεις σας σε έναν δεύτερο εγκέφαλο που εργάζεται για εσάς.",
+        "feat-time-4": "⏱️ 11 λεπτά ανάγνωση",
+        "feat-tag-5": "Συγκέντρωση",
+        "feat-h-5": "Οδηγός για Βαθιά Εργασία (Deep Work)",
+        "feat-p-5": "Πώς να εξαλείψετε τους περισπασμούς και να φτάσετε σε μια κατάσταση ροής για τις πιο δημιουργικές και δύσκολες εργασίες σας.",
+        "feat-time-5": "⏱️ 14 λεπτά ανάγνωση",
+        "feat-tag-6": "Εξοπλισμός Παραγωγικότητας",
+        "feat-h-6": "Κέντρο Προτεινόμενων Πόρων",
+        "feat-p-6": "Τα καλύτερα φυσικά εργαλεία, εργονομικός εξοπλισμός και πόροι που δοκιμάστηκαν από την ομάδα του TimerHaven.",
+        "feat-time-6": "🎯 Επιλεγμένες Επιλογές",
+        "feat-view-all": "Δείτε όλα τα άρθρα →",
+        "tools-title": "🛠️ Δωρεάν Εργαλεία Παραγωγικότητας",
+        "tools-subtitle": "Συμπληρώστε τη μάθησή σας με τα δωρεάν εργαλεία μας, φιλικά προς την ιδιωτικότητα",
+        "foot-news-h": "📩 Μείνετε Παραγωγικοί",
+        "foot-news-p": "Γίνετε μέλος 5.000+ άλλων που λαμβάνουν εβδομαδιαίες συμβουλές παραγωγικότητας.",
+        "foot-news-btn": "Εγγραφή",
+        "foot-col-tools": "Εργαλεία",
+        "foot-col-res": "Πόροι",
+        "foot-col-support": "Υποστήριξη",
+        "foot-link-blog": "Ιστολόγιο",
+        "foot-link-guides": "Οδηγοί",
+        "foot-link-gear": "Εξοπλισμός",
+        "foot-link-about": "Σχετικά",
+        "foot-link-contact": "Επικοινωνία",
+        "foot-link-donate": "Υποστηρίξτε μας",
+        "app-banner-title": "TimerHaven: Συγκέντρωση & Εργαλεία",
+        "app-banner-subtitle": "Αποκτήστε την καλύτερη εμπειρία στην εφαρμογή μας για κινητά",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "Πάρτε την Παραγωγικότητα μαζί σας",
+        "hero-subtitle": "Μείνετε συγκεντρωμένοι και οργανωμένοι εν κινήσει με τη δωρεάν εφαρμογή μας για Android.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> Λήψη για Android",
+        "app-promo-title": "Η Παραγωγικότητα στην τσέπη σας",
+        "app-promo-desc": "Αποκτήστε την πλήρη σουίτα TimerHaven στην κινητή συσκευή σας. Λειτουργεί εκτός σύνδεσης, χωρίς ιχνηλάτες, 100% συγκέντρωση."
+      },
+      ar: {
+        "page-title": "تايمرهافن: مجموعة أدوات الإنتاجية",
+        "language-label": "اللغة:",
+        "header-title": "🕒 تايمرهافن مجموعة أدوات الإنتاجية",
+        "header-desc": "اختر أداة من الأسفل لتعزيز إنتاجيتك!",
+        "header-subtitle": "أدوات إنتاجية مجانية، ساعات ومؤقتات",
+        "nav-tools": "الأدوات",
+        "nav-resources": "الموارد",
+        "tool-calendar-title": "التقويم",
+        "tool-calendar-desc": "اعرض التواريخ وخطط الأحداث بسهولة.",
+        "tool-clipboard-title": "مدير الحافظة",
+        "tool-clipboard-desc": "احفظ ونظم مقتطفات النص للوصول السهل.",
+        "tool-countdown-title": "مؤقت العد التنازلي",
+        "tool-countdown-desc": "عد تنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.",
+        "tool-currency-title": "محول العملات",
+        "tool-currency-desc": "حوّل العملات باستخدام أسعار الصرف الحية.",
+        "tool-focus-title": "موسيقى التركيز",
+        "tool-focus-desc": "استمع إلى موسيقى تساعدك على التركيز.",
+        "tool-habit-title": "متتبع العادات",
+        "tool-habit-desc": "تابع العادات اليومية وابنِ روتينًا جديدًا.",
+        "tool-meeting-title": "مخطط الاجتماعات",
+        "tool-meeting-desc": "جدول الاجتماعات عبر المناطق الزمنية بسهولة.",
+        "tool-notes-title": "ملاحظات",
+        "tool-notes-desc": "دوّن ملاحظات سريعة ونظم أفكارك.",
+        "tool-password-title": "مولد كلمات المرور",
+        "tool-password-desc": "أشئ كلمات مرور آمنة وعشوائية فورًا.",
+        "tool-pomodoro-title": "مؤقت بومودورو",
+        "tool-pomodoro-desc": "عزز تركيزك باستخدام تقنية بومودورو.",
+        "tool-stopwatch-title": "ساعة توقيت",
+        "tool-stopwatch-desc": "قِس الوقت المنقضي لأي نشاط.",
+        "tool-task-title": "مؤقت المهام",
+        "tool-task-desc": "تابع جلسات العمل والمهام والاستراحات.",
+        "tool-unit-title": "محول الوحدات",
+        "tool-unit-desc": "حوّل الطول والوزن والحرارة والمزيد.",
+        "tool-weather-title": "الطقس",
+        "tool-weather-desc": "اعرف الطقس الحالي في أي مكان في العالم.",
+        "tool-world-title": "ساعة عالمية",
+        "tool-world-desc": "اعرض الوقت في أي مكان في العالم فورًا.",
+        "resources-title": "أدوات الإنتاجية الموصى بها",
+        "resources-timer-desc": "– أفضل مؤقت مرئي للعمل أو المدرسة أو المنزل.",
+        "resources-book-desc": "– الكتاب الكلاسيكي حول التركيز والإنتاجية.",
+        "resources-planner-desc": "– نظم حياتك مع هذا المخطط الورقي الأسطوري.",
+        "resources-keyboard-desc": "– اكتب في أي مكان، وكن منتجًا!",
+        "resources-affiliate": "بصفتنا شركاء أمازون، يحصل تايمرهافن على أرباح من المشتريات المؤهلة. شكرًا لدعمكم!",
+        "footer-copyright": "&copy; 2025 تايمرهافن. جميع الأدوات مجانية وتحترم الخصوصية.",
+        "footer-about": "حول",
+        "footer-privacy": "الخصوصية",
+        "footer-contact": "اتصل بنا",
+        "footer-credit": "تم الإنشاء بواسطة <a href=\"https://github.com/sergenet\" target=\"_blank\">sergenet</a>",
+        "articles-title": "أدلة ورؤى الإنتاجية",
+        "art-breaks-title": "علم الاستراحات",
+        "art-breaks-desc": "تعرف على سبب أهمية التعافي في مكان العمل للأداء الذهني والإبداع.",
+        "art-breaks-link": "اقرأ الدليل",
+        "art-timer-title": "خبير توقيت المهام",
+        "art-timer-desc": "أتقن مؤقت المهام لتحديد الاختناقات وتحسين دقة التخطيط الخاص بك.",
+        "art-timer-link": "اقرأ الدليل",
+        "art-notes-title": "تدوين ملاحظات قابلة للتنفيذ",
+        "art-notes-desc": "حول الأفكار العابرة إلى عمل مكتمل باستخدام أنظمة الالتقاط الاحترافية.",
+        "art-notes-link": "اقرأ الدليل",
+        "nav-home": "🏠 الرئيسية",
+        "nav-blog": "📚 المدونة",
+        "nav-guides": "📖 الأدلة",
+        "nav-recommendations": "🎯 التوصيات",
+        "nav-support": "☕ ادعمنا",
+        "nav-about": "ℹ️ حول",
+        "nav-contact": "✉️ اتصل بنا",
+        "feat-title": "📚 أدلة الإنتاجية المميزة",
+        "feat-subtitle": "رؤى الخبراء لتعزيز إنتاجيتك وتركيزك",
+        "feat-tag-1": "تقنية",
+        "feat-h-1": "أتقن تقنية بومودورو",
+        "feat-p-1": "الدليل النهائي لنظام التركيز الأكثر شهرة في العالم. التاريخ والعلم والوصفات العملية.",
+        "feat-time-1": "⏱️ 15 دقيقة قراءة",
+        "feat-tag-2": "علم الأحياء",
+        "feat-h-2": "علم تغيير العادات",
+        "feat-p-2": "كيف تتشكل العادات في الدماغ وكيفية استخدام نموذج فوغ لبناء روتين يغير الحياة.",
+        "feat-time-2": "⏱️ 12 دقيقة قراءة",
+        "feat-tag-3": "قائمة القراءة",
+        "feat-h-3": "10 كتب أساسية في الإنتاجية",
+        "feat-p-3": "قائمة القراءة المنسقة لدينا لذوي الأداء العالي، بما في ذلك الوجبات الرئيسية من كل عنوان.",
+        "feat-time-3": "⏱️ 9 دقائق قراءة",
+        "feat-tag-4": "الأنظمة",
+        "feat-h-4": "تدوين ملاحظات قابلة للتنفيذ",
+        "feat-p-4": "توقف عن مجرد جمع المعلومات. تعرف على كيفية تحويل ملاحظاتك إلى دماغ ثانٍ يعمل من أجلك.",
+        "feat-time-4": "⏱️ 11 دقيقة قراءة",
+        "feat-tag-5": "التركيز",
+        "feat-h-5": "دليل للعمل العميق (Deep Work)",
+        "feat-p-5": "كيفية التخلص από التشتيت والوصول إلى حالة التدفق لمهامك الأكثر إبداعًا وصعوبة.",
+        "feat-time-5": "⏱️ 14 دقيقة قراءة",
+        "feat-tag-6": "معدات الإنتاجية",
+        "feat-h-6": "مركز الموارد الموصى بها",
+        "feat-p-6": "أفضل الأدوات الفيزيائية، المعدات المريحة، والموارد التي تم اختبارها من قبل فريق تايمرهافن.",
+        "feat-time-6": "🎯 مختارات منسقة",
+        "feat-view-all": "عرض جميع المقالات ←",
+        "tools-title": "🛠️ أدوات إنتاجية مجانية",
+        "tools-subtitle": "عزز تعلمك بأدواتنا المجانية والمحترمة للخصوصية",
+        "foot-news-h": "📩 ابقَ منتجًا",
+        "foot-news-p": "انضم إلى أكثر من 5000 آخرين يتلقون رؤى أسبوعية حول الإنتاجية.",
+        "foot-news-btn": "انضم",
+        "foot-col-tools": "الأدوات",
+        "foot-col-res": "الموارد",
+        "foot-col-support": "الدعم",
+        "foot-link-blog": "المدونة",
+        "foot-link-guides": "الأدلة",
+        "foot-link-gear": "المعدات",
+        "foot-link-about": "حول",
+        "foot-link-contact": "اتصل بنا",
+        "foot-link-donate": "ادعمنا",
+        "app-banner-title": "تايمرهافن: التركيز والأدوات",
+        "app-banner-subtitle": "احصل على أفضل تجربة من خلال تطبيقنا للهاتف المحمول",
+        "app-banner-btn": "<i class=\"fab fa-google-play\"></i> Google Play",
+        "hero-title": "خذ إنتاجيتك معك",
+        "hero-subtitle": "ابقَ مركزًا ومنظمًا أثناء التنقل من خلال تطبيقنا المجاني لنظام Android.",
+        "hero-btn": "<i class=\"fab fa-google-play\"></i> تحميل لنظام الأندرويد",
+        "app-promo-title": "الإنتاجية في جيبك",
+        "app-promo-desc": "احصل على مجموعة TimerHaven الكاملة على جهازك المحمول. يعمل بدون اتصال بالإنترنت، بدون أدوات تتبع، تركيز بنسبة 100%."
+      }
+    };
+    // Ensure all locales at least inherit English keys to avoid missing properties
+    ["es", "de", "ru", "el", "ar", "fr"].forEach(l => {
+      try {
+        translations[l] = Object.assign({}, translations.en, translations[l] || {});
+      } catch (e) { }
+    });
+    // Helper to read stored language; central single source of truth
+    function getStoredLang() {
+      try {
+        const s = localStorage.getItem('timerhavenLang');
+        if (s && typeof s === 'string') return s.slice(0, 2);
+      } catch (e) { }
+      return 'en';
+    }
+    // Update UI texts from translations; accept lang param to avoid race conditions
+    function updateLanguage(lang) {
+      if (!lang) lang = document.getElementById("lang-select")?.value || getStoredLang();
+      if (!translations[lang]) lang = 'en';
+      Object.keys(translations[lang]).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          try {
+            if (id === "footer-credit" || id === "footer-copyright" || id === "app-banner-btn" || id === "hero-btn") {
+              el.innerHTML = translations[lang][id];
+            } else {
+              el.textContent = translations[lang][id];
+            }
+          } catch (e) { /* ignore per-element errors */ }
+        }
+      });
+      try { document.title = translations[lang]["page-title"] || document.title; } catch (e) { }
+      console.info('[i18n] applied language ->', lang);
+    }
+    // Rewrite tool links so they point to language-specific tool pages when appropriate.
+    // Behavior desired:
+    //  - Always produce tool-<lang>.html for every language, including English (tool-en.html).
+    //  - Defensive: sanitize existing data-tool values that may already include a trailing '-xx' or '.html'.
+    //  - This avoids producing double-suffixed filenames like "countdown-en-el.html".
+    function rewriteToolLinks() {
+      try {
+        const lang = getStoredLang() || 'en';
+        const anchors = document.querySelectorAll('a[data-tool]');
+        anchors.forEach(a => {
+          try {
+            // Read the data-tool value and canonicalize it:
+            //  - Trim whitespace
+            //  - Remove any trailing language suffix like "-en" or "-fr"
+            //  - Remove any trailing ".html" if present
+            let tool = (a.getAttribute('data-tool') || '').trim();
+            // Strip trailing .html if present
+            tool = tool.replace(/\.html$/i, '');
+            // Strip trailing -xx (two-letter language) if present
+            tool = tool.replace(/-([a-z]{2})$/i, '');
+            if (!tool) return;
+            // Always append selected language code to produce tool-<lang>.html
+            let newHref = '';
+            if (tool.indexOf('/') !== -1) {
+              // it's a nested guide, e.g. "task-timer/task-timer-index"
+              // target is /{lang}/task-timer/timer.html
+              // On file:// protocol, avoid leading slash to remain relative
+              newHref = (location.protocol === 'file:' ? '' : '/') + lang + '/' + tool + '.html';
+            } else {
+              // it's a root-level tool, e.g. "timer" -> "timer-fr.html"
+              newHref = `${tool}-${lang}.html`;
+            }
+
+            // Update href attribute (relative)
+            a.setAttribute('href', newHref);
+
+            // Only force absolute URL if NOT on file:// protocol
+            if (location.protocol !== 'file:') {
+              a.href = newHref.startsWith('/') ? newHref : (location.origin.replace(/\/$/, '') + '/' + newHref);
+            }
+          } catch (e) {
+            // ignore per-anchor errors
+          }
+        });
+        console.info('[index] rewriteToolLinks applied for lang ->', getStoredLang());
+      } catch (e) {
+        console.warn('[index] rewriteToolLinks failed', e);
+      }
+    }
+    // Previous currency-specific rewrite is kept for backward compatibility (defensive)
+    function localizeGenericCurrencyAnchors() {
+      try {
+        const lang = getStoredLang() || 'en';
+        const replacements = {
+          'currency.html': `currency-${lang}.html`,
+          '/currency.html': `currency-${lang}.html`,
+          'currency-how-to.html': `currency-how-to-${lang}.html`,
+          '/currency-how-to.html': `currency-how-to-${lang}.html`,
+          'currency-tips.html': `currency-tips-${lang}.html`,
+          '/currency-tips.html': `currency-tips-${lang}.html`
+        };
+        Object.keys(replacements).forEach(function (key) {
+          const nodes = document.querySelectorAll('a[href="' + key + '"]');
+          nodes.forEach(function (a) {
+            try {
+              a.setAttribute('href', replacements[key]);
+              a.href = replacements[key];
+            } catch (e) { }
+          });
+        });
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          try {
+            const attr = a.getAttribute('href') || '';
+            if (attr.match(/(^|\/)currency(\.html)?($|\?)/i)) {
+              a.href = '/' + replacements['currency.html'];
+            } else if (attr.match(/(^|\/)currency-how-to(\.html)?($|\?)/i)) {
+              a.href = '/' + replacements['currency-how-to.html'];
+            } else if (attr.match(/(^|\/)currency-tips(\.html)?($|\?)/i)) {
+              a.href = '/' + replacements['currency-tips.html'];
+            }
+          } catch (e) { }
+        });
+        console.info('[index] localized currency anchors for lang ->', lang);
+      } catch (e) {
+        console.warn('[index] localizeGenericCurrencyAnchors error', e);
+      }
+    }
+    // Wire up language select and initialization in a robust order
+    document.addEventListener("DOMContentLoaded", function () {
+      // initialize select from stored language
+      const saved = getStoredLang() || 'en';
+      const select = document.getElementById('lang-select');
+      if (select) {
+        select.value = saved;
+        // when user changes selection, save and apply immediately
+        select.addEventListener('change', function () {
+          const v = this.value?.slice(0, 2) || 'en';
+          try { localStorage.setItem('timerhavenLang', v); } catch (e) { }
+          updateLanguage(v);
+          // rewrite menu tool links to selected language
+          try { rewriteToolLinks(); } catch (e) { }
+          // maintain defensive currency-specific rewrite
+          try { localizeGenericCurrencyAnchors(); } catch (e) { }
+        });
+      }
+      // First apply language from saved (so UI labels are filled)
+      updateLanguage(saved);
+      // ensure menu links point to localized tool pages
+      try { rewriteToolLinks(); } catch (e) { }
+      // ensure any generic anchors pointing to currency.html are rewritten for chosen lang
+      try { localizeGenericCurrencyAnchors(); } catch (e) { }
+      // Debug: show some values if the tool titles are blank
+      try {
+        console.info('debug: header-title ->', document.getElementById('header-title')?.textContent);
+        console.info('debug: tool-currency-title ->', document.getElementById('tool-currency-title')?.textContent);
+      } catch (e) { }
+    });
+    // Also respond to storage events (other tab changed language)
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'timerhavenLang') {
+        const lang = (e.newValue || 'en').slice(0, 2);
+        updateLanguage(lang);
+        rewriteToolLinks();
+        localizeGenericCurrencyAnchors();
+      }
+    });
+  </script>
+  <script defer src="/ko-fi-widget.js"></script>
+  <script defer src="/assets/newsletter.js"></script>
 
   <script>
-    (function () {
-      var LANGS = ['en', 'fr', 'es', 'de', 'ru', 'el', 'ar'];
-      var RECENT_KEY = 'timerhaven.recent';
-      var LANG_KEY = 'timerhavenLang';
-      var MAX_RECENT = 4;
-
-      // Launcher copy in every language the tools ship in. Tool entries are keyed by
-      // data-tool so a language switch repaints the menu in place, instead of waiting
-      // for the next tool to be opened.
-      var COPY = {
-        en: {
-          recent: 'Recent',
-          timers: 'Timers',
-          planning: 'Planning',
-          focus: 'Focus',
-          utilities: 'Utilities',
-          search: 'Search tools',
-          language: 'Language',
-          privacy: 'Privacy',
-          contact: 'Contact',
-          empty: 'No tool matches \u201C{q}\u201D.',
-          tools: {
-            countdown: ['Countdown', 'Time limit'],
-            pomodoro: ['Pomodoro', '25 / 5 focus'],
-            stopwatch: ['Stopwatch', 'Count up'],
-            timer: ['Task Timer', 'Log sessions'],
-            calendar: ['Calendar', 'Dates'],
-            'habit-tracker': ['Habits', 'Streaks'],
-            'meeting-planner': ['Meeting', 'Time zones'],
-            clipboard: ['Clipboard', 'Snippets'],
-            'clipboard-manager': ['Clipboard', 'Snippets'],
-            'focus-music': ['Focus Music', 'Sounds'],
-            notes: ['Notes', 'Quick notes'],
-            currency: ['Currency', 'Rates'],
-            'password-generator': ['Passwords', 'Generate'],
-            'unit-converter': ['Units', 'Convert'],
-            weather: ['Weather', 'Forecast'],
-            'world-clock': ['World Clock', 'Time zones']
-          }
-        },
-        fr: {
-          recent: 'Récents',
-          timers: 'Minuteries',
-          planning: 'Planification',
-          focus: 'Concentration',
-          utilities: 'Utilitaires',
-          search: 'Rechercher un outil',
-          language: 'Langue',
-          privacy: 'Confidentialité',
-          contact: 'Contact',
-          empty: 'Aucun outil ne correspond à « {q} ».',
-          tools: {
-            countdown: ['Compte à rebours', 'Durée limite'],
-            pomodoro: ['Pomodoro', '25 / 5 concentration'],
-            stopwatch: ['Chronomètre', 'Temps écoulé'],
-            timer: ['Minuteur de tâches', 'Sessions'],
-            calendar: ['Calendrier', 'Dates'],
-            'habit-tracker': ['Habitudes', 'Séries'],
-            'meeting-planner': ['Réunions', 'Fuseaux horaires'],
-            clipboard: ['Presse-papiers', 'Extraits'],
-            'clipboard-manager': ['Presse-papiers', 'Extraits'],
-            'focus-music': ['Musique de concentration', 'Sons'],
-            notes: ['Notes', 'Notes rapides'],
-            currency: ['Devises', 'Taux'],
-            'password-generator': ['Mots de passe', 'Générer'],
-            'unit-converter': ['Unités', 'Convertir'],
-            weather: ['Météo', 'Prévisions'],
-            'world-clock': ['Horloge mondiale', 'Fuseaux horaires']
-          }
-        },
-        es: {
-          recent: 'Recientes',
-          timers: 'Temporizadores',
-          planning: 'Planificación',
-          focus: 'Concentración',
-          utilities: 'Utilidades',
-          search: 'Buscar herramientas',
-          language: 'Idioma',
-          privacy: 'Privacidad',
-          contact: 'Contacto',
-          empty: 'Ninguna herramienta coincide con «{q}».',
-          tools: {
-            countdown: ['Cuenta regresiva', 'Tiempo límite'],
-            pomodoro: ['Pomodoro', '25 / 5 enfoque'],
-            stopwatch: ['Cronómetro', 'Tiempo transcurrido'],
-            timer: ['Temporizador de tareas', 'Sesiones'],
-            calendar: ['Calendario', 'Fechas'],
-            'habit-tracker': ['Hábitos', 'Rachas'],
-            'meeting-planner': ['Reuniones', 'Zonas horarias'],
-            clipboard: ['Portapapeles', 'Fragmentos'],
-            'clipboard-manager': ['Portapapeles', 'Fragmentos'],
-            'focus-music': ['Música de concentración', 'Sonidos'],
-            notes: ['Notas', 'Notas rápidas'],
-            currency: ['Moneda', 'Tipos de cambio'],
-            'password-generator': ['Contraseñas', 'Generar'],
-            'unit-converter': ['Unidades', 'Convertir'],
-            weather: ['Clima', 'Pronóstico'],
-            'world-clock': ['Reloj mundial', 'Zonas horarias']
-          }
-        },
-        de: {
-          recent: 'Zuletzt',
-          timers: 'Timer',
-          planning: 'Planung',
-          focus: 'Fokus',
-          utilities: 'Werkzeuge',
-          search: 'Tools durchsuchen',
-          language: 'Sprache',
-          privacy: 'Datenschutz',
-          contact: 'Kontakt',
-          empty: 'Kein Tool passt zu „{q}“.',
-          tools: {
-            countdown: ['Countdown', 'Zeitlimit'],
-            pomodoro: ['Pomodoro', '25 / 5 Fokus'],
-            stopwatch: ['Stoppuhr', 'Zeitmessung'],
-            timer: ['Aufgaben-Timer', 'Sitzungen'],
-            calendar: ['Kalender', 'Termine'],
-            'habit-tracker': ['Gewohnheiten', 'Serien'],
-            'meeting-planner': ['Meetings', 'Zeitzonen'],
-            clipboard: ['Zwischenablage', 'Ausschnitte'],
-            'clipboard-manager': ['Zwischenablage', 'Ausschnitte'],
-            'focus-music': ['Fokus-Musik', 'Klänge'],
-            notes: ['Notizen', 'Schnelle Notizen'],
-            currency: ['Währungen', 'Kurse'],
-            'password-generator': ['Passwörter', 'Erzeugen'],
-            'unit-converter': ['Einheiten', 'Umrechnen'],
-            weather: ['Wetter', 'Vorhersage'],
-            'world-clock': ['Weltuhr', 'Zeitzonen']
-          }
-        },
-        ru: {
-          recent: 'Недавние',
-          timers: 'Таймеры',
-          planning: 'Планирование',
-          focus: 'Фокус',
-          utilities: 'Инструменты',
-          search: 'Поиск инструментов',
-          language: 'Язык',
-          privacy: 'Конфиденциальность',
-          contact: 'Контакты',
-          empty: 'Ни один инструмент не соответствует «{q}».',
-          tools: {
-            countdown: ['Обратный отсчёт', 'Лимит времени'],
-            pomodoro: ['Помодоро', '25 / 5 фокус'],
-            stopwatch: ['Секундомер', 'Отсчёт времени'],
-            timer: ['Таймер задач', 'Сессии'],
-            calendar: ['Календарь', 'Даты'],
-            'habit-tracker': ['Привычки', 'Серии'],
-            'meeting-planner': ['Встречи', 'Часовые пояса'],
-            clipboard: ['Буфер обмена', 'Фрагменты'],
-            'clipboard-manager': ['Буфер обмена', 'Фрагменты'],
-            'focus-music': ['Музыка для фокуса', 'Звуки'],
-            notes: ['Заметки', 'Быстрые заметки'],
-            currency: ['Валюта', 'Курсы'],
-            'password-generator': ['Пароли', 'Создать'],
-            'unit-converter': ['Единицы', 'Перевод'],
-            weather: ['Погода', 'Прогноз'],
-            'world-clock': ['Мировые часы', 'Часовые пояса']
-          }
-        },
-        el: {
-          recent: 'Πρόσφατα',
-          timers: 'Χρονόμετρα',
-          planning: 'Προγραμματισμός',
-          focus: 'Εστίαση',
-          utilities: 'Εργαλεία',
-          search: 'Αναζήτηση εργαλείων',
-          language: 'Γλώσσα',
-          privacy: 'Απόρρητο',
-          contact: 'Επικοινωνία',
-          empty: 'Κανένα εργαλείο δεν ταιριάζει με «{q}».',
-          tools: {
-            countdown: ['Αντίστροφη μέτρηση', 'Όριο χρόνου'],
-            pomodoro: ['Πομόντορο', '25 / 5 εστίαση'],
-            stopwatch: ['Χρονόμετρο', 'Μέτρηση χρόνου'],
-            timer: ['Χρονόμετρο εργασιών', 'Συνεδρίες'],
-            calendar: ['Ημερολόγιο', 'Ημερομηνίες'],
-            'habit-tracker': ['Συνήθειες', 'Σερί'],
-            'meeting-planner': ['Συναντήσεις', 'Ζώνες ώρας'],
-            clipboard: ['Πρόχειρο', 'Αποσπάσματα'],
-            'clipboard-manager': ['Πρόχειρο', 'Αποσπάσματα'],
-            'focus-music': ['Μουσική εστίασης', 'Ήχοι'],
-            notes: ['Σημειώσεις', 'Γρήγορες σημειώσεις'],
-            currency: ['Νόμισμα', 'Ισοτιμίες'],
-            'password-generator': ['Κωδικοί', 'Δημιουργία'],
-            'unit-converter': ['Μονάδες', 'Μετατροπή'],
-            weather: ['Καιρός', 'Πρόβλεψη'],
-            'world-clock': ['Παγκόσμιο ρολόι', 'Ζώνες ώρας']
-          }
-        },
-        ar: {
-          dir: 'rtl',
-          recent: 'الأخيرة',
-          timers: 'المؤقتات',
-          planning: 'التخطيط',
-          focus: 'التركيز',
-          utilities: 'الأدوات',
-          search: 'البحث عن الأدوات',
-          language: 'اللغة',
-          privacy: 'الخصوصية',
-          contact: 'اتصل بنا',
-          empty: 'لا توجد أداة تطابق «{q}».',
-          tools: {
-            countdown: ['العد التنازلي', 'حد زمني'],
-            pomodoro: ['بومودورو', 'تركيز 25 / 5'],
-            stopwatch: ['ساعة توقيت', 'قياس الوقت'],
-            timer: ['مؤقت المهام', 'الجلسات'],
-            calendar: ['التقويم', 'التواريخ'],
-            'habit-tracker': ['العادات', 'السلاسل'],
-            'meeting-planner': ['الاجتماعات', 'المناطق الزمنية'],
-            clipboard: ['الحافظة', 'مقتطفات'],
-            'clipboard-manager': ['الحافظة', 'مقتطفات'],
-            'focus-music': ['موسيقى التركيز', 'أصوات'],
-            notes: ['ملاحظات', 'ملاحظات سريعة'],
-            currency: ['العملات', 'الأسعار'],
-            'password-generator': ['كلمات المرور', 'إنشاء'],
-            'unit-converter': ['الوحدات', 'تحويل'],
-            weather: ['الطقس', 'التوقعات'],
-            'world-clock': ['ساعة عالمية', 'المناطق الزمنية']
-          }
-        }
-      };
-
-      var input = document.getElementById('q');
-      var empty = document.getElementById('empty');
-      var langSelect = document.getElementById('lang');
-      var recentsSection = document.getElementById('recents');
-      var recentGrid = document.getElementById('recent-grid');
-      var tiles = Array.prototype.slice.call(document.querySelectorAll('a.tool[data-tool]'));
-      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
-
-      function read(key, fallback) {
-        try {
-          var raw = localStorage.getItem(key);
-          return raw === null ? fallback : raw;
-        } catch (e) { return fallback; }
-      }
-
-      function write(key, value) {
-        try { localStorage.setItem(key, value); } catch (e) {}
-      }
-
-      function currentLang() {
-        var stored = read(LANG_KEY, '');
-        if (LANGS.indexOf(stored) !== -1) return stored;
-        var device = (navigator.language || 'en').slice(0, 2).toLowerCase();
-        return LANGS.indexOf(device) !== -1 ? device : 'en';
-      }
-
-      function copyFor(lang) {
-        return COPY[lang] || COPY.en;
-      }
-
-      // Repaint every piece of menu copy that is not a tool tile.
-      function applyCopy(copy) {
-        document.documentElement.lang = activeLang;
-        document.documentElement.dir = copy.dir || 'ltr';
-        langSelect.value = activeLang;
-        langSelect.setAttribute('aria-label', copy.language);
-        input.placeholder = copy.search;
-        input.setAttribute('aria-label', copy.search);
-
-        var labeled = document.querySelectorAll('[data-i18n]');
-        for (var i = 0; i < labeled.length; i++) {
-          var key = labeled[i].getAttribute('data-i18n');
-          if (copy[key]) labeled[i].textContent = copy[key];
-        }
-
-        tiles.forEach(function (tile) {
-          var entry = copy.tools[tile.getAttribute('data-tool')];
-          if (!entry) return;
-          var name = tile.querySelector('.name');
-          var hint = tile.querySelector('.hint');
-          if (name) name.textContent = entry[0];
-          if (hint) hint.textContent = entry[1];
-          tile.setAttribute('data-name', entry[0]);
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
         });
       }
-
-      // One entry point for both the initial paint and the dropdown change, so the
-      // menu never keeps the previous language while the links move ahead.
-      function setLanguage(lang) {
-        activeLang = LANGS.indexOf(lang) !== -1 ? lang : 'en';
-        tiles.forEach(function (tile) {
-          tile.setAttribute('href', tile.getAttribute('data-tool') + '-' + activeLang + '.html');
-        });
-        applyCopy(copyFor(activeLang));
-        renderRecents();
-        filter();
-      }
-
-      function toolById(id) {
-        for (var i = 0; i < tiles.length; i++) {
-          if (tiles[i].getAttribute('data-tool') === id) return tiles[i];
-        }
-        return null;
-      }
-
-      function recentIds() {
-        var raw = read(RECENT_KEY, '[]');
-        try {
-          var parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed.filter(function (id) { return !!toolById(id); }) : [];
-        } catch (e) { return []; }
-      }
-
-      function renderRecents() {
-        var ids = recentIds();
-        recentGrid.innerHTML = '';
-        if (!ids.length) {
-          recentsSection.hidden = true;
-          return;
-        }
-        ids.slice(0, MAX_RECENT).forEach(function (id) {
-          var tile = toolById(id);
-          if (!tile) return;
-          var clone = tile.cloneNode(true);
-          clone.querySelectorAll('.hint').forEach(function (el) { el.remove(); });
-          recentGrid.appendChild(clone);
-        });
-        recentsSection.hidden = false;
-      }
-
-      function remember(id) {
-        var ids = recentIds().filter(function (existing) { return existing !== id; });
-        ids.unshift(id);
-        write(RECENT_KEY, JSON.stringify(ids.slice(0, MAX_RECENT)));
-      }
-
-      function filter() {
-        var query = input.value.trim().toLowerCase();
-        var visible = 0;
-
-        tiles.forEach(function (tile) {
-          var haystack = (tile.getAttribute('data-name') + ' ' + tile.getAttribute('data-keywords')).toLowerCase();
-          var match = !query || haystack.indexOf(query) !== -1;
-          tile.hidden = !match;
-          if (match) visible++;
-        });
-
-        groups.forEach(function (group) {
-          var shown = group.querySelectorAll('a.tool:not([hidden])').length;
-          group.hidden = shown === 0;
-        });
-
-        // Recents are a shortcut, not a search result: hide them while typing.
-        if (query) {
-          recentsSection.hidden = true;
-        } else {
-          renderRecents();
-        }
-
-        if (query && visible === 0) {
-          empty.hidden = false;
-          empty.textContent = copyFor(activeLang).empty.replace('{q}', input.value.trim());
-        } else {
-          empty.hidden = true;
-        }
-      }
-
-      document.addEventListener('click', function (event) {
-        var tile = event.target.closest ? event.target.closest('a.tool[data-tool]') : null;
-        if (tile) remember(tile.getAttribute('data-tool'));
-      }, true);
-
-      langSelect.addEventListener('change', function () {
-        var lang = LANGS.indexOf(langSelect.value) !== -1 ? langSelect.value : 'en';
-        write(LANG_KEY, lang);
-        setLanguage(lang);
-      });
-
-      input.addEventListener('input', filter);
-      input.addEventListener('search', filter);
-      input.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') { input.value = ''; filter(); }
-      });
-
-      var activeLang = currentLang();
-      setLanguage(activeLang);
-
-      // A tool's own selector can change the stored language while this page is
-      // cached; repaint on restore so the menu never lags behind the tools.
-      window.addEventListener('pageshow', function () {
-        var stored = currentLang();
-        if (stored !== activeLang) setLanguage(stored);
-      });
-    })();
+    });
   </script>
+  <script src="assets/js/tool-directory.js"></script>
+
+<nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Back</button>
+</nav>
+<button type="button" data-th-top aria-label="Back to top" title="Back to top" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+<script src="/assets/js/install.js" defer data-th-tool="home" data-th-scheme="/manifests/home-en.json"></script>
+<!-- th-pwa:end -->
 </body>
+
 </html>
