@@ -986,8 +986,15 @@ def copy_targets():
 
 
 def digest(path):
+    """Hash the generator with its line endings normalised.
+
+    Both app repos have autocrlf on, so checking this copy out on Windows
+    rewrites it to CRLF. Hashing raw bytes made an untouched fresh clone report
+    MODIFIED, which is not the drift the gate is meant to catch.
+    """
     with open(path, 'rb') as fh:
-        return hashlib.sha256(fh.read()).hexdigest()
+        body = fh.read().replace(b'\r\n', b'\n').replace(b'\r', b'\n')
+    return hashlib.sha256(body).hexdigest()
 
 
 def pin_path(copy_path):
