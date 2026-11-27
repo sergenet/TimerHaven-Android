@@ -1,51 +1,38 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <!-- Local Version: External trackers removed -->
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  
+  
 
   <meta charset="UTF-8">
-  <title>Free Meeting Planner & Time Zone Scheduler — Coordinate Global Teams | TimerHaven</title>
+  <title>Remote Team Timezone Overlap Calculator & Planner</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
-    content="Plan meetings across time zones effortlessly. Propose 2-3 slots, share timezone-aware invites, and simplify remote team scheduling with our free meeting planner.">
+    content="Coordinate global meetings effortlessly with our remote team timezone overlap calculator. Find the perfect meeting time across multiple time zones instantly.">
+  <meta name="keywords" content="remote team timezone overlap calculator, global meeting scheduler, timezone overlap tool, digital nomad meeting planner, timezone converter">
   <meta name="author" content="Serge Shammas">
   <meta name="datePublished" content="2026-01-06">
   <meta name="dateModified" content="2026-01-06">
-  <link rel="canonical" href="https://timerhaven.com/meeting-planner-en.html" />
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/meeting-planner-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Meeting Planner — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Meeting Planner. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/meeting-planner-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/meeting-planner-en.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Meeting Planner — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Meeting Planner to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/meeting-planner-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
 
   <!-- Hreflang tags for language variants -->
-  <link rel="alternate" hreflang="en" href="https://timerhaven.com/meeting-planner-en.html" />
-  <link rel="alternate" hreflang="de" href="https://timerhaven.com/meeting-planner-de.html" />
-  <link rel="alternate" hreflang="es" href="https://timerhaven.com/meeting-planner-es.html" />
-  <link rel="alternate" hreflang="el" href="https://timerhaven.com/meeting-planner-el.html" />
-  <link rel="alternate" hreflang="ru" href="https://timerhaven.com/meeting-planner-ru.html" />
-  <link rel="alternate" hreflang="ar" href="https://timerhaven.com/meeting-planner-ar.html" />
-  <link rel="alternate" hreflang="fr" href="https://timerhaven.com/meeting-planner-fr.html" />
-  <link rel="alternate" hreflang="x-default" href="https://timerhaven.com/meeting-planner-en.html" />
   <!-- Structured data for tool page -->
   <script type="application/ld+json">
   {
@@ -53,7 +40,7 @@
     "@type":"TechArticle",
     "headline":"Meeting Planner — TimerHaven",
     "description":"Use the Meeting Planner to coordinate meeting times across time zones, propose concise time windows, and share timezone-aware invites.",
-    "image":"https://timerhaven.com/assets/images/meeting-planner-snapshot.png",
+    "image":"https://timerhaven.com/assets/images/meeting-planner-snapshot.webp",
     "author": {
       "@type":"Person",
       "name":"Serge Shammas",
@@ -67,14 +54,14 @@
     }
   }
   </script>
-  <link href="assets/fontawesome/css/all.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/vendor/flatpickr.min.css">
-  <!-- External CDN dependencies removed -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <script src="assets/js/syncManager.js"></script>
   <style>
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
     }
 
     .main-container {
@@ -116,6 +103,19 @@
       color: #185a9d;
     }
 
+    .read-guide {
+      display: inline-block;
+      margin: .35rem 0 .8rem 0;
+      padding: .45rem .7rem;
+      border-radius: 8px;
+      background: var(--brand, #0d6efd);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+    }
+
     .tool-help {
       color: #6b7c89;
       margin-bottom: .8rem;
@@ -136,17 +136,6 @@
       gap: .8rem;
     }
 
-    .organizer-item {
-      background: #eef4ff;
-      border: 2px solid #b3d1ff;
-      border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: .8rem;
-    }
-
     .participant-header {
       display: flex;
       justify-content: space-between;
@@ -158,13 +147,13 @@
       overflow-x: auto;
       background: #f8fafc;
       border-radius: 8px;
-      padding: 1.8rem .5rem .5rem .5rem;
+      padding: 1.25rem .5rem .5rem .5rem;
       border: 1px solid #e2e8f0;
     }
 
     .timeline-wrapper {
       display: flex;
-      width: 100%;
+      min-width: 600px;
       position: relative;
     }
 
@@ -189,13 +178,13 @@
       color: #166534;
     }
 
-    /* 8-16 */
+    /* 9-17 */
     .hour-block.evening {
       background-color: #fef9c3;
       color: #854d0e;
     }
 
-    /* 16-24 */
+    /* 17-22 */
     .hour-block.sleep {
       background-color: #f1f5f9;
       color: #64748b;
@@ -204,25 +193,19 @@
     /* 22-9 */
     .hour-block.selected {
       box-shadow: inset 0 0 0 2px #3b82f6;
-      font-weight: 900;
-      color: #b91c1c !important;
-      /* Red dot for visibility */
+      font-weight: 800;
       z-index: 2;
-      font-size: 1.2rem;
     }
 
     .hour-label {
       position: absolute;
-      top: -22px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: -18px;
+      left: 0;
       font-size: .75rem;
-      width: auto;
-      white-space: nowrap;
+      width: 100%;
       text-align: center;
-      color: #0b2545;
+      color: #000;
       font-weight: 800;
-      z-index: 10;
     }
 
     .availability-legend {
@@ -250,92 +233,57 @@
         padding: 1rem;
       }
     }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-outline-primary {
-      color: #007bff;
-      border-color: #007bff;
-      background-color: transparent;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control,
-    .form-select {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
   </style>
   <script>
   </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Remote Team Timezone Overlap Calculator & Planner | TimerHaven">
+  <meta property="og:description" content="Coordinate global meetings effortlessly with our remote team timezone overlap calculator. Find the perfect meeting time across multiple time zones instantly.">
+  <meta property="og:image" content="https://timerhaven.com/images/meeting-planner-hero.webp">
+  <meta property="og:url" content="https://timerhaven.com/meeting-planner-en.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remote Team Timezone Overlap Calculator & Planner | TimerHaven">
+  <meta name="twitter:description" content="Coordinate global meetings effortlessly with our remote team timezone overlap calculator. Find the perfect meeting time across multiple time zones instantly.">
+  <meta name="twitter:image" content="https://timerhaven.com/images/meeting-planner-hero.webp">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
 
 <body>
-  <main class="main-container" role="main">
+    <main class="main-container" role="main">
     <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link"
-        onclick="window.location.href='index.html'; return false;">&larr; Back to Main Menu</a>
-      <h3 id="tool-title" class="tool-title"><i class="fa fa-users"></i> Meeting Planner</h3>
+      <a href="index.html" class="back-link" id="back-link">← Back to Main Menu</a>
+      <h3 id="tool-title" class="tool-title"><i class="fa fa-users"></i> Remote Team Timezone Overlap Calculator</h3>
+      <!-- Improved visible editorial intro + author/date -->
       <div class="tool-intro" id="tool-help" style="margin-bottom:.8rem;color:#374151;line-height:1.5;">
-        <p>Plan meetings across different time zones effortlessly.</p>
+        <p><strong>Plan meetings that respect participants' time</strong> — Use this planner to collect participant
+          cities/time zones, propose 23 candidate windows, and present each option as organizer-local ?
+          participant-local times to avoid confusion. Small choices (23 slots) speed decisions and reduce
+          back-and-forth scheduling.</p>
+        <p>Practical workflow: add participants with their preferred local city, pick a candidate date & preferred time,
+          then share the top 23 options. When you confirm a slot, send an ICS/calendar invite with the agenda and a
+          short "what to prepare" note. For distributed teams, prefer midday windows or rotate meeting times to share
+          inconvenience fairly.</p>
+        <p style="margin-top:.6rem;color:#51606b;font-size:.95rem;">
+          <strong>By Serge Shammas ·</strong> — meetings &amp; collaboration writer — Last updated: <time
+            datetime="2026-01-06">Jan 6, 2026</time>
+        </p>
+        <p style="margin-top:.6rem;font-size:.95rem;color:#51606b;">
+          Want the full handbook? Read the guide: <a href="en/meeting-planner/meeting-planner-index.html">Meeting
+            Planner — Schedule Efficient Meetings Across Time Zones</a>.
+        </p>
       </div>
+      <a id="read-guide-btn" class="read-guide" href="en/meeting-planner/meeting-planner-index.html" role="button">Read full guide</a>
       <!-- Participants -->
       <form id="meetingForm" onsubmit="return false;">
         <div class="meeting-form-row">
@@ -351,7 +299,7 @@
           <div style="display:flex;gap:.4rem;">
             <select id="participantCity" class="form-select"></select>
             <button type="button" class="btn btn-outline-primary btn-sm" id="toggle-custom-city"
-              title="Add custom city or IANA zone"><i class="fa fa-keyboard"></i> Custom</button>
+              title="Add custom city or IANA zone"><i class="fa fa-keyboard"></i></button>
           </div>
         </div>
         <div class="meeting-form-row" id="custom-city-container"
@@ -363,8 +311,8 @@
         <div style="display:flex;gap:.5rem;align-items:center;">
           <button type="button" class="btn btn-success btn-participant" id="add-participant-btn"><i
               class="fa fa-plus"></i> <span id="add-participant-btn-text">Add Participant</span></button>
-          <button type="button" class="btn btn-outline-secondary btn-sm" id="clear-participants-btn"
-            title="Clear participants"><i class="fa fa-eraser"></i> Clear</button>
+          <button type="button" class="btn btn-outline-secondary" id="clear-participants-btn"
+            title="Clear participants"><i class="fa fa-eraser"></i></button>
         </div>
       </form>
       <div id="participantList" style="margin-top:1rem;"></div>
@@ -382,12 +330,7 @@
       </div>
       <div class="meeting-form-row">
         <label for="meetingDate" id="meeting-date-label">Select Meeting Date</label>
-        <div class="input-group">
-          <span class="input-group-text bg-white border-end-0">
-            <i class="fa fa-calendar text-muted"></i>
-          </span>
-          <input type="text" id="meetingDate" class="form-control border-start-0 ps-1" placeholder="Select Date...">
-        </div>
+        <input type="date" id="meetingDate" class="form-control">
       </div>
       <div class="meeting-form-row">
         <label for="meetingTimeSelect" id="meeting-time-label">Select Meeting Time</label>
@@ -395,34 +338,62 @@
       </div>
       <div class="availability-legend">
         <div class="legend-item">
-          <div class="legend-box" style="background:#dcfce7;border:1px solid #166534"></div> Work (8-16h)
+          <div class="legend-box" style="background:#dcfce7;border:1px solid #166534"></div> Working (9-5)
         </div>
         <div class="legend-item">
-          <div class="legend-box" style="background:#fef9c3;border:1px solid #854d0e"></div> Evening (16-24h)
+          <div class="legend-box" style="background:#fef9c3;border:1px solid #854d0e"></div> Evening
         </div>
         <div class="legend-item">
-          <div class="legend-box" style="background:#f1f5f9;border:1px solid #64748b"></div> Sleep (0-8h)
+          <div class="legend-box" style="background:#f1f5f9;border:1px solid #64748b"></div> Night/Sleep
         </div>
       </div>
+      <div id="participantList" style="margin-top:1rem;"></div>
       <div id="meetingSummary" style="margin-top:1.2rem;display:none;">
         <button class="btn btn-outline-primary btn-sm w-100 mb-3" id="share-summary-btn">
           <i class="fa fa-copy"></i> Copy Meeting Summary
         </button>
       </div>
+      <details class="faq-section" id="faq-section">
+        <summary id="faq-title">FAQs</summary>
+        <ul id="faq-list" style="padding-left:1em;">
+          <li><b>How many participants?</b> Add as many as you need.</li>
+          <li><b>What time zones?</b> Pick from 30+ popular global cities or time zones.</li>
+          <li><b>How do I share?</b> Copy the meeting times and share with your participants.</li>
+        </ul>
+      </details>
     </section>
-    <!-- Newsletter Signup Removed -->
+    <!-- Newsletter Signup Section -->
+    <div class="newsletter-signup" style="width: 100%; max-width: 600px; margin: 0;">
+      <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">Master Remote Collaboration</h3>
+        <p class="newsletter-description">
+          Join 50,000+ remote leaders. Get weekly insights on distributed teams, async workflows, and time-zone
+          management.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="form-group">
+            <input type="email" name="email" class="newsletter-input" placeholder="Your leadership email" required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-button">Join Now</button>
+          </div>
+          <p id="newsletterMessage" style="display: none;"></p>
+          <p class="newsletter-privacy">
+            <small>Respectful of your inbox. View our <a href="privacy.html">Privacy Policy</a>.</small>
+          </p>
+        </form>
+      </div>
+    </div>
   </main>
-  <script src="assets/vendor/luxon.min.js"></script>
-  <script src="assets/vendor/flatpickr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
   <script>
     const translations = {
       en: {
         "back-link": "— Back to Main Menu", "tool-title": "Meeting Planner", "participant-name-label": "Participant Name",
         "participant-name-placeholder": "Enter name (e.g. John)", "city-label": "Time Zone / City", "add-participant-btn-text": "Add Participant",
         "meeting-date-label": "Select Meeting Date", "meeting-time-label": "Select Meeting Time (suggested)",
-        "howto-article-btn": "Read full guide", "howto-article-link": "meeting-how-to.html",
+        "howto-article-btn": "Read full guide", "howto-article-link": "en/meeting-planner/meeting-planner-index.html",
         "enter-name-msg": "Please enter a participant name.", "select-city-msg": "Please select a time zone / city.",
-        "city-placeholder": "Search city (e.g. London)...", "organizer-tz-label": "Select organizer city",
         "select-date-time-msg": "Please select both a meeting date and time.", "no-participants-yet": "No participants yet.",
         "meeting-times-heading": "Meeting Times (organizer local — participants local)"
       }
@@ -449,165 +420,205 @@
       if (meetingTimeLabel) meetingTimeLabel.textContent = t["meeting-time-label"] || translations.en["meeting-time-label"];
       // Use the shared world-cities loader to populate the city selector (keeps it consistent with World Clock)
       populateCitySelect(lang);
-
+      const faqList = document.getElementById("faq-list");
+      if (faqList) {
+        faqList.innerHTML = "";
+        const faqs = [
+          { "bold": "How many participants?", "text": "Add as many as you need." },
+          { "bold": "What time zones?", "text": "Pick from 30+ popular global cities or time zones." },
+          { "bold": "How do I share?", "text": "Copy the meeting times and share with your participants." }
+        ];
+        faqs.forEach(faq => {
+          const li = document.createElement("li");
+          li.innerHTML = `<b>${faq.bold}</b> ${faq.text}`;
+          faqList.appendChild(li);
+        });
+      }
+      const howtoBtn = document.getElementById("read-guide-btn");
+      if (howtoBtn) {
+        howtoBtn.href = (localizedArticles.howto[lang] || localizedArticles.howto.en);
+        howtoBtn.textContent = t['howto-article-btn'] || translations.en['howto-article-btn'];
+      }
       populateTimeSelect();
       updateMeetingTimes();
     }
     /* -----------------------------
-City loader (Open-Meteo API with Autocomplete)
------------------------------ */
+       City loader (shared pattern with world-clock)
+       Attempts multiple paths and falls back to an embedded list.
+       Populates #participantCity with timezone values and localized labels.
+       ----------------------------- */
     async function populateCitySelect(lang) {
       const sel = document.getElementById('participantCity');
       const orgSel = document.getElementById('organizerTz');
       const filterInput = document.getElementById('participantCityFilter');
       const orgFilterInput = document.getElementById('organizerTzFilter');
       if (!sel || !orgSel) return;
-
-      const FALLBACK = [
-        { name: "Athens", timezone: "Europe/Athens" }, { name: "Bangkok", timezone: "Asia/Bangkok" },
-        { name: "Beijing", timezone: "Asia/Shanghai" }, { name: "Berlin", timezone: "Europe/Berlin" },
-        { name: "Boston", timezone: "America/New_York" }, { name: "Buenos Aires", timezone: "America/Argentina/Buenos_Aires" },
-        { name: "Cairo", timezone: "Africa/Cairo" }, { name: "Chicago", timezone: "America/Chicago" },
-        { name: "Dubai", timezone: "Asia/Dubai" }, { name: "London", timezone: "Europe/London" },
-        { name: "Madrid", timezone: "Europe/Madrid" }, { name: "Mexico City", timezone: "America/Mexico_City" },
-        { name: "Mumbai", timezone: "Asia/Kolkata" }, { name: "New York", timezone: "America/New_York" },
-        { name: "Paris", timezone: "Europe/Paris" }, { name: "Rome", timezone: "Europe/Rome" },
-        { name: "San Francisco", timezone: "America/Los_Angeles" }, { name: "Sao Paulo", timezone: "America/Sao_Paulo" },
-        { name: "Seoul", timezone: "Asia/Seoul" }, { name: "Sydney", timezone: "Australia/Sydney" },
-        { name: "Tokyo", timezone: "Asia/Tokyo" }, { name: "Toronto", timezone: "America/Toronto" }
-      ];
-
-      function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-      function getOrCreateList(inputEl) {
-        let ul = inputEl.nextElementSibling;
-        if (!ul || !ul.classList.contains('autocomplete-list')) {
-          ul = document.createElement('ul');
-          ul.className = 'autocomplete-list';
-          ul.style.cssText = 'position:absolute; left:0; right:0; z-index:1000; background:#fff; border:1px solid #ced4da; border-radius:0 0 .25rem .25rem; max-height:200px; overflow-y:auto; margin:0; padding:0; list-style:none; box-shadow:0 4px 6px rgba(0,0,0,0.1); display:none; text-align:left;';
-          inputEl.parentNode.style.position = 'relative';
-          inputEl.parentNode.insertBefore(ul, inputEl.nextSibling);
+      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      async function tryFetchPaths(paths) {
+        for (const p of paths) {
+          try {
+            const res = await fetch(p, { cache: 'no-cache' });
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (Array.isArray(json)) return json;
+            if (json && Array.isArray(json.cities)) return json.cities;
+          } catch (e) { }
         }
-        return ul;
+        return null;
       }
-
-      function renderAutocomplete(entries, inputEl, targetSel) {
-        const ul = getOrCreateList(inputEl);
-        if (!entries || entries.length === 0) {
-          ul.style.display = 'none';
-          return;
-        }
-        ul.innerHTML = entries.map(e => {
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      const FALLBACK = [
+        { name: "London", timezone: "Europe/London", countryCode: "GB" },
+        { name: "New York", timezone: "America/New_York", countryCode: "US" },
+        { name: "Boston", timezone: "America/New_York", countryCode: "US" },
+        { name: "Tokyo", timezone: "Asia/Tokyo", countryCode: "JP" },
+        { name: "Sydney", timezone: "Australia/Sydney", countryCode: "AU" },
+        { name: "Paris", timezone: "Europe/Paris", countryCode: "FR" },
+        { name: "Berlin", timezone: "Europe/Berlin", countryCode: "DE" },
+        { name: "Los Angeles", timezone: "America/Los_Angeles", countryCode: "US" },
+        { name: "Toronto", timezone: "America/Toronto", countryCode: "CA" },
+        { name: "Dubai", timezone: "Asia/Dubai", countryCode: "AE" },
+        { name: "Singapore", timezone: "Asia/Singapore", countryCode: "SG" },
+        { name: "Mumbai", timezone: "Asia/Kolkata", countryCode: "IN" }
+      ];
+      function renderOptions(entries, targetSel, isOrg = false) {
+        const queryInput = isOrg ? orgFilterInput : filterInput;
+        const query = queryInput ? queryInput.value.toLowerCase().trim() : '';
+        let filtered = entries;
+        if (query) {
+          filtered = entries.filter(e =>
+            e.name.toLowerCase().includes(query) ||
+            e.timezone.toLowerCase().includes(query) ||
+            (e.countryName && e.countryName.toLowerCase().includes(query))
+          );
+                        }
+        const displayLimit = query ? Math.min(filtered.length, 500) : filtered.length;
+        const slice = filtered.slice(0, displayLimit);
+        const placeholderText = isOrg ? 'Select a city...' : 'Select a city...';
+        const placeholderOption = `<option value="" disabled ${!targetSel.value ? 'selected' : ''}>${placeholderText}</option>`;
+        targetSel.innerHTML = placeholderOption + slice.map(e => {
           let label = e.name;
           if (e.countryName) label += ` — ${e.countryName}`;
-          return `<li style="padding:.5rem .75rem; cursor:pointer; font-size:.95rem; border-bottom:1px solid #f0f0f0; color:#333;" data-val="${escapeHtml(e.name)}|${escapeHtml(e.timezone)}">${escapeHtml(label)} (${escapeHtml(e.timezone)})</li>`;
+          return `<option value="${escapeHtml(e.name)}|${escapeHtml(e.timezone)}">${escapeHtml(label)} (${e.timezone})</option>`;
         }).join('');
-        ul.style.display = 'block';
-
-        ul.querySelectorAll('li').forEach(li => {
-          li.onclick = function () {
-            const val = this.getAttribute('data-val');
-            targetSel.innerHTML = `<option value="${val}" selected>${this.textContent}</option>`;
-            targetSel.value = val;
-            inputEl.value = this.textContent;
-            ul.style.display = 'none';
-            targetSel.dispatchEvent(new Event('change'));
-          };
-        });
-      }
-
-      let latestQuery1 = '';
-      let latestQuery2 = '';
-      async function fetchCities(query, inputEl, targetSel) {
-        const isOrg = inputEl.id.toLowerCase().includes('org');
-        if (isOrg) latestQuery2 = query; else latestQuery1 = query;
-
-        if (!query || query.length < 2) {
-          renderAutocomplete(FALLBACK, inputEl, targetSel);
-          return;
+        // Update placeholder to show helpful info
+        if (queryInput) {
+          if (!query) {
+            queryInput.placeholder = `Type to search ${entries.length.toLocaleString()} cities...`;
+          } else {
+            queryInput.placeholder = `${filtered.length} result${filtered.length !== 1 ? 's' : ''} found`;
+          }
         }
-        try {
-          const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${lang}&format=json`);
-          const data = await res.json();
-          // Check for race condition
-          if (isOrg && latestQuery2 !== query) return;
-          if (!isOrg && latestQuery1 !== query) return;
-
-          if (data && data.results && data.results.length > 0) {
-            const mapped = data.results.map(r => ({
-              name: r.name,
-              countryName: r.admin1 ? `${r.admin1}, ${r.country || ''}` : (r.country || ''),
-              timezone: r.timezone || 'UTC'
-            }));
-            renderAutocomplete(mapped, inputEl, targetSel);
-            return;
-          }
-        } catch (e) { console.warn("Open-Meteo fetch failed.", e); }
-
-        if (isOrg && latestQuery2 !== query) return;
-        if (!isOrg && latestQuery1 !== query) return;
-
-        const q = query.toLowerCase();
-        renderAutocomplete(FALLBACK.filter(e => e.name.toLowerCase().includes(q) || e.timezone.toLowerCase().includes(q)), inputEl, targetSel);
       }
-
-      let debounceTimer1, debounceTimer2;
-      const t = translations[lang] || translations.en;
-      if (filterInput && !filterInput.dataset.hooked) {
-        filterInput.addEventListener('input', (e) => {
-          clearTimeout(debounceTimer1);
-          debounceTimer1 = setTimeout(() => fetchCities(e.target.value.trim(), filterInput, sel), 400);
-        });
-        filterInput.addEventListener('focus', (e) => {
-          if (!e.target.value.trim()) fetchCities('', filterInput, sel);
-        });
-        filterInput.dataset.hooked = "true";
-      }
-      if (orgFilterInput && !orgFilterInput.dataset.hooked) {
-        orgFilterInput.addEventListener('input', (e) => {
-          clearTimeout(debounceTimer2);
-          debounceTimer2 = setTimeout(() => fetchCities(e.target.value.trim(), orgFilterInput, orgSel), 400);
-        });
-        orgFilterInput.addEventListener('focus', (e) => {
-          if (!e.target.value.trim()) fetchCities('', orgFilterInput, orgSel);
-        });
-        orgFilterInput.dataset.hooked = "true";
-      }
-
-      document.addEventListener('click', e => {
-        document.querySelectorAll('.autocomplete-list').forEach(ul => {
-          if (!ul.contains(e.target) && e.target !== ul.previousElementSibling) {
-            ul.style.display = 'none';
-          }
-        });
-      });
-
-      sel.innerHTML = `<option value="" disabled selected>${t["city-placeholder"] || "Select city"}</option>` + FALLBACK.map(e => `<option value="${escapeHtml(e.name)}|${escapeHtml(e.timezone)}">${escapeHtml(e.name)} (${escapeHtml(e.timezone)})</option>`).join('');
-      orgSel.innerHTML = `<option value="" disabled selected>${t["organizer-tz-label"] || "Select organizer city"}</option>` + FALLBACK.map(e => `<option value="${escapeHtml(e.name)}|${escapeHtml(e.timezone)}">${escapeHtml(e.name)} (${escapeHtml(e.timezone)})</option>`).join('');
-
       try {
-        const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+        let raw = await tryFetchPaths(PATHS);
+        if (!raw || !raw.length) {
+          console.info('Meeting Planner: falling back to embedded list');
+          raw = FALLBACK;
+        }
+        const dn = (typeof Intl !== 'undefined' && Intl.DisplayNames) ? new Intl.DisplayNames([lang], { type: 'region' }) : null;
+        const list = raw.map(item => {
+          const name = item.name || item.city || '';
+          const timezone = item.timezone || item.tz || item.IANA || '';
+          const countryCode = item.countryCode || item.country || '';
+          let countryName = '';
+          if (dn && countryCode) {
+            try { countryName = dn.of(countryCode.toUpperCase()); } catch (_) { }
+          }
+          return { name, timezone, countryCode, countryName };
+        }).filter(it => it.name);
+        // Deduplicate by name + timezone to avoid exact overlaps
+        const map = new Map();
+        list.forEach(i => {
+          const key = (i.name + '|' + i.timezone).toLowerCase();
+          if (!map.has(key)) map.set(key, i);
+        });
+        const entries = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, lang, { sensitivity: 'base' }));
+        window.allCities = entries;
+        renderOptions(entries, sel);
+        renderOptions(entries, orgSel, true);
+                if (filterInput && !filterInput.dataset.hooked) {
+          filterInput.addEventListener('input', () => {
+            renderOptions(window.allCities, sel);
+            if (filterInput.value.length >= 2) {
+              sel.size = Math.min(sel.options.length, 6);
+              
+              
+            } else {
+              sel.size = 0;
+              
+            }
+          });
+          filterInput.dataset.hooked = "true";
+        }
+        document.addEventListener('click', (e) => {
+          if (e.target !== filterInput && e.target !== sel) { sel.size = 0;  }
+        });
+
+                if (sel && !sel.dataset.hookedChange) {
+          sel.addEventListener('change', () => {
+            sel.size = 0;
+            
+            if (filterInput && filterInput.value) {
+              const val = sel.value;
+              filterInput.value = '';
+              renderOptions(window.allCities, sel);
+              sel.value = val;
+            }
+          });
+          sel.dataset.hookedChange = "true";
+        }
+                if (orgFilterInput && !orgFilterInput.dataset.hooked) {
+          orgFilterInput.addEventListener('input', () => {
+            renderOptions(window.allCities, orgSel, true);
+            if (orgFilterInput.value.length >= 2) {
+              orgSel.size = Math.min(orgSel.options.length, 6);
+              
+              
+            } else {
+              orgSel.size = 0;
+              
+            }
+          });
+          orgFilterInput.dataset.hooked = "true";
+        }
+        document.addEventListener('click', (e) => {
+          if (e.target !== orgFilterInput && e.target !== orgSel) { orgSel.size = 0;  }
+        });
+
+                if (orgSel && !orgSel.dataset.hookedChange) {
+          orgSel.addEventListener('change', () => {
+            orgSel.size = 0;
+            
+            if (orgFilterInput && orgFilterInput.value) {
+              const val = orgSel.value;
+              orgFilterInput.value = '';
+              renderOptions(window.allCities, orgSel, true);
+              orgSel.value = val;
+            }
+          });
+          orgSel.dataset.hookedChange = "true";
+        }
+        // Default to browser TZ
+        const browserTz = DateTime.local().zoneName;
+        // Search index for organizer TZ
         for (let i = 0; i < orgSel.options.length; i++) {
-          if (orgSel.options[i].value.includes(browserTz)) {
+          if (orgSel.options[i].value.endsWith('|' + browserTz)) {
             orgSel.selectedIndex = i;
             break;
           }
         }
-      } catch (e) { }
+      } catch (err) {
+        console.warn('populateCitySelect failed', err);
+      }
     }
-    const { DateTime } = window.luxon || {};
-    function isLuxonReady() { return !!(DateTime && DateTime.now); }
-    const LS_PARTICIPANTS = 'meetingPlannerParticipants_' + getLang();
-    const LS_DATE = 'meetingPlannerDate_' + getLang();
-    const LS_TIME = 'meetingPlannerTime_' + getLang();
-    const LS_ORG_TZ = 'meetingPlannerOrgTz_' + getLang();
-    function removeParticipant(idx) {
-      if (!window.participants || idx < 0 || idx >= window.participants.length) return;
-      window.participants.splice(idx, 1);
-      saveParticipants();
-      renderParticipants();
-      updateMeetingTimes();
-    }
+    const { DateTime } = luxon;
+    const LS_PARTICIPANTS = 'meetingPlannerParticipants';
+    const LS_DATE = 'meetingPlannerDate';
+    const LS_TIME = 'meetingPlannerTime';
+    const LS_ORG_TZ = 'meetingPlannerOrgTz';
     function loadParticipants() {
       try {
         const saved = localStorage.getItem(LS_PARTICIPANTS);
@@ -624,7 +635,6 @@ City loader (Open-Meteo API with Autocomplete)
         if (SyncManager.isAvailable()) {
           SyncManager.saveMeeting('participants', { data: window.participants, updatedAt: Date.now() });
         }
-        renderParticipants();
       } catch (e) {
         console.error("Failed to save participants", e);
       }
@@ -643,7 +653,6 @@ City loader (Open-Meteo API with Autocomplete)
             }
           }
         }
-        // Removed buggy listener here, already handled in populateCitySelect
       } catch (e) { console.error("Failed to load settings", e); }
     }
     function saveMeetingSettings() {
@@ -670,149 +679,61 @@ City loader (Open-Meteo API with Autocomplete)
     }
     function renderParticipants() {
       const list = document.getElementById('participantList');
-      if (!list) return;
       list.innerHTML = '';
-      if (!isLuxonReady()) {
-        list.innerHTML = `<div style="color:#b00;text-align:center;padding:1rem;">Error: Calendar library (Luxon) not loaded. Please check your internet connection and refresh.</div>`;
-        return;
-      }
       const lang = getLang();
       const t = translations[lang] || translations.en;
-
       if (!window.participants || window.participants.length === 0) {
-        list.innerHTML = `<div style="color:#888;text-align:center;padding:1rem;">${t["no-participants-yet"] || "No participants yet."}</div>`;
-        const summary = document.getElementById('meetingSummary');
-        if (summary) summary.style.display = 'none';
+        list.innerHTML = `<div style="color:#888;text-align:center;padding:1rem;">${t["no-participants-yet"] || translations.en["no-participants-yet"]}</div>`;
+        document.getElementById('meetingSummary').style.display = 'none';
         return;
       }
-
       const dateInput = document.getElementById('meetingDate').value;
       const timeInput = document.getElementById('meetingTimeSelect').value;
       let orgTz = document.getElementById('organizerTz').value;
-      if (orgTz && orgTz.includes('|')) orgTz = orgTz.split('|')[1];
-      if (!orgTz) orgTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-
-      // Unified source of truth for the Organizer's selected moment
-      let orgBaseDate = DateTime.now().setZone(orgTz).startOf('day');
-      if (dateInput) {
-        let parsed = DateTime.fromISO(dateInput, { zone: orgTz });
-        if (!parsed.isValid) parsed = DateTime.fromFormat(dateInput, 'MM/dd/yyyy', { zone: orgTz });
-        if (!parsed.isValid) parsed = DateTime.fromFormat(dateInput, 'dd/MM/yyyy', { zone: orgTz });
-        if (parsed.isValid) orgBaseDate = parsed.startOf('day');
-      }
-
+      if (orgTz.includes('|')) orgTz = orgTz.split('|')[1];
       const selectedHour = timeInput ? parseInt(timeInput.split(':')[0]) : -1;
-      const selectedMin = timeInput ? parseInt(timeInput.split(':')[1]) : 0;
-      let selectedOrgDT = null;
-      if (selectedHour >= 0 && timeInput) {
-        selectedOrgDT = orgBaseDate.set({ hour: selectedHour, minute: selectedMin, second: 0 });
-      }
-
-      const validDateStr = orgBaseDate.setLocale(lang).toLocaleString(DateTime.DATE_HUGE);
-
-      function extractTz(cityStr) {
-        if (!cityStr) return orgTz;
-        if (cityStr.includes('(') && cityStr.includes(')')) {
-          return cityStr.split('(')[1].split(')')[0].trim();
-        }
-        return cityStr.trim(); // Assume it's already an IANA zone
-      }
-
-      function getSafeTz(tz) {
-        try {
-          if (!tz) return 'UTC';
-          const dt = DateTime.now().setZone(tz);
-          if (dt.isValid) return tz;
-          return 'UTC';
-        } catch (e) { return 'UTC'; }
-      }
-
-      // ===== ORGANIZER RIBBON =====
-      {
-        let orgTimelineHtml = '';
-        for (let h = 0; h < 24; h++) {
-          let statusClass = 'sleep';
-          if (h >= 8 && h < 16) statusClass = 'work';
-          else if (h >= 16 && h <= 23) statusClass = 'evening';
-          const isSelected = (h === selectedHour);
-          const hourTime = orgBaseDate.plus({ hours: h });
-          const hourLabel = isSelected && selectedOrgDT ? `<div class="hour-label">${selectedOrgDT.setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true })}</div>` : '';
-          orgTimelineHtml += `<div class="hour-block ${statusClass} ${isSelected ? 'selected' : ''}" title="${hourTime.setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true })} (${orgTz})">${hourLabel}${isSelected ? '●' : ''}</div>`;
-        }
-
-        let orgDisplayName = orgTz;
-        const orgSelEl = document.getElementById('organizerTz');
-        if (orgSelEl && orgSelEl.selectedIndex >= 0) {
-          const selText = orgSelEl.options[orgSelEl.selectedIndex].text;
-          if (selText) orgDisplayName = selText;
-        }
-
-        const orgItem = document.createElement('div');
-        orgItem.className = 'organizer-item';
-        orgItem.innerHTML = `
-          <div class="participant-header">
-            <div style="min-width:0;">
-              <div style="font-weight:700;color:#185a9d;"><i class="fa fa-star" style="color:#f59e0b;margin-right:.3rem;"></i>Organizer <span style="font-weight:400;color:#64748b;font-size:0.9em;margin-left:0.5rem;">${selectedOrgDT ? selectedOrgDT.setLocale(lang).toLocaleString(DateTime.TIME_SIMPLE) : (timeInput || '')}</span></div>
-              <div style="font-size:.85em;color:#64748b;">${escapeHtml(orgDisplayName)}</div>
-            </div>
-          </div>
-          <div style="font-size:.7rem;color:#64748b;margin-bottom:.2rem;">${validDateStr}</div>
-          <div class="timeline-container">
-            <div class="timeline-wrapper">${orgTimelineHtml}</div>
-          </div>
-        `;
-        list.appendChild(orgItem);
-      }
-
       window.participants.forEach((p, idx) => {
         const item = document.createElement('div');
         item.className = 'participant-item';
-        const actualTz = getSafeTz(extractTz(p.city));
-
+        // Calculate hours
         let timelineHtml = '';
+        const baseDate = dateInput ? DateTime.fromISO(dateInput + 'T00:00:00', { zone: orgTz }) : DateTime.now().setZone(orgTz).startOf('day');
         for (let h = 0; h < 24; h++) {
-          const orgTimeInstance = orgBaseDate.plus({ hours: h });
-          const pTimeInstance = orgTimeInstance.setZone(actualTz);
-          const ph = pTimeInstance.hour;
-
+          const orgTime = baseDate.plus({ hours: h });
+          let actualTz = p.city;
+          if (p.city.includes('(') && p.city.includes(')')) actualTz = p.city.split('(')[1].split(')')[0].trim();
+          const pTime = orgTime.setZone(actualTz);
+          const pHour = pTime.hour;
           let statusClass = 'sleep';
-          if (ph >= 8 && ph < 16) statusClass = 'work';
-          else if (ph >= 16 && ph <= 23) statusClass = 'evening';
-
+          if (pHour >= 9 && pHour < 17) statusClass = 'work';
+          else if (pHour >= 17 && pHour < 22) statusClass = 'evening';
           const isSelected = (h === selectedHour);
-          const hourLabel = isSelected && selectedOrgDT ? `<div class="hour-label">${selectedOrgDT.setZone(actualTz).setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true })}</div>` : '';
-          timelineHtml += `<div class="hour-block ${statusClass} ${isSelected ? 'selected' : ''}" title="${pTimeInstance.setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true })} (${actualTz})">${hourLabel}${isSelected ? '●' : ''}</div>`;
+          let labelText = '';
+          if (isSelected) {
+            const [mHour, mMin] = timeInput.split(':').map(Number);
+            const mDate = dateInput ? DateTime.fromISO(dateInput + 'T' + timeInput, { zone: orgTz }) : DateTime.now().setZone(orgTz).set({ hour: mHour, minute: mMin, second: 0 });
+            labelText = mDate.setZone(actualTz).toFormat('h:mm a');
+          }
+          const hourLabel = isSelected ? `<div class="hour-label">${labelText}</div>` : '';
+          timelineHtml += `<div class="hour-block ${statusClass} ${isSelected ? 'selected' : ''}" title="${pTime.toFormat('HH:mm')} (${actualTz})">${hourLabel}</div>`;
         }
-
-        const pLocalTimeStr = selectedOrgDT ? selectedOrgDT.setZone(actualTz).setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true }) : DateTime.now().setZone(actualTz).setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true });
-        const pLocalDateStr = (selectedOrgDT ? selectedOrgDT.setZone(actualTz) : DateTime.now().setZone(actualTz)).setLocale(lang).toLocaleString(DateTime.DATE_HUGE);
-
+        const dateStr = DateTime.fromISO(dateInput).toLocaleString(DateTime.DATE_HUGE);
         item.innerHTML = `
           <div class="participant-header">
             <div style="min-width:0;">
-              <div style="font-weight:700;color:#185a9d;">${escapeHtml(p.name)} <span style="font-weight:400;color:#64748b;font-size:0.9em;margin-left:0.5rem;">${pLocalTimeStr}</span></div>
+              <div style="font-weight:700;color:#185a9d;">${escapeHtml(p.name)}</div>
               <div style="font-size:.85em;color:#64748b;">${escapeHtml(p.city)}</div>
             </div>
             <button class="btn btn-outline-danger btn-sm trash-btn" data-idx="${idx}" aria-label="Remove"><i class="fa fa-trash"></i></button>
           </div>
-          <div style="font-size:.7rem;color:#64748b;margin-bottom:.2rem;">${pLocalDateStr}</div>
+          <div style="font-size:.7rem;color:#64748b;margin-bottom:.2rem;">${dateStr}</div>
           <div class="timeline-container">
             <div class="timeline-wrapper">${timelineHtml}</div>
           </div>
         `;
         list.appendChild(item);
       });
-
       // Re-bind delete buttons
-      // Auto-scroll timeline to selected hour
-      list.querySelectorAll('.timeline-container').forEach(container => {
-        const selected = container.querySelector('.hour-block.selected');
-        if (selected) {
-          const containerCenter = container.clientWidth / 2;
-          const selectedCenter = selected.offsetLeft + (selected.offsetWidth / 2);
-          container.scrollTo({ left: selectedCenter - containerCenter, behavior: 'smooth' });
-        }
-      });
       list.querySelectorAll('.trash-btn').forEach(btn => {
         const handler = () => removeParticipant(parseInt(btn.dataset.idx));
         btn.onclick = handler;
@@ -826,17 +747,6 @@ City loader (Open-Meteo API with Autocomplete)
       loadParticipants();
       renderParticipants();
       loadMeetingSettings();
-      // Initialize Flatpickr
-      if (typeof flatpickr !== 'undefined') {
-        flatpickr("#meetingDate", {
-          disableMobile: "true",
-          dateFormat: "Y-m-d",
-          defaultDate: document.getElementById('meetingDate').value || "today",
-          onChange: function () {
-            updateMeetingTimes();
-          }
-        });
-      }
       updateMeetingTimes();
       const addBtn = document.getElementById('add-participant-btn');
       if (addBtn) {
@@ -883,7 +793,6 @@ City loader (Open-Meteo API with Autocomplete)
           saveParticipants();
           document.getElementById('participantName').value = '';
           document.getElementById('participantCity').value = '';
-          document.getElementById('participantCityFilter').value = ''; // Clear city filter
           document.getElementById('customCityName').value = '';
           document.getElementById('customCityTz').value = '';
           if (customContainer) customContainer.style.display = 'none';
@@ -983,11 +892,10 @@ City loader (Open-Meteo API with Autocomplete)
       }
     }
     function _updateMeetingTimesInternal() {
-      if (!isLuxonReady()) return;
       const dateInput = document.getElementById('meetingDate').value;
       const timeInput = document.getElementById('meetingTimeSelect').value;
       let orgTz = document.getElementById('organizerTz').value;
-      if (orgTz && orgTz.includes('|')) orgTz = orgTz.split('|')[1];
+      if (orgTz.includes('|')) orgTz = orgTz.split('|')[1];
       const summaryDiv = document.getElementById('meetingSummary');
       const lang = getLang();
       const t = translations[lang] || translations.en;
@@ -1018,18 +926,17 @@ City loader (Open-Meteo API with Autocomplete)
       const dateInput = document.getElementById('meetingDate').value;
       const timeInput = document.getElementById('meetingTimeSelect').value;
       let orgTz = document.getElementById('organizerTz').value;
-      if (orgTz && orgTz.includes('|')) orgTz = orgTz.split('|')[1];
+      if (orgTz.includes('|')) orgTz = orgTz.split('|')[1];
       const localISO = `${dateInput}T${timeInput}`;
       let organizerDT = DateTime.fromISO(localISO, { zone: orgTz });
-      const lang = getLang();
       let text = `📬 Meeting Invitation (${dateInput})\n`;
-      text += `Organizer: ${organizerDT.setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true, month: 'long', day: 'numeric', year: 'numeric' })} (${orgTz})\n\n`;
+      text += `Organizer: ${organizerDT.toLocaleString(DateTime.DATETIME_SHORT)} (${orgTz})\n\n`;
       text += `Participants:\n`;
       window.participants.forEach(p => {
         let actualTz = p.city;
         if (p.city.includes('(') && p.city.includes(')')) actualTz = p.city.split('(')[1].split(')')[0].trim();
         const pTime = organizerDT.setZone(actualTz);
-        text += `- ${p.name}: ${pTime.setLocale(lang).toLocaleString({ hour: 'numeric', minute: '2-digit', hour12: true, month: 'long', day: 'numeric', year: 'numeric' })} (${p.city})\n`;
+        text += `- ${p.name}: ${pTime.toLocaleString(DateTime.DATETIME_SHORT)} (${p.city})\n`;
       });
       text += `\nGenerated by TimerHaven Meeting Planner`;
       return text;
@@ -1051,6 +958,106 @@ City loader (Open-Meteo API with Autocomplete)
       }
     });
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    &copy; 2025 TimerHaven. All tools are free and privacy-friendly.<br>
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms of Service</a> ·
+    <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Meeting Planner & Time Zone Coordinator</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">A coordination tool for finding the best overlapping time for meetings across multiple global time zones.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">History</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">How to Use</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Enter the cities of all participants.</li><li>View the overlapping 'Green' (working hours) slots.</li><li>Select the best time and share the invite.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Always aim for 'socially acceptable' hours (9 AM - 6 PM) for all participants whenever possible to ensure high engagement."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">More Free Productivity Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stopwatch</a> <a href="pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Unit Converter</a> <a href="weather.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weather</a> <a href="world-clock.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">World Clock</a> <a href="calendar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendar</a> <a href="clipboard-manager.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Clipboard</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Currency</a> <a href="focus-music.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Focus Music</a> <a href="habit-tracker.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script defer src="assets/newsletter.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
+      }
+    });
+  </script>
+
+<nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Back</button>
+</nav>
+<button type="button" data-th-top aria-label="Back to top" title="Back to top" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
 </body>
 
 </html>
+

@@ -1,44 +1,38 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <!-- Local Version: External trackers removed -->
+  
+  
 
   <meta charset="utf-8" />
-  <title>Clipboard Manager — TimerHaven</title>
+  <title>Privacy-First Local Browser Clipboard Manager | TimerHaven</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
     content="Save quick text snippets to reuse later. Clips are stored locally in your browser." />
   <meta name="author" content="Serge Shammas" />
   <meta name="datePublished" content="2025-10-07" />
   <meta name="dateModified" content="2026-01-06" />
-  <!-- External CDN dependencies removed -->
-  <link rel="canonical" href="https://timerhaven.com/clipboard-manager-en.html" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Clipboard Manager — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Clipboard Manager. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/clipboard-manager-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/clipboard-manager-en.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Clipboard Manager — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Clipboard Manager to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/clipboard-manager-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -61,14 +55,12 @@
       gap: .5rem;
       align-items: center;
     }
-
     .top-controls {
       display: flex;
       gap: .6rem;
       margin-top: 8px;
       flex-wrap: wrap;
     }
-
     .clipboard-form textarea {
       width: 100%;
       min-height: 72px;
@@ -77,13 +69,11 @@
       padding: 10px;
       box-sizing: border-box;
     }
-
     .clips-list {
       max-height: 260px;
       overflow: auto;
       margin-top: .75rem;
     }
-
     .clip-item {
       background: #f7fafc;
       border-radius: 8px;
@@ -94,14 +84,12 @@
       gap: .6rem;
       align-items: flex-start;
     }
-
     .clip-text {
       flex: 1;
       word-break: break-word;
       color: #22313f;
       margin-right: .6rem;
     }
-
     .example-card {
       margin-top: 12px;
       padding: 10px;
@@ -113,12 +101,10 @@
       justify-content: space-between;
       gap: 1rem;
     }
-
     .muted {
       color: var(--muted);
       font-size: .95rem;
     }
-
     /* in-card intro styling */
     .tool-intro-in-card {
       font-size: 1rem;
@@ -126,155 +112,112 @@
       margin-bottom: .9rem;
       max-width: 820px;
     }
-
     .tool-intro-in-card p:first-child {
       margin: 0 0 .35rem 0;
       line-height: 1.5;
     }
-
     .tool-intro-in-card strong {
       color: #22313f;
     }
-
     /* Ensure in-card tool title uses the darker blue used across other tools */
     section.tool-card .tool-title {
       color: #185a9d !important;
     }
-
     /* Read guide button: blue rounded rectangular style to match other tools */
-@media (max-width:520px) {
-
+    .read-guide {
+      display: inline-block;
+      margin: .35rem 0 .8rem 0;
+      padding: .45rem .7rem;
+      border-radius: 8px;
+      background: var(--brand, #0d6efd);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+    }
+    /* mobile compact */
+    .mobile-summary {
+      display: none;
+      margin-bottom: .6rem;
+      color: #51606b;
+      font-size: .95rem;
+    }
+    @media (max-width:520px) {
+      .mobile-summary {
+        display: block;
+      }
+      .tool-intro-in-card {
+        order: 2;
+      }
       .clipboard-form,
       .clips-list {
         order: 1;
       }
-
       .tool-intro-in-card p {
         display: none;
       }
-
       .tool-card {
         width: 94vw;
         padding: 12px;
       }
-
       .clip-item {
         flex-direction: column;
         align-items: stretch;
       }
-
       .clip-actions {
         flex-direction: row;
         margin-top: 0.5rem;
         justify-content: flex-start;
       }
     }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-primary {
-      color: #fff;
-      background-color: #007bff;
-      border-color: #007bff;
-    }
-
-    .btn-outline-primary {
-      color: #007bff;
-      border-color: #007bff;
-      background-color: transparent;
-    }
-
-    .btn-outline-secondary {
-      color: #6c757d;
-      border-color: #6c757d;
-      background-color: transparent;
-    }
-
-    .btn-outline-success {
-      color: #28a745;
-      border-color: #28a745;
-      background-color: transparent;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
   </style>
   <script>
   </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy-First Local Browser Clipboard Manager | TimerHaven">
+  <meta property="og:description" content="Store and organize text snippets securely with our privacy-first local browser clipboard manager. No data leaves your device. 100% free and ad-free.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/clipboard-manager-en.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy-First Local Browser Clipboard Manager | TimerHaven">
+  <meta name="twitter:description" content="Store and organize text snippets securely with our privacy-first local browser clipboard manager. No data leaves your device. 100% free and ad-free.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="privacy first clipboard manager, local browser clipboard history, secure text snippet tool, offline clipboard manager online">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main style="display:flex;justify-content:center;padding:28px 12px 64px;">
+    <main style="display:flex;justify-content:center;padding:28px 12px 64px;">
     <article class="tool-card" role="main" aria-labelledby="tool-title" style="width:420px;padding:1.6rem;">
-      <a href="index.html" class="back-link" onclick="window.location.href='index.html'; return false;"
-        style="margin-bottom:8px;display:inline-block;color:var(--brand,#0d6efd) !important;">&larr;&nbsp;Back to Main
+      <a href="index.html" class="back-link" style="margin-bottom:8px;display:inline-block;">&larr;&nbsp;Back to Main
         Menu</a>
+      <div class="mobile-summary">Save short snippets locally  <a
+          href="en/clipboard-manager/clipboard-manager-index.html">Read full guide</a></div>
       <div class="tool-title" id="tool-title" style="color:#185a9d !important;"><i class="fa fa-clipboard"></i>
         Clipboard Manager</div>
+      <a id="read-guide-btn" href="en/clipboard-manager/clipboard-manager-index.html" class="read-guide"
+        aria-label="Read full guide">Read full guide</a>
+      <!-- server-rendered in-card intro (visible on desktop; simplified on mobile) -->
       <div class="tool-intro-in-card" id="tool-help-card" data-preserve="true">
-        <p>Save and reuse text snippets across tasks. Clips are stored locally in your browser.</p>
+        <p>Stop pasting passwords into shady cloud apps. Our clipboard manager saves your frequently used snippets entirely locally within your browser's storage. Your data never touches our servers.</p>
+        <p style="margin:.4rem 0 0;"><strong>By Serge Shammas ·</strong> · Last updated: <time datetime="2026-01-06">Jan
+            6, 2026</time></p>
       </div>
       <div class="top-controls">
+        <button id="show-info" class="btn btn-outline-secondary btn-sm">Show Info</button>
+        <button id="export-clips" class="btn btn-outline-primary btn-sm">Export</button>
+        <button id="import-clips" class="btn btn-outline-success btn-sm">Import</button>
         <button id="clear-all" class="btn btn-danger btn-sm ms-auto">Clear All</button>
       </div>
       <form id="clipboardForm" class="clipboard-form" aria-label="Add clipboard note" style="margin-top:.6rem;">
@@ -287,9 +230,85 @@
         </div>
       </form>
       <div class="clips-list" id="clips-list" aria-live="polite" aria-atomic="true" style="margin-top:.8rem;"></div>
+      <div class="example-card" role="group" aria-labelledby="example-title">
+        <div style="min-width:0;flex:1 1 260px;">
+          <strong id="example-title">Download sample clips</strong>
+          <div class="muted">Small backup file illustrating common clips (for import)</div>
+        </div>
+        <div style="flex:0 0 auto;">
+          <button id="exportDemoBtnInline" class="btn btn-outline-primary btn-sm"
+            aria-label="Download sample backup">Download sample backup</button>
+        </div>
+      </div>
+      <details class="faq" id="faq-section" style="margin-top:12px;">
+        <summary style="font-weight:700;">FAQs</summary>
+        <div style="margin-top:8px;">
+          <p class="muted" style="margin:0 0 .5rem 0;"><strong>Where are clips saved?</strong> Clips are saved locally
+            in your browser. Use Export to download a backup file you can keep or restore later.</p>
+        </div>
+      </details>
     </article>
   </main>
-<script src="assets/js/syncManager.js"></script>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
+</div>
+<footer style="text-align:center;margin-top:8px;color:var(--muted);font-size:13px;padding-bottom:24px;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>online clipboard</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. All tools are free and privacy-friendly.
+    &nbsp; <a href="privacy.html">Privacy Policy</a>
+    &nbsp; | &nbsp; <a href="terms.html">Terms of Service</a>
+    &nbsp; | &nbsp; <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Clipboard Manager</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">A productivity tool that extends the default clipboard by storing a history of copied items, making them searchable and reusable.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">History</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">How to Use</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Copy items as you normally would.</li><li>Open the manager to view your history.</li><li>Select any previous item to re-paste it instantly.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Use a clipboard manager to store frequently used code snippets or email signatures for rapid access."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">More Free Productivity Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stopwatch</a> <a href="pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Unit Converter</a> <a href="weather.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weather</a> <a href="world-clock.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">World Clock</a> <a href="calendar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendar</a> <a href="clipboard-manager.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Clipboard</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Currency</a> <a href="focus-music.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Focus Music</a> <a href="habit-tracker.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="assets/js/syncManager.js"></script>
   <script>
     // console.error for mobile errors
     window.onerror = function (msg, url, line) {
@@ -404,9 +423,9 @@
             console.error('Copy failed  your browser may block clipboard access.');
           });
         };
-        const editBtn = document.createElement('button'); editBtn.className = 'btn btn-sm btn-outline-secondary'; editBtn.innerHTML = '<i class="fa fa-edit"></i> Edit';
+        const editBtn = document.createElement('button'); editBtn.className = 'btn btn-sm btn-outline-secondary'; editBtn.textContent = 'Edit';
         editBtn.onclick = function () { if (clipboardInput) { clipboardInput.value = c.text; clipboardInput.focus(); } };
-        const delBtn = document.createElement('button'); delBtn.className = 'btn btn-sm btn-outline-danger'; delBtn.innerHTML = '<i class="fa fa-trash"></i> Delete';
+        const delBtn = document.createElement('button'); delBtn.className = 'btn btn-sm btn-outline-danger'; delBtn.innerHTML = '<i class="fa fa-trash"></i>';
         delBtn.onclick = function () {
           const removed = clips.splice(i, 1)[0];
           saveClips();
@@ -475,7 +494,57 @@
       if (!confirm('Clear all clips? This cannot be undone.')) return;
       clips = []; safeSet(STORAGE_KEY, JSON.stringify(clips)); renderClips();
     });
-    
+    const exportClipsEl = document.getElementById('export-clips');
+    if (exportClipsEl) exportClipsEl.addEventListener('click', () => {
+      const data = JSON.stringify(clips, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'clipboard-backup.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+    const importClipsEl = document.getElementById('import-clips');
+    if (importClipsEl) importClipsEl.addEventListener('click', () => {
+      const input = document.createElement('input'); input.type = 'file'; input.accept = 'application/json';
+      input.onchange = () => {
+        const file = input.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const imported = JSON.parse(evt.target.result);
+            if (!Array.isArray(imported)) throw new Error('Invalid format');
+            clips = imported.concat(clips);
+            safeSet(STORAGE_KEY, JSON.stringify(clips));
+            renderClips();
+            // Imported clips.
+          } catch (err) {
+            console.error('Failed to import: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    });
+    const showInfoEl = document.getElementById('show-info');
+    if (showInfoEl) showInfoEl.addEventListener('click', function () {
+      console.log('This Clipboard Manager stores clips locally in your browser. Use Export to download a backup file you can keep or restore later.');
+    });
+    // Demo download (sample backup)
+    (function () {
+      const btn = document.getElementById('exportDemoBtnInline');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        const sample = [
+          { "text": "Client: Acme Corp  kickoff notes", "created": 1700000000000 },
+          { "text": "Login: user@example.com  placeholder", "created": 1700000500000 },
+          { "text": "Refund policy summary  include clause X", "created": 1700001000000 }
+        ];
+        const blob = new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'clipboard-sample-backup.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        const orig = btn.innerHTML; btn.innerHTML = 'Downloaded'; btn.disabled = true; setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 1200);
+      });
+    })();
     document.addEventListener('DOMContentLoaded', () => { if (!Array.isArray(clips)) clips = []; renderClips(); window.__timerhaven_clips = clips; });
     // Cloud Sync Listeners
     window.addEventListener('timerhaven:cloudDataLoaded', function (e) {
@@ -507,6 +576,36 @@
       if (SyncManager.isAvailable()) SyncManager.initialize();
     });
   </script>
-</body>
 
+<nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Back</button>
+</nav>
+<button type="button" data-th-top aria-label="Back to top" title="Back to top" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>
+

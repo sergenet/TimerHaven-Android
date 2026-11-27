@@ -1,25 +1,22 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="el">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  
 
   <meta charset="utf-8" />
   <meta content="width=device-width,initial-scale=1" name="viewport" />
   <title>Χρονοδιακόπτης εργασίας</title>
+<meta name="description" content="Παρακολουθήστε συνεδρίες εργασίας, εστίαση και διαλείμματα. Απλός, εστιασμένος χρονοδιακόπτης.">
   <meta content="Παρακολουθήστε συνεδρίες εργασίας, εστίαση και διαλείμματα. Απλός, εστιασμένος χρονοδιακόπτης."
     name="description" />
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
+  <script src="assets/js/syncManager.js"></script>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -38,27 +35,23 @@
   <style>
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
     }
-
     .page-wrap {
       max-width: 1200px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
-
     .center-row {
       display: flex;
       gap: 1.6rem;
       justify-content: center;
       align-items: flex-start;
     }
-
     .center-row.single {
       justify-content: center;
     }
-
     .tool-card {
       background: #fff;
       border-radius: 16px;
@@ -67,27 +60,29 @@
       padding: 1.3rem;
       margin: 0 auto;
     }
-
     .timer-display {
       font-size: 2em;
       font-weight: 700;
       text-align: center;
       margin: 0.9rem 0;
     }
-
     .timer-controls input {
       width: 80px;
       display: inline-block;
       margin-left: .4rem;
     }
-
     .timer-btns {
       margin-top: .5rem;
       display: flex;
       gap: .5rem;
       flex-wrap: wrap;
     }
-
+    .faq-section {
+      margin-top: 1rem;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem;
+    }
     .guide-links {
       display: flex;
       gap: .5rem;
@@ -95,116 +90,84 @@
       margin: .6rem 0;
       flex-wrap: wrap;
     }
-
     .btn-small {
       padding: .35rem .7rem;
       font-size: .9rem;
     }
-
     footer.site {
       text-align: center;
       margin-top: 1.5rem;
       color: #6b7280;
     }
-
     @media (max-width:900px) {
       .center-row {
         flex-direction: column;
         align-items: center;
       }
-
       .tool-card {
         width: 98%;
         max-width: 540px;
       }
     }
-
-    /* Hide native spin buttons */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-
-    .spin-arrows button:active {
-      background: #e2e8f0 !important;
-      border-radius: 3px;
-    }
   </style>
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/timer-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/timer-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/timer-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/timer-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/timer-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/timer-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/timer-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/timer-en.html" hreflang="x-default" />
+  
+  
+  
+  
+  
+  
+  
+  
   <!-- Social Media Optimization -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Timer — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Timer. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/timer-share-image.png">
+  <meta property="og:title" content="Χρονοδιακόπτης εργασίας">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta property="og:url" content="https://timerhaven.com/timer-el.html">
   <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="el_GR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Timer — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Timer to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/timer-share-image.png">
+  <meta name="twitter:title" content="Χρονοδιακόπτης εργασίας">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="online timer, countdown timer, simple timer, digital timer, productivity tools, privacy-first, no login">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <div class="page-wrap">
+    <div class="page-wrap">
+    <div class="text-center mb-4">
+      <h1 style="margin-bottom:.25rem;">Χρονοδιακόπτης εργασίας</h1>
+      <p class="lead" style="color:#374151; margin-bottom:1rem;">Παρακολουθήστε συνεδρίες εργασίας, εστίαση και
+        διαλείμματα. Απλός, εστιασμένος χρονοδιακόπτης.</p>
+    </div>
     <div class="center-row single" id="center-row">
       <div aria-label="Χρονοδιακόπτης εργασίας" class="tool-card" role="region">
         <a class="d-block mb-2" href="index.html" style="text-decoration:none; color:#0d6efd; font-weight:600;">←
           Επιστροφή στο κύριο μενού</a>
         <h3><i class="fa fa-hourglass-half"></i> Χρονοδιακόπτης</h3>
-
+        <div aria-label="Οδηγός" class="guide-links">
+          <a aria-label="Διαβάστε τον οδηγό" class="btn btn-sm btn-primary" href="el/task-timer/task-timer-index.html"
+            rel="help">Διαβάστε τον οδηγό</a>
+        </div>
         <div aria-live="polite" class="timer-section">
-          <div class="timer-controls mb-2" style="display:flex;flex-direction:column;gap:.6rem;align-items:flex-start;">
-            <label style="font-weight:600; display:flex;align-items:center;">Ώρες:
-              <div style="position:relative; display:inline-flex; align-items:center;">
-                <input id="hours" type="number" min="0" max="24" value="0" class="form-control"
-                  style="width:75px; padding-right:20px; text-align:center;">
-                <div class="spin-arrows"
-                  style="position:absolute; right:2px; display:flex; flex-direction:column; background:transparent;">
-                  <button type="button" onclick="adjTime('hours',1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▲</button>
-                  <button type="button" onclick="adjTime('hours',-1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▼</button>
-                </div>
-              </div>
-            </label>
+          <div class="timer-controls mb-2" style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;">
             <label style="font-weight:600; display:flex;align-items:center;">Λεπτά:
-              <div style="position:relative; display:inline-flex; align-items:center;">
-                <input id="minutes" type="number" min="0" max="59" value="25" class="form-control"
-                  style="width:75px; padding-right:20px; text-align:center;">
-                <div class="spin-arrows"
-                  style="position:absolute; right:2px; display:flex; flex-direction:column; background:transparent;">
-                  <button type="button" onclick="adjTime('minutes',1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▲</button>
-                  <button type="button" onclick="adjTime('minutes',-1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▼</button>
-                </div>
-              </div>
+              <input class="form-control" id="minutes" max="999" min="0"
+                style="width:80px; display:inline-block; margin-left:.4rem;" type="number" value="25" />
             </label>
             <label style="font-weight:600; display:flex;align-items:center;">Δευτερόλεπτα:
-              <div style="position:relative; display:inline-flex; align-items:center;">
-                <input id="seconds" type="number" min="0" max="59" value="0" class="form-control"
-                  style="width:75px; padding-right:20px; text-align:center;">
-                <div class="spin-arrows"
-                  style="position:absolute; right:2px; display:flex; flex-direction:column; background:transparent;">
-                  <button type="button" onclick="adjTime('seconds',1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▲</button>
-                  <button type="button" onclick="adjTime('seconds',-1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▼</button>
-                </div>
-              </div>
+              <input class="form-control" id="seconds" max="59" min="0"
+                style="width:80px; display:inline-block; margin-left:.4rem;" type="number" value="0" />
             </label>
           </div>
           <div class="timer-display" id="timerDisplay">25:00</div>
@@ -222,9 +185,95 @@
             style="max-height:150px; overflow-y:auto; font-size:0.9rem; border-top:1px solid #eee; padding-top:10px;">
             <div class="text-muted">Δεν έχουν καταγραφεί συνεδρίες ακόμα.</div>
           </div>
+          <details class="faq-section" style="margin-top:1rem;">
+            <summary style="font-weight:700; font-size:1rem;">Συχνές ερωτήσεις</summary>
+            <ul style="padding-left:1.1rem; color:#374151;">
+              <li><b>Μπορώ να ορίσω προσαρμοσμένες διάρκειες;</b> Ναι — επιλέξτε οποιαδήποτε διάρκεια σε λεπτά και
+                δευτερόλεπτα.</li>
+              <li><b>Αποθηκεύονται οι συνεδρίες;</b> Ναι — οι καταγεγραμμένες συνεδρίες σας αποθηκεύονται τοπικά και
+                συγχρονίζονται στο σύννεφο για τους Pro χρήστες.</li>
+              <li><b>Είναι δωρεάν;</b> Ναι — όλα τα εργαλεία TimerHaven είναι δωρεάν.</li>
+            </ul>
+          </details>
         </div>
       </div>
     </div>
+    <!-- Newsletter Signup Section -->
+    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
+      <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">Κατακτήστε τον Χρόνο σας</h3>
+        <p class="newsletter-description">
+          Λάβετε εβδομαδιαίες αναλύσεις για το time blocking, το deep work και τις συνήθειες υψηλής απόδοσης.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="form-group">
+            <input type="email" name="email" class="newsletter-input" placeholder="To email σας" required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-button">Εγγραφή</button>
+          </div>
+          <p id="newsletterMessage" style="display: none;"></p>
+          <p class="newsletter-privacy">
+            <small>Σεβόμαστε την ιδιωτικότητά σας. Δείτε την <a href="privacy.html">Πολιτική Απορρήτου</a> μας.</small>
+          </p>
+        </form>
+      </div>
+    </div>
+    <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Διαφήμιση</span>
+</div>
+<footer class="site">
+      <p style="text-align:center; margin-top:1.5rem; color:#6b7280;">© 2025 TimerHaven.</p>
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Task Timer</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Ευέλικτο χρονόμετρο για τη διαχείριση εργασιών ή μαγειρικής.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Ιστορία</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Πώς να το χρησιμοποιήσετε</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Ρυθμίστε τα λεπτά.</li><li>Πατήστε Έναρξη.</li><li>Θα ηχήσει στο τέλος.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Καταγράψτε την πρόοδό σας για καλύτερη παραγωγικότητα."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Περισσότερα Δωρεάν Εργαλεία Παραγωγικότητας</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Χρονόμετρο</a> <a href="pomodoro-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μετατροπέας Μονάδων</a> <a href="weather-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Καιρός</a> <a href="world-clock-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Παγκόσμιο Ρολόι</a> <a href="calendar-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Ημερολόιο</a> <a href="clipboard-manager-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Πρόχειρο</a> <a href="countdown-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Αντίστροφη Μέτρηση</a> <a href="currency-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Νόμισμα</a> <a href="focus-music-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μουσική Focus</a> <a href="habit-tracker-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Σημειώσεις</a> <a href="password-generator-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
   </div>
   <script>
     (function () {
@@ -244,35 +293,16 @@
       var totalSeconds = 25 * 60;
       var running = false;
       function updateTimerDisplay() {
-        var hrs = Math.floor(totalSeconds / 3600);
-        var min = Math.floor((totalSeconds % 3600) / 60);
+        var min = Math.floor(totalSeconds / 60);
         var sec = totalSeconds % 60;
-        document.getElementById('timerDisplay').textContent =
-          (hrs > 0 ? String(hrs).padStart(2, '0') + ':' : '') +
-          String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
       }
-
-      window.adjTime = function (id, delta) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var val = parseInt(el.value, 10);
-        if (isNaN(val)) val = 0;
-        val += delta;
-        var max = parseInt(el.max, 10) || 59;
-        var min = parseInt(el.min, 10) || 0;
-        if (val > max) val = max;
-        if (val < min) val = min;
-        el.value = val;
-        setTimerLengths();
-      };
       function setTimerLengths() {
-        var hrs = parseInt(document.getElementById('hours').value, 10) || 0;
         var min = parseInt(document.getElementById('minutes').value, 10) || 0;
         var sec = parseInt(document.getElementById('seconds').value, 10) || 0;
-        totalSeconds = Math.max(0, hrs * 3600 + min * 60 + sec);
+        totalSeconds = Math.max(0, min * 60 + sec);
         updateTimerDisplay();
       }
-      document.getElementById('hours').addEventListener('change', setTimerLengths);
       document.getElementById('minutes').addEventListener('change', setTimerLengths);
       document.getElementById('seconds').addEventListener('change', setTimerLengths);
       document.getElementById('startBtn').addEventListener('click', function () {
@@ -296,14 +326,6 @@
       document.getElementById('resetBtn').addEventListener('click', function () {
         if (timer) clearInterval(timer);
         running = false;
-        var hrEl = document.getElementById('hours');
-        var minEl = document.getElementById('minutes');
-        var secEl = document.getElementById('seconds');
-        if (hrEl) hrEl.value = '0';
-        if (minEl) minEl.value = '25';
-        if (secEl) secEl.value = '0';
-        var nameInput = document.getElementById('sessionName');
-        if (nameInput) nameInput.value = '';
         setTimerLengths();
       });
       // initialize
@@ -311,11 +333,11 @@
       // Persistenz und Synchronisation
       var sessions = [];
       try {
-        var saved = localStorage.getItem('timerSessions_el');
+        var saved = localStorage.getItem('timerSessions');
         if (saved) sessions = JSON.parse(saved);
       } catch (e) { sessions = []; }
       function saveSessions() {
-        localStorage.setItem('timerSessions_el', JSON.stringify(sessions));
+        localStorage.setItem('timerSessions', JSON.stringify(sessions));
         requestAnimationFrame(renderSessions);
       }
       function renderSessions() {
@@ -349,9 +371,8 @@
       safeBind('recordBtn', 'click', function () {
         var nameInput = document.getElementById('sessionName');
         var name = nameInput ? nameInput.value.trim() : '';
-        var hrsEl = document.getElementById('hours');
         var minEl = document.getElementById('minutes');
-        var duration = (parseInt(hrsEl ? hrsEl.value : 0) * 60) + parseInt(minEl ? minEl.value : 25);
+        var duration = minEl ? minEl.value : '25';
         var session = {
           id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
           name: name,
@@ -392,9 +413,48 @@
       });
     })();
   </script>
-  <script src="assets/vendor/bootstrap.bundle.min.js"></script>
-  <script src="assets/fontawesome/js/all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <p style="margin-top:1rem;"><a class="cta" href="el/task-timer/task-timer-index.html">Διαβάστε τον πλήρη οδηγό</a></p>
+  <script defer src="assets/newsletter.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
+      }
+    });
+  </script>
 
+<nav class="th-page-nav" aria-label="Αρχική / Πίσω" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Αρχική</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Πίσω</button>
+</nav>
+<button type="button" data-th-top aria-label="Επάνω" title="Επάνω" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
 </body>
-
 </html>

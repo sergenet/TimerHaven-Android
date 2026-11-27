@@ -1,179 +1,139 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+  
+  
 
-    gtag('config', 'G-X7WBE4P25');
-  </script>
-
-  <meta charset="utf-8" />
+  <meta charset="utf-8"/>
   <title>Convertisseur de devises — TimerHaven</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/currency-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/currency-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/currency-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/currency-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/currency-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/currency-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/currency-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/currency-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Currency Converter — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Currency Converter. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/currency-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/currency-fr.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Currency Converter — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Currency Converter to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/currency-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description" content="Convertissez les devises en utilisant les taux de change en temps réel.">
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/tool-theme.css">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <style>
-    :root {
-      --brand: #0b63a0;
-      --muted: #6b7c89;
-      --card: #fff;
-      --bg: #fbfeff
-    }
-
-    html,
-    body {
-      height: 100%
-    }
-
-    body {
-      background: var(--bg);
-      font-family: 'Montserrat', Arial, sans-serif;
-      color: var(--text-dark, #102a43);
-      margin: 0;
-      padding: 2rem;
-    }
-
+    :root{--brand:#0b63a0;--muted:#6b7c89;--card:#fff;--bg:#fbfeff}
+    html,body{height:100%}
+    body { background:var(--bg); font-family: 'Montserrat', Arial, sans-serif; font-display: swap; color:var(--text-dark,#102a43); margin:0; padding:2rem; }
     /* Centered single-tool layout */
     .main-container {
       max-width: 1200px;
       margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
       min-height: 90vh;
       padding: 0 12px;
       box-sizing: border-box;
     }
-
-    .center-row {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
+    .center-row { width:100%; display:flex; justify-content:center; align-items:flex-start; }
     .tool-card {
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      padding: 1.6rem 1.5rem;
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:0 8px 24px rgba(0,0,0,0.06);
+      padding:1.6rem 1.5rem;
       box-sizing: border-box;
-      width: 100%;
-      max-width: 520px;
+      width:100%;
+      max-width:520px;
     }
-
     /* Standard blue used across tools for back link & guide */
-    .back-link {
-      display: inline-block;
-      margin-bottom: .75rem;
-      color: #007bff !important;
-      text-decoration: none;
-      font-weight: 700;
+    .back-link { display:inline-block; margin-bottom:.75rem; color:#007bff !important; text-decoration:none; font-weight:700; }
+    .back-link:hover { text-decoration: underline; }
+    .tool-title { font-size:1.35rem; margin:0 0 .4rem 0; display:flex; align-items:center; gap:.4rem; color:#185a9d; }
+    .tool-help { color:var(--muted); margin-bottom:.8rem; }
+    .read-guide {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:auto;
+      margin:.35rem 0 .8rem 0;
+      padding:.45rem .7rem;
+      border-radius:8px;
+      background:#007bff !important;
+      color:#fff !important;
+      text-decoration:none;
+      font-weight:700;
+      font-size:.95rem;
+      border:none;
+      box-sizing:border-box;
+      box-shadow:0 6px 18px rgba(0,123,255,0.12);
     }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    .tool-title {
-      font-size: 1.35rem;
-      margin: 0 0 .4rem 0;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      color: #185a9d;
-    }
-
-    .tool-help {
-      color: var(--muted);
-      margin-bottom: .8rem;
-    }
-
-    .converter-form {
-      display: flex;
-      gap: .5rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .converter-result {
-      font-weight: 700;
-      font-size: 1.12rem;
-      margin-bottom: 1rem;
-      color: var(--text-dark, #102a43);
-    }
-
-    details.faq-section summary {
-      cursor: pointer;
-      padding: .2rem 0;
-      font-weight: 700;
-    }
-
-    details.faq-section ul {
-      margin-top: .5rem;
-      color: var(--muted);
-      padding-left: 1rem;
-    }
-
-    @media (max-width:900px) {
-      .tool-card {
-        padding: 1rem;
-      }
-
-      .converter-form {
-        justify-content: center;
-      }
-    }
+    .read-guide:focus { outline:3px solid rgba(0,123,255,0.12); outline-offset:3px; }
+    .converter-form { display:flex; gap:.5rem; margin-bottom:1rem; flex-wrap:wrap; align-items:center; }
+    .converter-result { font-weight:700; font-size:1.12rem; margin-bottom:1rem; color:var(--text-dark,#102a43); }
+    details.faq-section summary { cursor:pointer; padding:.2rem 0; font-weight:700; }
+    details.faq-section ul { margin-top:.5rem; color:var(--muted); padding-left:1rem; }
+    @media (max-width:900px) { .tool-card { padding:1rem; } .converter-form { justify-content:center; } }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Convertisseur de devises — TimerHaven">
+  <meta property="og:description" content="Convertissez les devises en utilisant les taux de change en temps réel.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/currency-fr.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Convertisseur de devises — TimerHaven">
+  <meta name="twitter:description" content="Convertissez les devises en utilisant les taux de change en temps réel.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="currency converter online, exchange rate tool, money converter, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Convertisseur de Devises",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Un outil financier en temps rأ©el qui calcule la valeur d'أ©change entre deux devises internationales sur la base des cours actuels du marchأ©.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <script>try { localStorage.setItem('timerhavenLang', 'fr'); } catch (e) { }</script>
+    <script>try{ localStorage.setItem('timerhavenLang','fr'); }catch(e){}</script>
   <main class="main-container" role="main">
     <div class="center-row">
       <section class="tool-card" aria-labelledby="tool-title">
         <a href="index.html" class="back-link" id="back-link">← Retour au menu principal</a>
         <div id="tool-title" class="tool-title"><i class="fa fa-dollar-sign"></i> Convertisseur de devises</div>
         <!-- Read full guide button (language-specific link will be set by JS) -->
-        <div class="tool-help" id="tool-help">Convertissez les devises en utilisant les taux de change en temps réel.
-        </div>
+        <a id="read-guide-btn" class="read-guide" href="https://timerhaven.com/fr/currency/currency-index.html" role="button" target="_blank" rel="noopener">Lire l'article complet</a>
+        <div class="tool-help" id="tool-help">Convertissez les devises en utilisant les taux de change en temps réel.</div>
         <div class="converter-section">
           <form class="converter-form" id="currencyForm">
-            <input type="number" min="0" step="any" id="amount" class="form-control" placeholder=""
-              style="max-width:120px;">
+            <input type="number" min="0" step="any" id="amount" class="form-control" placeholder="" style="max-width:120px;">
             <select id="fromCurrency" class="form-select" style="max-width:140px;"></select>
             <span style="font-size:1.3em;">→</span>
             <select id="toCurrency" class="form-select" style="max-width:140px;"></select>
@@ -181,6 +141,10 @@
           </form>
           <div id="result" class="converter-result">Le montant converti s'affichera ici.</div>
         </div>
+        <details class="faq-section" style="margin-top:0.6rem;">
+          <summary id="faq-title">FAQ</summary>
+          <ul id="faq-list" style="padding-left:1em;"></ul>
+        </details>
       </section>
     </div>
   </main>
@@ -189,7 +153,7 @@
     // Rates come from TimerHaven's own endpoint so the provider key stays server-side.
     var RATES_ENDPOINT = (location.protocol === 'file:') ? 'https://timerhaven.com/api/rates.php' : 'api/rates.php';
     const currencyList = [
-      "USD", "EUR", "GBP", "JPY", "AUD", "CAD", "CHF", "CNY", "SEK", "NZD", "MXN", "SGD", "HKD", "NOK", "KRW", "TRY", "INR", "RUB", "BRL", "ZAR"
+      "USD","EUR","GBP","JPY","AUD","CAD","CHF","CNY","SEK","NZD","MXN","SGD","HKD","NOK","KRW","TRY","INR","RUB","BRL","ZAR"
     ];
     const currencyTranslations = {
       en: {
@@ -204,18 +168,22 @@
         "amount-error": "Please enter a valid amount.",
         "conversion-unavailable": "Conversion not available.",
         "fetch-error": "Could not fetch conversion.",
+        "faq-title": "FAQs",
+        "faq-list": `<li><b>Are exchange rates live?</b> Yes, rates update regularly from the API.</li>
+          <li><b>Can I convert between any currency?</b> Most global currencies are supported.</li>
+          <li><b>Is this free?</b> Yes, all tools on TimerHaven are free.</li>`,
         "howto-title": '<i class="fa fa-dollar-sign"></i> How to Use Currency Converter',
         "howto-steps": `<li><b>Select currencies:</b> Choose the currencies you want to convert between.</li>
           <li><b>Enter amount:</b> Type the amount you want to convert.</li>
           <li><b>View result:</b> The converted amount shows instantly.</li>`,
         "howto-article-btn": "Read Full Article",
-        "howto-article-link": "currency-how-to.html",
+        "howto-article-link": "fr/currency/currency-index.html",
         "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Currency Productivity Tips',
         "tips-list": `<li><b>Double-check rates:</b> For large transfers, confirm rates with your bank.</li>
           <li><b>Keep a history:</b> Record conversions for budgeting.</li>
           <li><b>Use for travel:</b> Convert local prices on the go.</li>`,
         "tips-article-btn": "Read Full Article",
-        "tips-article-link": "currency-tips.html"
+        "tips-article-link": "fr/currency/currency-index.html"
       },
       fr: {
         "language-label": "Langue :",
@@ -229,6 +197,10 @@
         "amount-error": "Veuillez entrer un montant valide.",
         "conversion-unavailable": "Conversion non disponible.",
         "fetch-error": "Impossible de récupérer la conversion.",
+        "faq-title": "FAQ",
+        "faq-list": `<li><b>Les taux de change sont-ils en direct ?</b> Oui, ils sont mis à jour régulièrement.</li>
+          <li><b>Puis-je convertir entre n'importe quelle devise ?</b> La plupart des devises mondiales sont disponibles.</li>
+          <li><b>Est-ce gratuit ?</b> Oui, tous les outils TimerHaven sont gratuits.</li>`,
         "howto-title": '<i class="fa fa-dollar-sign"></i> Comment utiliser le Convertisseur de devises',
         "howto-steps": `<li><b>Sélectionnez les devises :</b> Choisissez les devises à convertir.</li>
           <li><b>Entrez le montant :</b> Saisissez le montant à convertir.</li>
@@ -260,13 +232,13 @@
     function getLang() {
       try {
         const l = localStorage.getItem('timerhavenLang') || 'fr';
-        return (l && l.slice(0, 2)) || 'fr';
+        return (l && l.slice(0,2)) || 'fr';
       } catch (e) {
         return 'fr';
       }
     }
     function applyLanguage(lang) {
-      lang = (lang || getLang()).slice(0, 2);
+      lang = (lang || getLang()).slice(0,2);
       const t = currencyTranslations[lang] || currencyTranslations['fr'];
       // direction
       document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
@@ -283,9 +255,22 @@
       if (convertBtn) convertBtn.textContent = t['convert'] || 'Convertir';
       const resultEl = document.getElementById('result');
       if (resultEl) resultEl.textContent = t['result-placeholder'] || '';
+      const faqTitle = document.getElementById('faq-title');
+      if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
+      const faqList = document.getElementById('faq-list');
+      if (faqList) faqList.innerHTML = t['faq-list'] || '';
+      // Ensure "Read full guide" uses the language-specific URL if provided
+      const readBtn = document.getElementById('read-guide-btn');
+      if (readBtn) {
+        const guideUrl = t['howto-article-link'] || (`https://timerhaven.com/${lang}/currency/currency-index.html`);
+        readBtn.href = guideUrl;
+        readBtn.textContent = t['howto-article-btn'] || 'Lire l\'article complet';
+        readBtn.target = '_blank';
+        readBtn.rel = 'noopener';
+      }
     }
     // form submit: use getLang() to determine messages
-    document.getElementById('currencyForm').addEventListener('submit', function (e) {
+    document.getElementById('currencyForm').addEventListener('submit', function(e){
       e.preventDefault();
       const amountVal = parseFloat(document.getElementById('amount').value);
       const fromCur = document.getElementById('fromCurrency').value;
@@ -313,11 +298,100 @@
         });
     });
     // Initialize on load
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function(){
       populateCurrencySelects();
       applyLanguage(getLang());
     });
   </script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Publicité</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted);">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>currency converter online</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Tous les outils sont gratuits et respectent la vie privée.<br>
+    <a href="privacy.html">Politique de confidentialité</a> ·
+    <a href="terms.html">Conditions</a> ·
+    <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Convertisseur de Devises</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Un outil financier en temps rأ©el qui calcule la valeur d'أ©change entre deux devises internationales sur la base des cours actuels du marchأ©.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Histoire</h3>
+                <p style="line-height: 1.7; color: #4b5563;">L'أ©change a commencأ© avec le troc (3000 av. J.-C.). Les accords de Bretton Woods de 1944 ont أ©tabli des taux fixes par rapport au dollar amأ©ricain et أ  l'or.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Comment utiliser</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Sأ©lectionnez votre devise locale et la devise cible.</li><li>Entrez le montant أ  convertir.</li><li>Consultez le rأ©sultat basأ© sur les taux de change moyens du marchأ©.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"N'oubliez pas que les taux du marchأ© sont des 'taux moyens' ; les banques appliquent souvent une commission supplأ©mentaire."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Plus d'Outils de Productivité Gratuits</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Minuteur de Tâches</a> <a href="stopwatch-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Chronomètre</a> <a href="pomodoro-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Convertisseur d'Unités</a> <a href="weather-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Météo</a> <a href="world-clock-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Horloge Mondiale</a> <a href="calendar-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendrier</a> <a href="clipboard-manager-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Presse-papiers</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Compte à Rebours</a> <a href="currency-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Devises</a> <a href="focus-music-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Musique Focus</a> <a href="habit-tracker-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habitudes</a> <a href="meeting-planner-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Réunions</a> <a href="notes-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Mots de Passe</a></div>
+        </div>
+    </section>
+    
+</footer>
+
+<nav class="th-page-nav" aria-label="Accueil / Retour" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Accueil</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Retour</button>
+</nav>
+<button type="button" data-th-top aria-label="Haut de page" title="Haut de page" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>
+

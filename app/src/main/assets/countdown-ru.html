@@ -1,644 +1,714 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
-
 <head>
-  <!-- Local Version: External trackers removed -->
+  
+  
 
   <meta charset="UTF-8">
   <title>Таймер обратного отсчета — TimerHaven</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Установите таймер обратного отсчета для дедлайнов, событий или встреч.">
-  <meta name="author" content="Serge Shammas">
-  <meta name="datePublished" content="2025-10-09">
-  <meta name="dateModified" content="2026-01-06">
-  <!-- External CDN dependencies removed -->
-  <link rel="canonical" href="https://timerhaven.com/countdown-ru.html" />
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/countdown-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-ru.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Таймер обратного отсчета — TimerHaven">
-  <meta property="og:description" content="Установите таймер обратного отсчета для дедлайнов, событий или встреч.">
-  <meta property="og:image" content="https://timerhaven.com/countdown-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/countdown-ru.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Таймер обратного отсчета — TimerHaven">
-  <meta name="twitter:description" content="Установите таймер обратного отсчета для дедлайнов, событий или встреч.">
-  <meta name="twitter:image" content="https://timerhaven.com/countdown-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"TechArticle",
-    "headline":"Countdown Timer — Set timers for events and deadlines",
-    "description":"Countdown Timer for scheduling short tasks, meetings and deadlines. Includes pause/resume and simple user controls.",
-    "author":{"@type":"Person","name":"Serge Shammas","url":"https://timerhaven.com/authors/serge-shammas"},
-    "datePublished":"2025-10-09",
-    "dateModified":"2026-01-06",
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/countdown-ru.html"}
-  }
-  </script>
-
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description" content="Установите таймер обратного отсчета для дедлайнов, событий или встреч. Узнайте, как пользоваться Таймером, получите советы по продуктивности, FAQ и статьи.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <style>
-    body {
-      background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
-    }
-
-    .main-container {
-      max-width: 1200px;
-      margin: 2rem auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      min-height: 90vh;
-      padding: 0 1rem;
-      box-sizing: border-box;
-    }
-
-    .tool-card {
+    body { background: #f4f7fb; font-family: 'Montserrat', Arial, sans-serif; font-display: swap; }
+    .main-container { max-width: 1200px; margin: 2em auto; display: flex; justify-content: center; align-items: center; min-height: 90vh; }
+    .center-row, .card-row { display: flex; flex-direction: row; justify-content: center; align-items: stretch; gap: 2em; width: 100%; }
+    .article-card, .tool-card {
       background: #fff;
       border-radius: 16px;
       box-shadow: 0 2px 12px #e0e7ef;
-      width: 420px;
-      padding: 1.5rem 1.3rem;
+      min-width: 220px;
+      max-width: 340px;
+      width: 340px;
+      min-height: 500px;
+      flex: 1 1 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      padding: 2em 1.3em 1em 1.3em;
+      margin: 0;
       box-sizing: border-box;
+      text-align: left;
+      overflow: hidden;
     }
-
-    .tool-card h3 {
+    .article-card h2, .tool-card h3 {
       font-size: 1.35em;
       font-weight: 700;
-      margin-bottom: .45rem;
+      margin-bottom: 0.4em;
       display: flex;
       align-items: center;
-      gap: .3rem;
-      color: #185a9d;
+      gap: 0.3em;
     }
-.small-muted {
-      color: #6b7c89;
-      font-size: .95rem;
-      margin-bottom: .8rem;
+    .article-card ul, .article-card ol, .tool-card ul, .tool-card ol {
+      margin-left: 1em; font-size: 1em; margin-bottom: 0.2em; padding-right: 0.2em; word-break: break-word;
     }
-
-    .countdown-row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: .6rem;
-    }
-
-    .countdown-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .2rem;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .countdown-label {
+    .article-card .btn, .tool-card .btn {
+      align-self: stretch;
       font-weight: 600;
-      color: #64748b;
-      font-size: 0.75rem;
-      text-align: center;
-      min-width: 0;
-    }
-
-    .countdown-input-container {
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-
-    .countdown-input {
-      width: 100% !important;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      padding: .375rem .25rem;
-      min-width: 0;
-      font-size: 1.1rem;
-    }
-
-    .spin {
-      display: inline-flex;
-      flex-direction: column;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid #ced4da;
-      margin-left: 2px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .spin button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 16px;
-      border: none;
-      background: #fff;
-      padding: 0;
-      margin: 0;
-      line-height: 1;
-      cursor: pointer;
-      font-size: 8px;
-    }
-
-    .spin button:active {
-      background: #f1f5f9;
-    }
-
-    .spin .up {
-      border-bottom: 1px solid #eef2f6;
-    }
-
-    .spin .icon {
-      font-size: 8px;
-      color: #374151;
-    }
-
-    #display {
-      font-size: 2em;
-      margin-top: 1em;
-      text-align: center;
-    }
-
-    .faq-section {
-      margin-top: 1.1rem;
-      margin-bottom: 0.3rem;
-      font-size: 1rem;
-      background: #f7fafc;
       border-radius: 8px;
-      padding: 1rem;
-      box-shadow: 0 1px 4px #e0e7ef;
+      margin-top: 0.2em;
+      margin-bottom: 0;
+      box-sizing: border-box;
     }
-
-    .faq-section summary {
-      font-weight: 700;
-      font-size: 1.02rem;
-      cursor: pointer;
+    .countdown-section { margin-bottom: 1.5em; }
+    .countdown-section input[type="number"] { width: 100px; display: inline-block; margin-right: 0.5em; }
+    .countdown-section .btn { margin-right: 0.3em; min-width: 80px; margin-bottom: 0.3em; }
+    #display { font-size:2em; margin-top:1em; font-weight:700; color:#185a9d; }
+    .help-section { margin-bottom: 1em; font-size: 1em; }
+    .faq-section { margin-top: 1.1em; margin-bottom: 0.3em; font-size: 1em; background: #f7fafc; border-radius: 8px; padding: 1em; box-shadow: 0 1px 4px #e0e7ef; }
+    .faq-section summary { font-weight: bold; font-size: 1.07em; cursor: pointer; margin-bottom: 0.5em; }
+    .back-link { display: inline-block; margin-bottom: 1em; color: #007bff; text-decoration: none; font-weight: bold; font-size: 1em; }
+    .back-link:hover { text-decoration: underline; }
+    @media (max-width: 1100px) {
+      .main-container{padding:0 8px;}
+      .center-row, .card-row{gap:1em;}
+      .tool-card,.article-card{width:97vw;max-width:540px;height:auto;}
     }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 0.8rem;
-      color: var(--brand, #0d6efd);
-      text-decoration: none;
-      font-weight: 700;
+    @media (max-width: 800px) {
+      .main-container{padding:0;}
+      .center-row, .card-row{flex-direction:column;align-items:center;}
+      .tool-card,.article-card{width:98vw;max-width:540px;height:auto;}
+      .article-card { display: none !important; }
     }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    .tool-intro-in-card {
-      font-size: 1rem;
-      color: #415a6b;
-      margin-bottom: .9rem;
-      max-width: 820px;
-    }
-
-    .tool-intro-in-card p:first-child {
-      margin: 0 0 .35rem 0;
-      line-height: 1.5;
-    }
-
-    .tool-intro-in-card strong {
-      color: #22313f;
-    }
-
-    .mobile-summary {
-      display: none;
-      margin-bottom: .6rem;
-      color: #51606b;
-      font-size: .95rem;
-    }
-
-    @media (max-width:520px) {
-      .mobile-summary {
-        display: block;
-      }
-
-      .tool-intro-in-card {
-        order: 2;
-      }
-
-      .countdown-row,
-      #display {
-        order: 1;
-      }
-
-      .tool-intro-in-card p {
-        display: none;
-      }
-
-      .tool-card {
-        width: 94vw;
-        padding: 12px;
-      }
-    }
-
-    @media (max-width:900px) {
-      .tool-card {
-        width: 94vw;
-        padding: 1rem;
-      }
-
-      .countdown-row {
-        justify-content: center;
-      }
-
-      .countdown-label {
-        min-width: 0;
-        text-align: left;
-      }
-    }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
+    details[open] summary::after { content: " ▲"; font-size: 0.9em; }
+    details summary { cursor: pointer; padding: 0.35em 0; font-weight: bold; font-size: 1.09em; }
+    details:not([open]) summary::after { content: " ▼"; font-size: 0.9em; }
+    .beep-indicator { display:inline-block; margin-left:0.6rem; padding:0.25rem 0.5rem; border-radius:999px; font-weight:700; color:#fff; background:#ffb703; font-size:0.85rem; }
   </style>
-  <script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Таймер обратного отсчета — TimerHaven">
+  <meta property="og:description" content="Установите таймер обратного отсчета для дедлайнов, событий или встреч. Узнайте, как пользоваться Таймером, получите советы по продуктивности, FAQ и статьи.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/countdown-ru.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Таймер обратного отсчета — TimerHaven">
+  <meta name="twitter:description" content="Установите таймер обратного отсчета для дедлайнов, событий или встреч. Узнайте, как пользоваться Таймером, получите советы по продуктивности, FAQ и статьи.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="event countdown timer, online countdown, days until counter, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Таймер обратного отсчета",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Инструмент, который отсчитывает время от заданной даты до нуля.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
 
-  </script>
-</head>
 
+
+
+<!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
+  </head>
 <body>
-
-  <main class="main-container">
-    <section class="tool-card" role="main" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link" onclick="window.location.href='index.html'; return false;">←
-        Back to Main Menu</a>
-
-      <h3 id="tool-title"><i class="fa fa-stopwatch-20"></i> Countdown Timer</h3>
-
-      <!-- Replaced previous small muted intro with richer server-rendered in-card intro -->
-      <div class="tool-intro-in-card" id="tool-help" data-preserve="true">
-        <p>Set a countdown timer for deadlines, events, or meetings. Timers run while the page is open.</p>
+    <!-- Force Russian for local-file testing so opening this local file shows Russian UI -->
+  <script>try{ localStorage.setItem('timerhavenLang','ru'); }catch(e){}</script>
+<div class="main-container">
+  <div class="center-row">
+    <!-- Article 1 (desktop only) -->
+    <div class="article-card">
+      <div>
+        <div class="th-ad-slot" data-ad-placement="in-article" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Реклама</span>
+</div>
+<h2 id="howto-title"></h2>
+        <ol id="howto-steps"></ol>
       </div>
-
-      <!-- Inputs are text to allow "00" display; custom spinner controls provide arrows -->
-      <div class="countdown-row" aria-label="Countdown inputs">
-        <div class="countdown-group" style="flex:1;">
-          <label class="countdown-label" for="hours">Часы:</label>
-          <div style="display:flex; align-items:center;">
-            <input type="text" id="hours" class="form-control countdown-input" inputmode="numeric" pattern="[0-9]*"
-              placeholder="00" aria-label="Hours" maxlength="2">
-            <div class="spin" aria-hidden="true">
-              <button type="button" class="up" data-target="hours" data-delta="1" title="Increase hours"><span
-                  class="icon">▲</span></button>
-              <button type="button" class="down" data-target="hours" data-delta="-1" title="Decrease hours"><span
-                  class="icon">▼</span></button>
-            </div>
-          </div>
+      <a href="#" class="btn btn-outline-primary btn-sm" id="howto-article-btn"></a>
+    </div>
+    <!-- Countdown Tool -->
+    <div class="tool-card">
+      <a href="index.html" class="back-link" id="back-link"></a>
+      <h3 id="tool-title"></h3>
+      <div class="help-section" id="tool-help"></div>
+      <div class="countdown-section">
+        <div>
+          <input type="number" id="minutes" placeholder="" min="0" class="form-control" aria-label="minutes">
+          <input type="number" id="seconds" placeholder="" min="0" max="59" class="form-control" aria-label="seconds">
         </div>
-
-        <div class="countdown-group" style="flex:1;">
-          <label class="countdown-label" for="minutes">Минуты:</label>
-          <div style="display:flex; align-items:center;">
-            <input type="text" id="minutes" class="form-control countdown-input" inputmode="numeric" pattern="[0-9]*"
-              placeholder="00" aria-label="Minutes" maxlength="2">
-            <div class="spin" aria-hidden="true">
-              <button type="button" class="up" data-target="minutes" data-delta="1" title="Increase minutes"><span
-                  class="icon">▲</span></button>
-              <button type="button" class="down" data-target="minutes" data-delta="-1" title="Decrease minutes"><span
-                  class="icon">▼</span></button>
-            </div>
-          </div>
+        <div style="margin-top:0.8em;">
+          <button class="btn btn-success" id="startBtn"></button>
+          <button class="btn btn-secondary" id="pauseBtn"></button>
+          <button class="btn btn-danger" id="resetBtn"></button>
+          <button class="btn btn-outline-secondary" id="stopBeepBtn" disabled type="button"></button>
+          <span id="beepIndicator" class="beep-indicator" style="display:none">Звук</span>
         </div>
-
-        <div class="countdown-group" style="flex:1;">
-          <label class="countdown-label" for="seconds">Секунды:</label>
-          <div style="display:flex; align-items:center;">
-            <input type="text" id="seconds" class="form-control countdown-input" inputmode="numeric" pattern="[0-9]*"
-              placeholder="00" aria-label="Seconds" maxlength="2">
-            <div class="spin" aria-hidden="true">
-              <button type="button" class="up" data-target="seconds" data-delta="1" title="Increase seconds"><span
-                  class="icon">▲</span></button>
-              <button type="button" class="down" data-target="seconds" data-delta="-1" title="Decrease seconds"><span
-                  class="icon">▼</span></button>
-            </div>
-          </div>
-        </div>
+        <div id="display" aria-live="polite">00:00</div>
       </div>
-
-      <div id="display">00:00:00</div>
-
-      <div class="controls-center">
-        <button class="btn btn-success" id="startBtn"><i class="fa fa-play"></i> Start</button>
-        <button class="btn btn-secondary" id="pauseBtn"><i class="fa fa-pause"></i> Pause</button>
-        <button class="btn btn-danger" id="resetBtn"><i class="fa fa-refresh"></i> Reset</button>
+      <details class="faq-section">
+        <summary id="faq-title"></summary>
+        <ul id="faq-list" style="padding-left: 1em;"></ul>
+      </details>
+    </div>
+    <!-- Article 2 (desktop only) -->
+    <div class="article-card">
+      <div>
+        <h2 id="tips-title"></h2>
+        <ul id="tips-list"></ul>
       </div>
-
-    </section>
-  </main>
-
-  <script>
-    localStorage.setItem('timerhavenLang', 'ru');
-
-    const countdownTranslations = {
-      ru: { "back-link": "← Вернуться в главное меню", "tool-title": "Таймер обратного отсчета", "tool-help": "Установите таймер обратного отсчета для дедлайнов, событий или встреч.", "hours": "Часы", "minutes": "Минуты", "seconds": "Секунды", "start": "Старт", "pause": "Пауза", "resume": "Продолжить", "reset": "Сброс", "display": "00:00:00", "alert-end": "Время вышло!", "faq-title": "Часто задаваемые вопросы", "faq-list": `<li><b>Будет ли таймер работать при смене вкладки?</b> Да.</li><li><b>Могу ли я установить часы?</b> Да, теперь вы можете установить часы, минуты и секунды.</li><li><b>Можно ли поставить на паузу?</b> Да, используйте кнопку Пауза.</li>`, "howto-article-btn": "Читать статью", "howto-article-link": "/ru/countdown/countdown-index.html" }
-    };
-
-    function getLang() {
-      try { return (localStorage.getItem('timerhavenLang') || 'ru').slice(0, 2); } catch (e) { return 'en'; }
+      <a href="#" class="btn btn-outline-primary btn-sm" id="tips-article-btn"></a>
+    </div>
+  </div>
+</div>
+<script>
+  // Full standalone translations and timer logic for Russian (self-contained)
+  const countdownTranslations = {
+    en: {
+      "language-label": "Language:",
+      "back-link": "Back to Main Menu",
+      "tool-title": "Countdown Timer",
+      "tool-help": "Set a countdown timer for deadlines, events, or meetings.",
+      "minutes": "Minutes",
+      "seconds": "Seconds",
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "reset": "Reset",
+      "display": "00:00",
+      "alert-end": "Time's up!",
+      "stop-beep": "Stop beep",
+      "faq-title": "FAQs",
+      "faq-list": `<li><b>Will the timer keep running if I switch tabs?</b> Yes, as long as this page is open.</li>
+        <li><b>Can I set a timer for hours?</b> Enter minutes up to any value you need.</li>
+        <li><b>Can I pause the timer?</b> Yes, use the "Pause" button.</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> How to Use Countdown Timer',
+      "howto-steps": `<li><b>Set the time:</b> Enter a duration for your countdown.</li>
+        <li><b>Start the timer:</b> Click "Start" and watch the countdown.</li>
+        <li><b>Reset or pause:</b> Use the buttons to reset or pause the timer.</li>`,
+      "howto-article-btn": "Read Full Article",
+      "howto-article-link": "ru/countdown/countdown-index.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Countdown Productivity Tips',
+      "tips-list": `<li><b>Use the timer for productivity:</b> Set a countdown for focused work sessions.</li>
+        <li><b>Break tasks into chunks:</b> Use short timers to keep on track.</li>
+        <li><b>Review your workflow:</b> See which durations help you most.</li>`,
+      "tips-article-btn": "Read Full Article",
+      "tips-article-link": "ru/countdown/countdown-index.html"
+    },
+    fr: {
+      "language-label": "Langue :",
+      "back-link": "Retour au menu principal",
+      "tool-title": "Minuteur Décompte",
+      "tool-help": "Définissez un compte à rebours pour les échéances, événements ou réunions.",
+      "minutes": "Minutes",
+      "seconds": "Secondes",
+      "start": "Démarrer",
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "reset": "Réinitialiser",
+      "display": "00:00",
+      "alert-end": "Le temps est écoulé !",
+      "stop-beep": "Arrêter le bip",
+      "faq-title": "FAQ",
+      "faq-list": `<li><b>Le minuteur continue-t-il si je change d'onglet ?</b> Oui, tant que la page reste ouverte.</li>
+        <li><b>Puis-je définir un minuteur pour plusieurs heures ?</b> Saisissez le nombre de minutes souhaité.</li>
+        <li><b>Puis-je mettre le minuteur en pause ?</b> Oui, utilisez le bouton "Pause".</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> Comment utiliser le Minuteur Décompte',
+      "howto-steps": `<li><b>Définir la durée :</b> Entrez la durée souhaitée.</li>
+        <li><b>Démarrer le minuteur :</b> Cliquez sur "Démarrer" et observez le décompte.</li>
+        <li><b>Réinitialить или поставить на паузу:</b> Используйте кнопки для сброса или паузы таймера.</li>`,
+      "howto-article-btn": "Lire l'article complet",
+      "howto-article-link": "countdown-how-to-fr.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Conseils pour le Minuteur Décompte',
+      "tips-list": `<li><b>Utilisez le minuteur pour la productivité :</b> Fixez un compte à rebours для сосредоточенной работы.</li>
+        <li><b>Divisez les tâches :</b> Utilisez des minuteries courtes pour rester sur la bonne voie.</li>
+        <li><b>Analysez votre organisation :</b> Найдите оптимальные интервалы времени для себя.</li>`,
+      "tips-article-btn": "Lire l'article complet",
+      "tips-article-link": "countdown-tips-fr.html"
+    },
+    de: {
+      "language-label": "Sprache:",
+      "back-link": "Zurück zum Hauptmenü",
+      "tool-title": "Countdown-Timer",
+      "tool-help": "Stellen Sie einen Countdown für Deadlines, Events oder Meetings ein.",
+      "minutes": "Minuten",
+      "seconds": "Sekunden",
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Fortsetzen",
+      "reset": "Zurücksetzen",
+      "display": "00:00",
+      "alert-end": "Zeit ist abgelaufen!",
+      "stop-beep": "Ton stoppen",
+      "faq-title": "FAQ",
+      "faq-list": `<li><b>Läuft der Timer weiter, wenn ich den Tab wechsle?</b> Ja, solange die Seite geöffnet ist.</li>
+        <li><b>Kann ich einen Timer für Stunden einstellen?</b> Geben Sie einfach viele Minuten ein.</li>
+        <li><b>Kann ich den Timer pausieren?</b> Ja, nutzen Sie den "Pause"-Button.</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> So nutzt du den Countdown-Timer',
+      "howto-steps": `<li><b>Zeit einstellen:</b> Geben Sie die Dauer für den Countdown ein.</li>
+        <li><b>Timer starten:</b> Klicken Sie auf "Start" und beobachten Sie den Countdown.</li>
+        <li><b>Zurücksetzen/Pause:</b> Nutzen Sie die Buttons zum Pausieren oder Zurücksetzen.</li>`,
+      "howto-article-btn": "Vollständigen Artikel lesen",
+      "howto-article-link": "countdown-how-to-de.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Tipps für den Countdown-Timer',
+      "tips-list": `<li><b>Nutzen Sie den Timer für Produktivität:</b> Setzen Sie Countdowns für konzentriertes Arbeiten.</li>
+        <li><b>Teilen Sie Aufgaben:</b> Kurze Timer helfen beim Fokus.</li>
+        <li><b>Analysieren Sie Ihren Workflow:</b> Finden Sie die besten Zeitspannen für sich.</li>`,
+      "tips-article-btn": "Vollständigen Artikel lesen",
+      "tips-article-link": "countdown-tips-de.html"
+    },
+    ru: {
+      "language-label": "Язык:",
+      "back-link": "Назад в главное меню",
+      "tool-title": "Таймер обратного отсчета",
+      "tool-help": "Установите таймер обратного отсчета для дедлайнов, событий или встреч.",
+      "minutes": "Минуты",
+      "seconds": "Секунды",
+      "start": "Старт",
+      "pause": "Пауза",
+      "resume": "Продолжить",
+      "reset": "Сброс",
+      "display": "00:00",
+      "alert-end": "Время вышло!",
+      "stop-beep": "Остановить звук",
+      "faq-title": "Частые вопросы",
+      "faq-list": `<li><b>Будет ли таймер работать, если я сменю вкладку?</b> Да, пока страница открыта.</li>
+        <li><b>Можно ли установить таймер на часы?</b> Введите любое количество минут.</li>
+        <li><b>Можно поставить таймер на паузу?</b> Да, используйте кнопку "Пауза".</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> Как пользоваться Таймером обратного отсчета',
+      "howto-steps": `<li><b>Установите время:</b> Введите нужную длительность для отсчета.</li>
+        <li><b>Запустите таймер:</b> Нажмите "Старт" и смотрите отсчет.</li>
+        <li><b>Сброс или пауза:</b> Используйте кнопки для сброса или паузы таймера.</li>`,
+      "howto-article-btn": "Читать полный текст",
+      "howto-article-link": "countdown-how-to-ru.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Советы по Таймеру',
+      "tips-list": `<li><b>Используйте таймер для фокусировки:</b> Ставьте отсчеты для продуктивной работы.</li>
+        <li><b>Делите задачи:</b> Короткие таймеры помогают не отвлекаться.</li>
+        <li><b>Анализируйте рабочий процесс:</b> Найдите оптимальные интервалы времени.</li>`,
+      "tips-article-btn": "Читать полный текст",
+      "tips-article-link": "countdown-tips-ru.html"
+    },
+    el: {
+      "language-label": "Γλώσσα:",
+      "back-link": "Επιστροφή στο κύριο μενού",
+      "tool-title": "Χρονόμετρο αντίστροφης μέτρησης",
+      "tool-help": "Ορίστε χρονόμετρο για προθεσμίες, εκδηλώσεις ή συναντήσεις.",
+      "minutes": "Λεπτά",
+      "seconds": "Δευτερόλεπτα",
+      "start": "Έναρξη",
+      "pause": "Παύση",
+      "resume": "Συνέχεια",
+      "reset": "Επαναφορά",
+      "display": "00:00",
+      "alert-end": "Τέλος χρόνου!",
+      "stop-beep": "Διακοπή ήχου",
+      "faq-title": "Συχνές Ερωτήσεις",
+      "faq-list": `<li><b>Το χρονόμετρο λειτουργεί αν αλλάξω καρτέλα;</b> Ναι, όσο η σελίδα είναι ανοιχτή.</li>
+        <li><b>Μπορώ να ορίσω χρονόμετρο για ώρες;</b> Βάλτε όσα λεπτά θέλετε.</li>
+        <li><b>Μπορώ να κάνω παύση;</b> Ναι, με το κουμπί "Παύση".</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> Πώς να χρησιμοποιήσετε το Χρονόμετρο αντίστροφης μέτρησης',
+      "howto-steps": `<li><b>Ορίστε χρόνο:</b> Εισάγετε τη διάρκεια για την αντίστροφη μέτρηση.</li>
+        <li><b>Ξεκινήστε το χρονόμετρο:</b> Πατήστε "Έναρξη" και δείτε την αντίστροφη μέτρηση.</li>
+        <li><b>Επαναφορά ή παύση:</b> Χρησιμοποιήστε τα κουμπιά για επαναφορά ή παύση.</li>`,
+      "howto-article-btn": "Διαβάστε το πλήρες άρθρο",
+      "howto-article-link": "countdown-how-to-el.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Συμβουλές για το Χρονόμετρο',
+      "tips-list": `<li><b>Χρησιμοποιήστε το για παραγωγικότητα:</b> Ορίστε αντίστροφη μέτρηση για συγκέντρωση.</li>
+        <li><b>Διαχωρίστε εργασίες:</b> Μικρά χρονόμετρα για καλύτερη οργάνωση.</li>
+        <li><b>Αναλύστε τη ροή σας:</b> Βρείτε τι διάρκεια σας ταιριάζει.</li>`,
+      "tips-article-btn": "Διαβάστε το πλήρες άρθρο",
+      "tips-article-link": "countdown-tips-el.html"
+    },
+    es: {
+      "language-label": "Idioma:",
+      "back-link": "Volver al menú principal",
+      "tool-title": "Temporizador de Cuenta Atrás",
+      "tool-help": "Configura un temporizador para fechas límite, eventos o reuniones.",
+      "minutes": "Minutos",
+      "seconds": "Segundos",
+      "start": "Iniciar",
+      "pause": "Pausa",
+      "resume": "Continuar",
+      "reset": "Restablecer",
+      "display": "00:00",
+      "alert-end": "¡Se acabó el tiempo!",
+      "stop-beep": "Detener pitido",
+      "faq-title": "Preguntas frecuentes",
+      "faq-list": `<li><b>¿El temporizador sigue si cambio de pestaña?</b> Sí, mientras la página esté abierta.</li>
+        <li><b>¿Puedo poner horas?</b> Pon los minutos que necesites.</li>
+        <li><b>¿Puedo pausar?</b> Sí, usa el botón "Pausa".</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> Cómo usar el Temporizador de Cuenta Atrás',
+      "howto-steps": `<li><b>Establece el tiempo:</b> Introduce la duración para la cuenta atrás.</li>
+        <li><b>Inicia el temporizador:</b> Haz clic en "Iniciar" y observa la cuenta atrás.</li>
+        <li><b>Restablecer o pausar:</b> Usa los botones para restablecer o pausar el temporizador.</li>`,
+      "howto-article-btn": "Leer artículo completo",
+      "howto-article-link": "countdown-how-to-es.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> Consejos para el Temporizador',
+      "tips-list": `<li><b>Usa el temporizador para productividad:</b> Cuenta atrás para sesiones de trabajo enfocadas.</li>
+        <li><b>Divide tareas:</b> Temporizadores cortos para mantener el ritmo.</li>
+        <li><b>Revisa tu flujo:</b> Descubre qué duración te funciona mejor.</li>`,
+      "tips-article-btn": "Leer artículo completo",
+      "tips-article-link": "countdown-tips-es.html"
+    },
+    ar: {
+      "language-label": "اللغة:",
+      "back-link": "العودة إلى القائمة الرئيسية",
+      "tool-title": "مؤقت العد التنازلي",
+      "tool-help": "اضبط مؤقت للمهل النهائية أو الأحداث أو الاجتماعات.",
+      "minutes": "دقائق",
+      "seconds": "ثواني",
+      "start": "ابدأ",
+      "pause": "إيقاف مؤقت",
+      "resume": "استئناف",
+      "reset": "إعادة ضبط",
+      "display": "00:00",
+      "alert-end": "انتهى الوقت!",
+      "stop-beep": "إيقاف الصوت",
+      "faq-title": "الأسئلة الشائعة",
+      "faq-list": `<li><b>هل يستمر المؤقت إذا انتقلت بين الصفحات؟</b> نعم، طالما الصفحة مفتوحة.</li>
+        <li><b>هل يمكنني ضبط ساعات؟</b> أدخل عدد الدقائق الذي تريد.</li>
+        <li><b>هل يمكن الإيقاف المؤقت؟</b> نعم، استخدم زر "إيقاف مؤقت".</li>`,
+      "howto-title": '<i class="fa fa-stopwatch-20"></i> كيفية استخدام مؤقت العد التنازلي',
+      "howto-steps": `<li><b>اضبط الوقت:</b> أدخل مدة العد التنازلي.</li>
+        <li><b>ابدأ المؤقت:</b> اضغط "ابدأ" وشاهد العد التنازلي.</li>
+        <li><b>إعادة ضبط أو إيقاف مؤقت:</b> استخدم الأزرار لإعادة الضبط أو الإيقاف المؤقت.</li>`,
+      "howto-article-btn": "اقرأ المقال الكامل",
+      "howto-article-link": "countdown-how-to-ar.html",
+      "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> نصائح للمؤقت',
+      "tips-list": `<li><b>استخدم المؤقت للإنتاجية:</b> عد تنازلي لجلسات عمل مركزة.</li>
+        <li><b>قسم المهام:</b> مؤقتات قصيرة للحفاظ على التركيز.</li>
+        <li><b>راجع سير العمل:</b> اكتشف أي مدة تناسبك أكثر.</li>`,
+      "tips-article-btn": "اقرأ المقال الكامل",
+      "tips-article-link": "countdown-tips-ar.html"
     }
-
-    function pad2(n) {
-      const s = String(Math.abs(parseInt(n, 10) || 0));
-      return s.length < 2 ? ('0' + s) : s;
+  };
+  const langNames = { en:"English", fr:"Français", de:"Deutsch", ru:"Русский", el:"Ελληνικά", es:"Español", ar:"العربية" };
+  function getLang() {
+    try {
+      const l = localStorage.getItem('timerhavenLang') || 'ru';
+      return (l && l.slice(0,2)) || 'ru';
+    } catch (e) {
+      return 'ru';
     }
-
-    function parseInputValueText(el) {
-      if (!el) return 0;
-      const v = String(el.value || '').replace(/[^\d]/g, '');
-      if (v === '') return 0;
-      const n = parseInt(v, 10);
-      return Number.isFinite(n) ? n : 0;
+  }
+  function applyLanguage(lang) {
+    lang = (lang || getLang()).slice(0,2);
+    const t = countdownTranslations[lang] || countdownTranslations['ru'];
+    // direction for RTL languages
+    document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    // indicator (removed visual element; code will still attempt to update if present)
+    const labelEl = document.getElementById('language-label');
+    const nameEl = document.getElementById('language-name');
+    if (labelEl) labelEl.textContent = t['language-label'] || 'Язык:';
+    if (nameEl) nameEl.textContent = langNames[lang] || lang;
+    // main UI strings
+    const back = document.getElementById('back-link');
+    if (back) back.textContent = t['back-link'] || '';
+    const toolTitle = document.getElementById('tool-title');
+    if (toolTitle) toolTitle.innerHTML = `<i class="fa fa-stopwatch-20"></i> ${t['tool-title'] || ''}`;
+    const help = document.getElementById('tool-help');
+    if (help) help.textContent = t['tool-help'] || '';
+    // placeholders
+    const mins = document.getElementById('minutes');
+    const secs = document.getElementById('seconds');
+    if (mins) mins.placeholder = t['minutes'] || '';
+    if (secs) secs.placeholder = t['seconds'] || '';
+    // buttons
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    if (startBtn) startBtn.textContent = t['start'] || 'Старт';
+    if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Пауза';
+    if (resetBtn) resetBtn.textContent = t['reset'] || 'Сброс';
+    const stopBeepBtnLbl = document.getElementById('stopBeepBtn');
+    if (stopBeepBtnLbl) stopBeepBtnLbl.textContent = t['stop-beep'] || 'Остановить звук';
+    // faq & howto & tips
+    const faqTitle = document.getElementById('faq-title');
+    if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
+    const faqList = document.getElementById('faq-list');
+    if (faqList) faqList.innerHTML = t['faq-list'] || '';
+    const howtoTitle = document.getElementById('howto-title');
+    const howtoSteps = document.getElementById('howto-steps');
+    if (howtoTitle) howtoTitle.innerHTML = t['howto-title'] || '';
+    if (howtoSteps) howtoSteps.innerHTML = t['howto-steps'] || '';
+    const howtoBtn = document.getElementById('howto-article-btn');
+    if (howtoBtn) {
+      howtoBtn.textContent = t['howto-article-btn'] || '';
+      howtoBtn.href = t['howto-article-link'] || '';
     }
-
-    function applyLanguage(lang) {
-      lang = lang || getLang();
-      const t = countdownTranslations[lang] || countdownTranslations['ru'];
-      document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-
-      const back = document.getElementById('back-link'); if (back) back.textContent = t['back-link'];
-      const toolTitle = document.getElementById('tool-title'); if (toolTitle) toolTitle.innerHTML = `<i class="fa fa-stopwatch-20"></i> ${t['tool-title']}`;
-      const help = document.getElementById('tool-help'); if (help) {
-        if (!(help.dataset && help.dataset.preserve === 'true')) {
-          help.textContent = t['tool-help'];
-        } else {
-          console.info('[i18n] preserved server-rendered tool intro (data-preserve=true)');
-        }
-      }
-
-      const startBtn = document.getElementById('startBtn'); if (startBtn) startBtn.textContent = ' ' + (t['start'] || 'Start');
-      const pauseBtn = document.getElementById('pauseBtn'); if (pauseBtn) pauseBtn.textContent = ' ' + (t['pause'] || 'Pause');
-      const resetBtn = document.getElementById('resetBtn'); if (resetBtn) resetBtn.textContent = ' ' + (t['reset'] || 'Reset');
-
-      const faqTitle = document.getElementById('faq-title'); if (faqTitle) faqTitle.textContent = t['faq-title'];
-      const faqList = document.getElementById('faq-list'); if (faqList) faqList.innerHTML = t['faq-list'];
-      const disp = document.getElementById('display'); if (disp) disp.textContent = t['display'] || '00:00:00';
+    // right-column tips (article)
+    const tipsTitle = document.getElementById('tips-title');
+    const tipsList = document.getElementById('tips-list');
+    const tipsBtn = document.getElementById('tips-article-btn');
+    if (tipsTitle) tipsTitle.innerHTML = t['tips-title'] || '';
+    if (tipsList) tipsList.innerHTML = t['tips-list'] || '';
+    if (tipsBtn) { tipsBtn.textContent = t['tips-article-btn'] || ''; tipsBtn.href = t['tips-article-link'] || ''; }
+    // display initial
+    const disp = document.getElementById('display');
+    if (disp) disp.textContent = t['display'] || '00:00';
+  }
+  // update UI when localStorage changes in other tabs
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'timerhavenLang') {
+      applyLanguage((e.newValue || 'ru').slice(0,2));
     }
-
-    let timerInterval = null;
-    let totalSeconds = 0;
-    let paused = false;
-
-    function updateDisplayAndInputs() {
-      const hrs = Math.floor(totalSeconds / 3600);
-      const mins = Math.floor((totalSeconds % 3600) / 60);
-      const secs = totalSeconds % 60;
-      const disp = document.getElementById('display');
-      if (disp) disp.textContent = String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-
-      const hrInput = document.getElementById('hours');
-      const minInput = document.getElementById('minutes');
-      const secInput = document.getElementById('seconds');
-      if (hrInput) hrInput.value = pad2(hrs);
-      if (minInput) minInput.value = pad2(mins);
-      if (secInput) secInput.value = pad2(secs);
+  });
+  // --- Minimal WebAudio beep helpers (robust, non-destructive) ---
+  let audioCtx = null, beepOsc = null, beepGain = null, beepPlaying = false;
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { audioCtx = null; }
     }
-
-    function adjustInput(targetId, delta) {
-      const el = document.getElementById(targetId);
-      if (!el) return;
-      let n = parseInputValueText(el);
-      n = Math.max(0, n + delta);
-      if (targetId === 'minutes' || targetId === 'seconds') {
-        if (n > 59) n = 59;
-      }
-      el.value = pad2(n);
-      const hrs = parseInputValueText(document.getElementById('hours'));
-      const mins = parseInputValueText(document.getElementById('minutes'));
-      const secs = parseInputValueText(document.getElementById('seconds'));
-      totalSeconds = Math.max(0, hrs * 3600 + mins * 60 + secs);
-      updateDisplayAndInputs();
-    }
-
-    function handleInputKey(e) {
-      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        const delta = e.key === 'ArrowUp' ? 1 : -1;
-        adjustInput(e.target.id, delta);
-      }
-    }
-
-    function attachSpinnerRepeat(button) {
-      let timer = null;
-      const delta = parseInt(button.getAttribute('data-delta'), 10) || 1;
-      const target = button.getAttribute('data-target');
-      const step = () => adjustInput(target, delta);
-      button.addEventListener('mousedown', (ev) => {
-        ev.preventDefault();
-        step();
-        timer = setInterval(step, 120);
-      });
-      ['mouseup', 'mouseleave', 'mouseout'].forEach(evt => {
-        button.addEventListener(evt, () => { if (timer) { clearInterval(timer); timer = null; } });
-      });
-      button.addEventListener('click', (ev) => { ev.preventDefault(); });
-    }
-
-    // Buzzer sound using Web Audio API (no external files needed)
-    function playBuzzer() {
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+    return !!audioCtx;
+  }
+  function updateStopBeepUI() {
+    const btn = document.getElementById('stopBeepBtn');
+    const ind = document.getElementById('beepIndicator');
+    if (!btn) return;
+    btn.disabled = !beepPlaying;
+    if (ind) ind.style.display = beepPlaying ? 'inline-block' : 'none';
+  }
+  function startContinuousBeep(frequency = 880, gainLevel = 0.18) {
+    try {
+      if (!ensureAudioContext()) return false;
+      try { stopBeep(); } catch(e){}
+      beepOsc = audioCtx.createOscillator();
+      beepGain = audioCtx.createGain();
+      beepOsc.type = 'sine';
+      beepOsc.frequency.value = frequency;
+      beepOsc.connect(beepGain);
+      beepGain.connect(audioCtx.destination);
       try {
-        var AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        var ctx = new AudioCtx();
-        var beepCount = 3;
-        var beepDuration = 0.3;
-        var pauseDuration = 0.2;
-        for (var i = 0; i < beepCount; i++) {
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.type = 'square';
-          osc.frequency.value = 800;
-          gain.gain.value = 0.5;
-          var startTime = ctx.currentTime + i * (beepDuration + pauseDuration);
-          osc.start(startTime);
-          osc.stop(startTime + beepDuration);
-        }
-      } catch (e) {
-        console.error('Buzzer error', e);
+        const now = audioCtx.currentTime || 0;
+        beepGain.gain.setValueAtTime(gainLevel, now);
+      } catch(e) {
+        try { beepGain.gain.value = gainLevel; } catch(_) {}
       }
+      try { beepOsc.start(); } catch(e) {
+        try { beepOsc.start(audioCtx.currentTime || 0); } catch(_) {}
+      }
+      beepPlaying = true;
+      updateStopBeepUI();
+      return true;
+    } catch (err) {
+      console.warn('startContinuousBeep error', err);
+      try { if (beepOsc) { beepOsc.disconnect(); beepOsc = null; } } catch(e){}
+      try { if (beepGain) { beepGain.disconnect(); beepGain = null; } } catch(e){}
+      beepPlaying = false;
+      updateStopBeepUI();
+      return false;
     }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      applyLanguage(getLang());
-
-      totalSeconds = 0;
-      const hrInput = document.getElementById('hours');
-      const minInput = document.getElementById('minutes');
-      const secInput = document.getElementById('seconds');
-      if (hrInput) hrInput.value = '00';
-      if (minInput) minInput.value = '00';
-      if (secInput) secInput.value = '00';
-      updateDisplayAndInputs();
-
-      [hrInput, minInput, secInput].forEach(el => {
-        if (!el) return;
-        el.addEventListener('keydown', function (e) {
-          if (['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-          if (e.ctrlKey || e.metaKey) return;
-          if (!/^\d$/.test(e.key)) e.preventDefault();
-        });
-        el.addEventListener('blur', function (e) {
-          const id = e.target.id;
-          const n = parseInputValueText(e.target);
-          if (id === 'minutes' || id === 'seconds') {
-            const v = Math.max(0, Math.min(59, n));
-            e.target.value = pad2(v);
-          } else {
-            e.target.value = pad2(n);
-          }
-          const hrs = parseInputValueText(document.getElementById('hours'));
-          const mins = parseInputValueText(document.getElementById('minutes'));
-          const secs = parseInputValueText(document.getElementById('seconds'));
-          totalSeconds = Math.max(0, hrs * 3600 + mins * 60 + secs);
-          updateDisplayAndInputs();
-        });
-        el.addEventListener('focus', function () { if (this.value === '00') this.value = ''; });
-        el.addEventListener('keyup', handleInputKey);
-      });
-
-      document.querySelectorAll('.spin button').forEach(btn => attachSpinnerRepeat(btn));
-
-      const startBtn = document.getElementById('startBtn');
-      const pauseBtn = document.getElementById('pauseBtn');
-      const resetBtn = document.getElementById('resetBtn');
-
-      startBtn && startBtn.addEventListener('click', function () {
-        if (timerInterval) return;
-
-        const hrsVal = parseInputValueText(document.getElementById('hours'));
-        const minsVal = parseInputValueText(document.getElementById('minutes'));
-        const secsVal = parseInputValueText(document.getElementById('seconds'));
-        totalSeconds = Math.max(0, hrsVal * 3600 + minsVal * 60 + secsVal);
-        if (totalSeconds <= 0) {
-          updateDisplayAndInputs();
-          return;
-        }
-
+  }
+  function stopBeep() {
+    try {
+      if (beepOsc) { try { beepOsc.stop(); } catch(e){} try { beepOsc.disconnect(); } catch(e){} }
+    } catch(e){}
+    beepOsc = null;
+    try { if (beepGain) { try { beepGain.disconnect(); } catch(e){} } } catch(e){}
+    beepGain = null;
+    beepPlaying = false;
+    updateStopBeepUI();
+  }
+  // --- end beep helpers ---
+  // Timer logic
+  let timerInterval = null;
+  let totalSeconds = 0;
+  let paused = false;
+  function updateDisplay() {
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = totalSeconds % 60;
+    const disp = document.getElementById('display');
+    if (disp) {
+      disp.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    applyLanguage(getLang());
+    totalSeconds = 0;
+    updateDisplay();
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    if (startBtn) {
+      startBtn.addEventListener('click', function() {
+        // create the AudioContext inside the user gesture so the beep is allowed later
+        ensureAudioContext();
+        if (timerInterval) return; // already running
+        let minutes = parseInt(document.getElementById('minutes').value, 10);
+        let seconds = parseInt(document.getElementById('seconds').value, 10);
+        minutes = isNaN(minutes) ? 0 : minutes;
+        seconds = isNaN(seconds) ? 0 : seconds;
+        totalSeconds = minutes * 60 + seconds;
+        updateDisplay();
+        if (totalSeconds <= 0) return;
+        const lang = getLang();
+        const t = countdownTranslations[lang] || countdownTranslations['ru'];
         paused = false;
-        if (pauseBtn) pauseBtn.textContent = ' ' + (countdownTranslations[getLang()]?.pause || 'Pause');
-
-        updateDisplayAndInputs();
-
-        timerInterval = setInterval(function () {
+        if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Пауза';
+        timerInterval = setInterval(function() {
           if (!paused && totalSeconds > 0) {
             totalSeconds--;
-            updateDisplayAndInputs();
+            updateDisplay();
           }
           if (totalSeconds <= 0) {
             clearInterval(timerInterval);
             timerInterval = null;
-            const t = countdownTranslations[getLang()] || countdownTranslations['ru'];
-            playBuzzer();
-            var disp = document.getElementById('display');
-            if (disp) {
-              disp.style.color = '#dc3545';
-              disp.textContent = t['alert-end'] || "Time's up!";
-              setTimeout(function () { disp.style.color = ''; }, 5000);
-            }
+            totalSeconds = 0;
+            updateDisplay();
+            try { startContinuousBeep(920, 0.18); } catch(e){}
+            updateStopBeepUI();
+            try {
+              alert(t['alert-end'] || "Время вышло!");
+            } catch (e) {}
+            if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Пауза';
           }
         }, 1000);
       });
-
-      pauseBtn && pauseBtn.addEventListener('click', function () {
+    }
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function() {
         paused = !paused;
-        const t = countdownTranslations[getLang()] || countdownTranslations['ru'];
-        this.textContent = ' ' + (paused ? (t['resume'] || 'Resume') : (t['pause'] || 'Pause'));
+        const lang = getLang();
+        const t = countdownTranslations[lang] || countdownTranslations['ru'];
+        this.textContent = paused ? (t['resume'] || 'Продолжить') : (t['pause'] || 'Пауза');
       });
-
-      resetBtn && resetBtn.addEventListener('click', function () {
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        paused = false;
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function() {
+        clearInterval(timerInterval);
+        timerInterval = null;
         totalSeconds = 0;
-        const hrInputEl = document.getElementById('hours');
-        const minInputEl = document.getElementById('minutes');
-        const secInputEl = document.getElementById('seconds');
-        if (hrInputEl) hrInputEl.value = '00';
-        if (minInputEl) minInputEl.value = '00';
-        if (secInputEl) secInputEl.value = '00';
-        updateDisplayAndInputs();
-        const t = countdownTranslations[getLang()] || countdownTranslations['ru'];
+        stopBeep();
+        updateDisplay();
+        const lang = getLang();
+        const t = countdownTranslations[lang] || countdownTranslations['ru'];
         const pauseBtnEl = document.getElementById('pauseBtn');
-        if (pauseBtnEl) pauseBtnEl.textContent = ' ' + (t['pause'] || 'Pause');
+        if (pauseBtnEl) pauseBtnEl.textContent = t['pause'] || 'Пауза';
+        paused = false;
       });
-    });
-  </script>
-</body>
+    }
+    const stopBeepBtnEl = document.getElementById('stopBeepBtn');
+    if (stopBeepBtnEl) {
+      stopBeepBtnEl.addEventListener('click', function() {
+        stopBeep();
+      });
+    }
+    updateStopBeepUI();
+  });
+</script>
+<div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Реклама</span>
+</div>
+<footer>
+  <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>event countdown timer</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Все инструменты бесплатны и защищают приватность.<br>
+  <a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Условия</a> · <a href="contact.html">Контакты</a>
 
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Таймер обратного отсчета</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Инструмент, который отсчитывает время от заданной даты до нуля.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">История</h3>
+                <p style="line-height: 1.7; color: #4b5563;">Обратный отсчет был популяризирован режиссером Фритцем Лангом в фильме 1929 года 'Женщина на Луне'. Позже он был принят NASA для миссий 'Аполлон'.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Как пользоваться</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Установите целевую дату и время.</li><li>Запустите оѱратный отсчет.</li><li>Инструмент оповестит вас, когда время истечет.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Используйте 'T-Minus' для запуска крупных проектов."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Больше бесплатных инструментов</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Таймер задач</a> <a href="stopwatch-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Секундомер</a> <a href="pomodoro-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Помодоро</a> <a href="unit-converter-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Конвертер единиц</a> <a href="weather-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Погода</a> <a href="world-clock-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Мировые часы</a> <a href="calendar-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Календарь</a> <a href="clipboard-manager-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Буфер обмена</a> <a href="countdown-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Обратный отсчет</a> <a href="currency-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Валюта</a> <a href="focus-music-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Музыка Фокус</a> <a href="habit-tracker-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Привычки</a> <a href="meeting-planner-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Встречи</a> <a href="notes-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Заметки</a> <a href="password-generator-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Пароли</a></div>
+        </div>
+    </section>
+    
+</footer>
+
+<nav class="th-page-nav" aria-label="Главная / Назад" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Главная</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Назад</button>
+</nav>
+<button type="button" data-th-top aria-label="Наверх" title="Наверх" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

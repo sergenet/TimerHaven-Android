@@ -2,19 +2,24 @@
 <html lang="el">
 
 <head>
-  <!-- Local Version: External trackers removed -->
-
+  
+  
   <meta charset="utf-8" />
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  
   <title>Ημερολόγιο — TimerHaven</title>
-
-  <meta name="description"
-    content="Αποθηκεύστε και διαχειριστείτε πολλαπλές σημειώσεις στο ημερολόγιο εύκολα. Μάθετε πως λειτουργεί το Ημερολόγιο, δείτε συμβουλές παραγωγικότητας, συχνές ερωτήσεις και άρθρα ειδικών.">
+<meta name="description" content="Ημερολόγιο - δωρεάν διαδικτυακό εργαλείο και πρακτικός οδηγός από το TimerHaven.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  
   <meta name="author" content="Serge Shammas">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
   <style>
+    /* True Center Layout */
     :root {
       --brand: #185a9d;
       --muted: #6b7c89;
@@ -30,24 +35,28 @@
       margin: 0;
       font-family: Inter, "Helvetica Neue", Arial, sans-serif;
       color: #102a43;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
 
     .main-container {
-      max-width: 900px;
-      margin: 1.5rem auto;
-      padding: 0 0.5rem;
-      min-height: 85vh;
+      flex: 1;
+      width: 100%;
+      max-width: 100%;
+      padding: 2.5rem 1rem;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
+      box-sizing: border-box;
     }
 
     .tool-card {
       width: 100%;
-      max-width: 800px;
+      max-width: 640px;
       background: #fff;
       border-radius: 12px;
-      padding: 18px;
+      padding: 24px;
       box-shadow: 0 10px 30px rgba(16, 42, 67, 0.06);
       box-sizing: border-box;
     }
@@ -75,391 +84,6 @@
       margin-bottom: .8rem;
     }
 
-    .calendar-header {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      margin-bottom: .8rem;
-      white-space: nowrap;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-
-    .calendar-nav {
-      display: flex;
-      gap: .35rem;
-      align-items: center;
-      flex-shrink: 0;
-    }
-
-    .calendar-nav .btn {
-      min-width: 36px;
-      padding: .2rem .4rem;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .right-controls {
-      display: flex;
-      gap: .45rem;
-      align-items: center;
-      flex-shrink: 0;
-      min-width: 0;
-    }
-
-    .calendar-select {
-      border-radius: 8px;
-      padding: .18rem .32rem;
-      border: 1px solid #e4edf5;
-      background: #fff;
-      font-size: .92rem;
-      height: 34px;
-      box-sizing: border-box;
-      flex-shrink: 0;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .calendar-select.month {
-      width: 120px;
-      max-width: 150px;
-    }
-
-    .calendar-select.year {
-      width: 95px;
-      max-width: 120px;
-    }
-
-    #default-start-time.calendar-select {
-      width: 120px;
-      max-width: 150px;
-      padding: .18rem .36rem;
-      text-align: center;
-      font-size: .9rem;
-    }
-
-    .calendar-table {
-      width: 100%;
-      margin-top: 1rem;
-      border-collapse: separate;
-      border-spacing: 0;
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      min-height: 360px;
-      table-layout: fixed;
-    }
-
-    .calendar-table thead th {
-      text-align: center;
-      font-weight: 700;
-      padding: .6rem .3rem;
-      border-bottom: 1px solid #eef2f6;
-      background: #fff;
-    }
-
-    .calendar-table tbody td {
-      text-align: center;
-      vertical-align: middle;
-      padding: .5rem .25rem;
-      height: 52px;
-    }
-
-    .day-cell {
-      cursor: pointer;
-      border-radius: 6px;
-      transition: background .12s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      margin: 0 auto;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    .day-cell:hover,
-    .day-cell:focus {
-      background: #eef6fb;
-      outline: none;
-    }
-
-    .has-note {
-      background: #ffecb3 !important;
-    }
-
-    .has-note span {
-      font-size: 0.75rem;
-      margin-left: 2px;
-      vertical-align: middle;
-    }
-
-    .calendar-today {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(180deg, #e6f7ff 0%, #cfefff 100%);
-      color: #004e73;
-      border-radius: 50%;
-      font-weight: 700;
-      border: 1px solid rgba(0, 126, 204, 0.18);
-      box-shadow: 0 4px 12px rgba(24, 144, 255, 0.08);
-      padding: 0;
-      margin: 0;
-    }
-
-    .note-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    /* Custom Modal Styling - Replaces Bootstrap */
-    .modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-    }
-
-    .modal.show {
-      display: flex;
-    }
-
-    .modal-dialog {
-      background: white;
-      width: 98%;
-      max-width: 600px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      max-height: 95vh;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-    }
-
-    .modal-content {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .modal-header {
-      padding: 0.8rem 1rem;
-      border-bottom: 1px solid #eef2f6;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--brand);
-    }
-
-    .btn-close {
-      background: none;
-      border: none;
-      font-size: 1.8rem;
-      cursor: pointer;
-      color: #667c89;
-      padding: 0;
-      line-height: .8;
-    }
-
-    .modal-body {
-      padding: 1rem;
-      overflow-y: auto;
-      flex-grow: 1;
-    }
-
-    .modal-footer {
-      padding: 1rem;
-      border-top: 1px solid #eef2f6;
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-    }
-
-    .modal .list-group-item {
-      border: 1px solid #eef2f6;
-      border-radius: 8px;
-      margin-bottom: .6rem;
-      padding: .75rem;
-      background: #f8fafc;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    @media (max-width:520px) {
-      .calendar-header {
-        gap: .4rem;
-      }
-
-      .right-controls {
-        flex: 1 1 100%;
-        width: 100%;
-        margin-left: 0;
-        justify-content: space-between;
-        margin-top: 4px;
-      }
-
-      .calendar-select.month {
-        width: 32%;
-        max-width: none;
-      }
-
-      .calendar-select.year {
-        width: 25%;
-        max-width: none;
-      }
-
-      #default-start-time.calendar-select {
-        width: 38%;
-        max-width: none;
-      }
-    }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-outline-secondary {
-      color: #6c757d;
-      border-color: #6c757d;
-      background-color: transparent;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-outline-primary {
-      color: #007bff;
-      border-color: #007bff;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
-
-    .form-select {
-      display: block;
-      width: 100%;
-      padding: .375rem 2.25rem .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #212529;
-      background-color: #fff;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-      appearance: none;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: .35em .65em;
-      font-size: .75em;
-      font-weight: 700;
-      line-height: 1;
-      color: #fff;
-      text-align: center;
-      white-space: nowrap;
-      vertical-align: baseline;
-      border-radius: .25rem;
-    }
-
-    .bg-info {
-      background-color: #e0f2fe !important;
-      color: #0369a1 !important;
-      border: 1px solid #bae6fd;
-    }
-
-    .bg-light {
-      background-color: #f8f9fa !important;
-    }
-
-    .text-dark {
-      color: #212529 !important;
-    }
-
-    .day-number {
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: block;
-    }
-
     /* Alarm Overlay */
     #alarmOverlay {
       display: none;
@@ -479,140 +103,167 @@
     }
 
     @keyframes pulseBG {
-      0% {
-        background: rgba(16, 42, 67, 0.9);
-      }
-
-      50% {
-        background: rgba(184, 28, 28, 0.9);
-      }
-
-      100% {
-        background: rgba(16, 42, 67, 0.9);
-      }
+      0% { background: rgba(16, 42, 67, 0.9); }
+      50% { background: rgba(184, 28, 28, 0.9); }
+      100% { background: rgba(16, 42, 67, 0.9); }
     }
 
-    #alarmOverlay h2 {
-      font-size: 2.5rem;
-      margin-bottom: 1rem;
+    #alarmOverlay h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+    #alarmOverlay p { font-size: 1.5rem; margin-bottom: 2rem; }
+    #stopAlarmBtn { padding: 1rem 2.5rem; font-size: 1.5rem; font-weight: bold; border-radius: 50px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      margin-bottom: .8rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
     }
 
-    #alarmOverlay p {
-      font-size: 1.5rem;
-      margin-bottom: 2rem;
-    }
+    .calendar-nav { display: flex; gap: .35rem; align-items: center; }
+    .calendar-nav .btn { height: 34px; display: inline-flex; align-items: center; justify-content: center; }
 
-    #stopAlarmBtn {
-      padding: 1.5rem 3.5rem;
-      font-size: 1.8rem;
-      font-weight: bold;
-      border-radius: 50px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-      transition: transform 0.2s;
-    }
+    .right-controls { display: flex; gap: .45rem; align-items: center; }
+    .calendar-select { border-radius: 8px; padding: .18rem .32rem; border: 1px solid #e4edf5; background: #fff; font-size: .92rem; height: 34px; }
 
-    #stopAlarmBtn:hover {
-      transform: scale(1.1);
+    .calendar-table { width: 100%; margin-top: 1rem; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 8px; overflow: hidden; table-layout: fixed; }
+    .calendar-table thead th { text-align: center; font-weight: 700; padding: .6rem .3rem; border-bottom: 1px solid #eef2f6; }
+    .calendar-table tbody td { text-align: center; vertical-align: middle; padding: .5rem .25rem; height: 52px; }
+
+    .day-cell { cursor: pointer; border-radius: 6px; transition: background .12s; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin: 0 auto; }
+    .day-cell:hover, .day-cell:focus { background: #eef6fb; outline: none; }
+    .has-note { background: #ffecb3 !important; }
+    .calendar-today { background: linear-gradient(180deg, #e6f7ff 0%, #cfefff 100%); color: #004e73; border-radius: 50%; font-weight: 700; border: 1px solid rgba(0, 126, 204, 0.18); }
+
+    .note-list { list-style: none; padding: 0; margin: 0; }
+
+    /* Modal Styling - Robust Custom Implementation */
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5); display: none; align-items: center; justify-content: center; z-index: 2000;
+    }
+    .modal.show { display: flex; }
+    .modal-dialog {
+      background: white; width: 95%; max-width: 500px; border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2); max-height: 90vh; display: flex; flex-direction: column;
+    }
+    .modal-content { display: flex; flex-direction: column; width: 100%; }
+    .modal-header { padding: 1rem; border-bottom: 1px solid #eef2f6; display: flex; justify-content: space-between; align-items: center; }
+    .modal-title { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--brand); }
+    .btn-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #667c89; }
+    .modal-body { padding: 1rem; overflow-y: auto; flex-grow: 1; }
+    .modal-footer { padding: 1rem; border-top: 1px solid #eef2f6; display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+    .modal .list-group-item {
+      border: 1px solid #eef2f6; border-radius: 8px; margin-bottom: .6rem; padding: .75rem;
+      background: #f8fafc; display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    
+    @media (max-width: 480px) {
+      .calendar-header { flex-direction: column; align-items: stretch; }
+      .right-controls { justify-content: space-between; }
     }
   </style>
-
-
-  <link rel="stylesheet" href="assets/vendor/flatpickr.min.css">
-
-<style>
-/* Mobile-friendly Flatpickr adjustments */
-@media (max-width: 600px) {
-  .flatpickr-calendar.hasTime.noCalendar {
-    width: 80% !important;
-    max-width: 320px !important;
-    padding: 15px !important;
-  }
-  .flatpickr-time {
-    height: 80px !important;
-    max-height: 80px !important;
-  }
-  .flatpickr-time input.numInput {
-    font-size: 36px !important;
-    height: 100% !important;
-  }
-  .flatpickr-time .numInputWrapper {
-    width: 90px !important;
-  }
-  .flatpickr-time .flatpickr-time-separator {
-    font-size: 36px !important;
-    height: 100% !important;
-    line-height: 80px !important;
-  }
-  .flatpickr-time .numInputWrapper span.arrowUp,
-  .flatpickr-time .numInputWrapper span.arrowDown {
-    width: 35px !important;
-  }
-  .flatpickr-time .numInputWrapper span.arrowUp:after,
-  .flatpickr-time .numInputWrapper span.arrowDown:after {
-    border-width: 7px !important;
-  }
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"  media="print" onload="this.media='all'">
+  <meta name="keywords" content="free online calendar, localized calendar, productivity calendar, schedule planner, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "خ—خ¼خµدپخ؟خ»دŒخ³خ¹خ؟ Online",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "خ¨خ·د†خ¹خ±خ؛دŒ خ·خ¼خµدپخ؟خ»دŒخ³خ¹خ؟ خ³خ¹خ± د„خ·خ½ خ؟دپخ³خ¬خ½د‰دƒخ· د„د‰خ½ دپخ±خ½د„خµخ²خ؟دچ دƒخ±د‚.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
 }
-</style>
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+
+    
+    <!-- Social preview (added: page previously had none) -->
+    <meta property="og:title" content="Ημερολόγιο — TimerHaven">
+    <meta property="og:description" content="Save and manage multiple calendar notes easily. Learn how Calendar works, get productivity tips, FAQs, and expert articles.">
+    <meta property="og:url" content="https://timerhaven.com/calendar-el.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TimerHaven">
+    <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ημερολόγιο — TimerHaven">
+    <meta name="twitter:description" content="Save and manage multiple calendar notes easily. Learn how Calendar works, get productivity tips, FAQs, and expert articles.">
+    <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
 
 <body>
-  <!-- Alarm Overlay -->
-  <div id="alarmOverlay">
-    <h2 id="alarmTitle">Υπενθύμιση!</h2>
-    <p id="alarmBody">Είναι ώρα για την προγραμματισμένη εργασία σας.</p>
-    <button id="stopAlarmBtn" class="btn btn-danger btn-lg">ΔΙΑΚΟΠΗ ΕΙΔΟΠΟΙΗΣΗΣ</button>
+    <div id="alarmOverlay">
+    <div class="th-ad-slot" data-ad-placement="in-article" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Διαφήμιση</span>
+</div>
+<h2 id="alarmTitle">Υπενθύμιση!</h2>
+    <p id="alarmBody">Time for your scheduled task.</p>
+    <button id="stopAlarmBtn" class="btn btn-danger btn-lg">ΔΙΑΚΟΠΗ</button>
   </div>
 
   <main class="main-container" role="main">
-    <section class="tool-card" aria-labelledby="tool-title">
-      <a id="back-link" class="back-link" href="index.html" onclick="window.location.href='index.html'; return false;">←
-        Επιστροφή στο κύριο μενού</a>
+    <section class="tool-card">
+      <a id="back-link" class="back-link" href="index.html">← Πίσω στο μενού</a>
       <h3 id="tool-title" class="tool-title"><i class="fa fa-calendar-days"></i> Ημερολόγιο</h3>
-      <a id="read-guide-btn" class="read-guide btn btn-sm btn-primary mb-2" href="el/calendar-planning/calendar-planning-index.html" target="_blank" rel="noopener">Διαβάστε τον πλήρη οδηγό</a>
-      <div class="small-muted" id="tool-help">Κάντε κλικ σε οποιαδήποτε ημέρα για να προσθέσετε/δείτε/επεξεργαστείτε τις
-        σημειώσεις σας. Υποστηρίζονται πολλές σημειώσεις ανά ημέρα και αποθηκεύονται!</div>
-      <div class="calendar-header" aria-label="Πλοήγηση Ημερολογίου">
+      <a id="read-guide-btn" class="read-guide btn btn-sm btn-primary mb-2" href="https://timerhaven.com/el/calendar-planning/calendar-planning-index.html" target="_blank" rel="noopener">Διαβάστε τον πλήρη οδηγό</a>
+      
+      <div class="small-muted" id="tool-help">Κάντε κλικ σε μια μέρα. Επιτρέπονται πολλαπλές σημειώσεις!</div>
+      
+      <div class="calendar-header" aria-label="Calendar Navigation">
         <div class="calendar-nav" role="toolbar">
-          <button id="nav-prev-year" class="btn btn-sm btn-outline-secondary" aria-label="Προηγούμενο έτος">«</button>
-          <button id="nav-prev-month" class="btn btn-sm btn-outline-secondary" aria-label="Προηγούμενος μήνας">‹</button>
-          <button id="nav-today" class="btn btn-sm btn-outline-secondary" aria-label="Σήμερα">Σήμερα</button>
-          <button id="nav-next-month" class="btn btn-sm btn-outline-secondary" aria-label="Επόμενος μήνας">›</button>
-          <button id="nav-next-year" class="btn btn-sm btn-outline-secondary" aria-label="Επόμενο έτος">»</button>
+          <button id="nav-prev-year" class="btn btn-sm btn-outline-secondary">«</button>
+          <button id="nav-prev-month" class="btn btn-sm btn-outline-secondary">‹</button>
+          <button id="nav-today" class="btn btn-sm btn-outline-secondary">Σήμερα</button>
+          <button id="nav-next-month" class="btn btn-sm btn-outline-secondary">›</button>
+          <button id="nav-next-year" class="btn btn-sm btn-outline-secondary">»</button>
         </div>
         <div class="right-controls">
-          <select id="calendar-month-select" class="calendar-select month" aria-label="Επιλογή μήνα"></select>
-          <select id="calendar-year-select" class="calendar-select year" aria-label="Επιλογή έτους"></select>
-          <input id="default-start-time" class="calendar-select" type="time" lang="en-GB" aria-label="Προεπιλεγμένη ώρα έναρξης"
-            title="Προεπιλεγμένη ώρα για την πρώτη σημείωση">
+          <select id="calendar-month-select" class="calendar-select month"></select>
+          <select id="calendar-year-select" class="calendar-select year"></select>
+          <input id="default-start-time" class="calendar-select" type="time" lang="en-GB" title="Default start time">
         </div>
       </div>
-      <table id="calendar-table" class="calendar-table table" role="grid" aria-describedby="tool-help"></table>
+      
+      <table id="calendar-table" class="calendar-table table" role="grid"></table>
     </section>
   </main>
-  <!-- Notes Modal -->
-  <div class="modal" id="noteModal" tabindex="-1" aria-labelledby="noteModalLabel" aria-hidden="true">
+
+  <div class="modal" id="noteModal" tabindex="-1">
     <div class="modal-dialog">
       <div class="modal-content">
         <form id="noteForm" autocomplete="off">
           <div class="modal-header">
-            <h5 class="modal-title" id="noteModalLabel"></h5>
-            <button type="button" class="btn-close" onclick="closeNoteModal()" aria-label="Κλείσιμο">&times;</button>
+            <h5 class="modal-title" id="noteModalLabel">Σημειώσεις για <span id="modal-date-label"></span></h5>
+            <button type="button" class="btn-close" onclick="closeNoteModal()">&times;</button>
           </div>
           <div class="modal-body">
-            <ul id="noteList" class="note-list" aria-live="polite"></ul>
-            <textarea id="noteInput" class="form-control mb-3" rows="3"
-              placeholder="Προσθέστε σημείωση..."></textarea>
+            <ul id="noteList" class="note-list"></ul>
+            <textarea id="noteInput" class="form-control mb-3" rows="3" placeholder="Προσθήκη σημείωσης..."></textarea>
             <div class="row g-2" style="display: flex; gap: 8px; flex-wrap: wrap;">
               <div class="col-6" style="flex: 1;">
-                <label for="noteTime" class="form-label small fw-bold"
-                  style="display:block; font-size:0.8rem; font-weight:bold;">Ώρα</label>
+                <label id="label-time" class="form-label small fw-bold" style="display:block; font-size:0.8rem;">Ώρα</label>
                 <input type="time" lang="en-GB" id="noteTime" class="form-control" style="padding: 4px;">
               </div>
               <div class="col-6" style="flex: 1;">
-                <label for="noteRepeat" class="form-label small fw-bold"
-                  style="display:block; font-size:0.8rem; font-weight:bold;">Επανάληψη</label>
+                <label id="label-repeat" class="form-label small fw-bold" style="display:block; font-size:0.8rem;">Επανάληψη</label>
                 <select id="noteRepeat" class="form-select" style="padding: 4px;">
-                  <option value="none" selected>Καμία</option>
+                  <option value="none" selected>Κανένα</option>
                   <option value="daily">Καθημερινά</option>
                   <option value="weekly">Εβδομαδιαία</option>
                   <option value="monthly">Μηνιαία</option>
@@ -620,8 +271,7 @@
                 </select>
               </div>
               <div class="col-12" style="width: 100%; margin-top: 8px;">
-                <label for="noteSound" class="form-label small fw-bold"
-                  style="display:block; font-size:0.8rem; font-weight:bold;">Ήχος ειδοποίησης</label>
+                <label id="label-sound" class="form-label small fw-bold" style="display:block; font-size:0.8rem;">Ήχος ειδοποίησης</label>
                 <select id="noteSound" class="form-select" style="padding: 4px;">
                   <option value="beep" selected>Ψηφιακό μπιπ</option>
                   <option value="siren">Σειρήνα έκτακτης ανάγκης</option>
@@ -630,14 +280,10 @@
               </div>
             </div>
           </div>
-          <div class="modal-footer"
-            style="display:flex; justify-content: space-between; align-items: center; padding: 1rem;">
-            <div>
-              <button type="button" class="btn btn-sm btn-outline-primary" id="note-test-alarm">Δοκιμή</button>
-            </div>
+          <div class="modal-footer" style="display:flex; justify-content: space-between; align-items: center;">
+            <button type="button" class="btn btn-sm btn-outline-primary" id="note-test-alarm">Δοκιμή</button>
             <div style="display: flex; gap: 8px;">
-              <button type="button" class="btn btn-secondary" onclick="closeNoteModal()"
-                id="note-close-btn">Κλείσιμο</button>
+              <button type="button" class="btn btn-secondary" onclick="closeNoteModal()" id="note-close-btn">Κλείσιμο</button>
               <button type="submit" class="btn btn-success" id="note-add-btn">Προσθήκη</button>
             </div>
           </div>
@@ -646,107 +292,114 @@
     </div>
   </div>
 
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Διαφήμιση</span>
+</div>
+<footer style="text-align:center;padding:18px 12px;color:var(--muted);"><div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>free online calendar</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. <a href="privacy.html">Privacy</a> · <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Ημερολόγιο</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Οργανώστε το πρόγραμμά σας ψηφιακά.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Ιστορία</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Πώς να το χρησιμοποιήσετε</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Προσθέστε συμβάν.</li><li>Ορίστε ημερομηνία.</li><li>Κρατήστε σημειώσεις.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Ομαδοποιήστε τις εργασίες σας ανά κατηγορία."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Περισσότερα Δωρεάν Εργαλεία Παραγωγικότητας</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Χρονόμετρο</a> <a href="pomodoro-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μετατροπέας Μονάδων</a> <a href="weather-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Καιρός</a> <a href="world-clock-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Παγκόσμιο Ρολόι</a> <a href="calendar-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Ημερολόιο</a> <a href="clipboard-manager-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Πρόχειρο</a> <a href="countdown-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Αντίστροφη Μέτρηση</a> <a href="currency-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Νόμισμα</a> <a href="focus-music-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μουσική Focus</a> <a href="habit-tracker-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Σημειώσεις</a> <a href="password-generator-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script>
     const STORAGE_KEY = 'calendarNotes';
-    const DEFAULT_START_KEY = 'calendar_default_start_time';
+    const DEFAULT_START_KEY = 'calendarDefaultStart';
     const notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
     let currentYear, currentMonth, selectedDay, controlsHooked = false;
-    const pendingDeletions = new Set();
-    function saveNotes() { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); }
-    function ensureCalendarIds() {
-      let changed = false;
-      for (const date in notes) {
-        if (!Array.isArray(notes[date])) continue;
-        notes[date].forEach(n => {
-          if (!n.id) {
-            n.id = 'cal_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
-            changed = true;
-          }
-          if (!n.date) {
-            n.date = date;
-            changed = true;
-          }
-        });
-      }
-      if (changed) saveNotes();
-    }
+
     const translations = {
-      el: {
-        "back-link": "Επιστροφή στο κύριο μενού",
-        "tool-title": "Ημερολόγιο",
-        "tool-help": "Κάντε κλικ σε οποιαδήποτε ημέρα για να προσθέσετε/δείτε/επεξεργαστείτε τις σημειώσεις σας. Υποστηρίζονται πολλές σημειώσεις ανά ημέρα και αποθηκεύονται!",
-        "noteModalLabel": "Σημειώσεις για",
-        "noteInput": "Προσθέστε σημείωση...",
-        "note-none": "Δεν υπάρχουν σημειώσεις για αυτήν την ημέρα.",
-        "note-delete": "Διαγραφή αυτής της σημείωσης",
-        "note-close-btn": "Κλείσιμο",
-        "note-add-btn": "Προσθήκη",
-        "repeat-none": "Καμία",
-        "repeat-daily": "Καθημερινά",
-        "repeat-weekly": "Εβδομαδιαία",
-        "repeat-monthly": "Μηνιαία",
-        "repeat-yearly": "Ετήσια",
-        "days": ["Κυρ", "Δευ", "Τρι", "Τετ", "Πεμ", "Παρ", "Σαβ"],
-        "months": ["Ιανουάριος", "Φεβρουάριος", "Μάρτιος", "Απρίλιος", "Μάιος", "Ιούνιος", "Ιούλιος", "Αύγουστος", "Σεπτέμβριος", "Οκτώβριος", "Νοέμβριος", "Δεκέμβριος"],
-        "delete-prompt-title": "Επαναλαμβανόμενη σημείωση",
-        "delete-prompt-body": "Θέλετε να διαγράψετε ολόκληρη τη σειρά ή μόνο αυτή την εμφάνιση;",
-        "delete-series-btn": "Ολόκληρη η σειρά",
-        "delete-occurrence-btn": "Μόνο αυτή η εμφάνιση",
-        "cancel-btn": "Ακύρωση"
+      "el": {
+            "back-link": "Πίσω στο μενού",
+            "tool-title": "Ημερολόγιο",
+            "tool-help": "Κάντε κλικ σε μια μέρα. Επιτρέπονται πολλαπλές σημειώσεις!",
+            "noteModalLabel": "Σημειώσεις για",
+            "noteInput": "Προσθήκη σημείωσης...",
+            "note-none": "Δεν υπάρχουν σημειώσεις.",
+            "note-delete": "Διαγραφή",
+            "note-close-btn": "Κλείσιμο",
+            "note-add-btn": "Προσθήκη",
+            "delete-prompt-title": "Επαναλαμβανόμενη σημείωση",
+            "delete-series-btn": "Ολόκληρη η σειρά",
+            "delete-occurrence-btn": "Αυτή η εμφάνιση",
+            "cancel-btn": "Ακύρωση",
+            "reminder-title": "Υπενθύμιση!",
+            "test-alarm-title": "Δοκιμή",
+            "test-alarm-btn": "Δοκιμή",
+            "test-alarm-body": "Δοκιμή ρυθμίσεων ήχου...",
+            "label-time": "Ώρα",
+            "label-repeat": "Επανάληψη",
+            "label-sound": "Ήχος ειδοποίησης",
+            "days": [
+                  "Κυρ",
+                  "Δευ",
+                  "Τρι",
+                  "Τετ",
+                  "Πεμ",
+                  "Παρ",
+                  "Σαβ"
+            ],
+            "months": [
+                  "Ιανουάριος",
+                  "Φεβρουάριος",
+                  "Μάρτιος",
+                  "Απρίλιος",
+                  "Μάιος",
+                  "Ιούνιος",
+                  "Ιούλιος",
+                  "Αύγουστος",
+                  "Σεπτέμβριος",
+                  "Οκτώβριος",
+                  "Νοέμβριος",
+                  "Δεκέμβριος"
+            ]
       }
-    };
-    function getLang() {
-      try {
-        const l = localStorage.getItem('timerhavenLang') || 'el';
-        return (l && l.slice(0, 2)) || 'el';
-      } catch (e) {
-        return 'el';
-      }
+};
+
+    function saveNotes() { localStorage.setItem(STORAGE_KEY, JSON.stringify(notes)); }
+    function getLang() { return 'el'; }
+
+    function getDefaultStartTime() {
+        const stored = localStorage.getItem(DEFAULT_START_KEY);
+        if (stored) return stored;
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     }
-    function t(lang, key) {
-      const l = lang || getLang();
-      return (translations[l] && translations[l][key]) ? translations[l][key] : (translations['el'][key] || '');
-    }
-    function parseDurationFromText(text) {
-      if (!text || typeof text !== 'string') return null;
-      const rangeMatch = text.match(/(\d{1,3})\s*(?:–|-)\s*(\d{1,3})\s*(?:minutes?|mins?|min|λεπτα|λεπτά|λεπτο?)/i);
-      if (rangeMatch) return parseInt(rangeMatch[1], 10);
-      const singleMatch = text.match(/(\d{1,3})\s*(?:minutes?|mins?|min|λεπτα|λεπτά|λεπτο?)/i);
-      if (singleMatch) return parseInt(singleMatch[1], 10);
-      return null;
-    }
-    function getDefaultStartTime() { return localStorage.getItem(DEFAULT_START_KEY) || '20:00'; }
-    function setDefaultStartTime(value) { localStorage.setItem(DEFAULT_START_KEY, value); }
-    function dateFromDateStrAndTime(dateStr, timeStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const [hh = 0, mm = 0] = (timeStr || '00:00').split(':').map(Number);
-      return new Date(y, m - 1, d, hh, mm, 0, 0);
-    }
-    function updateLanguage(lang) {
-      document.getElementById('back-link') && (document.getElementById('back-link').textContent = t(lang, 'back-link'));
-      document.getElementById('tool-title') && (document.getElementById('tool-title').innerHTML = `<i class="fa fa-calendar-days"></i> ${t(lang, 'tool-title')}`);
-      document.getElementById('tool-help') && (document.getElementById('tool-help').textContent = t(lang, 'tool-help'));
-      document.getElementById('noteModalLabel') && (document.getElementById('noteModalLabel').innerHTML = `${t(lang, 'noteModalLabel')} <span id="modal-date-label"></span>`);
-      document.getElementById('noteInput') && (document.getElementById('noteInput').placeholder = t(lang, 'noteInput'));
-      document.getElementById('note-close-btn') && (document.getElementById('note-close-btn').textContent = t(lang, 'note-close-btn'));
-      document.getElementById('note-add-btn') && (document.getElementById('note-add-btn').textContent = t(lang, 'note-add-btn'));
-    }
-    function populateMonthYearControls(year, month, lang) {
-      const monthSelect = document.getElementById('calendar-month-select'), yearSelect = document.getElementById('calendar-year-select');
-      if (!monthSelect || !yearSelect) return;
-      const months = t(lang, 'months');
-      monthSelect.innerHTML = '';
-      for (let m = 0; m < 12; m++) {
-        const opt = document.createElement('option'); opt.value = String(m); opt.textContent = months[m];
-        if (m === month) opt.selected = true; monthSelect.appendChild(opt);
-      }
-      const now = new Date(); const base = now.getFullYear(); const start = base - 50, end = base + 50;
-      yearSelect.innerHTML = '';
-      for (let y = start; y <= end; y++) {
-        const opt = document.createElement('option'); opt.value = String(y); opt.textContent = String(y);
-        if (y === year) opt.selected = true; yearSelect.appendChild(opt);
-      }
-    }
+    function setDefaultStartTime(val) { localStorage.setItem(DEFAULT_START_KEY, val); }
+
     function getNotesForDate(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const targetDate = new Date(y, m - 1, d, 0, 0, 0);
@@ -756,11 +409,9 @@
         const [oy, om, od] = originStr.split('-').map(Number);
         const originDate = new Date(oy, om - 1, od, 0, 0, 0);
         const diffDays = Math.round((targetDate - originDate) / (1000 * 60 * 60 * 24));
-        const dayItems = migrateLegacyNotes(notes[originStr]);
-        dayItems.forEach(item => {
-          let match = false;
-          if (originStr === dateStr) match = true;
-          else if (item.repeat && item.repeat !== 'none' && diffDays > 0) {
+        notes[originStr].forEach(item => {
+          let match = (originStr === dateStr);
+          if (!match && item.repeat && item.repeat !== 'none' && diffDays > 0) {
             if (item.repeat === 'daily') match = true;
             else if (item.repeat === 'weekly' && diffDays % 7 === 0) match = true;
             else if (item.repeat === 'monthly' && d === od) match = true;
@@ -772,352 +423,219 @@
       }
       return results;
     }
+
     function renderCalendar(year, month, lang) {
-      currentYear = year; currentMonth = month;
+      currentYear = year; currentMonth = month; lang = lang || getLang();
       const table = document.getElementById('calendar-table');
-      if (table) { const maxRows = 6, rowHeight = 44, headerHeight = 48; table.style.minHeight = (maxRows * rowHeight + headerHeight) + 'px'; }
-      populateMonthYearControls(year, month, lang);
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      let html = '<thead><tr>'; (t(lang, 'days')).forEach(d => html += `<th scope="col">${d}</th>`); html += '</tr></thead><tbody><tr>';
+      
+      let html = '<thead><tr>'; translations[lang].days.forEach(d => html += `<th>${d}</th>`); html += '</tr></thead><tbody><tr>';
       for (let i = 0; i < firstDay; i++) html += '<td></td>';
-      const now = new Date(); const todayY = now.getFullYear(), todayM = now.getMonth(), todayD = now.getDate();
+      const now = new Date();
       for (let d = 1; d <= daysInMonth; d++) {
         const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const dayNotes = getNotesForDate(dateStr); const hasNote = dayNotes.length > 0;
+        const dayNotes = getNotesForDate(dateStr);
         if ((firstDay + d - 1) % 7 === 0 && d !== 1) html += '</tr><tr>';
-        const isToday = (d === todayD && month === todayM && year === todayY);
-        const classes = ['day-cell', hasNote ? 'has-note' : '', isToday ? 'calendar-today' : ''].join(' ').trim();
-        html += `<td role="gridcell" tabindex="0" data-date="${dateStr}" aria-label="${dateStr}"><div class="${classes}" ${isToday ? 'aria-current="date"' : ''}>${d}${hasNote ? ' <span title="Σημειώσεις αποθηκευμένες">📝</span>' : ''}</div></td>`;
+        const isToday = (d === now.getDate() && month === now.getMonth() && year === now.getFullYear());
+        html += `<td data-date="${dateStr}"><div class="day-cell ${dayNotes.length ? 'has-note' : ''} ${isToday ? 'calendar-today' : ''}">${d}</div></td>`;
       }
-      html += '</tr></tbody>'; if (table) table.innerHTML = html;
+      html += '</tr></tbody>'; table.innerHTML = html;
     }
+
     function showNoteModal(dateStr) {
       selectedDay = dateStr;
-      const ml = document.getElementById('modal-date-label');
-      if (ml) ml.textContent = dateStr;
+      document.getElementById('modal-date-label').textContent = dateStr;
+      document.getElementById('noteTime').value = getDefaultStartTime();
       renderNoteList(dateStr);
-      const input = document.getElementById('noteInput');
-      if (input) input.value = '';
-      const modalEl = document.getElementById('noteModal');
-      modalEl.classList.add('show');
-      setTimeout(() => {
-        try { input && input.focus(); } catch (e) { }
-      }, 50);
+      document.getElementById('noteModal').classList.add('show');
     }
+
     function closeNoteModal() {
-      const modalEl = document.getElementById('noteModal');
-      modalEl.classList.remove('show');
+      document.getElementById('noteModal').classList.remove('show');
       renderCalendar(currentYear, currentMonth, getLang());
     }
-    function migrateLegacyNotes(raw) {
-      if (!Array.isArray(raw)) return [];
-      return raw.map(n => {
-        if (typeof n === 'string') return { text: n, durationMinutes: parseDurationFromText(n) || null, createdAt: null };
-        if (n && typeof n === 'object') {
-          return {
-            ...n,
-            text: n.text || String(n),
-            durationMinutes: (typeof n.durationMinutes === 'number') ? n.durationMinutes : parseDurationFromText(n.text || String(n)) || null,
-            createdAt: n.createdAt || n.ts || null
-          };
-        }
-        return { text: String(n), durationMinutes: null, createdAt: null };
-      });
-    }
+
     function renderNoteList(dateStr) {
       const list = document.getElementById('noteList');
-      if (!list) return;
       list.innerHTML = '';
       const dayNotes = getNotesForDate(dateStr);
-      if (dayNotes.length === 0) {
-        list.innerHTML = `<li style="color:#888;text-align:center;padding:10px;">${t('el', 'note-none')}</li>`;
-        return;
-      }
-      dayNotes.forEach((noteObj, index) => {
+      if (!dayNotes.length) { list.innerHTML = `<li class="text-center text-muted p-2">${translations[getLang()]['note-none']}</li>`; return; }
+      dayNotes.forEach(note => {
         const li = document.createElement('li');
         li.className = 'list-group-item';
-        li.style.display = 'flex';
-        li.style.justifyContent = 'space-between';
-        li.style.alignItems = 'flex-start';
-        const formattedTime = noteObj.time ? formatTime(noteObj.time, getLang()) : '';
-        let timeInfo = formattedTime ? `<span class="badge bg-light text-dark border me-2">${formattedTime}</span>` : '';
-        let repeatInfo = (noteObj.repeat && noteObj.repeat !== 'none') ? `<span class="badge bg-info ms-1" style="font-size: 0.65rem; padding: 2px 4px;"><i class="fa fa-redo"></i></span>` : '';
-        const left = document.createElement('div');
-        left.style.flex = '1 1 auto';
-        left.innerHTML = `<div style="font-weight:500; display: flex; align-items: center; gap: 4px; overflow-wrap: anywhere;">${timeInfo}<span>${escapeHtml(noteObj.text)}</span>${repeatInfo}</div>`;
+        let repeatIcon = (note.repeat && note.repeat !== 'none') ? '<i class="fa fa-redo ms-2 text-info" style="font-size:0.7rem;"></i>' : '';
+        li.innerHTML = `<div style="flex:1;"><small class="badge bg-light text-dark border me-2">${note.time || ''}</small><b>${escapeHtml(note.text)}</b>${repeatIcon}</div>`;
         const delBtn = document.createElement('button');
-        delBtn.className = 'btn btn-sm btn-outline-danger ms-3 delete-note-btn';
-        delBtn.setAttribute('data-id', noteObj.id || '');
-        delBtn.setAttribute('data-origin', noteObj.originStr || dateStr);
-        delBtn.setAttribute('data-repeat', (noteObj.repeat && noteObj.repeat !== 'none') ? 'true' : 'false');
-        delBtn.innerHTML = '<svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/></svg>';
-        li.appendChild(left);
+        delBtn.className = 'btn btn-sm btn-outline-danger ms-2';
+        delBtn.innerHTML = '<i class="fa fa-trash"></i>';
+        delBtn.onclick = () => handleDelete(note, dateStr);
         li.appendChild(delBtn);
         list.appendChild(li);
       });
     }
-    function formatTime(timeStr) {
-      return timeStr || '';
+
+    function handleDelete(note, dateStr) {
+      const lang = getLang();
+      if (note.repeat && note.repeat !== 'none') {
+        const prompt = document.createElement('div');
+        prompt.className = 'p-2 bg-light border rounded mt-2 w-100';
+        prompt.innerHTML = `<p class="small fw-bold mb-2">${translations[lang]['delete-prompt-title']}</p>
+          <button class="btn btn-sm btn-danger w-100 mb-1" id="del-series">${translations[lang]['delete-series-btn']}</button>
+          <button class="btn btn-sm btn-warning w-100" id="del-occ">${translations[lang]['delete-occurrence-btn']}</button>
+          <button class="btn btn-sm btn-secondary w-100 mt-1" id="del-cancel">${translations[lang]['cancel-btn']}</button>`;
+        const li = event.target.closest('li');
+        li.appendChild(prompt);
+        prompt.querySelector('#del-series').onclick = () => {
+          const idx = notes[note.originStr].findIndex(n => n.id === note.id);
+          if (idx !== -1) notes[note.originStr].splice(idx, 1);
+          saveNotes(); renderNoteList(dateStr);
+        };
+        prompt.querySelector('#del-occ').onclick = () => {
+          const item = notes[note.originStr].find(n => n.id === note.id);
+          if (item) { item.exclusions = item.exclusions || []; item.exclusions.push(dateStr); }
+          saveNotes(); renderNoteList(dateStr);
+        };
+        prompt.querySelector('#del-cancel').onclick = () => renderNoteList(dateStr);
+      } else {
+        const idx = notes[note.originStr].findIndex(n => n.id === note.id);
+        if (idx !== -1) notes[note.originStr].splice(idx, 1);
+        saveNotes(); renderNoteList(dateStr);
+      }
     }
-    function escapeHtml(str) { if (!str) return ''; return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'); }
+
+    function escapeHtml(str) { return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
     function hookupCalendarControls() {
       if (controlsHooked) return; controlsHooked = true;
-      const table = document.getElementById('calendar-table');
-      if (table) {
-        table.addEventListener('click', function (e) {
-          const cell = e.target.closest('.day-cell');
-          if (cell) {
-            const td = cell.closest('td'); if (!td) return;
-            selectedDay = td.getAttribute('data-date'); showNoteModal(selectedDay);
-          }
-        });
-      }
-      const list = document.getElementById('noteList');
-      if (list) {
-        list.addEventListener('click', function (e) {
-          const btn = e.target.closest('.delete-note-btn');
-          if (!btn || !selectedDay) return;
-          const id = btn.getAttribute('data-id'), originStr = btn.getAttribute('data-origin'), isRepeat = (btn.getAttribute('data-repeat') === 'true'), dateStr = selectedDay;
-          if (isRepeat) {
-            const promptHtml = `
-              <div id="deleteOptions" style="padding:10px; text-align:center; background:#fff3cd; border-radius:8px; border:1px solid #ffeeba; margin-top:8px; width:100%;">
-                <p style="margin-bottom:8px; font-weight:600; color:#856404;">${t(getLang(), 'delete-prompt-title')}</p>
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                  <button class="btn btn-danger btn-sm" id="delSeriesBtn">${t(getLang(), 'delete-series-btn')}</button>
-                  <button class="btn btn-warning btn-sm" id="delOccurrenceBtn">${t(getLang(), 'delete-occurrence-btn')}</button>
-                  <button class="btn btn-secondary btn-sm" id="cancelDelBtn">${t(getLang(), 'cancel-btn')}</button>
-                </div>
-              </div>
-            `;
-            const container = btn.parentElement;
-            if (container.querySelector('#deleteOptions')) return;
-            container.innerHTML = promptHtml;
-            container.querySelector('#delSeriesBtn').onclick = () => {
-              if (notes[originStr]) {
-                const idx = notes[originStr].findIndex(n => n.id === id);
-                if (idx !== -1) {
-                  const removed = notes[originStr].splice(idx, 1)[0];
-                  if (removed && removed.id) {
-                    pendingDeletions.add(removed.id);
-                    setTimeout(() => pendingDeletions.delete(removed.id), 10000);
-                    if (typeof SyncManager !== 'undefined' && SyncManager.isAvailable()) SyncManager.deleteCalendar(removed.id);
-                  }
-                }
-                if (notes[originStr].length === 0) delete notes[originStr];
-                saveNotes(); renderCalendar(currentYear, currentMonth, getLang()); renderNoteList(selectedDay);
-              }
-            };
-            container.querySelector('#delOccurrenceBtn').onclick = () => {
-              if (notes[originStr]) {
-                const item = notes[originStr].find(n => n.id === id);
-                if (item) {
-                  if (!item.exclusions) item.exclusions = [];
-                  if (!item.exclusions.includes(dateStr)) item.exclusions.push(dateStr);
-                  item.updatedAt = Date.now();
-                  saveNotes(); renderCalendar(currentYear, currentMonth, getLang()); renderNoteList(selectedDay);
-                }
-              }
-            };
-            container.querySelector('#cancelDelBtn').onclick = () => renderNoteList(selectedDay);
-            return;
-          }
-          if (notes[originStr]) {
-            const idx = notes[originStr].findIndex(n => n.id === id);
-            if (idx !== -1) {
-              const removed = notes[originStr].splice(idx, 1)[0];
-              if (removed && removed.id) {
-                pendingDeletions.add(removed.id);
-                setTimeout(() => pendingDeletions.delete(removed.id), 10000);
-                if (typeof SyncManager !== 'undefined' && SyncManager.isAvailable()) SyncManager.deleteCalendar(removed.id);
-              }
-            }
-            if (notes[originStr].length === 0) delete notes[originStr];
-            saveNotes(); renderCalendar(currentYear, currentMonth, getLang()); renderNoteList(selectedDay);
-          }
-        });
-      }
-      const prevYear = document.getElementById('nav-prev-year'), prevMonth = document.getElementById('nav-prev-month'), nextMonth = document.getElementById('nav-next-month'), nextYear = document.getElementById('nav-next-year'), todayBtn = document.getElementById('nav-today'), monthSelect = document.getElementById('calendar-month-select'), yearSelect = document.getElementById('calendar-year-select');
-      if (prevYear) prevYear.addEventListener('click', function () { currentYear--; renderCalendar(currentYear, currentMonth, getLang()); });
-      if (nextYear) nextYear.addEventListener('click', function () { currentYear++; renderCalendar(currentYear, currentMonth, getLang()); });
-      if (prevMonth) prevMonth.addEventListener('click', function () { currentMonth = (currentMonth - 1 + 12) % 12; if (currentMonth === 11) currentYear--; renderCalendar(currentYear, currentMonth, getLang()); });
-      if (nextMonth) nextMonth.addEventListener('click', function () { currentMonth = (currentMonth + 1) % 12; if (currentMonth === 0) currentYear++; renderCalendar(currentYear, currentMonth, getLang()); });
-      if (todayBtn) todayBtn.addEventListener('click', function () { const now = new Date(); currentYear = now.getFullYear(); currentMonth = now.getMonth(); renderCalendar(currentYear, currentMonth, getLang()); });
-      if (monthSelect) monthSelect.addEventListener('change', function () { const m = Number(this.value); if (!isNaN(m)) { currentMonth = m; renderCalendar(currentYear, currentMonth, getLang()); } });
-      if (yearSelect) yearSelect.addEventListener('change', function () { const y = Number(this.value); if (!isNaN(y)) { currentYear = y; renderCalendar(currentYear, currentMonth, getLang()); } });
+      document.getElementById('calendar-table').addEventListener('click', (e) => {
+        const td = e.target.closest('td[data-date]');
+        if (td) showNoteModal(td.dataset.date);
+      });
+      document.getElementById('nav-prev-month').onclick = () => { currentMonth--; if(currentMonth < 0){currentMonth=11;currentYear--;} renderCalendar(currentYear, currentMonth); };
+      document.getElementById('nav-next-month').onclick = () => { currentMonth++; if(currentMonth > 11){currentMonth=0;currentYear++;} renderCalendar(currentYear, currentMonth); };
+      document.getElementById('nav-today').onclick = () => { const n=new Date(); currentYear=n.getFullYear(); currentMonth=n.getMonth(); renderCalendar(currentYear, currentMonth); };
+      
+      const monSel = document.getElementById('calendar-month-select');
+      const yrSel = document.getElementById('calendar-year-select');
+      translations.el.months.forEach((m, i) => monSel.add(new Option(m, i)));
+      const curYr = new Date().getFullYear();
+      for(let y=curYr-10; y<=curYr+10; y++) yrSel.add(new Option(y, y));
+      monSel.value = currentMonth; yrSel.value = currentYear;
+      monSel.onchange = () => { currentMonth = parseInt(monSel.value); renderCalendar(currentYear, currentMonth); };
+      yrSel.onchange = () => { currentYear = parseInt(yrSel.value); renderCalendar(currentYear, currentMonth); };
+
       const defaultTimeInput = document.getElementById('default-start-time');
-      if (defaultTimeInput) { defaultTimeInput.value = getDefaultStartTime(); defaultTimeInput.addEventListener('change', function () { setDefaultStartTime(this.value); }); }
-      const noteForm = document.getElementById('noteForm');
-      if (noteForm) {
-        noteForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          try {
-            const input = document.getElementById('noteInput'); if (!input) return;
-            const text = input.value.trim(); if (!text) return;
-            input.value = '';
-            notes[selectedDay] = notes[selectedDay] || [];
-            let createdAt = (notes[selectedDay].length === 0) ? dateFromDateStrAndTime(selectedDay, getDefaultStartTime()).toISOString() : new Date().toISOString();
-            const noteTime = document.getElementById('noteTime').value;
-            const noteRepeat = document.getElementById('noteRepeat').value;
-            const noteSound = document.getElementById('noteSound').value;
-            const item = {
-              id: 'cal_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-              text: text, time: noteTime, repeat: noteRepeat, sound: noteSound,
-              date: selectedDay, createdAt: createdAt, updatedAt: Date.now()
-            };
-            notes[selectedDay].push(item);
-            saveNotes();
-            if (window.SyncManager && window.SyncManager.isAvailable()) {
-              try { window.SyncManager.saveCalendar(item.id, item); } catch (e) { }
-            }
-            renderNoteList(selectedDay);
-          } catch (err) { console.error('Error adding note:', err); }
-          return false;
-        });
-      }
-      const testAlarmBtn = document.getElementById('note-test-alarm');
-      if (testAlarmBtn) {
-        testAlarmBtn.addEventListener('click', function () {
-          const selectedSound = document.getElementById('noteSound').value || 'beep';
-          spawnNotification("Υπενθύμιση TimerHaven", "Αυτή είναι μια δοκιμή του συστήματος υπενθυμίσεων.", 'test-id', selectedSound);
-        });
-      }
-      const stopAlarmBtn = document.getElementById('stopAlarmBtn');
-      if (stopAlarmBtn) stopAlarmBtn.addEventListener('click', stopAlarm);
+      defaultTimeInput.value = getDefaultStartTime();
+      defaultTimeInput.onchange = () => setDefaultStartTime(defaultTimeInput.value);
+
+      document.getElementById('noteForm').onsubmit = (e) => {
+        e.preventDefault();
+        const text = document.getElementById('noteInput').value.trim();
+        if (!text) return;
+        const item = {
+          id: 'cal_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+          text, time: document.getElementById('noteTime').value,
+          repeat: document.getElementById('noteRepeat').value,
+          sound: document.getElementById('noteSound').value,
+          updatedAt: Date.now()
+        };
+        notes[selectedDay] = notes[selectedDay] || [];
+        notes[selectedDay].push(item);
+        saveNotes();
+        document.getElementById('noteInput').value = '';
+        renderNoteList(selectedDay);
+      };
+
+      document.getElementById('note-test-alarm').onclick = () => {
+          const lang = getLang();
+          triggerLoopingAlarm(translations[lang]["test-alarm-title"] || "Δοκιμή", "Δοκιμή ρυθμίσεων ήχου...", document.getElementById('noteSound').value);
+      };
+      document.getElementById('stopAlarmBtn').onclick = stopAlarm;
     }
 
-    let alarmInterval = null, activeAlarmSound = 'beep';
-    function spawnNotification(title, body, itemId, soundType) {
-      if ('Notification' in window && Notification.permission === 'granted') { new Notification(title, { body: body }); }
-      triggerLoopingAlarm(title, body, itemId, soundType);
+    let alarmInterval = null;
+    let activeAlarmSound = 'beep';
+
+    function playAlarmSound(type) {
+      if (!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = window.audioCtx;
+      if (ctx.state === 'suspended') ctx.resume();
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.connect(g); g.connect(ctx.destination);
+      if (type === 'siren') { osc.type = 'square'; osc.frequency.setValueAtTime(300, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.5); }
+      else if (type === 'pulse') { osc.type = 'sine'; osc.frequency.setValueAtTime(1500, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2); }
+      else { osc.frequency.setValueAtTime(880, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3); }
+      osc.start(); osc.stop(ctx.currentTime + 0.5);
     }
-    function triggerLoopingAlarm(title, body, itemId, soundType) {
+
+    function triggerLoopingAlarm(title, body, soundType) {
       if (alarmInterval) return;
-      const overlay = document.getElementById('alarmOverlay');
-      if (overlay) {
-        document.getElementById('alarmTitle').textContent = title;
-        document.getElementById('alarmBody').textContent = body;
-        overlay.style.display = 'flex';
-      }
-      activeAlarmSound = soundType || 'beep';
+      document.getElementById('alarmTitle').textContent = title;
+      document.getElementById('alarmBody').textContent = body;
+      document.getElementById('alarmOverlay').style.display = 'flex';
+      activeAlarmSound = soundType;
       playAlarmSound(activeAlarmSound);
-      if (typeof navigator.vibrate === 'function') {
-        navigator.vibrate([200, 100, 200]);
-      }
       alarmInterval = setInterval(() => {
         playAlarmSound(activeAlarmSound);
-        if (typeof navigator.vibrate === 'function') {
-          navigator.vibrate([200, 100, 200]);
-        }
-      }, 2000);
+      }, 1000); 
     }
-    function stopAlarm() {
-      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
-      const overlay = document.getElementById('alarmOverlay');
-      if (overlay) overlay.style.display = 'none';
-    }
-    window.unlockAudio = function () {
-      try {
-        if (!window.thAudioCtx) window.thAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const ctx = window.thAudioCtx;
-        if (ctx.state === 'suspended') {
-          ctx.resume().then(() => {
-            const o = ctx.createOscillator(), g = ctx.createGain();
-            g.gain.value = 0.0001; o.connect(g); g.connect(ctx.destination);
-            o.start(0); o.stop(0.01);
-          });
-        }
-      } catch (e) { }
-    };
-    document.addEventListener('click', window.unlockAudio, { capture: true });
-    document.addEventListener('touchstart', window.unlockAudio, { capture: true });
 
-    function playAlarmSound(soundType) {
-      try {
-        if (!window.thAudioCtx) window.thAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const ctx = window.thAudioCtx;
-        if (ctx.state === 'suspended') ctx.resume();
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
-        const startTime = ctx.currentTime;
-        if (soundType === 'siren') {
-          osc.type = 'square'; osc.frequency.setValueAtTime(300, startTime);
-          osc.frequency.exponentialRampToValueAtTime(1200, startTime + 0.4);
-          osc.frequency.exponentialRampToValueAtTime(300, startTime + 0.8);
-          gain.gain.setValueAtTime(0, startTime);
-          gain.gain.linearRampToValueAtTime(0.3, startTime + 0.1);
-          gain.gain.linearRampToValueAtTime(0, startTime + 0.8);
-          osc.start(startTime); osc.stop(startTime + 0.8);
-        } else if (soundType === 'pulse') {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(1500, startTime);
-          gain.gain.setValueAtTime(0, startTime);
-          gain.gain.linearRampToValueAtTime(0.8, startTime + 0.02);
-          gain.gain.linearRampToValueAtTime(0, startTime + 0.08);
-          gain.gain.linearRampToValueAtTime(0.8, startTime + 0.12);
-          gain.gain.linearRampToValueAtTime(0, startTime + 0.18);
-          osc.start(startTime); osc.stop(startTime + 0.2);
-        } else {
-          osc.type = 'sine'; osc.frequency.setValueAtTime(880, startTime);
-          gain.gain.setValueAtTime(0, startTime);
-          gain.gain.linearRampToValueAtTime(0.8, startTime + 0.05);
-          gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.5);
-          osc.start(startTime); osc.stop(startTime + 0.5);
-        }
-      } catch (e) { }
-    }
+    function stopAlarm() { if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; } document.getElementById('alarmOverlay').style.display = 'none'; }
+
     function checkReminders() {
-      if (alarmInterval) return;
       const now = new Date();
-      const h = String(now.getHours()).padStart(2, '0'), m = String(now.getMinutes()).padStart(2, '0');
-      const timeStr = `${h}:${m}`, dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-      const todayNotes = getNotesForDate(dateStr);
-      todayNotes.forEach(item => {
-        if (!item.time || item.time !== timeStr) return;
-        const lastFired = item.lastFiredMinute || '';
-        if (lastFired !== (dateStr + ' ' + timeStr)) {
-          item.lastFiredMinute = dateStr + ' ' + timeStr;
-          spawnNotification("Υπενθύμιση TimerHaven", item.text, item.id, item.sound || 'beep');
-          saveNotes();
+      const tStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      const dStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const todayNotes = getNotesForDate(dStr);
+      todayNotes.forEach(n => {
+        if (n.time === tStr && n.lastFired !== dStr + tStr) {
+          n.lastFired = dStr + tStr;
+          triggerLoopingAlarm("Υπενθύμιση!", n.text, n.sound);
         }
       });
     }
-    document.addEventListener('DOMContentLoaded', function () {
+
+    document.addEventListener('DOMContentLoaded', () => {
       const now = new Date(); currentYear = now.getFullYear(); currentMonth = now.getMonth();
-      updateLanguage(getLang()); populateMonthYearControls(currentYear, currentMonth, getLang()); hookupCalendarControls(); ensureCalendarIds(); renderCalendar(currentYear, currentMonth, getLang());
-      if ('Notification' in window && Notification.permission !== 'granted' && Notification.permission !== 'denied') Notification.requestPermission();
+      renderCalendar(currentYear, currentMonth);
+      hookupCalendarControls();
       setInterval(checkReminders, 30000);
+      flatpickr("#noteTime", { enableTime: true, noCalendar: true, dateFormat: "H:i", time_24hr: true });
+      flatpickr("#default-start-time", { enableTime: true, noCalendar: true, dateFormat: "H:i", time_24hr: true });
     });
-    window.addEventListener('timerhaven:cloudDataLoaded', function (e) {
-      const cloudData = e.detail;
-      if (cloudData && cloudData.calendar) {
-        let changed = false;
-        cloudData.calendar.forEach(cloudItem => {
-          const itemDate = cloudItem.date;
-          if (!itemDate || !cloudItem.id || pendingDeletions.has(cloudItem.id)) return;
-          if (!notes[itemDate]) notes[itemDate] = [];
-          const existing = notes[itemDate].find(n => n.id === cloudItem.id);
-          if (!existing) { notes[itemDate].push(cloudItem); changed = true; }
-          else if ((cloudItem.updatedAt || 0) > (existing.updatedAt || 0)) { Object.assign(existing, cloudItem); changed = true; }
-        });
-        if (changed) { saveNotes(); renderCalendar(currentYear, currentMonth, getLang()); if (selectedDay) renderNoteList(selectedDay); }
-      }
-    });
-    window.addEventListener('timerhaven:cloudDataChanged', function () { if (SyncManager.isAvailable()) SyncManager.initialize(); });
   </script>
 
-  <script src="assets/vendor/flatpickr.min.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      flatpickr("input[type='time']", {
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: "H:i",
-        time_24hr: true,
-        disableMobile: false
-      });
+<nav class="th-page-nav" aria-label="Αρχική / Πίσω" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Αρχική</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Πίσω</button>
+</nav>
+<button type="button" data-th-top aria-label="Επάνω" title="Επάνω" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  </script>
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
 </body>
-
 </html>
+
+

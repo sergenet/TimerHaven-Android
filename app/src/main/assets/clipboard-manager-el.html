@@ -1,49 +1,34 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="el">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="utf-8" />
   <title>Διαχειριστής Πρόχειρου — TimerHaven (EL)</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/clipboard-manager-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Clipboard Manager — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Clipboard Manager. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/clipboard-manager-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/clipboard-manager-el.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Clipboard Manager — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Clipboard Manager to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/clipboard-manager-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
     content="Αποθηκεύστε και επανεπιχρησιμοποιήστε αποσπάσματα κειμένου. Τα κλιπ αποθηκεύονται τοπικά στο πρόγραμμα περιήγησής σας.">
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <script src="assets/js/syncManager.js"></script>
   <style>
     :root {
@@ -58,7 +43,6 @@
       --soft-shadow: 0 6px 20px rgba(16, 42, 67, 0.06);
       --radius: 14px;
     }
-
     body {
       background: linear-gradient(180deg, #f5f8fb 0%, #eef6fb 100%);
       font-family: "Inter", "Montserrat", Arial, sans-serif;
@@ -67,31 +51,26 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
     header.page-head {
       text-align: center;
       padding: 36px 16px 0;
     }
-
     header.page-head h1 {
       margin: 0;
       color: var(--brand);
       font-size: 2.1rem;
       font-weight: 700;
     }
-
     header.page-head p {
       margin: 8px auto 18px;
       max-width: 840px;
       color: var(--muted);
     }
-
     main {
       display: flex;
       justify-content: center;
       padding: 18px;
     }
-
     .tool-card {
       width: 480px;
       background: var(--card-bg);
@@ -100,7 +79,6 @@
       padding: 20px;
       box-sizing: border-box;
     }
-
     /* Back link uses standard blue */
     .back-link {
       display: inline-block;
@@ -109,11 +87,9 @@
       text-decoration: none;
       font-weight: 600;
     }
-
     .back-link:hover {
       text-decoration: underline;
     }
-
     .tool-title {
       display: flex;
       align-items: center;
@@ -123,15 +99,32 @@
       font-weight: 800;
       margin-bottom: 10px;
     }
-
     /* Read guide button in standard blue */
-.muted {
+    .read-guide {
+      display: inline-flex;
+      padding: .45rem .7rem;
+      border-radius: 10px;
+      background: var(--standard-blue) !important;
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+      margin-bottom: .8rem;
+      box-shadow: 0 6px 14px rgba(0, 123, 255, 0.09);
+    }
+    .read-guide:hover,
+    .read-guide:focus {
+      background: #0069e6 !important;
+      color: #fff !important;
+      text-decoration: none;
+    }
+    .muted {
       color: var(--muted);
       margin-bottom: 12px;
       font-size: .95rem;
       line-height: 1.3;
     }
-
     .toolbar {
       display: flex;
       gap: .5rem;
@@ -139,12 +132,10 @@
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
-
     .toolbar .btn {
       height: 36px;
       padding: .35rem .6rem;
     }
-
     .clipboard-form textarea,
     .clipboard-form .form-control {
       width: 100%;
@@ -159,19 +150,16 @@
       background: linear-gradient(180deg, #fff, #fbfdff);
       box-shadow: inset 0 1px 0 rgba(16, 42, 67, 0.02);
     }
-
     .form-actions {
       display: flex;
       gap: .6rem;
       margin-top: .6rem;
       align-items: center;
     }
-
     .form-actions .btn {
       min-width: 72px;
       border-radius: 8px;
     }
-
     .clips-list {
       margin-top: 12px;
       max-height: 260px;
@@ -181,7 +169,6 @@
       gap: .6rem;
       padding-right: 6px;
     }
-
     .clip-item {
       background: var(--surface);
       border-radius: 10px;
@@ -192,14 +179,12 @@
       justify-content: space-between;
       border: 1px solid rgba(15, 50, 80, 0.04);
     }
-
     .clip-text {
       flex: 1;
       word-break: break-word;
       font-size: .97rem;
       white-space: pre-wrap;
     }
-
     .clip-actions {
       display: flex;
       flex-direction: column;
@@ -207,14 +192,12 @@
       align-items: flex-end;
       flex: 0 0 auto;
     }
-
     .clip-actions .btn {
       font-size: .85rem;
       padding: .35rem .6rem;
       min-width: 84px;
       border-radius: 8px;
     }
-
     .example-card {
       margin-top: 12px;
       padding: 12px;
@@ -226,7 +209,6 @@
       justify-content: space-between;
       gap: 1rem;
     }
-
     .empty-state {
       display: flex;
       align-items: center;
@@ -238,54 +220,94 @@
       color: var(--muted);
       margin-top: 10px;
     }
-
     details.faq {
       margin-top: 14px;
     }
-
     @media (max-width:520px) {
       .tool-card {
         width: 94vw;
         padding: 16px;
       }
-
       .clip-item {
         flex-direction: column;
         align-items: stretch;
       }
-
       .clip-actions {
         flex-direction: row;
         margin-top: 0.5rem;
         justify-content: flex-start;
       }
-
       .clip-actions .btn {
         min-width: 64px;
       }
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Διαχειριστής Πρόχειρου — TimerHaven (EL)">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/clipboard-manager-el.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="el_GR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Διαχειριστής Πρόχειρου — TimerHaven (EL)">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="online clipboard, clipboard history manager, copy paste tool, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "خ”خ¹خ±د‡خµخ¹دپخ¹دƒد„خ®د‚ خ دپخ؟د‡خµخ¯دپخ؟د…",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "خ•دپخ³خ±خ»خµخ¯خ؟ د€خ؟د… خ±د€خ؟خ¸خ·خ؛خµدچخµخ¹ د„خ؟ خ¹دƒد„خ؟دپخ¹خ؛دŒ خ±خ½د„خ¹خ³دپخ±د†د®د‚.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main style="display:flex;justify-content:center;padding:28px 12px 64px;">
-    <article class="tool-card" role="main" aria-labelledby="tool-title" style="width:420px;padding:1.6rem;">
-      <a href="index.html" class="back-link" onclick="window.location.href='index.html'; return false;"
-        style="margin-bottom:8px;display:inline-block;color:var(--brand,#0d6efd) !important;">&larr;&nbsp;Επιστροφή στο
-        κύριο μενού</a>
-      <div class="tool-title" id="tool-title"><i class="fa fa-clipboard"></i> Διαχειριστής Πρόχειρου
+    <header class="page-head">
+    <h1>Διαχειριστής Πρόχειρου</h1>
+    <p class="small-muted">Αποθηκεύστε και επανεπιχρησιμοποιήστε αποσπάσματα κειμένου. Χρησιμοποιήστε Εξαγωγή/Εισαγωγή
+      για αντίγραφα ασφαλείας.</p>
+  </header>
+  <main>
+    <article class="tool-card" role="main" aria-labelledby="tool-title">
+      <a href="index.html" class="back-link">&larr;&nbsp;Επιστροφή στο κύριο μενού</a>
+      <div class="tool-title" id="tool-title"><i class="fa fa-clipboard" aria-hidden="true"></i> Διαχειριστής Πρόχειρου
       </div>
-      <div class="tool-intro-in-card" id="tool-help-card" data-preserve="true">
-        <p>Αποθηκεύστε γρήγορα αποσπάσματα κειμένου για μελλοντική χρήση. Τα κλιπ αποθηκεύονται τοπικά στο
-          πρόγραμμα περιήγησής σας.</p>
-      </div>
-      <div class="top-controls">
+      <a href="el/clipboard-manager/clipboard-manager-index.html" class="read-guide"
+        aria-label="Διαβάστε τον πλήρη οδηγό" target="_blank" rel="noopener">Διαβάστε τον πλήρη οδηγό</a>
+      <p class="muted">Αποθηκεύστε γρήγορα αποσπάσματα κειμένου για μελλοντική χρήση. Τα κλιπ αποθηκεύονται τοπικά στο
+        πρόγραμμα περιήγησής σας.</p>
+      <div class="toolbar" role="toolbar" aria-label="Ενέργειες εργαλείου">
+        <button id="show-info" class="btn btn-outline-secondary btn-sm"><i class="fa fa-info-circle"></i>
+          Πληροφορίες</button>
+        <button id="export-clips" class="btn btn-outline-primary btn-sm"><i class="fa fa-file-export"></i>
+          Εξαγωγή</button>
+        <button id="import-clips" class="btn btn-outline-success btn-sm"><i class="fa fa-file-import"></i>
+          Εισαγωγή</button>
         <button id="clear-all" class="btn btn-danger btn-sm ms-auto"><i class="fa fa-trash"></i> Διαγραφή όλων</button>
       </div>
       <form id="clipboardForm" class="clipboard-form" aria-label="Προσθήκη σημείωσης">
         <textarea id="clipboardInput" placeholder="Πληκτρολογήστε ή επικολλήστε τη σημείωσή σας εδώ..."
           class="form-control" aria-label="Είσοδος πρόχειρου"></textarea>
-        <div style="display:flex; gap:.5rem; margin-top:.6rem;">
+        <div class="form-actions">
           <button type="submit" id="add-btn" class="btn btn-success"><i class="fa fa-plus"></i> Προσθήκη</button>
           <button type="button" id="paste-btn" class="btn btn-outline-secondary"><i class="fa fa-paste"></i>
             Επικόλληση</button>
@@ -294,14 +316,91 @@
         </div>
       </form>
       <div id="clips-list" class="clips-list" aria-live="polite" aria-atomic="true"></div>
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+          xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="3" width="14" height="18" rx="2" stroke="#cce7ff" stroke-width="1.5" fill="#eaf7ff" />
+          <rect x="7" y="7" width="10" height="2" rx="1" fill="#cfefff" />
+          <rect x="7" y="11" width="10" height="2" rx="1" fill="#cfefff" />
+        </svg>
+        <div>
+          <strong>Δεν υπάρχουν ακόμα σημειώσεις</strong>
+          <div style="font-size:.92rem;color:var(--muted)">Προσθέστε μια σημείωση ή εισάγετε δείγματα για να ξεκινήσετε.
+          </div>
+        </div>
       </div>
+      <div class="example-card" role="group" aria-labelledby="example-title">
+        <div style="min-width:0;flex:1 1 260px;">
+          <strong id="example-title">Λήψη δειγμάτων κλιπ</strong>
+          <div class="muted">Μικρό αρχείο αντιγράφου ασφαλείας με συνηθισμένα κλιπ (για εισαγωγή)</div>
+        </div>
+        <div style="flex:0 0 auto;">
+          <button id="exportDemoBtnInline" class="btn btn-outline-primary btn-sm" aria-label="Λήψη δείγματος"><i
+              class="fa fa-download"></i> Δείγμα</button>
+        </div>
+      </div>
+      <details class="faq" id="faq-section" style="margin-top:12px;">
+        <summary style="font-weight:700;">Συχνές Ερωτήσεις</summary>
+        <div style="margin-top:8px;">
+          <p class="muted" style="margin:0 0 .5rem 0;"><strong>Πού αποθηκεύονται τα κλιπ;</strong> Τα κλιπ αποθηκεύονται
+            τοπικά στο πρόγραμμα περιήγησής σας. Χρησιμοποιήστε την Εξαγωγή για να κατεβάσετε ένα αντίγραφο ασφαλείας.
+          </p>
+        </div>
+      </details>
     </article>
   </main>
-<script>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Διαφήμιση</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>online clipboard</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Όλα τα εργαλεία είναι δωρεάν και φιλικά προς την ιδιωτικότητα.<br>
+    <a href="privacy.html">Πολιτική Απορρήτου</a> ·
+    <a href="terms.html">Όροι Χρήσης</a> ·
+    <a href="contact.html">Επικοινωνία</a>
+  
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Διαχείριση Πρόχειρου</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Αποθηκεύστε πολλαπλά στοιχεία αντιγραφής.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Ιστορία</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Πώς να το χρησιμοποιήσετε</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Αντιγράψτε κείμενο.</li><li>Ανοίξτε τον Manager.</li><li>Επικολλήστε το clip.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Αποθηκεύστε συχνές απαντήσεις email."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Περισσότερα Δωρεάν Εργαλεία Παραγωγικότητας</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Χρονόμετρο</a> <a href="pomodoro-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μετατροπέας Μονάδων</a> <a href="weather-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Καιρός</a> <a href="world-clock-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Παγκόσμιο Ρολόι</a> <a href="calendar-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Ημερολόιο</a> <a href="clipboard-manager-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Πρόχειρο</a> <a href="countdown-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Αντίστροφη Μέτρηση</a> <a href="currency-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Νόμισμα</a> <a href="focus-music-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μουσική Focus</a> <a href="habit-tracker-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Σημειώσεις</a> <a href="password-generator-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script>
     // Storage helpers
     function safeSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
     function safeGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-    const STORAGE_KEY = 'clipboardClips_v1_el';
+    const STORAGE_KEY = 'clipboardClips_v1';
     let clips;
     try {
       clips = JSON.parse(safeGet(STORAGE_KEY) || '[]');
@@ -322,7 +421,6 @@
       clipboardInput = document.getElementById('clipboardInput'),
       emptyState = document.getElementById('empty-state');
     function toggleEmptyState() {
-      if (!emptyState) return;
       if (!clips || clips.length === 0) emptyState.style.display = 'flex';
       else emptyState.style.display = 'none';
     }
@@ -333,11 +431,11 @@
       toggleEmptyState();
       clips.forEach((c, i) => {
         const item = document.createElement('div'); item.className = 'clip-item';
-        const text = document.createElement('div'); text.className = 'clip-text'; text.innerHTML = (c.pinned ? '<span style="font-weight:700;color:var(--brand);margin-right:.5em;"></span>' : '') + escapeHtml(c.text);
+        const text = document.createElement('div'); text.className = 'clip-text'; text.innerHTML = (c.pinned ? '<span style="font-weight:700;color:var(--brand);margin-right:.5em;"><i class="fa fa-thumbtack"></i></span>' : '') + escapeHtml(c.text);
         const actions = document.createElement('div'); actions.className = 'clip-actions';
         const copyBtn = document.createElement('button'); copyBtn.className = 'btn btn-sm btn-outline-success'; copyBtn.innerHTML = '<i class="fa fa-copy"></i> Αντιγραφή';
         copyBtn.onclick = async () => {
-          try { await navigator.clipboard.writeText(c.text); copyBtn.textContent = 'Αντιγράφηκε'; setTimeout(() => copyBtn.innerHTML = 'Αντιγραφή', 900); }
+          try { await navigator.clipboard.writeText(c.text); copyBtn.textContent = 'Αντιγράφηκε'; setTimeout(() => copyBtn.innerHTML = '<i class="fa fa-copy"></i> Αντιγραφή', 900); }
           catch (e) { alert('Η αντιγραφή απέτυχε — ο περιηγητής ενδέχεται να αποκλείει την πρόσβαση στο πρόχειρο.'); }
         };
         const editBtn = document.createElement('button'); editBtn.className = 'btn btn-sm btn-outline-secondary'; editBtn.innerHTML = '<i class="fa fa-edit"></i> Επεξεργασία';
@@ -379,7 +477,6 @@
       e.preventDefault();
       addClip();
     });
-    const addBtn = document.getElementById('add-btn');
     if (addBtn) {
       addBtn.addEventListener('touchstart', function (e) {
         e.preventDefault();
@@ -394,9 +491,57 @@
     document.getElementById('clear-input') && document.getElementById('clear-input').addEventListener('click', () => { clipboardInput.value = ''; });
     document.getElementById('clear-all') && document.getElementById('clear-all').addEventListener('click', () => {
       if (!confirm('Διαγραφή όλων των κλιπ; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.')) return;
-      if (window.SyncManager && window.SyncManager.isAvailable()) clips.forEach(c => { try { window.SyncManager.deleteClip(c.id); } catch (e) { } });
+      if (SyncManager.isAvailable()) clips.forEach(c => SyncManager.deleteClip(c.id));
       clips = []; saveClips(); renderClips();
     });
+    document.getElementById('export-clips') && document.getElementById('export-clips').addEventListener('click', () => {
+      const data = JSON.stringify(clips, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'clipboard-backup.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+    document.getElementById('import-clips') && document.getElementById('import-clips').addEventListener('click', () => {
+      const input = document.createElement('input'); input.type = 'file'; input.accept = 'application/json';
+      input.onchange = () => {
+        const file = input.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const imported = JSON.parse(evt.target.result);
+            if (!Array.isArray(imported)) throw new Error('Μη έγκυρη μορφή');
+            clips = imported.concat(clips);
+            safeSet(STORAGE_KEY, JSON.stringify(clips));
+            renderClips();
+            alert('Τα κλιπ εισήχθησαν.');
+          } catch (err) {
+            alert('Αποτυχία εισαγωγής: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    });
+    document.getElementById('show-info') && document.getElementById('show-info').addEventListener('click', function () {
+      alert('Αυτός ο Διαχειριστής Πρόχειρου αποθηκεύει τα κλιπ τοπικά στο πρόγραμμα περιήγησής σας. Χρησιμοποιήστε την Εξαγωγή για να κατεβάσετε ένα αντίγραφο ασφαλείας.');
+    });
+    // Demo download (sample backup) - Greek sample texts
+    (function () {
+      const btn = document.getElementById('exportDemoBtnInline');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        const sample = [
+          { "text": "Πελάτης: Acme — σημειώσεις εκκίνησης", "created": 1700000000000 },
+          { "text": "Σύνδεση: user@example.com — δείγμα", "created": 1700000500000 },
+          { "text": "Πολιτική επιστροφής — συμπεριλάβετε το άρθρο Χ", "created": 1700001000000 }
+        ];
+        const blob = new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'clipboard-sample-backup.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        const orig = btn.innerHTML; btn.innerHTML = 'Ληφθέν'; btn.disabled = true; setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 1200);
+      });
+    })();
     document.addEventListener('DOMContentLoaded', () => { if (!Array.isArray(clips)) clips = []; renderClips(); toggleEmptyState(); window.__timerhaven_clips = clips; });
     // Cloud Sync Listeners
     window.addEventListener('timerhaven:cloudDataLoaded', function (e) {
@@ -421,9 +566,38 @@
       }
     });
     window.addEventListener('timerhaven:cloudDataChanged', function () {
-      if (window.SyncManager && window.SyncManager.isAvailable()) window.SyncManager.initialize();
+      if (SyncManager.isAvailable()) SyncManager.initialize();
     });
   </script>
-</body>
 
+<nav class="th-page-nav" aria-label="Αρχική / Πίσω" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Αρχική</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Πίσω</button>
+</nav>
+<button type="button" data-th-top aria-label="Επάνω" title="Επάνω" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

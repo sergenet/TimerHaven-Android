@@ -1,50 +1,36 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-en.html" hreflang="x-default" />
-  <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Habit Tracker — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Habit Tracker. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/habit-tracker-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/habit-tracker-ar.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Habit Tracker — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Habit Tracker to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/habit-tracker-share-image.png">
-
-  <!-- Multilingual SEO -->
-  <!-- Social Media Optimization -->
-
   <title>متعقب العادات — TimerHaven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
-    content="تتبع عاداتك اليومية وحافظ على سلاسل نجاحك. احصل على نصائح الخبراء حول بناء عادات دائمة، الأسئلة الشائعة، ودليل الاستخدام الكامل." />
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/tool-theme.css">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    content="تتبّع العادات اليومية وابنِ روتينًا جديدًا. تعرّف على كيفية استخدام المتعقب، واحصل على نصائح الإنتاجية، الأسئلة الشائعة والمقالات." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <script src="assets/js/syncManager.js"></script>
   <style>
     :root {
@@ -53,21 +39,22 @@
       --card: #fff;
       --bg: #fbfeff
     }
-
+    html,
+    body {
+      height: 100%
+    }
     body {
       background: var(--bg);
-      font-family: 'Montserrat', Arial, sans-serif;
-      color: #0b2545;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
+      color: var(--text-dark, #102a43);
       margin: 0;
       padding: 2rem;
       direction: rtl;
     }
-
     .container {
       max-width: 720px;
       margin: 0 auto
     }
-
     .card {
       background: var(--card);
       border-radius: 16px;
@@ -75,267 +62,666 @@
       padding: 1.6rem 1.5rem;
       box-sizing: border-box
     }
-
-    /* Back link styled consistently */
+    /* Back link and title styling */
     .back-link {
       display: inline-block;
       margin-bottom: .75rem;
       color: #007bff !important;
       text-decoration: none;
       font-weight: 700;
-      direction: rtl
+      /* direction removed to favor document RTL */
     }
-
     .back-link:hover {
       text-decoration: underline
     }
-
     .tool-title {
-      color: #185a9d;
       font-size: 1.35rem;
-      margin: 0 0 .6rem 0;
+      margin: 0 0 .4rem 0;
       display: flex;
       align-items: center;
-      gap: .5rem;
-      justify-content: flex-end
+      gap: .4rem;
+      color: #185a9d;
+      /* removed flex-end to allow natural RTL flow */
     }
-
-    .stat-bar {
-      margin-bottom: 1rem;
-      border-bottom: 1px solid #f0f4f8;
-      padding-bottom: .6rem;
-      display: flex;
-      gap: 1.2rem;
+    /* Read full guide button (explicit blue) */
+    .read-guide {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: .25rem 0 .9rem 0;
+      padding: .45rem .7rem;
+      border-radius: 8px;
+      background: #007bff !important;
+      color: #fff !important;
+      text-decoration: none;
+      font-weight: 700;
       font-size: .95rem;
-      color: var(--muted);
-      justify-content: flex-end
+      border: none;
+      box-shadow: 0 6px 18px rgba(0, 123, 255, 0.08);
     }
-
+    .stats-bar {
+      background: #f6fbfa;
+      border-radius: 10px;
+      margin-bottom: 1.2rem;
+      padding: .7rem 1rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #185a9d;
+      display: flex;
+      gap: 2em;
+      align-items: center;
+      justify-content: space-between;
+      /* direction removed for RTL */
+    }
     .habit-form {
+      margin-bottom: 1rem;
       display: flex;
       gap: .5rem;
-      margin-bottom: 1.5rem;
-      justify-content: flex-end
+      flex-wrap: wrap;
     }
-
+    .habit-form input {
+      flex: 1;
+      min-width: 200px;
+    }
+    .habit-form button {
+      flex: 0 0 auto;
+    }
+    /* direction: ltr removed to allow RTL typing */
+    /* keep input direction LTR for convenience */
+    .habit-list {
+      margin-bottom: 1rem
+    }
     .habit-item {
       background: #f7fafc;
-      border-radius: 12px;
-      padding: .85rem 1rem;
-      margin-bottom: .7rem;
+      border-radius: 7px;
+      padding: .6rem .8rem;
+      margin-bottom: .6rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      direction: rtl
+      flex-wrap: wrap
     }
-
-    .streak-badge {
-      background: #eefbff;
-      color: #185a9d;
-      padding: .25rem .5rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: .85rem;
-      margin-right: .5rem
+    .habit-meta {
+      font-size: .9em;
+      color: #888;
+      margin-inline-end: .6em;
+      margin-inline-start: 1em;
+      display: block;
+      text-align: right
     }
-
-    .habit-actions {
+    .habit-history {
       display: flex;
-      gap: .4rem;
+      gap: 3px;
+      margin-inline-end: 1em;
       align-items: center
     }
-
-    .done-today {
-      text-decoration: line-through;
-      color: var(--muted);
-      opacity: .7
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #e0e7ef;
+      border: 1px solid #d0d0d0
     }
-
-    #habit-all-done-banner {
+    .dot.done {
+      background: #43cea2;
+      border: 1.5px solid #185a9d
+    }
+    .dot.today {
+      border: 2px solid #43cea2
+    }
+    .archive-btn {
+      font-size: .9em;
+      margin-inline-start: .6em;
+      background: #fff;
+      border: 1px solid #43cea2;
+      color: #43cea2;
+      border-radius: 6px;
+      padding: .15rem .7rem
+    }
+    .archive-btn.archived {
+      opacity: .65;
+      color: #888;
+      border-color: #d0d0d0
+    }
+    .banner {
+      background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 1.11em;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1em;
+      padding: .7em .8em;
       display: none
     }
-
+    .faq-section {
+      margin-top: 1.1rem;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 4px #e0e7ef;
+      direction: rtl;
+      text-align: right
+    }
+    .faq-section summary {
+      cursor: pointer;
+      padding: .35em 0;
+      font-weight: 700;
+      font-size: 1.02rem
+    }
+    .faq-section ul {
+      margin-top: .5rem;
+      color: var(--muted);
+      padding-right: 1em
+    }
     @media (max-width:900px) {
       .card {
         padding: 1rem
       }
-
-      .habit-form {
-        flex-direction: column
-      }
-
-      .stat-bar {
-        font-size: .85rem;
-        gap: .6rem
-      }
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="متعقب العادات — TimerHaven">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/habit-tracker-ar.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="متعقب العادات — TimerHaven">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="free habit tracker no account, daily routine tracker, habitify alternative, simple habit tracking, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ظ…طھطھط¨ط¹ ط§ظ„ط¹ط§ط¯ط§طھ",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "ط£ط¯ط§ط© ظ„ط¹ظ„ظ… ط§ظ„ط³ظ„ظˆظƒ طھط³ط§ط¹ط¯ظƒ ط¹ظ„ظ‰ ط¨ظ†ط§ط، ظˆط§ظ„طھط²ط§ظ… ط±ظˆطھظٹظ† ط¥ظٹط¬ط§ط¨ظٹ.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
+    <script>try { localStorage.setItem('timerhavenLang', 'ar'); } catch (e) { };</script>
   <main class="container" role="main">
-    <section class="card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link">← العودة إلى القائمة الرئيسية</a>
-      <h3 id="tool-title" class="tool-title">✅ متعقب العادات</h3>
-      <div id="habit-all-done-banner" class="alert alert-success py-2 mb-3" style="font-size:.9rem; text-align:right;">
-        🎉 تم الانتهاء من جميع العادات اليوم! عمل رائع!</div>
-      <div class="stat-bar" id="stat-bar">
-        <span id="stat-tracked">المتعقبة: 0</span>
-        <span id="stat-done">تم اليوم: 0</span>
-        <span id="stat-best">أفضل سلسلة: 0</span>
-      </div>
+    <section class="card tool-card" aria-labelledby="tool-title">
+      <a href="index.html" class="back-link" id="back-link">العودة إلى القائمة الرئيسية</a>
+      <div id="tool-title" class="tool-title"><i class="fa fa-check-double"></i> متعقب العادات</div>
+      <!-- Read full guide button (Arabic canonical path) -->
+      <p style="margin:0 0 .6rem 0; text-align:right;">
+        <a id="read-guide-btn" class="read-guide"
+          href="https://timerhaven.com/ar/habit-tracker/habit-tracker-index.html" role="button" target="_blank"
+          rel="noopener">اقرأ المقال</a>
+      </p>
+      <div id="banner" class="banner" style="display:none;"></div>
+      <div id="stats-bar" class="stats-bar">المتعقبة: 0 · تم اليوم: 0 · أفضل سلسلة: 0</div>
       <div class="habit-section">
-        <form class="habit-form" id="habitForm" autocomplete="off" onsubmit="return false;">
-          <input type="text" id="habitInput" class="form-control" placeholder="أضف عادة جديدة..."
-            style="max-width:320px;">
-          <button type="button" id="add-btn" class="btn btn-success btn-sm">إضافة</button>
+        <form class="habit-form" id="habitForm" autocomplete="off" role="search" aria-label="Add habit">
+          <input class="form-control" id="habitInput" placeholder="اسم العادة" type="text" />
+          <button class="btn btn-success btn-sm" id="add-btn" type="submit">أضف العادة</button>
         </form>
         <div id="habitList" class="habit-list" aria-live="polite"></div>
       </div>
+      <details class="faq-section" id="faq-section">
+        <summary id="faq-title">الأسئلة الشائعة</summary>
+        <ul id="faq-list" style="padding-right:1em;"></ul>
+      </details>
     </section>
+    <!-- Newsletter Signup Section -->
+    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
+      <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">ابقَ على تركيزك</h3>
+        <p class="newsletter-description">
+          احصل على تحليلات أسبوعية للإنتاجية وملخصات الكتب ونصائح أدوات حصرية في بريدك الوارد.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="form-group">
+            <input type="email" name="email" class="newsletter-input" placeholder="بريدك الإلكتروني" required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-button">انضم الآن</button>
+          </div>
+          <p id="newsletterMessage" style="display: none;"></p>
+          <p class="newsletter-privacy">
+            <small>نحن نحترم خصوصيتك. اطلع على <a href="privacy.html">سياسة الخصوصية</a>.</small>
+          </p>
+        </form>
+      </div>
+    </div>
   </main>
+  <!-- Mobile-only tips (outside tool card) -->
+  <details class="tips-mobile" id="tips-mobile" style="display:none;">
+    <summary>
+      <h4 id="tips-mobile-title" style="color:#185a9d;display:inline;"></h4>
+    </summary>
+    <ul id="tips-mobile-list" style="padding-right:1em;"></ul>
+  </details>
   <script>
     const habitTranslations = {
       ar: {
+        "language-label": "اللغة:",
+        "back-link": "العودة إلى القائمة الرئيسية",
         "tool-title": "متعقب العادات",
-        "habitInput": "أضف عادة جديدة...",
-        "add-btn": "إضافة",
+        "habitInput": "اسم العادة",
+        "add-btn": "أضف العادة",
+        "banner-all-done": "🎉 تم الانتهاء من جميع العادات اليوم! عمل رائع!",
         "stats-tracked": "المتعقبة: ",
         "stats-done": "تم اليوم: ",
         "stats-best": "أفضل سلسلة: ",
+        "howto-title": '<i class="fa fa-check-double"></i> كيفية استخدام متعقب العادات',
+        "howto-steps": `<li><b>أضف عادة:</b> اكتب عادة يومية وانقر إضافة.</li>
+          <li><b>علّمها منجزة:</b> عندما تُنجز العادة، انقر "تم".</li>
+          <li><b>احذف/أرشف:</b> احذف أو أرشف العادات غير المرغوب فيها.</li>
+          <li><b>كرر يوميًا:</b> عد كل يوم لتحديث تقدمك.</li>`,
+        "howto-article-btn": "اقرأ المقال",
+        "howto-article-link": "https://timerhaven.com/ar/habit-tracker/habit-tracker-index.html",
+        "tips-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> نصائح',
+        "tips-list": `<li><b>ابدأ صغيرًا:</b> ابدأ بعادات بسيطة وسهلة.</li>
+          <li><b>تتبع يوميًا:</b> الثبات هو المفتاح.</li>
+          <li><b>احتفل بالتقدم:</b> الانتصارات الصغيرة تحافظ على الدافع.</li>`,
+        "tips-article-btn": "اقرأ المقال",
+        "tips-article-link": "https://timerhaven.com/ar/habit-tracker/habit-tips-ar.html",
+        "tips-mobile-title": '<i class="fa fa-lightbulb" style="color:#43cea2;"></i> نصائح',
+        "tips-mobile-list": `<li><b>ابدأ صغيرًا:</b> ابنِ تدريجيًا.</li>
+          <li><b>راجع السلاسل:</b> راجع تقدمك للبقاء متحفزًا.</li>
+          <li><b>أضف تذكيرات:</b> استخدم تنبيهات التقويم.</li>`,
+        "faq-title": "الأسئلة الشائعة",
+        "faq-list": `<li><b>هل تُحفظ العادات؟</b> نعم، في متصفحك حتى تمسحها.</li>
+          <li><b>هل أستطيع تتبع عدة عادات؟</b> نعم.</li>
+          <li><b>هل تُعرض السلاسل؟</b> نعم لكل عادة.</li>`,
         "mark-done": "تم",
         "done-today": "تم اليوم",
         "streak": "السلسلة: ",
-        "delete": "حذف",
+        "longest": "الأفضل: ",
         "archive": "أرشفة",
-        "banner-all-done": "🎉 تم الانتهاء من جميع العادات اليوم! عمل رائع!",
-        "history": "السجل: ",
-        "no-habits": "لا توجد عادات بعد. ابدأ بإضافة واحدة!"
+        "unarchive": "استعادة",
+        "delete": "حذف",
+        "no-habits": "لا توجد عادات بعد."
       }
     };
-    const t = habitTranslations['ar'];
-    function updateStaticText() {
+    function escapeHtml(text) {
+      if (!text) return "";
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    function getTodayStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + (d.getMonth() + 1).toString().padStart(2, "0") + "-" + d.getDate().toString().padStart(2, "0");
+    }
+    function lastNDays(n) {
+      const arr = [];
+      for (let i = n - 1; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        arr.push(d.getFullYear() + "-" + (d.getMonth() + 1).toString().padStart(2, "0") + "-" + d.getDate().toString().padStart(2, "0"));
+      }
+      return arr;
+    }
+    let habits = JSON.parse(localStorage.getItem('habits') || '[]');
+    function getLang() {
+      try {
+        const l = localStorage.getItem('timerhavenLang') || 'ar';
+        return (l && l.slice(0, 2)) || 'ar';
+      } catch (e) {
+        return 'ar';
+      }
+    }
+    function applyLanguage(lang) {
+      lang = (lang || getLang()).slice(0, 2);
+      const t = habitTranslations[lang] || habitTranslations['ar'];
+      document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      const back = document.getElementById('back-link'); if (back) back.textContent = t['back-link'] || '';
       const toolTitle = document.getElementById('tool-title'); if (toolTitle) toolTitle.innerHTML = `<i class="fa fa-check-double"></i> ${t['tool-title'] || ''}`;
       const input = document.getElementById('habitInput'); if (input) input.placeholder = t['habitInput'] || '';
       const addBtn = document.getElementById('add-btn'); if (addBtn) addBtn.textContent = t['add-btn'] || '';
+      const faqTitle = document.getElementById('faq-title'); if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
+      const faqList = document.getElementById('faq-list'); if (faqList) faqList.innerHTML = t['faq-list'] || '';
+      const howtoTitle = document.getElementById('howto-title'); if (howtoTitle) howtoTitle.innerHTML = t['howto-title'] || '';
+      const howtoSteps = document.getElementById('howto-steps'); if (howtoSteps) howtoSteps.innerHTML = t['howto-steps'] || '';
+      const howtoBtn = document.getElementById('howto-article-btn'); if (howtoBtn) { howtoBtn.textContent = t['howto-article-btn'] || ''; howtoBtn.href = t['howto-article-link'] || ''; }
+      const tipsTitle = document.getElementById('tips-title'); if (tipsTitle) tipsTitle.innerHTML = t['tips-title'] || '';
+      const tipsList = document.getElementById('tips-list'); if (tipsList) tipsList.innerHTML = t['tips-list'] || '';
+      const tipsBtn = document.getElementById('tips-article-btn'); if (tipsBtn) { tipsBtn.textContent = t['tips-article-btn'] || ''; tipsBtn.href = t['tips-article-link'] || ''; }
+      const tipsMobileTitle = document.getElementById('tips-mobile-title'); if (tipsMobileTitle) tipsMobileTitle.innerHTML = t['tips-mobile-title'] || '';
+      const tipsMobileList = document.getElementById('tips-mobile-list'); if (tipsMobileList) tipsMobileList.innerHTML = t['tips-mobile-list'] || '';
+      // mobile tips visibility
+      const mobileDetails = document.getElementById('tips-mobile');
+      if (mobileDetails) {
+        mobileDetails.style.display = (window.innerWidth < 801) ? 'block' : 'none';
+      }
       renderHabits();
     }
     function ensureHabitIds() {
+      let changed = false;
       habits.forEach(h => {
-        if (!h.id) h.id = 'hb_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+        if (!h.id) {
+          h.id = 'habit_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+          changed = true;
+        }
       });
+      if (changed) saveHabits();
     }
-    let habits = [];
-    try {
-      const saved = localStorage.getItem('habits_v1');
-      if (saved) habits = JSON.parse(saved);
-    } catch (e) { habits = []; }
-    if (!Array.isArray(habits)) habits = [];
-    ensureHabitIds();
-    function saveHabits() {
-      localStorage.setItem('habits_v1', JSON.stringify(habits));
-      requestAnimationFrame(renderHabits);
+    function saveHabits() { localStorage.setItem('habits', JSON.stringify(habits)); }
+    function resetHabitsIfNeeded() {
+      const today = getTodayStr();
+      let changed = false;
+      habits.forEach(habit => {
+        if (!habit.history) habit.history = [];
+        if (habit.lastChecked !== today) {
+          habit.doneToday = false;
+          habit.lastChecked = today;
+          changed = true;
+        }
+      });
+      if (changed) saveHabits();
+    }
+    function renderStats(tracked, done, best) {
+      const lang = getLang();
+      const t = habitTranslations[lang] || habitTranslations['ar'];
+      const sb = document.getElementById("stats-bar");
+      if (sb) sb.innerHTML = `${t["stats-tracked"]}${tracked} · ${t["stats-done"]}${done} · ${t["stats-best"]}${best}`;
+    }
+    function renderBanner(tracked, done) {
+      const lang = getLang();
+      const t = habitTranslations[lang] || habitTranslations['ar'];
+      const banner = document.getElementById("banner");
+      if (banner) {
+        if (tracked > 0 && done === tracked) {
+          banner.textContent = t["banner-all-done"] || habitTranslations["ar"]["banner-all-done"];
+          banner.style.display = "block";
+        } else {
+          banner.style.display = "none";
+        }
+      }
+    }
+    function refreshUI() {
+      if (typeof requestAnimationFrame !== 'undefined') {
+        requestAnimationFrame(() => renderHabits());
+      } else {
+        renderHabits();
+      }
     }
     function renderHabits() {
-      const list = document.getElementById('habitList');
-      if (!list) return;
-      list.innerHTML = '';
-      if (habits.length === 0) {
-        list.innerHTML = `<div class="text-muted" style="text-align:right;">${t['no-habits']}</div>`;
-        updateStats();
-        return;
-      }
-      const today = new Date().toDateString();
-      habits.forEach((h, idx) => {
-        const item = document.createElement('div');
-        item.className = 'habit-item';
-        const isDone = h.lastDone === today;
-        item.innerHTML = `
-          <div style="display:flex; align-items:center; gap:.75rem; min-width:0;">
-            <span class="streak-badge" title="${t['streak']}">${h.streak || 0}</span>
-            <span class="${isDone ? 'done-today' : ''}" style="overflow-wrap:anywhere; text-align:right;">${escapeHtml(h.name)}</span>
-          </div>
-          <div class="habit-actions">
-            <button class="btn btn-sm ${isDone ? 'btn-success' : 'btn-outline-secondary'}" onclick="toggleHabit(${idx})" title="${t['mark-done']}">
-              ${isDone ? '✅' : '⚪'}
-            </button>
-            <button class="btn btn-sm btn-outline-danger" onclick="deleteHabit(${idx})" title="${t['delete']}">
-              🗑️
-            </button>
+      try {
+        resetHabitsIfNeeded();
+        const lang = getLang();
+        const t = habitTranslations[lang] || habitTranslations['ar'];
+        const list = document.getElementById('habitList');
+        if (!list) return;
+        list.innerHTML = '';
+        const today = getTodayStr();
+        let doneTodayCount = 0;
+        let bestStreak = 0;
+        let activeCount = 0;
+        if (!habits) habits = [];
+        habits.forEach(h => { if (h && !h.archived) activeCount++; });
+        if (habits.length === 0 || activeCount === 0) {
+          list.innerHTML = `<div style="color:#888;">${t["no-habits"] || habitTranslations["ar"]["no-habits"]}</div>`;
+        }
+        habits.forEach((habit, idx) => {
+          if (!habit || habit.archived) return;
+          let streak = habit.streak || 0;
+          let longest = habit.longest || streak;
+          bestStreak = Math.max(bestStreak, longest);
+          if (!habit.history) habit.history = [];
+          let historyDots = "";
+          lastNDays(7).forEach((date) => {
+            const done = habit.history.includes(date);
+            historyDots += `<span class="dot${done ? ' done' : ''}${date === today ? ' today' : ''}" title="${date}"></span>`;
+          });
+          const isDone = habit.doneToday;
+          if (isDone) doneTodayCount++;
+          list.innerHTML += `
+          <div class="habit-item">
+            <span style="display:flex; flex-direction:column; align-items:flex-start;">
+              <b>${escapeHtml(habit.name)}</b>
+              <span class="habit-meta">${t["streak"]}${streak} ${t["longest"]}${longest}</span>
+              <span class="habit-history">${historyDots}</span>
+            </span>
+            <div style="display:flex; gap:.5rem; align-items:center;">
+              <button class="btn btn-outline-${isDone ? 'secondary' : 'success'} btn-sm habit-btn" onclick="markDone(${idx})" ${isDone ? 'disabled' : ''}>
+                ${isDone ? t["done-today"] : t["mark-done"]}
+              </button>
+              <button class="archive-btn${habit.archived ? ' archived' : ''}" onclick="archiveHabit(${idx})">
+                ${habit.archived ? t["unarchive"] : t["archive"]}
+              </button>
+              <button class="btn btn-outline-danger btn-sm habit-btn" onclick="deleteHabit(${idx})"><i class="fa fa-trash"></i> ${t["delete"]}</button>
+            </div>
           </div>
         `;
-        list.appendChild(item);
-      });
-      updateStats();
+        });
+        renderStats(activeCount, doneTodayCount, bestStreak);
+        renderBanner(activeCount, doneTodayCount);
+      } catch (renderErr) { console.error("[HabitTracker] Render error:", renderErr); }
     }
-    function updateStats() {
-      const today = new Date().toDateString();
-      const doneToday = habits.filter(h => h.lastDone === today).length;
-      const best = habits.reduce((max, h) => Math.max(max, h.streak || 0), 0);
-      document.getElementById('stat-tracked').textContent = t['stats-tracked'] + habits.length;
-      document.getElementById('stat-done').textContent = t['stats-done'] + doneToday;
-      document.getElementById('stat-best').textContent = t['stats-best'] + best;
-      const banner = document.getElementById('habit-all-done-banner');
-      if (banner) banner.style.display = (habits.length > 0 && doneToday === habits.length) ? 'block' : 'none';
-    }
-    window.toggleHabit = function (idx) {
-      const h = habits[idx];
-      const today = new Date().toDateString();
-      if (h.lastDone === today) {
-        h.lastDone = null;
-        h.streak = Math.max(0, (h.streak || 0) - 1);
-      } else {
-        h.lastDone = today;
-        h.streak = (h.streak || 0) + 1;
+    document.addEventListener('DOMContentLoaded', function () {
+      // ensure local testing uses Arabic by default
+      try { localStorage.setItem('timerhavenLang', 'ar'); } catch (e) { }
+      ensureHabitIds();
+      applyLanguage(getLang());
+      function initHabitTool() {
+        const form = document.getElementById('habitForm');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            try {
+              const el = document.getElementById('habitInput');
+              const name = (el && el.value || '').trim();
+              if (!name) return;
+              console.log("[HabitTracker] Adding habit:", name);
+              const newHabit = {
+                id: 'habit_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+                name,
+                streak: 0,
+                longest: 0,
+                doneToday: false,
+                lastChecked: getTodayStr(),
+                history: [],
+                archived: false,
+                updatedAt: Date.now()
+              };
+              habits.push(newHabit);
+              saveHabits();
+              try {
+                if (window.SyncManager && window.SyncManager.isAvailable()) {
+                  window.SyncManager.saveHabit(newHabit.id, newHabit);
+                }
+              } catch (syncErr) { console.error("[HabitTracker] Sync error (Add):", syncErr); }
+              if (el) el.value = "";
+              refreshUI();
+            } catch (err) { console.error("[HabitTracker] Submit error:", err); }
+          });
+        }
       }
-      saveHabits();
-      if (SyncManager.isAvailable()) SyncManager.saveHabit(h.id, h);
-    };
-    window.deleteHabit = function (idx) {
-      const removed = habits.splice(idx, 1)[0];
-      saveHabits();
-      if (removed && removed.id && SyncManager.isAvailable()) SyncManager.deleteHabit(removed.id);
-    };
-    document.getElementById('add-btn').onclick = function () {
-      const input = document.getElementById('habitInput');
-      const name = input.value.trim();
-      if (!name) return;
-      const newHabit = {
-        id: 'hb_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
-        name: name,
-        streak: 0,
-        lastDone: null,
-        created: Date.now()
-      };
-      habits.unshift(newHabit);
-      saveHabits();
-      if (SyncManager.isAvailable()) SyncManager.saveHabit(newHabit.id, newHabit);
-      input.value = '';
-    };
-    function escapeHtml(s) {
-      if (!s) return '';
-      return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-    }
-    updateStaticText();
-    // Cloud Sync
+      initHabitTool();
+      // Respond to language changes from other tabs
+      window.addEventListener('storage', function (e) {
+        if (e.key === 'timerhavenLang') {
+          const lang = (e.newValue || getLang()).slice(0, 2);
+          applyLanguage(lang);
+        }
+      });
+      // Toggle mobile tips visibility on resize
+      window.addEventListener('resize', function () { applyLanguage(getLang()); });
+      refreshUI();
+    });
+    // Cloud Sync Listeners
     window.addEventListener('timerhaven:cloudDataLoaded', function (e) {
       const cloudData = e.detail;
       if (cloudData && cloudData.habits) {
         let changed = false;
-        cloudData.habits.forEach(ch => {
-          const existing = habits.find(h => h.id === ch.id);
+        cloudData.habits.forEach(cloudHabit => {
+          const existing = habits.find(h => h.id === cloudHabit.id);
           if (!existing) {
-            habits.push(ch);
+            habits.push(cloudHabit);
             changed = true;
-          } else if ((ch.updatedAt || 0) > (existing.updatedAt || 0)) {
-            Object.assign(existing, ch);
+          } else if ((cloudHabit.updatedAt || 0) > (existing.updatedAt || 0)) {
+            Object.assign(existing, cloudHabit);
             changed = true;
           }
         });
-        if (changed) saveHabits();
+        if (changed) {
+          saveHabits();
+          refreshUI();
+        }
+      }
+    });
+    window.addEventListener('timerhaven:cloudDataChanged', function () {
+      if (window.SyncManager && window.SyncManager.isAvailable()) window.SyncManager.initialize();
+    });
+    // Actions available to HTML
+    window.markDone = function (idx) {
+      try {
+        const today = getTodayStr();
+        if (!habits[idx].doneToday) {
+          habits[idx].doneToday = true;
+          habits[idx].lastChecked = today;
+          habits[idx].streak = (habits[idx].streak || 0) + 1;
+          habits[idx].longest = Math.max(habits[idx].longest || 0, habits[idx].streak);
+          if (!habits[idx].history) habits[idx].history = [];
+          if (!habits[idx].history.includes(today)) habits[idx].history.push(today);
+          habits[idx].updatedAt = Date.now();
+          saveHabits();
+          try {
+            if (window.SyncManager && window.SyncManager.isAvailable()) {
+              window.SyncManager.saveHabit(habits[idx].id, habits[idx]);
+            }
+          } catch (syncErr) { console.error("[HabitTracker] Sync error (MarkDone):", syncErr); }
+          refreshUI();
+        }
+      } catch (err) { console.error("[HabitTracker] MarkDone error:", err); }
+    }
+    window.archiveHabit = function (idx) {
+      try {
+        habits[idx].archived = !habits[idx].archived;
+        habits[idx].updatedAt = Date.now();
+        saveHabits();
+        try {
+          if (window.SyncManager && window.SyncManager.isAvailable()) {
+            window.SyncManager.saveHabit(habits[idx].id, habits[idx]);
+          }
+        } catch (syncErr) { console.error("[HabitTracker] Sync error (Archive):", syncErr); }
+        refreshUI();
+      } catch (err) { console.error("[HabitTracker] Archive error:", err); }
+    }
+    window.deleteHabit = function (idx) {
+      try {
+        console.log("[HabitTracker] Deleting index:", idx);
+        const removed = habits.splice(idx, 1)[0];
+        saveHabits();
+        try {
+          if (removed && removed.id && window.SyncManager && window.SyncManager.isAvailable()) {
+            window.SyncManager.deleteHabit(removed.id);
+          }
+        } catch (syncErr) { console.error("[HabitTracker] Sync error (Delete):", syncErr); }
+        refreshUI();
+      } catch (err) { console.error("[HabitTracker] Delete error:", err); }
+    }
+  </script>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">إعلان</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    &copy; 2025 تايمرهافن. جميع الأدوات مجانية وتحترم الخصوصية.<br>
+    <a href="privacy.html">الخصوصية</a> ·
+    <a href="terms.html">شروط الخدمة</a> ·
+    <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="rtl" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: right;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">تتبع العادات</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">بناء روتين إيجابي من خلال المتابعة اليومية.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">التاريخ</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">كيفية الاستخدام</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-right: 1.25rem;"><li>أضف عادة جديدة.</li><li>حدد علامة الإنجاز يومياً.</li><li>راقب تقدمك الأسبوعي.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"ابدأ بعادة واحدة بسيطة لضمان الاستمرارية."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">المزيد من أدوات الإنتاجية المجانية</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">مؤقت المهام</a> <a href="stopwatch-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">ساعة الإيقاف</a> <a href="pomodoro-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">بومودورو</a> <a href="unit-converter-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">محول الوحدات</a> <a href="weather-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الطقس</a> <a href="world-clock-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الساعة العالمية</a> <a href="calendar-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">التقويم</a> <a href="clipboard-manager-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الحافظة</a> <a href="countdown-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العد التنازلي</a> <a href="currency-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العملات</a> <a href="focus-music-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">موسيقى التركيز</a> <a href="habit-tracker-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العادات</a> <a href="meeting-planner-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الاجتماعات</a> <a href="notes-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الملاحظات</a> <a href="password-generator-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">كلمات المرور</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script defer src="assets/newsletter.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
       }
     });
   </script>
-</body>
 
+<nav class="th-page-nav" aria-label="الرئيسية / رجوع" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; الرئيسية</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; رجوع</button>
+</nav>
+<button type="button" data-th-top aria-label="إلى الأعلى" title="إلى الأعلى" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>
+

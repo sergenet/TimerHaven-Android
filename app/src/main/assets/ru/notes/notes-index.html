@@ -1,21 +1,14 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-X7WBE4P25');
-</script>
+  
+  
 
   <meta charset="utf-8">
-  <title>Заметки — Практическое руководство по записи действенных заметок | TimerHaven</title>
+  <title>Заметки — Практическое руководство по записи действенных заметок</title>
   <meta name="description" content="Как эффективно использовать Notes вместе с Pomodoro и Task Timer. Пошаговое руководство, FAQ, скриншоты, шаблон для скачивания и структурированные данные.">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="canonical" href="https://timerhaven.com/ru/notes/notes-index.html">
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <meta name="author" content="Serge Shammas">
   <script type="application/ld+json">
   {
@@ -25,7 +18,7 @@
         "@type":"HowTo",
         "name":"Фиксируйте, тегируйте и превращайте заметки в задачи с TimerHaven Notes",
         "description":"Практический рабочий процесс: быстро фиксировать заметки, помечать их тэгами, превращать выполнимые пункты в задачи и еженедельно просматривать в связке с Pomodoro и Task Timer.",
-        "image":"https://timerhaven.com/assets/images/notes-snapshot.png",
+        "image":"https://timerhaven.com/assets/images/notes-snapshot.webp",
         "totalTime":"PT30M",
         "supply":["TimerHaven Notes","Pomodoro‑таймер (TimerHaven)","Таблица (опционально)"],
         "step":[
@@ -39,7 +32,7 @@
         "@type":"FAQPage",
         "mainEntity":[
           {"@type":"Question","name":"Хранятся ли заметки локально или в облаке?","acceptedAnswer":{"@type":"Answer","text":"По умолчанию заметки хранятся локально в браузере. Вы можете экспортировать заметки в файл для резервной копии или вручную синхронизировать с другим устройством."}},
-          {"@type":"Question","name":"Как часто нужно просматривать заметки?","acceptedAnswer":{"@type":"Answer","text":"Короткая ежедневная триаж‑проверка (5 - 10 минут) удерживает список в рабочем состоянии; глубинный недельный обзор (15 - 30 минут) подходит для обработки и планирования."}},
+          {"@type":"Question","name":"Как часто нужно просматривать заметки?","acceptedAnswer":{"@type":"Answer","text":"Короткая ежедневная триаж‑проверка (510 минут) удерживает список в рабочем состоянии; глубинный недельный обзор (1530 минут) подходит для обработки и планирования."}},
           {"@type":"Question","name":"Можно ли использовать Notes вместе с Pomodoro?","acceptedAnswer":{"@type":"Answer","text":"Да — выберите одну заметку как цель Pomodoro перед запуском сессии и используйте перерывы для записи прогресса или преобразования буллетов в задачи."}}
         ]
       },
@@ -105,25 +98,30 @@
     }
     .return-to-tool:focus { outline:3px solid rgba(11,99,160,0.18); outline-offset:4px; }
   </style>
-
   <meta property="og:type" content="website">
   <meta property="og:title" content="Заметки — Практическое руководство по записи действенных заметок | TimerHaven">
   <meta property="og:description" content="Как эффективно использовать Notes вместе с Pomodoro и Task Timer. Пошаговое руководство, FAQ, скриншоты, шаблон для скачивания и структурированные данные.">
-  <meta property="og:image" content="https://timerhaven.com/images/social-banner.png">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta property="og:url" content="https://timerhaven.com/ru/notes/notes-index.html">
   <meta property="og:site_name" content="TimerHaven">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Заметки — Практическое руководство по записи действенных заметок | TimerHaven">
   <meta name="twitter:description" content="Как эффективно использовать Notes вместе с Pomodoro и Task Timer. Пошаговое руководство, FAQ, скриншоты, шаблон для скачивания и структурированные данные.">
-  <meta name="twitter:image" content="https://timerhaven.com/images/social-banner.png">
-</head>
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="../../assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  </head>
 <body>
+    <div style="background: linear-gradient(90deg, #185a9d, #43cea2); color: #fff; text-align: center; font-size: 0.85rem; padding: 6px; font-weight: 600;"><a href="https://chromewebstore.google.com/detail/timerhaven-pomodoro-focus/hanaohaanjchdnobojdceammonokodof" target="_blank" rel="noopener" style="color: #fff; text-decoration: underline;">✨ TimerHaven Chrome Extension is now live on the Chrome Web Store! Add to Chrome for free &rarr;</a></div>
+
   <main class="container">
     <article class="card" aria-labelledby="title">
       <h1 id="title">Заметки — Фиксируйте, тегируйте и превращайте идеи в работу</h1>
       <div class="author" role="articleauthor" aria-label="Автор">
-        <img src="/assets/images/authors/serge-shammas-200.jpg" srcset="/assets/images/authors/serge-shammas-400.jpg 2x"  width="48" height="48" alt="Serge Shammas">
+        <img src="../../assets/images/authors/serge-shammas-200.jpg" srcset="../../assets/images/authors/serge-shammas-400.jpg 2x"  width="48" height="48" alt="Serge Shammas">
         <div>
           <div><strong>Автор — Serge Shammas</strong> — специалист по продуктивности и UX‑исследованию</div>
           <div class="meta">Опубликовано: 2025-10-22 · Обновлено: 2025-11-21 · Время чтения: 1012 мин.</div>
@@ -142,7 +140,10 @@
         <a href="#faq">FAQ</a>
       </nav>
       <section id="why" class="section" aria-labelledby="why-title">
-        <h2 id="why-title">Почему важны хорошие заметки</h2>
+        <div class="th-ad-slot" data-ad-placement="in-article" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Реклама</span>
+</div>
+<h2 id="why-title">Почему важны хорошие заметки</h2>
         <p>
           Большинство идей исчезает, потому что они плохо записаны или не связаны с действием. Хорошая заметка короткая, содержательная и ориентирована на действие. Она отвечает трём вопросам: что это, почему это важно и какой следующий шаг. При такой структуре заметки становятся надёжным источником задач, материалов для исследования или справочной информации.
         </p>
@@ -209,13 +210,13 @@
       </section>
       <section id="review" class="section" aria-labelledby="review-title">
         <h2 id="review-title">Триаж: ежедневный и недельный обзор</h2>
-        <h3>Ежедневный триаж (5 - 10 минут)</h3>
+        <h3>Ежедневный триаж (510 минут)</h3>
         <ul>
           <li>Быстро просмотрите новые заметки и пометьте срочные пункты тегом <strong>#task</strong> или <strong>#quick</strong>.</li>
           <li>Преобразуйте любой выполнимый пункт в запись Task Timer или запланируйте в календаре, если нужно выделить время.</li>
           <li>Архивируйте чисто справочные записи или переместите их в проектную папку.</li>
         </ul>
-        <h3>Глубокий недельный обзор (15 - 30 минут)</h3>
+        <h3>Глубокий недельный обзор (1530 минут)</h3>
         <ul>
           <li>Откройте все заметки с тегом <strong>#idea</strong> и решите: выполнить, исследовать или архивировать.</li>
           <li>Группируйте связанные заметки в проектную запись и планируйте следующие шаги (рецепты Pomodoro или оценки Task Timer).</li>
@@ -253,17 +254,69 @@
           <p><strong>Вопрос:</strong> Есть ли рекомендуемая политика хранения?<br><strong>Ответ:</strong> Храните выполняемые заметки, пока они не завершены; архивируйте справочные заметки старше 12 лет, если они не являются критичными.</p>
         </div>
       </section>
-      <p class="muted" style="margin-top:1rem;">Связанные инструменты: <a href="/pomodoro-ru.html">Pomodoro</a> · <a href="/timer-ru.html#startBtn">Task Timer</a> · <a href="/calendar-ru.html">Календарь</a></p>
+      <p class="muted" style="margin-top:1rem;">Связанные инструменты: <a href="../../pomodoro.html">Pomodoro</a> · <a href="../../timer-ru.html#startBtn">Task Timer</a> · <a href="../../calendar-ru.html">Календарь</a></p>
       <p style="margin-top:1.2rem;">
-        <a href="/notes-ru.html" class="cta" aria-label="Открыть инструмент Notes">Открыть Notes</a>
+        <a href="../../notes-ru.html" class="cta" aria-label="Открыть инструмент Notes">Открыть Notes</a>
       </p>
-      <footer style="margin-top:1.4rem;color:var(--muted);font-size:0.95rem;">
-        <p>Вопросы или отзывы? Свяжитесь с нами: <a href="mailto:support@timerhaven.com">support@timerhaven.com</a>. Политика конфиденциальности: <a href="/privacy.html">Privacy Policy</a>.</p>
-      </footer>
+      <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Реклама</span>
+</div>
+<footer style="margin-top:1.4rem;color:var(--muted);font-size:0.95rem;">
+        <p>Вопросы или отзывы? Свяжитесь с нами: <a href="mailto:support@timerhaven.com">support@timerhaven.com</a>. Политика конфиденциальности: <a href="../../privacy.html">Privacy Policy</a>.</p>
+      
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">ذ—ذ°ذ¼ذµر‚ذ؛ذ¸ ذ¸ ذ±ر‹رپر‚ر€ر‹ذµ ذ·ذ°ذ؟ذ¸رپذ¸</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">ذ›ذµذ³ذ؛ذ¸ذ¹ ر†ذ¸ر„ر€ذ¾ذ²ذ¾ذ¹ ذ±ذ»ذ¾ذ؛ذ½ذ¾ر‚ ذ´ذ»رڈ ذ¼ذ³ذ½ذ¾ذ²ذµذ½ذ½ذ¾ذ¹ ر„ذ¸ذ؛رپذ°ر†ذ¸ذ¸ ذ¼ر‹رپذ»ذµذ¹.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">История</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Как пользоваться</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>ذ’ذ²ذµذ´ذ¸ر‚ذµ ذ²ذ°رˆذ¸ ذ·ذ°ذ¼ذµر‚ذ؛ذ¸.</li><li>ذںر€ذ¾ذ³ر€ذµرپرپ رپذ¾ر…ر€ذ°ذ½رڈرµر‚رپرڈ ذ² ذ±ر€ذ°رƒذ·ذµر€ذµ.</li><li>ذ،ذ؛ذ¾ذ؟ذ¸ر€رƒذ¹ر‚ذµ ذ¸ذ»ذ¸ رچر؛رپذ؟ذ¾ر€ر‚ذ¸ر€رƒذ¹ر‚ذµ ذ·ذ°ذ¼ذµر‚ذ؛ذ¸.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"ذذ¸رپر‚ذ¾ر€ذ¸ر‡ذµرپذ؛ذ¸, رپذ؟ذ¸رپذ؛ذ¸ ذ´ذµذ» ذ»رƒر‡رˆذµ ذ²رپذµذ³ذ¾ ر€ذ°ذ±ذ¾ر‚ذ°رژر‚ ذ؟ر€ذ¸ ذ؛ر€ذ°ر‚ذ؛ذ¾ذ¹ ر„ذ¾ر€ذ¼رƒذ»ذ¸ر€ذ¾ذ²ذ؛ذµ."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Больше бесплатных инструментов</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="../../timer-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Таймер задач</a> <a href="../../stopwatch-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Секуندوмер</a> <a href="../../pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Помодоро</a> <a href="../../unit-converter-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Конвертер единиц</a> <a href="../../weather-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Погода</a> <a href="../../world-clock-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Мировые часы</a> <a href="../../calendar-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Календарь</a> <a href="../../clipboard-manager-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Буфер обмена</a> <a href="../../countdown-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Обратный отсчет</a> <a href="../../currency-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Валюта</a> <a href="../../focus-music-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Музыка Фокус</a> <a href="../../habit-tracker-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Привычки</a> <a href="../../meeting-planner-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Встречи</a> <a href="../../notes-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Заметки</a> <a href="../../password-generator-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Пароли</a></div>
+        </div>
+    </section>
+    
+</footer>
     </article>
   </main>
   <!-- Floating "Return to Notes" button -->
-  <a href="/notes-ru.html"
+  <a href="../../notes-ru.html"
      class="return-to-tool"
      id="returnToToolNotes"
      aria-label="Вернуться к Notes">
@@ -286,6 +339,29 @@
       toggleOpacity();
     })();
   </script>
+
+<nav class="th-page-nav" aria-label="Главная / Назад" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="../../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Главная</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Назад</button>
+</nav>
+<button type="button" data-th-top aria-label="Наверх" title="Наверх" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = '../../index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
 </body>
 </html>
 

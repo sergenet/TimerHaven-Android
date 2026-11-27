@@ -1,173 +1,130 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="UTF-8">
   <title>Música para concentrarse — TimerHaven</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/focus-music-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Focus Music — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Focus Music. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/focus-music-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/focus-music-es.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Focus Music — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Focus Music to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/focus-music-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
-  <meta name="description"
-    content="Escucha música que ayuda a concentrarte. Elige ruido blanco, lluvia, ondas alfa, clásica, olas o ambiente de café.">
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tool-theme.css">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description" content="Escucha música que ayuda a concentrarte. Elige ruido blanco, lluvia, ondas alfa, clásica, olas o ambiente de café.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <style>
-    :root {
-      --brand: #0b63a0;
-      --muted: #6b7c89;
-      --card: #fff;
-      --bg: #fbfeff
-    }
-
-    html,
-    body {
-      height: 100%
-    }
-
-    body {
-      background: var(--bg);
-      font-family: 'Montserrat', Arial, sans-serif;
-      color: var(--text-dark, #102a43);
-      margin: 0;
-      padding: 2rem;
-    }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-      padding: 1.6rem 1.5rem;
-      box-sizing: border-box;
-    }
-
+    :root{--brand:#0b63a0;--muted:#6b7c89;--card:#fff;--bg:#fbfeff}
+    html,body{height:100%}
+    body { background:var(--bg); font-family: 'Montserrat', Arial, sans-serif; font-display: swap; color:var(--text-dark,#102a43); margin:0; padding:2rem; }
+    .container { max-width:720px; margin:0 auto; }
+    .card { background:var(--card); border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.06); padding:1.6rem 1.5rem; box-sizing:border-box; }
     /* Make Back link explicit blue to match other tools */
-    .back-link {
-      display: inline-block;
-      margin-bottom: .75rem;
-      color: #007bff !important;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
+    .back-link { display:inline-block; margin-bottom:.75rem; color:#007bff !important; text-decoration:none; font-weight:700; }
+    .back-link:hover { text-decoration:underline; }
     /* tool title restored to dark blue */
-    .tool-title {
-      font-size: 1.35rem;
-      margin: 0 0 .4rem 0;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      color: #185a9d;
-    }
-
+    .tool-title { font-size:1.35rem; margin:0 0 .4rem 0; display:flex; align-items:center; gap:.4rem; color:#185a9d; }
     /* Read full guide button: filled blue like other tools (explicit) */
-    .help-section {
-      color: var(--muted);
-      margin-bottom: .8rem;
+    .read-guide {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin:.25rem 0 .9rem 0;
+      padding:.45rem .7rem;
+      border-radius:8px;
+      background:#007bff !important;
+      color:#fff !important;
+      text-decoration:none;
+      font-weight:700;
+      font-size:.95rem;
+      border:none;
+      box-shadow:0 6px 18px rgba(0,123,255,0.08);
     }
-
-    .music-player label {
-      margin-left: .5rem;
-      display: block;
-      margin-bottom: .3rem;
-      font-weight: 600;
-    }
-
-    .faq-section {
-      margin-top: 1.1rem;
-      margin-bottom: 0.3rem;
-      font-size: 1rem;
-      background: #f7fafc;
-      border-radius: 8px;
-      padding: 1rem;
-      box-shadow: 0 1px 4px #e0e7ef;
-    }
-
-    .faq-section summary {
-      font-weight: 700;
-      font-size: 1.02rem;
-      cursor: pointer;
-    }
-
-    .faq-section ul {
-      padding-left: 1em;
-      margin-top: .5rem;
-      color: var(--muted);
-    }
-
+    .help-section { color:var(--muted); margin-bottom:.8rem; }
+    .music-player label { margin-left:.5rem; display:block; margin-bottom:.3rem; font-weight:600; }
+    .faq-section { margin-top: 1.1rem; margin-bottom: 0.3rem; font-size: 1rem; background:#f7fafc; border-radius:8px; padding:1rem; box-shadow:0 1px 4px #e0e7ef; }
+    .faq-section summary { font-weight:700; font-size:1.02rem; cursor:pointer; }
+    .faq-section ul { padding-left:1em; margin-top:.5rem; color:var(--muted); }
     /* Smaller play/stop buttons, inline */
     .player-controls {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      margin-bottom: .6rem;
+      display:flex;
+      gap:0.5rem;
+      align-items:center;
+      margin-bottom:.6rem;
     }
-
     .player-controls .btn {
       padding: .28rem .6rem;
       font-size: .95rem;
       line-height: 1;
       width: auto;
     }
-
-    @media (max-width:900px) {
-      .card {
-        padding: 1rem;
-      }
-    }
+    @media (max-width:900px) { .card { padding:1rem; } }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Música para concentrarse — TimerHaven">
+  <meta property="og:description" content="Escucha música que ayuda a concentrarte. Elige ruido blanco, lluvia, ondas alfa, clásica, olas o ambiente de café.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/focus-music-es.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Música para concentrarse — TimerHaven">
+  <meta name="twitter:description" content="Escucha música que ayuda a concentrarte. Elige ruido blanco, lluvia, ondas alfa, clásica, olas o ambiente de café.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="focus music online, lofi study music, deep work music, concentration sounds, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Música para Concentración y Pulsos Binaurales",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Una herramienta de audio diseñada para mejorar la concentración y reducir la ansiedad utilizando paisajes sonoros y técnicas de sincronización de ondas cerebrales.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <script>try { localStorage.setItem('timerhavenLang', 'es'); } catch (e) { };</script>
+    <script>try{ localStorage.setItem('timerhavenLang','es'); }catch(e){};</script>
   <main class="container" role="main">
     <section class="card tool-card" aria-labelledby="tool-title">
       <a href="index.html" class="back-link" id="back-link">← Volver al menú principal</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-music"></i> Música para concentrarse</div>
       <!-- Read full guide button (canonical Spanish path; opens in new tab) -->
-
-
+      <p style="margin:0 0 .6rem 0;">
+        <a id="read-guide-btn" class="read-guide" href="https://timerhaven.com/es/focus-music/focus-music-index.html" role="button" target="_blank" rel="noopener">Leer artículo completo</a>
+      </p>
+      <div class="help-section" id="tool-help">Mejora tu concentración y productividad con música que científicamente favorece el foco. Elige sonidos relajantes: ruido blanco, lluvia, ondas alfa, clásica, olas o ambiente de café.</div>
       <div class="music-player">
         <label for="music-select" id="music-label">Selecciona una lista:</label>
         <select id="music-select" class="form-select mb-2" style="max-width:360px;">
@@ -182,25 +139,30 @@
           <input class="form-check-input" type="checkbox" id="music-loop">
           <label class="form-check-label" for="music-loop" id="loop-label-text">Repetir pista</label>
         </div>
-        <div class="player-controls" role="toolbar" aria-label="Audio controls"
-          style="display:flex; gap:0.5rem; align-items:center; margin-bottom:.6rem; margin-top:.6rem;">
-          <button class="btn btn-primary btn-sm" id="play-btn" aria-label="Play">Play</button>
-          <button class="btn btn-secondary btn-sm" id="pause-btn" aria-label="Pause">Pausa</button>
-          <button class="btn btn-danger btn-sm" id="stop-btn" aria-label="Stop">Stop</button>
+        <div class="player-controls" role="toolbar" aria-label="Audio controls">
+          <button class="btn btn-primary btn-sm" id="play-btn" aria-label="Play">Reproducir</button>
+          <button class="btn btn-danger btn-sm" id="stop-btn" aria-label="Stop">Detener</button>
         </div>
         <audio id="focus-audio" style="display:none;" controls></audio>
       </div>
-
+      <details class="faq-section">
+        <summary id="faq-title">Preguntas frecuentes</summary>
+        <ul id="faq-list">
+          <li><b>¿Puedo repetir la pista?</b> Sí — activa la casilla "Repetir pista" o usa el control de repetición del reproductor de audio después de pulsar Reproducir.</li>
+          <li><b>¿Funciona sin conexión?</b> No — las pistas se transmiten desde servidores remotos, por lo que se requiere conexión a internet.</li>
+          <li><b>¿Puedo añadir mi propia música?</b> Aún no. Si deseas esta función, cuéntanos y la evaluaremos.</li>
+        </ul>
+      </details>
     </section>
   </main>
   <script>
     const tracks = {
-      white: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-      rain: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-      alpha: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-      classical: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-      ocean: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
-      cafe: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+      white:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      rain:     "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      alpha:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      classical:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+      ocean:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+      cafe:     "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
     };
     const focusMusicTranslations = {
       en: {
@@ -218,7 +180,6 @@
         "loop-label": "Loop track",
         "play": "Play",
         "stop": "Stop",
-        "pause": "Pausa",
         "faq-title": "FAQs",
         "faq-list": `<li><b>Can I loop tracks?</b> Yes — enable the "Loop track" checkbox or use the audio player's loop control after pressing Play.</li>
           <li><b>Does this work offline?</b> No — tracks stream from remote servers, so an internet connection is required.</li>
@@ -230,7 +191,7 @@
           <li><b>Use headphones:</b> They help block distractions and improve focus.</li>
           <li><b>Keep volume moderate:</b> Low volume is better for concentration than loud playback.</li>`,
         "tips-article-btn": "Read full guide",
-        "tips-article-link": "focus-music-tips.html"
+        "tips-article-link": "es/focus-music/focus-music-index.html"
       },
       es: {
         "language-label": "Idioma:",
@@ -247,7 +208,6 @@
         "loop-label": "Repetir pista",
         "play": "Reproducir",
         "stop": "Detener",
-        "pause": "Pausa",
         "faq-title": "Preguntas frecuentes",
         "faq-list": `<li><b>¿Puedo repetir la pista?</b> Sí — activa la casilla "Repetir pista" o usa el control de repetición del reproductor después de pulsar Reproducir.</li>
           <li><b>¿Funciona sin conexión?</b> No — las pistas se transmiten desde servidores remotos, por lo que se necesita conexión a Internet.</li>
@@ -263,10 +223,10 @@
       }
     };
     function getLang() {
-      try { return (localStorage.getItem('timerhavenLang') || 'es').slice(0, 2); } catch (e) { return 'es'; }
+      try { return (localStorage.getItem('timerhavenLang') || 'es').slice(0,2); } catch (e) { return 'es'; }
     }
     function applyLanguage(lang) {
-      lang = (lang || getLang()).slice(0, 2);
+      lang = (lang || getLang()).slice(0,2);
       const t = focusMusicTranslations[lang] || focusMusicTranslations['es'];
       document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
       const back = document.getElementById('back-link');
@@ -289,55 +249,132 @@
       const loopText = document.getElementById('loop-label-text');
       if (loopText) loopText.textContent = t['loop-label'] || 'Repetir pista';
       const playBtn = document.getElementById('play-btn');
-      if (playBtn) playBtn.textContent = t['play'] || 'Play';
-      const pauseBtn = document.getElementById('pause-btn');
-      if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Pause';
+      if (playBtn) playBtn.textContent = t['play'] || 'Reproducir';
       const stopBtn = document.getElementById('stop-btn');
-      if (stopBtn) stopBtn.textContent = t['stop'] || 'Stop';
+      if (stopBtn) stopBtn.textContent = t['stop'] || 'Detener';
+      const faqTitle = document.getElementById('faq-title');
+      if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
+      const faqList = document.getElementById('faq-list');
+      if (faqList) faqList.innerHTML = t['faq-list'] || '';
+      const readBtn = document.getElementById('read-guide-btn');
+      if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'Leer artículo completo'; readBtn.href = t['howto-article-link'] || 'https://timerhaven.com/es/focus-music/focus-music-index.html'; }
     }
-
-    window.addEventListener('storage', function (e) {
-      if (e.key === 'timerhavenLang') applyLanguage((e.newValue || 'es').slice(0, 2));
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'timerhavenLang') applyLanguage((e.newValue || 'es').slice(0,2));
     });
-
     function playMusic() {
       const sel = document.getElementById("music-select").value;
       const audio = document.getElementById("focus-audio");
-      if (audio.src !== tracks[sel]) {
-        audio.src = tracks[sel];
-        audio.load();
-      }
+      audio.src = tracks[sel];
       audio.loop = document.getElementById("music-loop").checked;
       audio.style.display = "block";
-      audio.play().catch((e) => { console.warn("Playback failed", e); });
+      audio.load();
+      audio.play().catch(()=>{});
     }
-
-    function pauseMusic() {
-      const audio = document.getElementById("focus-audio");
-      if (audio) audio.pause();
-    }
-
     function stopMusic() {
       const audio = document.getElementById("focus-audio");
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-        audio.style.display = "none";
-      }
+      audio.pause();
+      audio.currentTime = 0;
+      audio.style.display = "none";
     }
-
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
       applyLanguage(getLang());
       const playBtn = document.getElementById('play-btn');
-      const pauseBtn = document.getElementById('pause-btn');
       const stopBtn = document.getElementById('stop-btn');
       const loopCb = document.getElementById('music-loop');
       if (playBtn) playBtn.addEventListener('click', playMusic);
-      if (pauseBtn) pauseBtn.addEventListener('click', pauseMusic);
       if (stopBtn) stopBtn.addEventListener('click', stopMusic);
-      if (loopCb) loopCb.addEventListener('change', function () { const a = document.getElementById("focus-audio"); if (a) a.loop = this.checked; });
+      if (loopCb) loopCb.addEventListener('change', function() { document.getElementById("focus-audio").loop = this.checked; });
     });
   </script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anuncio</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted);">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>focus music online</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Todas las herramientas son gratuitas y respetan la privacidad.<br>
+    <a href="privacy.html">Política de privacidad</a> ·
+    <a href="terms.html">Términos</a> ·
+    <a href="contact.html">Contacto</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Música para Concentración y Pulsos Binaurales</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Una herramienta de audio diseñada para mejorar la concentración y reducir la ansiedad utilizando paisajes sonoros y técnicas de sincronización de ondas cerebrales.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Historia</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Cómo usar</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Use sus auriculares (necesarios para el efecto binaural).</li><li>Seleccione una pista de 'Concentración' o 'Trabajo Profundo'.</li><li>Ajuste el volumen a un nivel de fondo cómodo.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Las frecuencias Beta y Gamma son mejores para el trabajo cognitivo de alta intensidad, mientras que las ondas Alpha son ideales para el flujo creativo."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Más Herramientas de Productividad Gratuitas</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Temporizador de Tareas</a> <a href="stopwatch-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Cronómetro</a> <a href="pomodoro-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Conversor de Unidades</a> <a href="weather-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Clima</a> <a href="world-clock-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Reloj Mundial</a> <a href="calendar-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendario</a> <a href="clipboard-manager-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Portapapeles</a> <a href="countdown-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Cuenta Regresiva</a> <a href="currency-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Divisas</a> <a href="focus-music-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Música Focus</a> <a href="habit-tracker-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Hábitos</a> <a href="meeting-planner-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Reuniones</a> <a href="notes-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notas</a> <a href="password-generator-es.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Contraseñas</a></div>
+        </div>
+    </section>
+    
+</footer>
+
+<nav class="th-page-nav" aria-label="Inicio / Atrás" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Inicio</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Atrás</button>
+</nav>
+<button type="button" data-th-top aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

@@ -1,44 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Local Version: External trackers removed -->
+  
+  
 
   <meta charset="UTF-8">
-  <title>Notes — TimerHaven</title>
+  <title>Distraction-Free Auto-Saving Browser Notepad | TimerHaven</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Take quick notes and organize your thoughts. Learn how to use Notes, get productivity tips, FAQs, and read expert articles.">
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description" content="Capture thoughts instantly with our distraction-free, auto-saving browser notepad. No login required, everything stays local to your machine for ultimate…">>
   <meta name="author" content="Serge Shammas">
   <meta name="datePublished" content="2026-01-08">
   <meta name="dateModified" content="2026-01-08">
-  <!-- External CDN dependencies removed -->
-  <link rel="canonical" href="https://timerhaven.com/notes-en.html" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/notes-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/notes-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/notes-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/notes-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/notes-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/notes-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/notes-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/notes-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Notes — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Notes. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/notes-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/notes-en.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Notes — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Notes to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/notes-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
-  <link rel="stylesheet" href="assets/newsletter.css">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -54,9 +47,8 @@
   <style>
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
     }
-
     .main-container {
       max-width: 1200px;
       margin: 2rem auto;
@@ -68,7 +60,6 @@
       min-height: 90vh;
       box-sizing: border-box;
     }
-
     .tool-card {
       background: #fff;
       border-radius: 16px;
@@ -77,7 +68,6 @@
       padding: 1.6rem 1.5rem;
       box-sizing: border-box;
     }
-
     .back-link {
       display: inline-block;
       margin-bottom: .75rem;
@@ -85,7 +75,6 @@
       text-decoration: none;
       font-weight: 700;
     }
-
     .tool-title {
       font-size: 1.35rem;
       margin: 0 0 .4rem 0;
@@ -94,19 +83,27 @@
       gap: .4rem;
       color: #185a9d;
     }
-
-
+    .read-guide {
+      display: inline-block;
+      margin: .35rem 0 .8rem 0;
+      padding: .45rem .7rem;
+      border-radius: 8px;
+      background: var(--brand, #0d6efd);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+    }
     .notes-form {
       margin-bottom: 1rem;
       display: flex;
       gap: .5rem;
       align-items: center;
     }
-
     .notes-list {
       margin-bottom: 1rem;
     }
-
     .note-item {
       background: #f7fafc;
       border-radius: 7px;
@@ -116,19 +113,16 @@
       align-items: center;
       justify-content: space-between;
     }
-
     .note-meta {
       font-size: 0.9em;
       color: #888;
       margin-right: 1em;
     }
-
     .note-pinned {
       font-weight: 700;
       color: #185a9d;
       margin-right: 0.6em;
     }
-
     .faq-section {
       margin-top: 1.1rem;
       margin-bottom: 0.3rem;
@@ -138,151 +132,122 @@
       padding: 1rem;
       box-shadow: 0 1px 4px #e0e7ef;
     }
-
     .faq-section summary {
       font-weight: 700;
       font-size: 1.02rem;
       cursor: pointer;
     }
-
     .mobile-summary {
       display: none;
       margin-bottom: .6rem;
       color: #51606b;
       font-size: .95rem;
     }
-
     @media (max-width:520px) {
       .mobile-summary {
         display: block;
       }
-
       .notes-section {
         order: 1;
       }
-
       .tool-intro {
         order: 2;
       }
-
       .tool-intro p {
         display: none;
       }
-
       .tool-card {
         width: 94vw;
         padding: 12px;
       }
     }
-
     @media (max-width:900px) {
       .tool-card {
         width: 98vw;
         padding: 1rem;
       }
     }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-outline-info {
-      color: #17a2b8;
-      border-color: #17a2b8;
-      background-color: transparent;
-    }
-
-    .btn-outline-secondary {
-      color: #6c757d;
-      border-color: #6c757d;
-      background-color: transparent;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
   </style>
   <script>
   </script>
+  <script src="assets/js/syncManager.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Distraction-Free Auto-Saving Browser Notepad | TimerHaven">
+  <meta property="og:description" content="Capture thoughts instantly with our distraction-free, auto-saving browser notepad. No login required, everything stays local to your machine for ultimate privacy.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/notes-en.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Distraction-Free Auto-Saving Browser Notepad | TimerHaven">
+  <meta name="twitter:description" content="Capture thoughts instantly with our distraction-free, auto-saving browser notepad. No login required, everything stays local to your machine for ultimate privacy.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="distraction free browser notepad, auto saving local notepad, privacy first text editor, quick online notes, adhd brain dump tool">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
+    <main class="main-container" role="main">
     <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link"
-        onclick="window.location.href='index.html'; return false;">&larr; Back to Main Menu</a>
-      <h3 id="tool-title" class="tool-title">📝 Notes</h3>
+      <a href="index.html" class="back-link" id="back-link">&larr; Back to Main Menu</a>
+      <h3 id="tool-title" class="tool-title"><i class="fa fa-note-sticky"></i> Distraction-Free Auto-Saving Browser Notepad</h3>
+      <div class="mobile-summary">Quick notes — <a href="en/notes/notes-index.html">Read full guide</a></div>
+      <a id="read-guide-btn" class="read-guide" href="en/notes/notes-index.html" role="button">Read full guide</a>
       <div class="tool-intro" id="tool-help" data-preserve="true"
         style="margin-top:.6rem;margin-bottom:.9rem;color:#374151;line-height:1.45;">
-        <p>Take quick notes and organize your thoughts locally.</p>
+        <p><strong>Quick notes that stay with you</strong> — Use Notes for short reminders, ideas or session logs. Notes
+          are saved locally in your browser so they remain private to your device unless you export them. Pin important
+          items to keep them at the top.</p>
+        <p style="margin-top:.6rem;color:#51606b;font-size:.95rem;"><strong>By Serge Shammas ·</strong> — Last updated:
+          <time datetime="2026-01-08">Jan 8, 2026</time>
+        </p>
       </div>
       <div class="notes-section">
         <form class="notes-form" id="notesForm">
           <input type="text" id="noteInput" class="form-control" placeholder="Type your note..."
             style="max-width:220px;">
-          <button type="submit" id="addNoteBtn" class="btn btn-success btn-sm">Add Note</button>
+          <button type="button" id="addNoteBtn" class="btn btn-success btn-sm">Add Note</button>
         </form>
         <div id="notesList" class="notes-list"></div>
       </div>
+      <details class="faq-section">
+        <summary id="faq-title">FAQs</summary>
+        <ul style="padding-left:1em;" id="faq-list">
+          <li><b>Are notes saved?</b> Yes, in your browser until you clear them.</li>
+          <li><b>Can I pin important notes?</b> Yes — pin/unpin moves notes to the top.</li>
+          <li><b>Is there a limit?</b> No, add as many notes as you need.</li>
+        </ul>
+      </details>
     </section>
-    <!-- Newsletter Signup Removed -->
+    <!-- Newsletter Signup Section -->
+    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 0;">
+      <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">Capture Your Ideas</h3>
+        <p class="newsletter-description">
+          Master your knowledge management. Weekly tips on PKM, second brain systems, and productivity workflows.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="form-group">
+            <input type="email" name="email" class="newsletter-input" placeholder="Your email address" required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-button">Join Now</button>
+          </div>
+          <p id="newsletterMessage" style="display: none;"></p>
+          <p class="newsletter-privacy">
+            <small>Respectful of your inbox. View our <a href="privacy.html">Privacy Policy</a>.</small>
+          </p>
+        </form>
+      </div>
+    </div>
   </main>
   <script>
     window.onerror = function (msg, url, line) {
@@ -311,7 +276,7 @@
     // Load notes
     var notes = [];
     try {
-      const saved = safeGet('notesData');
+      var saved = safeGet('notesData');
       if (saved) notes = JSON.parse(saved);
     } catch (e) {
       notes = [];
@@ -321,9 +286,6 @@
     notes.forEach(function (n) { if (!n.id) n.id = 'note_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now(); });
     function saveNotes() {
       safeSet('notesData', JSON.stringify(notes));
-      requestAnimationFrame(function () {
-        renderNotes();
-      });
     }
     // Fixed escapeHtml (no replaceAll for old browsers)
     function escapeHtml(s) {
@@ -339,48 +301,59 @@
         return;
       }
       notes.forEach(function (note, idx) {
-        var pinned = note.pinned ? '<span class="note-pinned">📌</span>' : '';
+        var pinned = note.pinned ? '<span class="note-pinned"><i class="fa fa-thumbtack"></i></span>' : '';
         var div = document.createElement('div');
         div.className = 'note-item';
         div.innerHTML = '<div style="display:flex;align-items:center;gap:.6rem;">' + pinned + '<span>' + escapeHtml(note.text) + '</span></div>' +
           '<div style="display:flex;align-items:center;gap:.5rem;">' +
           '<span class="note-meta">' + escapeHtml(note.date) + '</span>' +
-          '<button class="btn btn-outline-' + (note.pinned ? 'secondary' : 'info') + ' btn-sm" onclick="pinNote(' + idx + ')" title="Pin/unpin">📌</button>' +
-          '<button class="btn btn-outline-danger btn-sm" onclick="deleteNote(' + idx + ')">🗑</button>' +
+          '<button class="btn btn-outline-' + (note.pinned ? 'secondary' : 'info') + ' btn-sm" onclick="pinNote(' + idx + ')" title="Pin/unpin"><i class="fa fa-thumbtack"></i></button>' +
+          '<button class="btn btn-outline-danger btn-sm" onclick="deleteNote(' + idx + ')"><i class="fa fa-trash"></i></button>' +
           '</div>';
         list.appendChild(div);
       });
     }
     window.addNote = function () {
-      var input = document.getElementById('noteInput');
+      var input = $id('noteInput');
       if (!input) return;
       var text = input.value.trim();
       if (!text) return;
       try {
+        var dateStr = new Date().toLocaleString();
         var newNote = {
           id: 'note_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
           text: text,
-          date: new Date().toLocaleString(),
+          date: dateStr,
           pinned: false,
           updatedAt: Date.now()
         };
         notes.unshift(newNote);
-        // Clear input BEFORE async render
-        input.value = '';
-        input.defaultValue = '';
         saveNotes();
         if (window.SyncManager && window.SyncManager.isAvailable()) {
           try {
             window.SyncManager.saveNote(newNote.id, "", newNote.text);
           } catch (e) { }
         }
+        input.value = "";
+        requestAnimationFrame(function () {
+          renderNotes();
+        });
       } catch (e) {
         console.error('Error adding note', e);
       }
     };
-    var frm = $id('notesForm');
-    if (frm) {
-      frm.addEventListener('submit', function (e) {
+    if ($id('notesForm')) $id('notesForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      window.addNote();
+    });
+    // Bind button directly with both touch and click
+    var addBtn = $id('addNoteBtn');
+    if (addBtn) {
+      addBtn.addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        window.addNote();
+      });
+      addBtn.addEventListener('click', function (e) {
         e.preventDefault();
         window.addNote();
       });
@@ -406,8 +379,8 @@
         notes.unshift(pinnedNote);
       }
       saveNotes();
-      if (window.SyncManager && window.SyncManager.isAvailable()) {
-        var n = notes.find(function (n) { return n === (pinnedNote || notes[idx]); }); // Find the note we just toggled
+      if (SyncManager.isAvailable()) {
+        var n = notes.find(n => n === (pinnedNote || notes[idx])); // Find the note we just toggled
         if (n) SyncManager.saveNote(n.id, "", n.text);
       }
       renderNotes();
@@ -446,7 +419,156 @@
       if (SyncManager.isAvailable()) SyncManager.initialize();
     });
   </script>
-<!-- External JS dependencies removed -->
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>online notepad</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. All tools are free and privacy-friendly.<br>
+    <a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms</a> ·
+    <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Notes & Quick Memo</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">A lightweight digital notepad for capturing thoughts, lists, and reminders instantly.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">History</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">How to Use</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Type your notes in the main text area.</li><li>Your progress is saved locally using browser storage.</li><li>Copy or export your notes when they are ready for formal processing.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Use short, bulleted lists for rapid capture of ideas during meetings or focus sessions."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">More Free Productivity Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stopwatch</a> <a href="pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Unit Converter</a> <a href="weather.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weather</a> <a href="world-clock.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">World Clock</a> <a href="calendar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendar</a> <a href="clipboard-manager.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Clipboard</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Currency</a> <a href="focus-music.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Focus Music</a> <a href="habit-tracker.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script defer src="assets/newsletter.js"></script>
+  
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Notes & Quick Memo</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">A lightweight digital notepad for capturing thoughts, lists, and reminders instantly.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">History</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">How to Use</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Type your notes in the main text area.</li><li>Your progress is saved locally using browser storage.</li><li>Copy or export your notes when they are ready for formal processing.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Use short, bulleted lists for rapid capture of ideas during meetings or focus sessions."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">More Free Productivity Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stopwatch</a> <a href="pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Unit Converter</a> <a href="weather.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weather</a> <a href="world-clock.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">World Clock</a> <a href="calendar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendar</a> <a href="clipboard-manager.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Clipboard</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Currency</a> <a href="focus-music.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Focus Music</a> <a href="habit-tracker.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
+      }
+    });
+  </script>
+
+<nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Back</button>
+</nav>
+<button type="button" data-th-top aria-label="Back to top" title="Back to top" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>
+
+

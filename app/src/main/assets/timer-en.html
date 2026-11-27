@@ -1,38 +1,41 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <!-- Local Version: External trackers removed -->
+  
+  
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Task Timer — TimerHaven</title>
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  <title>Deep Work Timeboxing Session Timer Online | TimerHaven</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
-    content="Track work sessions, focus tasks, and breaks. Learn how to use Task Timer, get productivity tips, FAQs, and read expert articles.">
+    content="Structure your workday with our deep work timeboxing session timer. A minimalist, privacy-first tool to enforce strict time blocks and prevent burnout.">
   <meta name="author" content="Serge Shammas">
   <meta name="datePublished" content="2026-01-09">
   <meta name="dateModified" content="2026-01-09">
-  <link rel="canonical" href="https://timerhaven.com/timer-en.html" />
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/timer-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/timer-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/timer-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/timer-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/timer-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/timer-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/timer-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/timer-en.html" hreflang="x-default" />
+  
+  
+  
+  
+  
+  
+  
+  
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Timer — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Timer. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/timer-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/timer-en.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Timer — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Timer to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/timer-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Structured data (TechArticle pattern for tool + guide relation) -->
   <script type="application/ld+json">
@@ -47,11 +50,13 @@
     "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/timer-en.html"}
   }
   </script>
-  <!-- External CDN dependencies removed -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <style>
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
     }
 
@@ -168,163 +173,61 @@
         max-width: 540px;
       }
     }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-primary {
-      color: #fff;
-      background-color: #007bff;
-      border-color: #007bff;
-    }
-
-    .btn-outline-primary {
-      color: #007bff;
-      border-color: #007bff;
-      background-color: transparent;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
-
-    /* Hide native spin buttons */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-
-    .spin-arrows button:active {
-      background: #e2e8f0 !important;
-      border-radius: 3px;
-    }
   </style>
+  <script>
+  </script>
+  <script src="assets/js/app-interface.js"></script>
+  <script src="assets/js/syncManager.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deep Work Timeboxing Session Timer Online | TimerHaven">
+  <meta property="og:description" content="Structure your workday with our deep work timeboxing session timer. A minimalist, privacy-first tool to enforce strict time blocks and prevent burnout.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/timer-en.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Deep Work Timeboxing Session Timer Online | TimerHaven">
+  <meta name="twitter:description" content="Structure your workday with our deep work timeboxing session timer. A minimalist, privacy-first tool to enforce strict time blocks and prevent burnout.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="timeboxing timer, deep work session timer, timebox tool online, adhd timeboxing, flow state timer">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
 
 <body>
-  <div class="page-wrap">
+    <div class="page-wrap">
     <!-- Removed the page hero that duplicated the tool intro above the card per request -->
     <div class="center-row single" id="center-row">
       <div class="tool-card" role="region" aria-label="Task Timer">
         <!-- Back to main menu should always point to root (/) -->
-        <a href="index.html" class="d-block mb-2" onclick="window.location.href='index.html'; return false;"
-          style="text-decoration:none; color:#0d6efd; font-weight:600;">&larr; Back to
+        <a href="index.html" class="d-block mb-2" style="text-decoration:none; color:#0d6efd; font-weight:600;">&larr; Back to
           Main Menu</a>
         <h3><i class="fa fa-hourglass-half"></i> Task Timer</h3>
-        <div class="tool-intro" id="tool-help" data-preserve="true"
-          style="margin-bottom:.8rem;color:#374151;line-height:1.5;">
-          <p>Measure work sessions, focus tasks, and breaks locally.</p>
+        <div class="mobile-summary">Quick timer — <a href="en/task-timer/task-timer-index.html">Read full guide</a>
         </div>
+        <!-- Visible editorial intro (server-rendered). data-preserve prevents client-side replacements -->
+        <a id="read-guide-btn" class="btn btn-sm btn-primary" href="en/task-timer/task-timer-index.html" rel="help"
+          aria-label="Read full Task Timer guide">Read full guide</a>
         <div class="timer-section" aria-live="polite" style="margin-top:.6rem;">
-          <div class="timer-controls mb-3"
-            style="display:flex; flex-direction:column; align-items:flex-start; gap:0.6rem;">
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <label style="font-weight:600; width:65px; margin:0;">Hours:</label>
-              <div style="position:relative; display:inline-flex; align-items:center;">
-                <input id="hours" type="number" min="0" max="24" value="0" class="form-control"
-                  style="width:75px; padding-right:20px; text-align:center;">
-                <div class="spin-arrows"
-                  style="position:absolute; right:2px; display:flex; flex-direction:column; background:transparent;">
-                  <button type="button" onclick="adjTime('hours',1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▲</button>
-                  <button type="button" onclick="adjTime('hours',-1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▼</button>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <label style="font-weight:600; width:65px; margin:0;">Minutes:</label>
-              <div style="position:relative; display:inline-flex; align-items:center;">
-                <input id="minutes" type="number" min="0" max="59" value="25" class="form-control"
-                  style="width:75px; padding-right:20px; text-align:center;">
-                <div class="spin-arrows"
-                  style="position:absolute; right:2px; display:flex; flex-direction:column; background:transparent;">
-                  <button type="button" onclick="adjTime('minutes',1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▲</button>
-                  <button type="button" onclick="adjTime('minutes',-1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▼</button>
-                </div>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <label style="font-weight:600; width:65px; margin:0;">Seconds:</label>
-              <div style="position:relative; display:inline-flex; align-items:center;">
-                <input id="seconds" type="number" min="0" max="59" value="0" class="form-control"
-                  style="width:75px; padding-right:20px; text-align:center;">
-                <div class="spin-arrows"
-                  style="position:absolute; right:2px; display:flex; flex-direction:column; background:transparent;">
-                  <button type="button" onclick="adjTime('seconds',1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▲</button>
-                  <button type="button" onclick="adjTime('seconds',-1)"
-                    style="border:none;background:none;font-size:10px;padding:0 5px;cursor:pointer;color:#495057;">▼</button>
-                </div>
-              </div>
-            </div>
+          <div class="timer-controls mb-2">
+            <label style="font-weight:600;">Minutes:
+              <input id="minutes" type="number" min="0" max="999" value="25" class="form-control"
+                style="width:80px; display:inline-block; margin-left:.4rem;">
+            </label>
+            <label style="font-weight:600; margin-left:0.8rem;">Seconds:
+              <input id="seconds" type="number" min="0" max="59" value="0" class="form-control"
+                style="width:80px; display:inline-block; margin-left:.4rem;">
+            </label>
           </div>
-          <div id="timerDisplay" class="timer-display">00:25:00</div>
+          <div id="timerDisplay" class="timer-display">25:00</div>
           <div class="timer-btns">
             <button id="startBtn" class="btn btn-success btn-small"><i class="fa fa-play"></i> Start</button>
             <button id="pauseBtn" class="btn btn-secondary btn-small"><i class="fa fa-pause"></i> Pause</button>
@@ -339,13 +242,97 @@
             style="max-height:150px; overflow-y:auto; font-size:0.9rem; border-top:1px solid #eee; padding-top:10px;">
             <div class="text-muted">No sessions logged yet.</div>
           </div>
-
+          <details class="faq-section" style="margin-top:1rem;">
+            <summary style="font-weight:700; font-size:1rem;">FAQs</summary>
+            <ul style="padding-left:1.1rem; color:#374151;">
+              <li><b>Can I set custom durations?</b> Yes, choose any time period.</li>
+              <li><b>Will sessions persist?</b> Yes, your logged sessions are saved locally and synced to the cloud if
+                you are a Pro user.</li>
+              <li><b>Is this free?</b> Yes — all TimerHaven tools are free and privacy-friendly.</li>
+            </ul>
+          </details>
         </div>
       </div>
     </div>
-    <!-- Newsletter Signup Removed -->
+    <!-- Newsletter Signup Section -->
+    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 0;">
+      <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">Optimized Timing</h3>
+        <p class="newsletter-description">
+          Get weekly time-management frameworks, advanced Pomodoro techniques, and flow state protocols.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="form-group">
+            <input type="email" name="email" class="newsletter-input" placeholder="Your email address" required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-button">Join Now</button>
+          </div>
+          <p id="newsletterMessage" style="display: none;"></p>
+          <p class="newsletter-privacy">
+            <small>Respectful of your inbox. View our <a href="privacy.html">Privacy Policy</a>.</small>
+          </p>
+        </form>
+      </div>
+    </div>
+    <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
+</div>
+<footer class="site" style="text-align:center; margin-top:1.5rem; color:#6b7280;">
+{% include "partials/tool-footer.njk" %}
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Task Timer</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">A flexible countdown tool for managing work blocks, cooking times, or focus sessions.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">History</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">How to Use</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Set your desired time using minutes and seconds.</li><li>Click 'Start' to begin the countdown.</li><li>The tool will alert you when the session is complete.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Use the 'Session Log' to record what you achieved during each time block—this builds a record of productivity over time."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">More Free Productivity Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stopwatch</a> <a href="pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Unit Converter</a> <a href="weather.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weather</a> <a href="world-clock.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">World Clock</a> <a href="calendar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendar</a> <a href="clipboard-manager.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Clipboard</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Currency</a> <a href="focus-music.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Focus Music</a> <a href="habit-tracker.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
+        </div>
+    </section>
+    
+</footer>
   </div>
-  <script src="assets/newsletter.js"></script>
+  <script defer src="assets/newsletter.js"></script>
   </div>
   <script>
     (function () {
@@ -354,37 +341,19 @@
       var totalSeconds = 25 * 60;
       var running = false;
       function updateTimerDisplay() {
-        var hrs = Math.floor(totalSeconds / 3600);
-        var min = Math.floor((totalSeconds % 3600) / 60);
+        var min = Math.floor(totalSeconds / 60);
         var sec = totalSeconds % 60;
         var disp = document.getElementById('timerDisplay');
-        if (disp) disp.textContent = String(hrs).padStart(2, '0') + ':' + String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+        if (disp) disp.textContent = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
       }
-
-      window.adjTime = function (id, delta) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var val = parseInt(el.value, 10);
-        if (isNaN(val)) val = 0;
-        val += delta;
-        var max = parseInt(el.max, 10) || 59;
-        var min = parseInt(el.min, 10) || 0;
-        if (val > max) val = max;
-        if (val < min) val = min;
-        el.value = val;
-        setTimerLengths();
-      };
       function setTimerLengths() {
-        var hrEl = document.getElementById('hours');
         var minEl = document.getElementById('minutes');
         var secEl = document.getElementById('seconds');
-        var hr = hrEl ? parseInt(hrEl.value, 10) : 0;
         var min = minEl ? parseInt(minEl.value, 10) : 25;
         var sec = secEl ? parseInt(secEl.value, 10) : 0;
-        hr = isNaN(hr) ? 0 : hr;
         min = isNaN(min) ? 0 : min;
         sec = isNaN(sec) ? 0 : sec;
-        totalSeconds = Math.max(0, hr * 3600 + min * 60 + sec);
+        totalSeconds = Math.max(0, min * 60 + sec);
         updateTimerDisplay();
       }
       // Safe hookup: check elements exist before binding
@@ -392,7 +361,6 @@
         var el = document.getElementById(id);
         if (el) el.addEventListener(ev, fn);
       }
-      safeBind('hours', 'change', setTimerLengths);
       safeBind('minutes', 'change', setTimerLengths);
       safeBind('seconds', 'change', setTimerLengths);
       safeBind('startBtn', 'click', function () {
@@ -419,14 +387,6 @@
       safeBind('resetBtn', 'click', function () {
         if (timer) clearInterval(timer);
         running = false;
-        var hrEl = document.getElementById('hours');
-        var minEl = document.getElementById('minutes');
-        var secEl = document.getElementById('seconds');
-        if (hrEl) hrEl.value = '0';
-        if (minEl) minEl.value = '25';
-        if (secEl) secEl.value = '0';
-        var nameInput = document.getElementById('sessionName');
-        if (nameInput) nameInput.value = '';
         setTimerLengths();
       });
       // initialize
@@ -434,11 +394,11 @@
       // Persistence & Sync
       var sessions = [];
       try {
-        var saved = localStorage.getItem('timerSessions_en');
+        var saved = localStorage.getItem('timerSessions');
         if (saved) sessions = JSON.parse(saved);
       } catch (e) { sessions = []; }
       function saveSessions() {
-        localStorage.setItem('timerSessions_en', JSON.stringify(sessions));
+        localStorage.setItem('timerSessions', JSON.stringify(sessions));
         requestAnimationFrame(renderSessions);
       }
       function renderSessions() {
@@ -449,10 +409,10 @@
           return;
         }
         log.innerHTML = sessions.map(function (s, idx) {
-          return '<div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #f0f0f0; display:flex; justify-content:space-between; align-items:center;">' +
+          return '<div style="margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid #f0f0f0; display:flex; justify-content:space-between; align-items:center;">' +
             '<div><strong>' + (s.name || 'Unnamed Session') + '</strong><br>' +
-            '<span class="text-muted" style="font-size:0.8rem;">' + s.duration + ' — ' + s.date + '</span></div>' +
-            '<button class="btn btn-sm btn-outline-danger" onclick="deleteSession(' + idx + ')" title="Delete session"><i class="fa fa-trash"></i> Delete</button>' +
+            '<span class="text-muted" style="font-size:0.8rem;">' + s.duration + 'm — ' + s.date + '</span></div>' +
+            '<button class="btn btn-sm btn-outline-danger" onclick="deleteSession(' + idx + ')" title="Delete session"><i class="fa fa-trash"></i></button>' +
             '</div>';
         }).join('');
       }
@@ -468,13 +428,8 @@
       safeBind('recordBtn', 'click', function () {
         var nameInput = document.getElementById('sessionName');
         var name = nameInput ? nameInput.value.trim() : '';
-        var hrEl = document.getElementById('hours');
         var minEl = document.getElementById('minutes');
-        var secEl = document.getElementById('seconds');
-        var hrStr = hrEl ? hrEl.value : '0';
-        var minStr = minEl ? minEl.value : '25';
-        var secStr = secEl ? secEl.value : '0';
-        var duration = (parseInt(hrStr) > 0 ? hrStr + 'h ' : '') + minStr + 'm ' + secStr + 's';
+        var duration = minEl ? minEl.value : '25';
         var session = {
           id: 'task_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
           name: name,
@@ -515,7 +470,48 @@
       });
     })();
   </script>
-  <!-- External JS dependencies removed -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
+      }
+    });
+  </script>
+
+<nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Back</button>
+</nav>
+<button type="button" data-th-top aria-label="Back to top" title="Back to top" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
 </body>
 
 </html>
+

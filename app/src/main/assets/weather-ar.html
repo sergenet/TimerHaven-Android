@@ -1,64 +1,51 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/weather-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/weather-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/weather-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/weather-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/weather-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/weather-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/weather-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/weather-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Weather — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Weather. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/weather-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/weather-ar.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Weather — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Weather to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/weather-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
 
   <title>الطقس العالمي — TimerHaven</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description" content="تحقق من الطقس لمدن حول العالم فورًا." />
-  <link href="assets/fontawesome/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
   <style>
     :root {
       --brand: #0d6efd;
       --muted: #6b7c89
     }
-
     html,
     body {
       height: 100%;
     }
-
     body {
       background: #f4f7fb;
-      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
       direction: rtl;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
     .main-container {
       max-width: 920px;
       margin: 2rem auto;
@@ -69,7 +56,6 @@
       min-height: 80vh;
       box-sizing: border-box;
     }
-
     .card {
       background: #fff;
       border-radius: 12px;
@@ -79,7 +65,6 @@
       box-sizing: border-box;
       direction: rtl;
     }
-
     .back-link {
       display: inline-block;
       margin-bottom: .75rem;
@@ -88,11 +73,9 @@
       font-weight: 700;
       direction: ltr;
     }
-
     .back-link:hover {
       text-decoration: underline;
     }
-
     .tool-title {
       color: #185a9d;
       font-size: 1.35rem;
@@ -103,14 +86,32 @@
       font-weight: 700;
       justify-content: flex-end;
     }
-
+    .read-guide-wrap {
+      display: inline-block;
+      margin-bottom: .65rem;
+    }
+    .read-guide {
+      display: inline-flex !important;
+      width: auto !important;
+      max-width: none !important;
+      align-items: center;
+      justify-content: center;
+      padding: .45rem .85rem;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
     .lead {
       color: #374151;
       margin: 0 0 0.9rem 0;
       font-size: 1.05rem;
       text-align: right;
     }
-
     .weather-form-row {
       display: flex;
       gap: .5rem;
@@ -119,7 +120,6 @@
       flex-wrap: wrap;
       direction: rtl;
     }
-
     .weather-result {
       margin-top: 1rem;
       background: #f7fafc;
@@ -130,7 +130,6 @@
       direction: ltr;
       text-align: left;
     }
-
     .powered-by {
       margin-top: 0.6rem;
       font-size: 0.92rem;
@@ -138,7 +137,6 @@
       direction: ltr;
       text-align: left;
     }
-
     .action-row {
       display: flex;
       gap: .7rem;
@@ -147,7 +145,6 @@
       margin-top: .4rem;
       direction: rtl;
     }
-
     #getWeatherBtn {
       min-width: 175px;
       height: 42px;
@@ -161,7 +158,6 @@
       cursor: pointer;
       padding: 0 1.1rem;
     }
-
     #useLocationBtn {
       min-width: 175px;
       height: 42px;
@@ -179,7 +175,6 @@
       text-align: center;
       white-space: nowrap;
     }
-
     .unit-toggle {
       display: inline-flex;
       gap: 6px;
@@ -187,7 +182,6 @@
       margin-left: 6px;
       direction: ltr;
     }
-
     .unit-toggle button {
       border-radius: 8px;
       padding: 6px 10px;
@@ -196,13 +190,20 @@
       cursor: pointer;
       font-weight: 700;
     }
-
     .unit-toggle button.active {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
     }
-
+    .faq-section {
+      margin-top: 1rem;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 4px #e0e7ef;
+      direction: rtl;
+      text-align: right;
+    }
     /* Forecast layout: ensure items render right-to-left and weekday text aligns right */
     .forecast-grid {
       display: grid;
@@ -211,13 +212,11 @@
       margin-top: 0.6rem;
       direction: rtl;
     }
-
     @media(min-width:560px) {
       .forecast-grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
-
     .forecast-day {
       background: #fff;
       border-radius: 8px;
@@ -227,7 +226,6 @@
       direction: rtl;
       text-align: right;
     }
-
     .forecast-day .day {
       font-weight: 700;
       color: #0b2545;
@@ -235,7 +233,6 @@
       text-align: right;
       direction: rtl;
     }
-
     .weather-icon {
       font-size: 1.4rem;
       margin-bottom: .25rem;
@@ -243,7 +240,6 @@
       text-align: center;
       direction: ltr;
     }
-
     .forecast-day .desc {
       color: #374151;
       font-size: .86rem;
@@ -251,43 +247,113 @@
       text-align: center;
       direction: ltr;
     }
-
     .forecast-day .temp {
       margin-top: .3rem;
       color: #185a9d;
       text-align: center;
       direction: ltr;
     }
-
     @media (max-width:750px) {
-
       #getWeatherBtn,
       #useLocationBtn {
         width: 100%;
       }
-
       .weather-form-row {
         flex-direction: column;
         align-items: stretch;
       }
-
       .action-row {
         flex-direction: column;
       }
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="الطقس العالمي — TimerHaven">
+  <meta property="og:description" content="تحقق من الطقس لمدن حول العالم فورًا.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/weather-ar.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ar_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الطقس العالمي — TimerHaven">
+  <meta name="twitter:description" content="تحقق من الطقس لمدن حول العالم فورًا.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ط£ط¯ط§ط© طھظˆظ‚ط¹ط§طھ ط§ظ„ط·ظ‚ط³",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "طھظˆظپط± ط£ط¯ط§ط© ط§ظ„ط·ظ‚ط³ ط¨ظٹط§ظ†ط§طھ ط¬ظˆظٹط© ظˆطھظˆظ‚ط¹ط§طھ ظپظٹ ط§ظ„ظˆظ‚طھ ط§ظ„ظپط¹ظ„ظٹطŒ ظ…ظ…ط§ ظٹط³ط§ط¹ط¯ظƒ ط¹ظ„ظ‰ طھط®ط·ظٹط· ظٹظˆظ…ظƒ ط¨ظ†ط§ط،ً ط¹ظ„ظ‰ ط¯ط±ط¬ط© ط§ظ„ط­ط±ط§ط±ط© ظˆط§ظ„ط±ظٹط§ط­.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
+    <main class="main-container" role="main">
     <article class="card" aria-labelledby="title">
       <a href="index.html" class="back-link">← العودة إلى القائمة الرئيسية</a>
       <div id="title" class="tool-title"><i class="fa fa-cloud-sun"></i> الطقس العالمي</div>
+      <div class="read-guide-wrap">
+        <a id="read-guide-btn" class="read-guide" href="https://timerhaven.com/ar/weather/weather-index.html"
+          target="_blank" rel="noopener">اقرأ الدليل الكامل</a>
+      </div>
       <p class="lead">تحقق من الطقس لمدن حول العالم فورًا.</p>
       <form id="weatherForm" autocomplete="off">
         <div class="weather-form-row">
           <select id="cityDropdown" class="form-select" title="اختر مدينة..." style="min-width:140px; direction:ltr;">
             <option value="">اختر مدينة...</option>
+            <option value="New York">نيويورك</option>
+            <option value="London">لندن</option>
+            <option value="Paris">باريس</option>
+            <option value="Berlin">برلين</option>
+            <option value="Tokyo">طوكيو</option>
+            <option value="Sydney">سيدني</option>
+            <option value="São Paulo">ساو باولو</option>
+            <option value="Moscow">موسكو</option>
+            <option value="Dubai">دبي</option>
+            <option value="Istanbul">اسطنبول</option>
+            <option value="Johannesburg">جوهانسبرغ</option>
+            <option value="Toronto">تورونتو</option>
+            <option value="Mexico City">مكسيكو سيتي</option>
+            <option value="Los Angeles">لوس أنجلوس</option>
+            <option value="Mumbai">مومباي</option>
+            <option value="Cairo">القاهرة</option>
+            <option value="Singapore">سنغافورة</option>
+            <option value="Hong Kong">هونغ كونغ</option>
+            <option value="Bangkok">بانكوك</option>
+            <option value="Seoul">سيؤول</option>
+            <option value="San Francisco">سان فرانسيسكو</option>
+            <option value="Rome">روما</option>
+            <option value="Kolkata">كولكاتا</option>
+            <option value="Jakarta">جاكرتا</option>
+            <option value="Madrid">مدريد</option>
+            <option value="Cape Town">كيب تاون</option>
+            <option value="Lagos">لاغوس</option>
+            <option value="Melbourne">ملبورن</option>
+            <option value="Beijing">بكين</option>
+            <option value="Chicago">شيكاغو</option>
+            <option value="Vancouver">فانكوفر</option>
+            <option value="Auckland">اوكلاند</option>
+            <option value="Hanoi">هانوي</option>
+            <option value="Manila">مانيلا</option>
+            <option value="Warsaw">وارسو</option>
           </select>
           <input type="text" id="cityInput" class="form-control" placeholder="أو ادخل المدينة..."
             title="أو ادخل المدينة..." style="min-width:160px; direction:ltr;">
@@ -304,112 +370,16 @@
       <div id="weatherResult" class="weather-result" aria-live="polite"></div>
       <div class="powered-by">البيانات من <a href="https://open-meteo.com" rel="noopener" target="_blank">Open‑Meteo</a>
       </div>
+      <details class="faq-section" style="margin-top:1rem;">
+        <summary style="font-weight:700; font-size:1rem;">الأسئلة المتكررة</summary>
+        <ul style="padding-left:1.1rem; color:#374151;">
+          <li><strong>ما مدى دقة البيانات؟</strong> البيانات من Open‑Meteo وواجهات برمجة تطبيقات مماثلة.</li>
+          <li><strong>هل يمكنني استخدام موقعي؟</strong> نعم — اضغط <strong>استخدم موقعي</strong>.</li>
+          <li><strong>هل يمكنني إدخال أي مدينة؟</strong> نعم — اكتب المدينة في الحقل.</li>
+        </ul>
+      </details>
     </article>
   </main>
-  <!-- Robust city population script via Open-Meteo Autocomplete -->
-  <script>
-    (function () {
-      const select = document.getElementById('cityDropdown');
-      const cityInput = document.getElementById('cityInput');
-      if (!select) return;
-
-      function escapeHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      const FALLBACK_CITIES = [
-        "Auckland", "Bangkok", "Beijing", "Berlin", "Cairo", "Cape Town", "Chicago", "Dhaka", "Delhi", "Dubai",
-        "Hanoi", "Helsinki", "Hong Kong", "Istanbul", "Jakarta", "Johannesburg", "Kolkata", "Kuala Lumpur",
-        "Lagos", "Lahore", "Lima", "Lisbon", "London", "Los Angeles", "Madrid", "Manila", "Melbourne",
-        "Mexico City", "Milan", "Montreal", "Moscow", "Mumbai", "Nairobi", "New York", "Osaka", "Oslo",
-        "Paris", "Perth", "Prague", "Quito", "Rio de Janeiro", "Riyadh", "Rome", "San Francisco", "Santiago",
-        "São Paulo", "Seoul", "Shanghai", "Shenzhen", "Singapore", "Stockholm", "Sydney", "Taipei", "Tokyo",
-        "Toronto", "Vancouver", "Vienna", "Warsaw", "Wellington"
-      ];
-
-      function getOrCreateList(inputEl) {
-        let ul = inputEl.nextElementSibling;
-        if (!ul || !ul.classList.contains('autocomplete-list')) {
-          ul = document.createElement('ul');
-          ul.className = 'autocomplete-list';
-          ul.style.cssText = 'position:absolute; left:0; right:0; z-index:1000; background:#fff; border:1px solid #ced4da; border-radius:0 0 .25rem .25rem; max-height:200px; overflow-y:auto; margin:0; padding:0; list-style:none; box-shadow:0 4px 6px rgba(0,0,0,0.1); display:none; text-align:left;';
-          inputEl.parentNode.style.position = 'relative';
-          inputEl.parentNode.insertBefore(ul, inputEl.nextSibling);
-        }
-        return ul;
-      }
-
-      function renderAutocomplete(entries, inputEl, targetSel) {
-        const ul = getOrCreateList(inputEl);
-        if (!entries || entries.length === 0) {
-          ul.style.display = 'none';
-          return;
-        }
-        ul.innerHTML = entries.map(c => `<li style="padding:.5rem .75rem; cursor:pointer; font-size:.95rem; border-bottom:1px solid #f0f0f0; color:#333;" data-val="${escapeHtml(c)}">${escapeHtml(c)}</li>`).join('');
-        ul.style.display = 'block';
-
-        ul.querySelectorAll('li').forEach(li => {
-          li.onclick = function () {
-            const val = this.getAttribute('data-val');
-            targetSel.innerHTML = `<option value="${val}" selected>${val}</option>`;
-            targetSel.value = val;
-            inputEl.value = val;
-            ul.style.display = 'none';
-            targetSel.dispatchEvent(new Event('change'));
-          };
-        });
-      }
-
-      let latestQuery = '';
-      async function fetchCities(query, inputEl, targetSel) {
-        latestQuery = query;
-        if (!query || query.length < 2) {
-          renderAutocomplete(FALLBACK_CITIES, inputEl, targetSel);
-          return;
-        }
-        try {
-          let lang = 'en';
-          if (document.documentElement && document.documentElement.lang) {
-            lang = document.documentElement.lang.slice(0, 2);
-          }
-          const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${lang}&format=json`);
-          const data = await res.json();
-          if (latestQuery !== query) return; // Prevent race conditions
-          if (data && data.results && data.results.length > 0) {
-            const mapped = data.results.map(r => r.name + (r.admin1 ? ', ' + r.admin1 : '') + (r.country ? ', ' + r.country : ''));
-            renderAutocomplete(Array.from(new Set(mapped)), inputEl, targetSel);
-            return;
-          }
-        } catch (e) { console.warn("Open-Meteo fetch failed.", e); }
-        if (latestQuery !== query) return;
-        const q = query.toLowerCase();
-        renderAutocomplete(FALLBACK_CITIES.filter(e => e.toLowerCase().includes(q)), inputEl, targetSel);
-      }
-
-      let debounceTimer;
-      if (cityInput) {
-        cityInput.addEventListener('input', (e) => {
-          clearTimeout(debounceTimer);
-          debounceTimer = setTimeout(() => fetchCities(e.target.value.trim(), cityInput, select), 400);
-        });
-        cityInput.addEventListener('focus', (e) => {
-          if (!e.target.value.trim()) fetchCities('', cityInput, select);
-        });
-      }
-
-      document.addEventListener('click', e => {
-        document.querySelectorAll('.autocomplete-list').forEach(ul => {
-          if (!ul.contains(e.target) && e.target !== ul.previousElementSibling) {
-            ul.style.display = 'none';
-          }
-        });
-      });
-
-      select.innerHTML = '<option value="">اختر مدينة...</option>' + FALLBACK_CITIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-
-    })();
-  </script>
-  <!-- full weather logic (unchanged) -->
   <script>
     // Full AR-ready JS with robust mobile-friendly geolocation helper and Monday-first weekday ordering
     const DEFAULT_PAGE_LANG = 'ar';
@@ -438,50 +408,23 @@
     const TEMP_UNIT_KEY = 'timerhavenTempUnit';
     const DEFAULT_UNIT = 'C';
     let LAST_QUERY = null;
-    let CACHED_FORECAST = null;
-    let CACHED_PLACE_NAME = '';
     function getStoredUnit() { try { const u = localStorage.getItem(TEMP_UNIT_KEY); if (u === 'C' || u === 'F') return u; } catch (e) { } return DEFAULT_UNIT; }
     function setStoredUnit(u) { try { localStorage.setItem(TEMP_UNIT_KEY, u); } catch (e) { } }
     function applyUnitUI() { const u = getStoredUnit(); const c = document.getElementById('unitC'), f = document.getElementById('unitF'); if (!c || !f) return; if (u === 'C') { c.classList.add('active'); f.classList.remove('active'); } else { f.classList.add('active'); c.classList.remove('active'); } }
     function reapplyLastQuery() {
       if (!LAST_QUERY) return;
-      const resultEl = document.getElementById('weatherResult');
-      if (CACHED_FORECAST) {
-        resultEl.innerHTML = renderOpenMeteo(CACHED_FORECAST, CACHED_PLACE_NAME);
-        return;
-      }
       if (LAST_QUERY.type === 'coords' && LAST_QUERY.lat != null && LAST_QUERY.lon != null) {
-        fetchOpenMeteoForecast(LAST_QUERY.lat, LAST_QUERY.lon).then(fore => {
-          if (fore) {
-            CACHED_FORECAST = fore;
-            CACHED_PLACE_NAME = LAST_QUERY.placeName || '';
-            resultEl.innerHTML = renderOpenMeteo(fore, CACHED_PLACE_NAME);
-          }
-        });
+        fetchOpenMeteoForecast(LAST_QUERY.lat, LAST_QUERY.lon).then(fore => { try { document.getElementById('weatherResult').innerHTML = renderOpenMeteo(fore, LAST_QUERY.placeName || ''); } catch (e) { } });
       } else if (LAST_QUERY.type === 'city' && LAST_QUERY.city) {
         fetchWeather(LAST_QUERY.city);
       } else if (LAST_QUERY.type === 'backend' && LAST_QUERY.city) {
         fetchBackendCity(LAST_QUERY.city);
       }
     }
-
-    // ---- Robust unit toggle handlers (no debug helpers exposed) ----
-    (function () {
-      function switchUnit(u) {
-        try {
-          if (getStoredUnit() === u) return;
-          setStoredUnit(u);
-          applyUnitUI();
-          CACHED_FORECAST = null;
-          reapplyLastQuery();
-        } catch (err) { }
-      }
-      const btnC = document.getElementById('unitC');
-      const btnF = document.getElementById('unitF');
-      if (btnC) btnC.onclick = (e) => { e.preventDefault(); switchUnit('C'); };
-      if (btnF) btnF.onclick = (e) => { e.preventDefault(); switchUnit('F'); };
-    })();
-    // ---- end unit handlers ----
+    try {
+      document.getElementById('unitC').addEventListener('click', function () { setStoredUnit('C'); applyUnitUI(); reapplyLastQuery(); });
+      document.getElementById('unitF').addEventListener('click', function () { setStoredUnit('F'); applyUnitUI(); reapplyLastQuery(); });
+    } catch (e) { }
     function t(key, vars) {
       const dict = UI_STRINGS[PAGE_LANG] || UI_STRINGS[DEFAULT_PAGE_LANG] || {};
       let s = dict[key] || '';
@@ -559,8 +502,7 @@
       return parts.join('');
     }
     function geocodeCity(city) {
-      const cityName = city.split(",")[0].trim();
-      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=${PAGE_LANG}`;
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=${PAGE_LANG}`;
       return fetch(url).then(r => r.json()).then(j => {
         if (j && Array.isArray(j.results) && j.results.length > 0) {
           const r0 = j.results[0];
@@ -617,13 +559,12 @@
       resultEl.innerHTML = 'جارٍ التحميل...';
       geocodeCity(city).then(geo => {
         if (geo && geo.latitude != null && geo.longitude != null) {
-          LAST_QUERY = { type: 'coords', lat: geo.latitude, lon: geo.longitude, placeName: geo.name, city: city };
+          LAST_QUERY = { type: 'city', city };
           fetchOpenMeteoForecast(geo.latitude, geo.longitude).then(fore => {
             if (!fore) return fetchBackendCity(city);
             try {
-              CACHED_FORECAST = fore;
-              CACHED_PLACE_NAME = geo.name || city;
-              resultEl.innerHTML = renderOpenMeteo(fore, CACHED_PLACE_NAME);
+              LAST_QUERY = { type: 'coords', lat: geo.latitude, lon: geo.longitude, placeName: geo.name, city: city };
+              resultEl.innerHTML = renderOpenMeteo(fore, geo.name || city);
             } catch (e) {
               console.error('renderOpenMeteo error', e);
               resultEl.innerHTML = '<span style="color:#b00;">' + t('FETCH_ERROR') + '</span>';
@@ -634,41 +575,7 @@
         }
       }).catch(() => fetchBackendCity(city));
     }
-
     // UI wiring
-    try {
-      const dd = document.getElementById('cityDropdown');
-      if (dd) {
-        dd.addEventListener('change', function () {
-          const input = document.getElementById('cityInput');
-          if (input) input.value = this.value;
-          if (this.value) fetchWeather(this.value);
-        });
-      }
-      const cityInput = document.getElementById('cityInput');
-      if (cityInput) {
-        cityInput.addEventListener('input', function () {
-          const val = this.value.trim();
-          const dd2 = document.getElementById('cityDropdown');
-          let found = false;
-          if (dd2) {
-            for (let i = 0; i < dd2.options.length; i++) {
-              if (dd2.options[i].value.toLowerCase() === val.toLowerCase()) { dd2.selectedIndex = i; found = true; break; }
-            }
-            if (!found) dd2.selectedIndex = 0;
-          }
-        });
-      }
-      const form = document.getElementById('weatherForm');
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const city = (document.getElementById('cityInput') && document.getElementById('cityInput').value.trim()) || (document.getElementById('cityDropdown') && document.getElementById('cityDropdown').value);
-          fetchWeather(city);
-        });
-      }
-    } catch (e) { console.warn(e); }
-
     try {
       document.getElementById('cityDropdown').addEventListener('change', function () {
         document.getElementById('cityInput').value = this.value;
@@ -861,7 +768,92 @@
       };
     })();
   </script>
-  <script src="assets/fontawesome/js/all.min.js"></script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">إعلان</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    &copy; 2025 تايمرهافن. جميع الأدوات مجانية وتحترم الخصوصية.<br>
+    <a href="privacy.html">الخصوصية</a> ·
+    <a href="terms.html">شروط الخدمة</a> ·
+    <a href="contact.html">اتصل بنا</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="rtl" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: right;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">توقعات الطقس</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">بيانات جوية حية لمساعدتك في تخطيط يومك.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">التاريخ</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">كيفية الاستخدام</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-right: 1.25rem;"><li>حدد مدينتك.</li><li>راجع درجة الحرارة والرطوبة.</li><li>تحقق من توقعات الأسبوع.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"تحقق من سرعة الرياح إذا كنت تخطط للقيادة أو العمل في الهواء الطلق."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">المزيد من أدوات الإنتاجية المجانية</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">مؤقت المهام</a> <a href="stopwatch-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">ساعة الإيقاف</a> <a href="pomodoro-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">بومودورو</a> <a href="unit-converter-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">محول الوحدات</a> <a href="weather-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الطقس</a> <a href="world-clock-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الساعة العالمية</a> <a href="calendar-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">التقويم</a> <a href="clipboard-manager-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الحافظة</a> <a href="countdown-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العد التنازلي</a> <a href="currency-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العملات</a> <a href="focus-music-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">موسيقى التركيز</a> <a href="habit-tracker-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العادات</a> <a href="meeting-planner-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الاجتماعات</a> <a href="notes-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الملاحظات</a> <a href="password-generator-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">كلمات المرور</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
+<nav class="th-page-nav" aria-label="الرئيسية / رجوع" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; الرئيسية</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; رجوع</button>
+</nav>
+<button type="button" data-th-top aria-label="إلى الأعلى" title="إلى الأعلى" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

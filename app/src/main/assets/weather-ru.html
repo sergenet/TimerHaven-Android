@@ -1,63 +1,36 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
-
 <head>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/weather-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/weather-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/weather-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/weather-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/weather-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/weather-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/weather-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/weather-en.html" hreflang="x-default" />
-  <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Weather — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Weather. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/weather-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/weather-ru.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Weather — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Weather to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/weather-share-image.png">
-
-  <!-- Multilingual SEO -->
-  <!-- Social Media Optimization -->
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  <!-- Multilingual SEO & Social Media Optimization -->
 
   <title>Погода в мире — TimerHaven</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description" content="Проверьте погоду в городах по всему миру мгновенно.">
-  <link href="assets/fontawesome/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
   <style>
     :root {
       --brand: #0d6efd;
       --muted: #6b7c89
     }
-
     html,
     body {
       height: 100%;
     }
-
     body {
       background: #f4f7fb;
-      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
     .main-container {
       max-width: 920px;
       margin: 2rem auto;
@@ -68,7 +41,6 @@
       min-height: 80vh;
       box-sizing: border-box;
     }
-
     .card {
       background: #fff;
       border-radius: 12px;
@@ -77,7 +49,6 @@
       padding: 1.6rem 1.5rem;
       box-sizing: border-box;
     }
-
     .back-link {
       display: inline-block;
       margin-bottom: .75rem;
@@ -85,11 +56,9 @@
       text-decoration: none;
       font-weight: 700;
     }
-
     .back-link:hover {
       text-decoration: underline;
     }
-
     .tool-title {
       color: #185a9d;
       font-size: 1.35rem;
@@ -99,13 +68,31 @@
       gap: .5rem;
       font-weight: 700;
     }
-
+    .read-guide-wrap {
+      display: inline-block;
+      margin-bottom: .6rem;
+    }
+    .read-guide {
+      display: inline-flex !important;
+      width: auto !important;
+      max-width: none !important;
+      align-items: center;
+      justify-content: center;
+      padding: .45rem .85rem;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
     .lead {
       color: #374151;
       margin: 0 0 0.9rem 0;
       font-size: 1.05rem;
     }
-
     .weather-form-row {
       display: flex;
       gap: .5rem;
@@ -113,7 +100,6 @@
       align-items: center;
       flex-wrap: wrap;
     }
-
     .weather-result {
       margin-top: 1rem;
       background: #f7fafc;
@@ -122,13 +108,11 @@
       font-size: 1.15em;
       min-height: 48px;
     }
-
     .powered-by {
       margin-top: 0.6rem;
       font-size: 0.92rem;
       color: var(--muted);
     }
-
     .action-row {
       display: flex;
       gap: .7rem;
@@ -136,7 +120,6 @@
       align-items: center;
       margin-top: .4rem;
     }
-
     #getWeatherBtn {
       min-width: 175px;
       height: 42px;
@@ -150,7 +133,6 @@
       cursor: pointer;
       padding: 0 1.1rem;
     }
-
     #useLocationBtn {
       min-width: 175px;
       height: 42px;
@@ -168,14 +150,12 @@
       text-align: center;
       white-space: nowrap;
     }
-
     .unit-toggle {
       display: inline-flex;
       gap: 6px;
       align-items: center;
       margin-left: 6px;
     }
-
     .unit-toggle button {
       border-radius: 8px;
       padding: 6px 10px;
@@ -184,13 +164,11 @@
       cursor: pointer;
       font-weight: 700;
     }
-
     .unit-toggle button.active {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
     }
-
     .faq-section {
       margin-top: 1rem;
       background: #f7fafc;
@@ -198,20 +176,17 @@
       padding: 1rem;
       box-shadow: 0 1px 4px #e0e7ef;
     }
-
     .forecast-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 0.6rem;
     }
-
     @media(min-width:560px) {
       .forecast-grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
-
     .forecast-day {
       background: #fff;
       border-radius: 8px;
@@ -220,59 +195,126 @@
       text-align: center;
       font-size: 0.95rem;
     }
-
     .forecast-day .day {
       font-weight: 700;
       color: #0b2545;
       margin-bottom: .25rem;
     }
-
     .weather-icon {
       font-size: 1.4rem;
       margin-bottom: .25rem;
       display: block;
     }
-
     .forecast-day .desc {
       color: #374151;
       font-size: .86rem;
       margin-top: .25rem;
     }
-
     .forecast-day .temp {
       margin-top: .3rem;
       color: #185a9d;
     }
-
     @media (max-width:750px) {
-
       #getWeatherBtn,
       #useLocationBtn {
         width: 100%;
       }
-
       .weather-form-row {
         flex-direction: column;
         align-items: stretch;
       }
-
       .action-row {
         flex-direction: column;
       }
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Погода в мире — TimerHaven">
+  <meta property="og:description" content="Проверьте погоду в городах по всему миру мгновенно.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/weather-ru.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Погода в мире — TimerHaven">
+  <meta name="twitter:description" content="Проверьте погоду в городах по всему миру мгновенно.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ذںر€ذ¾ذ³ذ½ذ¾ذ· ذ؟ذ¾ذ³ذ¾ذ´ر‹",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "ذکذ½رپر‚ر€رƒذ¼ذµذ½ر‚ ذ؟ر€ذ¾ذ³ذ½ذ¾ذ·ذ° ذ؟ذ¾ذ³ذ¾ذ´ر‹ ذ؟ر€ذµذ´ذ¾رپر‚ذ°ذ²ذ»رڈرµر‚ ذ°ر‚ذ¼ذ¾رپر„ذµر€ذ½ر‹ذµ ذ´ذ°ذ½ذ½ر‹ذµ ذ² ر€ذµذ°ذ»رŒذ½ذ¾ذ¼ ذ²ر€ذµذ¼ذµذ½ذ¸, ذ؟ذ¾ذ¼ذ¾ذ³ذ°رڈ ذ²ذ°ذ¼ ذ؟ذ»ذ°ذ½ذ¸ر€ذ¾ذ²ذ°ر‚رŒ ذ´ذµذ½رŒ ذ² ذ·ذ°ذ²ذ¸رپذ¸ذ¼ذ¾رپر‚ذ¸ ذ¾ر‚ ر‚ذµذ¼ذ؟ذµر€ذ°ر‚رƒر€ر‹, ذ¾رپذ°ذ´ذ؛ذ¾ذ² ذ¸ ذ²ذµر‚ر€ذ°.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
+    <main class="main-container" role="main">
     <article class="card" aria-labelledby="title">
       <a href="index.html" class="back-link">&larr; Вернуться в главное меню</a>
       <div id="title" class="tool-title"><i class="fa fa-cloud-sun"></i> Погода в мире</div>
+      <div class="read-guide-wrap">
+        <a id="read-guide-btn" class="read-guide" href="https://timerhaven.com/ru/weather/weather-index.html"
+          target="_blank" rel="noopener">Прочитать полный гид</a>
+      </div>
       <p class="lead">Проверьте погоду в городах по всему миру мгновенно.</p>
       <form id="weatherForm" autocomplete="off">
         <div class="weather-form-row">
           <select id="cityDropdown" class="form-select" title="Выберите город..." style="min-width:140px;">
             <option value="">Выберите город...</option>
+            <option value="New York">Нью-Йорк</option>
+            <option value="London">Лондон</option>
+            <option value="Paris">Париж</option>
+            <option value="Berlin">Берлин</option>
+            <option value="Tokyo">Токио</option>
+            <option value="Sydney">Сидней</option>
+            <option value="São Paulo">Сан-Паулу</option>
+            <option value="Moscow">Москва</option>
+            <option value="Dubai">Дубай</option>
+            <option value="Istanbul">Стамбул</option>
+            <option value="Johannesburg">Джоханнесбург</option>
+            <option value="Toronto">Торонто</option>
+            <option value="Mexico City">Мехико</option>
+            <option value="Los Angeles">Лос-Анджелес</option>
+            <option value="Mumbai">Мумбаи</option>
+            <option value="Cairo">Каир</option>
+            <option value="Singapore">Сингапур</option>
+            <option value="Hong Kong">Гонконг</option>
+            <option value="Bangkok">Бангкок</option>
+            <option value="Seoul">Сеул</option>
+            <option value="San Francisco">Сан-Франциско</option>
+            <option value="Rome">Рим</option>
+            <option value="Kolkata">Калькутта</option>
+            <option value="Jakarta">Джакарта</option>
+            <option value="Madrid">Мадрид</option>
+            <option value="Cape Town">Кейптаун</option>
+            <option value="Lagos">Лагос</option>
+            <option value="Melbourne">Мельбурн</option>
+            <option value="Beijing">Пекин</option>
+            <option value="Chicago">Чикаго</option>
+            <option value="Vancouver">Ванкувер</option>
+            <option value="Auckland">Окленд</option>
+            <option value="Hanoi">Ханой</option>
+            <option value="Manila">Манила</option>
+            <option value="Warsaw">Варшава</option>
           </select>
           <input type="text" id="cityInput" class="form-control" placeholder="Или введите город..."
             title="Или введите город..." style="min-width:160px;">
@@ -290,112 +332,17 @@
       <div id="weatherResult" class="weather-result" aria-live="polite"></div>
       <div class="powered-by">Данные от <a href="https://open-meteo.com" target="_blank" rel="noopener">Open‑Meteo</a>
       </div>
+      <details class="faq-section" style="margin-top:1rem;">
+        <summary style="font-weight:700; font-size:1rem;">Часто задаваемые вопросы</summary>
+        <ul style="padding-left:1.1rem; color:#374151;">
+          <li><strong>Насколько точные данные?</strong> Данные предоставляются Open‑Meteo и подобными сервисами.</li>
+          <li><strong>Могу ли я использовать своё местоположение?</strong> Да — нажмите <strong>Использовать моё
+              местоположение</strong>.</li>
+          <li><strong>Могу ли я ввести любой город?</strong> Да — введите название города.</li>
+        </ul>
+      </details>
     </article>
   </main>
-  <!-- Robust city population script via Open-Meteo Autocomplete -->
-  <script>
-    (function () {
-      const select = document.getElementById('cityDropdown');
-      const cityInput = document.getElementById('cityInput');
-      if (!select) return;
-
-      function escapeHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      const FALLBACK_CITIES = [
-        "Auckland", "Bangkok", "Beijing", "Berlin", "Cairo", "Cape Town", "Chicago", "Dhaka", "Delhi", "Dubai",
-        "Hanoi", "Helsinki", "Hong Kong", "Istanbul", "Jakarta", "Johannesburg", "Kolkata", "Kuala Lumpur",
-        "Lagos", "Lahore", "Lima", "Lisbon", "London", "Los Angeles", "Madrid", "Manila", "Melbourne",
-        "Mexico City", "Milan", "Montreal", "Moscow", "Mumbai", "Nairobi", "New York", "Osaka", "Oslo",
-        "Paris", "Perth", "Prague", "Quito", "Rio de Janeiro", "Riyadh", "Rome", "San Francisco", "Santiago",
-        "São Paulo", "Seoul", "Shanghai", "Shenzhen", "Singapore", "Stockholm", "Sydney", "Taipei", "Tokyo",
-        "Toronto", "Vancouver", "Vienna", "Warsaw", "Wellington"
-      ];
-
-      function getOrCreateList(inputEl) {
-        let ul = inputEl.nextElementSibling;
-        if (!ul || !ul.classList.contains('autocomplete-list')) {
-          ul = document.createElement('ul');
-          ul.className = 'autocomplete-list';
-          ul.style.cssText = 'position:absolute; left:0; right:0; z-index:1000; background:#fff; border:1px solid #ced4da; border-radius:0 0 .25rem .25rem; max-height:200px; overflow-y:auto; margin:0; padding:0; list-style:none; box-shadow:0 4px 6px rgba(0,0,0,0.1); display:none; text-align:left;';
-          inputEl.parentNode.style.position = 'relative';
-          inputEl.parentNode.insertBefore(ul, inputEl.nextSibling);
-        }
-        return ul;
-      }
-
-      function renderAutocomplete(entries, inputEl, targetSel) {
-        const ul = getOrCreateList(inputEl);
-        if (!entries || entries.length === 0) {
-          ul.style.display = 'none';
-          return;
-        }
-        ul.innerHTML = entries.map(c => `<li style="padding:.5rem .75rem; cursor:pointer; font-size:.95rem; border-bottom:1px solid #f0f0f0; color:#333;" data-val="${escapeHtml(c)}">${escapeHtml(c)}</li>`).join('');
-        ul.style.display = 'block';
-
-        ul.querySelectorAll('li').forEach(li => {
-          li.onclick = function () {
-            const val = this.getAttribute('data-val');
-            targetSel.innerHTML = `<option value="${val}" selected>${val}</option>`;
-            targetSel.value = val;
-            inputEl.value = val;
-            ul.style.display = 'none';
-            targetSel.dispatchEvent(new Event('change'));
-          };
-        });
-      }
-
-      let latestQuery = '';
-      async function fetchCities(query, inputEl, targetSel) {
-        latestQuery = query;
-        if (!query || query.length < 2) {
-          renderAutocomplete(FALLBACK_CITIES, inputEl, targetSel);
-          return;
-        }
-        try {
-          let lang = 'en';
-          if (document.documentElement && document.documentElement.lang) {
-            lang = document.documentElement.lang.slice(0, 2);
-          }
-          const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${lang}&format=json`);
-          const data = await res.json();
-          if (latestQuery !== query) return; // Prevent race conditions
-          if (data && data.results && data.results.length > 0) {
-            const mapped = data.results.map(r => r.name + (r.admin1 ? ', ' + r.admin1 : '') + (r.country ? ', ' + r.country : ''));
-            renderAutocomplete(Array.from(new Set(mapped)), inputEl, targetSel);
-            return;
-          }
-        } catch (e) { console.warn("Open-Meteo fetch failed.", e); }
-        if (latestQuery !== query) return;
-        const q = query.toLowerCase();
-        renderAutocomplete(FALLBACK_CITIES.filter(e => e.toLowerCase().includes(q)), inputEl, targetSel);
-      }
-
-      let debounceTimer;
-      if (cityInput) {
-        cityInput.addEventListener('input', (e) => {
-          clearTimeout(debounceTimer);
-          debounceTimer = setTimeout(() => fetchCities(e.target.value.trim(), cityInput, select), 400);
-        });
-        cityInput.addEventListener('focus', (e) => {
-          if (!e.target.value.trim()) fetchCities('', cityInput, select);
-        });
-      }
-
-      document.addEventListener('click', e => {
-        document.querySelectorAll('.autocomplete-list').forEach(ul => {
-          if (!ul.contains(e.target) && e.target !== ul.previousElementSibling) {
-            ul.style.display = 'none';
-          }
-        });
-      });
-
-      select.innerHTML = '<option value="">Выберите город...</option>' + FALLBACK_CITIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-
-    })();
-  </script>
-  <!-- full weather logic (unchanged) -->
   <script>
     // RU page JS with robust mobile-friendly geolocation helper
     const DEFAULT_PAGE_LANG = 'ru';
@@ -442,7 +389,7 @@
     let LAST_QUERY = null;
     function getStoredUnit() { try { const u = localStorage.getItem(TEMP_UNIT_KEY); if (u === 'C' || u === 'F') return u; } catch (e) { } return DEFAULT_UNIT; }
     function setStoredUnit(u) { try { localStorage.setItem(TEMP_UNIT_KEY, u); } catch (e) { } }
-    function applyUnitUI() { const u = getStoredUnit(); const c = document.getElementById('unitC'), f = document.getElementById('unitF'); if (!c || !f) return; if (u === 'C') { c.classList.add('active'); f.classList.remove('active'); } else { f.classList.add('active'); c.classList.remove('active'); } }
+    function applyUnitUI() { const u = getStoredUnit(); const c = document.getElementById('unitC'), f = document.getElementById('unitF'); if (u === 'C') { c.classList.add('active'); f.classList.remove('active'); } else { f.classList.add('active'); c.classList.remove('active'); } }
     function reapplyLastQuery() {
       if (!LAST_QUERY) return;
       if (LAST_QUERY.type === 'coords' && LAST_QUERY.lat != null && LAST_QUERY.lon != null) {
@@ -453,23 +400,10 @@
         fetchBackendCity(LAST_QUERY.city);
       }
     }
-
-    // ---- Robust unit toggle handlers (no debug helpers exposed) ----
-    (function () {
-      function switchUnit(u) {
-        try {
-          if (getStoredUnit() === u) return;
-          setStoredUnit(u);
-          applyUnitUI();
-          reapplyLastQuery();
-        } catch (err) { }
-      }
-      const btnC = document.getElementById('unitC');
-      const btnF = document.getElementById('unitF');
-      if (btnC) btnC.onclick = (e) => { e.preventDefault(); switchUnit('C'); };
-      if (btnF) btnF.onclick = (e) => { e.preventDefault(); switchUnit('F'); };
-    })();
-    // ---- end unit handlers ----
+    try {
+      document.getElementById('unitC').addEventListener('click', function () { setStoredUnit('C'); applyUnitUI(); reapplyLastQuery(); });
+      document.getElementById('unitF').addEventListener('click', function () { setStoredUnit('F'); applyUnitUI(); reapplyLastQuery(); });
+    } catch (e) { }
     function t(key, vars) {
       const dict = UI_STRINGS[PAGE_LANG] || UI_STRINGS[DEFAULT_PAGE_LANG] || {};
       let s = dict[key] || '';
@@ -536,8 +470,7 @@
       return parts.join('');
     }
     function geocodeCity(city) {
-      const cityName = city.split(",")[0].trim();
-      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=${PAGE_LANG}`;
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=${PAGE_LANG}`;
       return fetch(url).then(r => r.json()).then(j => {
         if (j && Array.isArray(j.results) && j.results.length > 0) {
           const r0 = j.results[0];
@@ -610,42 +543,64 @@
         }
       }).catch(() => fetchBackendCity(city));
     }
-
     // UI wiring
-    try {
-      const dd = document.getElementById('cityDropdown');
-      if (dd) {
-        dd.addEventListener('change', function () {
-          const input = document.getElementById('cityInput');
-          if (input) input.value = this.value;
-          if (this.value) fetchWeather(this.value);
-        });
-      }
-      const cityInput = document.getElementById('cityInput');
-      if (cityInput) {
-        cityInput.addEventListener('input', function () {
-          const val = this.value.trim();
-          const dd2 = document.getElementById('cityDropdown');
-          let found = false;
-          if (dd2) {
-            for (let i = 0; i < dd2.options.length; i++) {
-              if (dd2.options[i].value.toLowerCase() === val.toLowerCase()) { dd2.selectedIndex = i; found = true; break; }
-            }
-            if (!found) dd2.selectedIndex = 0;
+    const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+    const FALLBACK_CITIES = ["Москва", "Санкт-Петербург", "Новосибирск", "Екатеринбург", "Казань", "Нижний Новгород", "Челябинск", "Самара"];
+    let CITIES_DATA = null;
+    async function loadCitiesData() {
+      if (CITIES_DATA) return CITIES_DATA;
+      for (const path of TRY_PATHS) {
+        try {
+          const response = await fetch(path, { cache: 'no-cache' });
+          if (response.ok) {
+            const data = await response.json();
+            CITIES_DATA = data;
+            return data;
           }
-        });
+        } catch (e) { console.warn(`Failed to load cities from ${path}:`, e); }
       }
-      const form = document.getElementById('weatherForm');
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const city = (document.getElementById('cityInput') && document.getElementById('cityInput').value.trim()) || (document.getElementById('cityDropdown') && document.getElementById('cityDropdown').value);
-          fetchWeather(city);
-        });
+      return null;
+    }
+    async function populateCityDropdown() {
+      const select = document.getElementById('cityDropdown');
+      if (!select) return;
+      const cities = await loadCitiesData();
+      let list = [];
+      if (cities) {
+        if (Array.isArray(cities)) list = cities;
+        else if (cities.cities && Array.isArray(cities.cities)) list = cities.cities;
       }
-    } catch (e) { console.warn(e); }
-
-
+      if (!list || list.length === 0) list = FALLBACK_CITIES.map(n => ({ name: n }));
+      const names = list.map(item => typeof item === 'object' ? item.name : item);
+      const unique = Array.from(new Set(names.map(s => (s || '').trim()).filter(Boolean)));
+      unique.sort((a, b) => a.localeCompare(b, PAGE_LANG, { sensitivity: 'base' }));
+      const placeholder = select.querySelector('option[value=""]') ? select.querySelector('option[value=""]').outerHTML : '<option value="">Выберите город...</option>';
+      select.innerHTML = placeholder + unique.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+    function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    document.getElementById('cityDropdown').addEventListener('change', function () {
+      document.getElementById('cityInput').value = this.value;
+      if (this.value) fetchWeather(this.value);
+    });
+    document.getElementById('cityInput').addEventListener('input', function () {
+      const val = this.value.trim();
+      const dd = document.getElementById('cityDropdown');
+      let found = false;
+      for (let i = 0; i < dd.options.length; i++) {
+        if (dd.options[i].value.toLowerCase() === val.toLowerCase()) { dd.selectedIndex = i; found = true; break; }
+      }
+      if (!found) dd.selectedIndex = 0;
+    });
+    document.getElementById('weatherForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const city = document.getElementById('cityInput').value.trim() || document.getElementById('cityDropdown').value;
+      fetchWeather(city);
+    });
+    // The closing '}' for a 'try' block was here, but it seems misplaced.
+    // Assuming it was meant to wrap the UI wiring, it's removed as per instruction.
+    try { if (!localStorage.getItem(TEMP_UNIT_KEY)) localStorage.setItem(TEMP_UNIT_KEY, DEFAULT_UNIT); } catch (e) { }
+    applyUnitUI();
+    populateCityDropdown();
     // Expose helper for external/native injection
     window._injectedFetchByCoords = window._injectedFetchByCoords || function (lat, lon, placeName) {
       try {
@@ -794,7 +749,96 @@
       };
     })();
   </script>
-  <script src="assets/fontawesome/js/all.min.js"></script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Реклама</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>local weather</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Все инструменты бесплатны и уважают вашу конфиденциальность.<br>
+    <a href="privacy.html">Конфиденциальность</a> ·
+    <a href="terms.html">Условия использования</a> ·
+    <a href="contact.html">Контакт</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">ذںر€ذ¾ذ³ذ½ذ¾ذ· ذ؟ذ¾ذ³ذ¾ذ´ر‹</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">ذکذ½رپر‚ر€رƒذ¼ذµذ½ر‚ ذ؟ر€ذ¾ذ³ذ½ذ¾ذ·ذ° ذ؟ذ¾ذ³ذ¾ذ´ر‹ ذ؟ر€ذµذ´ذ¾رپر‚ذ°ذ²ذ»رڈرµر‚ ذ°ر‚ذ¼ذ¾رپر„ذµر€ذ½ر‹ذµ ذ´ذ°ذ½ذ½ر‹ذµ ذ² ر€ذµذ°ذ»رŒذ½ذ¾ذ¼ ذ²ر€ذµذ¼ذµذ½ذ¸, ذ؟ذ¾ذ¼ذ¾ذ³ذ°رڈ ذ²ذ°ذ¼ ذ؟ذ»ذ°ذ½ذ¸ر€ذ¾ذ²ذ°ر‚رŒ ذ´ذµذ½رŒ ذ² ذ·ذ°ذ²ذ¸رپذ¸ذ¼ذ¾رپر‚ذ¸ ذ¾ر‚ ر‚ذµذ¼ذ؟ذµر€ذ°ر‚رƒر€ر‹, ذ¾رپذ°ذ´ذ؛ذ¾ذ² ذ¸ ذ²ذµر‚ر€ذ°.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">История</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Как пользоваться</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>ذ ذ°ذ·ر€ذµرˆذ¸ر‚ذµ ذ´ذ¾رپر‚رƒذ؟ ذ؛ ذ¼ذµرپر‚ذ¾ذ؟ذ¾ذ»ذ¾ذ¶ذµذ½ذ¸رژ ذ¸ذ»ذ¸ ذ²ذ²ذµذ´ذ¸ر‚ذµ ذ½ذ°ذ·ذ²ذ°ذ½ذ¸ذµ ذ²ذ°رˆذµذ³ذ¾ ذ³ذ¾ر€ذ¾ذ´ذ°.</li><li>ذںر€ذ¾رپذ¼ذ¾ر‚ر€ذ¸ر‚ذµ ر‚ذµذ؛رƒر‰رƒرژ ر‚ذµذ¼ذ؟ذµر€ذ°ر‚رƒر€رƒ, ذ²ذ»ذ°ذ¶ذ½ذ¾رپر‚رŒ ذ¸ ذ¸ذ؛ذ¾ذ½ذ؛رƒ رپذ¾رپر‚ذ¾رڈر½ذ¸رڈ.</li><li>ذںر€ذ¾ذ²ذµر€رŒر‚ذµ ذ؟ر€ذ¾ذ³ذ½ذ¾ذ· ذ½ذ° 7 ذ´ذ½ذµذ¹ ذ´ذ»رڈ ذ´ذ¾ذ»ذ³ذ¾رپر€ذ¾ر‡ذ½ذ¾ذ³ذ¾ ذ؟ذ»ذ°ذ½ذ¸ر€ذ¾ذ²ذ°ذ½ذ¸رڈ.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"ذ’رپذµذ³ذ´ذ° ذ؟ر€ذ¾ذ²ذµر€رڈر¹ر‚ذµ ر‚ذµذ¼ذ؟ذµر€ذ°ر‚رƒر€رƒ 'ذ‍ر‰رƒر‰ذ°ذµر‚رپرڈ ذ؛ذ°ذ؛', ذ؛ذ¾ر‚ذ¾ر€ذ°رڈ رƒر‡ذ¸ر‚ر‹ذ²ذ°ذµر‚ ذ²ذµر‚ذµر€ ذ¸ ذ²ذ»ذ°ذ¶ذ½ذ¾رپر‚رŒ ذ´ذ»رڈ ذ±ذ¾ذ»ذµذµ ر‚ذ¾ر‡ذ½ذ¾ذ¹ ذ¾ر†ذµذ½ذ؛ذ¸."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Больше бесплатных инструментов</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Таймер задач</a> <a href="stopwatch-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Секуندوмер</a> <a href="pomodoro-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Помодоро</a> <a href="unit-converter-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Конвертер единиц</a> <a href="weather-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Погода</a> <a href="world-clock-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Мировые часы</a> <a href="calendar-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Календарь</a> <a href="clipboard-manager-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Буфер обмена</a> <a href="countdown-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Обратный отсчет</a> <a href="currency-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Валюта</a> <a href="focus-music-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Музыка Фокус</a> <a href="habit-tracker-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Привычки</a> <a href="meeting-planner-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Встречи</a> <a href="notes-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Заметки</a> <a href="password-generator-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Пароли</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
+<nav class="th-page-nav" aria-label="Главная / Назад" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Главная</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Назад</button>
+</nav>
+<button type="button" data-th-top aria-label="Наверх" title="Наверх" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

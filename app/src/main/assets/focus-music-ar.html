@@ -1,318 +1,355 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+  
+  
 
-    gtag('config', 'G-X7WBE4P25');
-  </script>
-
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8"/>
+  <title>موسيقى التركيز — TimerHaven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/focus-music-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/focus-music-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description" content="استمع إلى موسيقى تساعدك على التركيز. اختر الضوضاء البيضاء، المطر، موجات ألفا، الكلاسيك، أمواج البحر أو أجواء المقهى."/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <style>
+    :root{--brand:#0b63a0;--muted:#6b7c89;--card:#fff;--bg:#fbfeff}
+    html,body{height:100%}
+    body{
+      background:var(--bg);
+      font-family:'Montserrat', Arial, sans-serif; font-display: swap;
+      color:var(--text-dark,#102a43);
+      margin:0;
+      padding:2rem;
+      direction:rtl;
+    }
+    .container { max-width:720px; margin:0 auto; }
+    .card { background:var(--card); border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.06); padding:1.6rem 1.5rem; box-sizing:border-box; }
+    /* Back link and title */
+    .back-link { display:inline-block; margin-bottom:.75rem; color:#007bff !important; text-decoration:none; font-weight:700; }
+    .back-link:hover { text-decoration:underline; }
+    .tool-title { font-size:1.35rem; margin:0 0 .4rem 0; display:flex; align-items:center; gap:.4rem; color:#185a9d; justify-content:flex-end; }
+    /* Read full guide button */
+    .read-guide {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      margin:.25rem 0 .9rem 0;
+      padding:.45rem .7rem;
+      border-radius:8px;
+      background:#007bff !important;
+      color:#fff !important;
+      text-decoration:none;
+      font-weight:700;
+      font-size:.95rem;
+      border:none;
+      box-shadow:0 6px 18px rgba(0,123,255,0.08);
+    }
+    .help-section { color:var(--muted); margin-bottom:.8rem; text-align:right; }
+    .music-player label { margin-right:.5rem; display:block; margin-bottom:.3rem; font-weight:600; text-align:right; }
+    .faq-section { margin-top:1.1rem; margin-bottom:0.3rem; font-size:1rem; background:#f7fafc; border-radius:8px; padding:1rem; box-shadow:0 1px 4px #e0e7ef; direction:rtl; text-align:right; }
+    .faq-section summary { font-weight:700; font-size:1.02rem; cursor:pointer; text-align:right; }
+    .faq-section ul { margin-top:.5rem; color:var(--muted); padding-right:1rem; }
+    /* Player controls (compact) */
+    .player-controls { display:flex; gap:.5rem; align-items:center; justify-content:flex-end; margin-bottom:.6rem; }
+    .player-controls .btn { padding:.28rem .6rem; font-size:.95rem; line-height:1; }
+    @media (max-width:900px) { .card { padding:1rem; } }
+  </style>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Focus Music — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Focus Music. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/focus-music-share-image.png">
+  <meta property="og:title" content="موسيقى التركيز — TimerHaven">
+  <meta property="og:description" content="استمع إلى موسيقى تساعدك على التركيز. اختر الضوضاء البيضاء، المطر، موجات ألفا، الكلاسيك، أمواج البحر أو أجواء المقهى.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta property="og:url" content="https://timerhaven.com/focus-music-ar.html">
   <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Focus Music — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Focus Music to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/focus-music-share-image.png">
-
-  <title>موسيقى التركيز — TimerHaven</title>
-  <meta name="description"
-    content="استمع لموسيقى التركيز، الضجيج الأبيض، وأصوات الطبيعة لتعزيز إنتاجيتك. تخلص من المشتتات وأنجز مهامك بوضوح ذهني." />
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet" />
-  <style>
-    :root {
-      --brand: #0b63a0;
-      --muted: #6b7c89;
-      --card: #fff;
-      --bg: #f4f7fb
+  <meta name="twitter:title" content="موسيقى التركيز — TimerHaven">
+  <meta name="twitter:description" content="استمع إلى موسيقى تساعدك على التركيز. اختر الضوضاء البيضاء، المطر، موجات ألفا، الكلاسيك، أمواج البحر أو أجواء المقهى.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="focus music online, lofi study music, deep work music, concentration sounds, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ظ…ظˆط³ظٹظ‚ظ‰ ط§ظ„طھط±ظƒظٹط² ظˆظ†ط¨ط¶ط§طھ ط§ظ„ط£ط°ظ†ظٹظ†",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "ط£ط¯ط§ط© طµظˆطھظٹط© ظ„طھط­ط³ظٹظ† ط§ظ„طھط±ظƒظٹط² ظˆطھظ‚ظ„ظٹظ„ ط§ظ„ظ‚ظ„ظ‚ ط¨ط§ط³طھط®ط¯ط§ظ… ظ…ظ†ط§ط¸ط± طµظˆطھظٹط©.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
     }
-
-    body {
-      background: var(--bg);
-      font-family: 'Montserrat', Arial, sans-serif;
-      color: #102a43;
-      margin: 0;
-      padding: 0;
-      direction: rtl;
-    }
-
-    .main-container {
-      max-width: 1200px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      min-height: 90vh;
-      box-sizing: border-box;
-    }
-
-    .tool-card {
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 2px 12px #e0e7ef;
-      width: 420px;
-      padding: 1.6rem 1.5rem;
-      box-sizing: border-box;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: .75rem;
-      color: var(--brand, #0d6efd) !important;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .tool-title {
-      font-size: 1.35rem;
-      margin: 0 0 .4rem 0;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-      color: #185a9d;
-    }
-
-    .music-player label {
-      display: block;
-      margin-bottom: .3rem;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      color: #fff;
-      background-color: #007bff;
-      border-color: #007bff;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-select {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      color: #495057;
-      background-color: #fff;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-      text-align: right;
-    }
-
-    @media (max-width:900px) {
-      .tool-card {
-        width: 98vw;
-        padding: 1rem;
-      }
-    }
-  </style>
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
-    <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link"
-        onclick="window.location.href='index.html'; return false;">&rarr; العودة إلى القائمة الرئيسية</a>
+    <script>try{ localStorage.setItem('timerhavenLang','ar'); }catch(e){};</script>
+  <main class="container" role="main">
+    <section class="card tool-card" aria-labelledby="tool-title">
+      <a href="index.html" class="back-link" id="back-link">← العودة إلى القائمة الرئيسية</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-music"></i> موسيقى التركيز</div>
-
+      <!-- Read full guide (Arabic canonical path) -->
+      <p style="margin:0 0 .6rem 0; text-align:right;">
+        <a id="read-guide-btn" class="read-guide" href="https://timerhaven.com/ar/focus-music/focus-music-index.html" role="button" target="_blank" rel="noopener">اقرأ المقال الكامل</a>
+      </p>
+      <div class="help-section" id="tool-help">عزز تركيزك وإنتاجيتك مع موسيقى ثبت علمياً أنها تساعد على التركيز. اختر أصواتاً مريحة: ضوضاء بيضاء، مطر، موجات ألفا، موسيقى كلاسيك، أمواج البحر أو أجواء المقهى.</div>
       <div class="music-player">
         <label for="music-select" id="music-label">اختر قائمة تشغيل:</label>
-        <select id="music-select" class="form-select mb-2">
-          <option value="white">ضجيج أبيض</option>
+        <select id="music-select" class="form-select mb-2" style="max-width:360px; float:right;">
+          <option value="white">ضوضاء بيضاء</option>
           <option value="rain">مطر</option>
           <option value="alpha">موجات ألفا</option>
-          <option value="classical">كلاسيكي</option>
-          <option value="ocean">أمواج المحيط</option>
-          <option value="cafe">أجواء المقهى</option>
+          <option value="classical">موسيقى كلاسيك</option>
+          <option value="ocean">أمواج البحر</option>
+          <option value="cafe">أجواء مقهى</option>
         </select>
-        <div class="form-check mb-2">
+        <div class="form-check mb-2" style="display:inline-block; margin-left:12px; float:right;">
           <input class="form-check-input" type="checkbox" id="music-loop">
           <label class="form-check-label" for="music-loop" id="loop-label-text">تكرار المقطع</label>
         </div>
-        <div class="player-controls" role="toolbar" aria-label="Audio controls"
-          style="display:flex; gap:0.5rem; align-items:center; margin-bottom:.6rem; margin-top:.6rem; justify-content: flex-start; flex-direction: row-reverse;">
-          <button class="btn btn-primary btn-sm" id="play-btn" aria-label="Play">تشغيل</button>
-          <button class="btn btn-secondary btn-sm" id="pause-btn" aria-label="Pause">إيقاف مؤقت</button>
-          <button class="btn btn-danger btn-sm" id="stop-btn" aria-label="Stop">إيقاف</button>
+        <div style="clear:both;"></div>
+        <div class="player-controls" role="toolbar" aria-label="عناصر التحكم بالصوت">
+          <button class="btn btn-primary btn-sm" id="play-btn" aria-label="تشغيل">تشغيل</button>
+          <button class="btn btn-danger btn-sm" id="stop-btn" aria-label="إيقاف">إيقاف</button>
         </div>
         <audio id="focus-audio" style="display:none;" controls></audio>
       </div>
+      <details class="faq-section">
+        <summary id="faq-title">الأسئلة الشائعة</summary>
+        <ul id="faq-list">
+          <li><b>هل يمكن تكرار المقطع؟</b> نعم — فعّل خانة "تكرار المقطع" أو استخدم التحكم بالتكرار في مشغل الصوت بعد الضغط على تشغيل.</li>
+          <li><b>هل تعمل دون اتصال؟</b> لا — المسارات تُبث من خوادم بعيدة، لذا يلزم اتصال إنترنت.</li>
+          <li><b>هل يمكن إضافة الموسيقى الخاصة بي؟</b> ليس بعد. إذا رغبت بهذه الميزة، أخبرنا وسننظر في إضافتها.</li>
+        </ul>
+      </details>
     </section>
   </main>
   <script>
     const tracks = {
-      white: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-      rain: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-      alpha: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-      classical: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
-      ocean: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
-      cafe: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+      white:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      rain:     "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      alpha:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      classical:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+      ocean:    "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+      cafe:     "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
     };
     const focusMusicTranslations = {
       en: {
-        "back-link": "← Back to Main Menu",
-        "tool-title": "Focus Music",
-        "music-label": "Select a playlist:",
-        "music-white": "White Noise",
-        "music-rain": "Rain",
-        "music-alpha": "Alpha Waves",
-        "music-classical": "Classical",
-        "music-ocean": "Ocean Waves",
-        "music-cafe": "Cafe Ambience",
-        "loop-label": "Loop track",
-        "play": "Play",
-        "stop": "Stop",
-        "pause": "Pause"
+        "language-label":"Language:",
+        "back-link":"← Back to Main Menu",
+        "tool-title":"Focus Music",
+        "tool-help":"Enhance your concentration and productivity with music scientifically shown to help focus. Choose soothing sounds: white noise, rain, alpha waves, classical, ocean waves, or cafe ambience.",
+        "music-label":"Select a playlist:",
+        "music-white":"White Noise",
+        "music-rain":"Rain",
+        "music-alpha":"Alpha Waves",
+        "music-classical":"Classical",
+        "music-ocean":"Ocean Waves",
+        "music-cafe":"Cafe Ambience",
+        "loop-label":"Loop track",
+        "play":"Play",
+        "stop":"Stop",
+        "faq-title":"FAQs",
+        "faq-list": `<li><b>Can I loop tracks?</b> Yes — enable the "Loop track" checkbox or use the audio player's loop control after pressing Play.</li>
+          <li><b>Does this work offline?</b> No — tracks stream from remote servers, so an internet connection is required.</li>
+          <li><b>Can I add my own music?</b> Not yet. If you'd like this feature, tell us and we'll evaluate adding user uploads or playlist imports.</li>`,
+        "howto-article-btn":"Read full guide",
+        "howto-article-link":"https://timerhaven.com/en/focus-music/focus-music-index.html"
       },
       ar: {
-        "back-link": "← العودة إلى القائمة الرئيسية",
-        "tool-title": "موسيقى التركيز",
-        "music-label": "اختر قائمة تشغيل:",
-        "music-white": "ضجيج أبيض",
-        "music-rain": "مطر",
-        "music-alpha": "موجات ألفا",
-        "music-classical": "كلاسيكي",
-        "music-ocean": "أمواج المحيط",
-        "music-cafe": "أجواء المقهى",
-        "loop-label": "تكرار المقطع",
-        "play": "تشغيل",
-        "stop": "إيقاف",
-        "pause": "إيقاف مؤقت"
+        "language-label":"اللغة:",
+        "back-link":"← العودة إلى القائمة الرئيسية",
+        "tool-title":"موسيقى التركيز",
+        "tool-help":"عزز تركيزك وإنتاجيتك مع موسيقى ثبت علمياً أنها تساعد على التركيز. اختر أصواتاً مريحة: ضوضاء بيضاء، مطر، موجات ألفا، موسيقى كلاسيك، أمواج البحر أو أجواء المقهى.",
+        "music-label":"اختر قائمة تشغيل:",
+        "music-white":"ضوضاء بيضاء",
+        "music-rain":"مطر",
+        "music-alpha":"موجات ألفا",
+        "music-classical":"موسيقى كلاسيك",
+        "music-ocean":"أمواج البحر",
+        "music-cafe":"أجواء مقهى",
+        "loop-label":"تكرار المقطع",
+        "play":"تشغيل",
+        "stop":"إيقاف",
+        "faq-title":"الأسئلة الشائعة",
+        "faq-list": `<li><b>هل يمكن تكرار المقطع؟</b> نعم — فعّل خانة "تكرار المقطع" أو استخدم التحكم بالتكرار في مشغل الصوت بعد الضغط على تشغيل.</li>
+          <li><b>هل تعمل دون اتصال؟</b> لا — المسارات تُبث من خوادم بعيدة، لذا يلزم اتصال إنترنت.</li>
+          <li><b>هل يمكن إضافة الموسيقى الخاصة بي؟</b> ليس بعد. إذا رغبت بهذه الميزة، أخبرنا وسننظر في إضافتها.</li>`,
+        "howto-article-btn":"اقرأ المقال الكامل",
+        "howto-article-link":"https://timerhaven.com/ar/focus-music/focus-music-index.html"
       }
+      // other languages may be added as needed
     };
-
     function getLang() {
-      try { return (localStorage.getItem('timerhavenLang') || 'ar').slice(0, 2); } catch (e) { return 'ar'; }
+      try { return (localStorage.getItem('timerhavenLang') || 'ar').slice(0,2); } catch (e) { return 'ar'; }
     }
-
     function applyLanguage(lang) {
-      lang = (lang || getLang()).slice(0, 2);
+      lang = (lang || getLang()).slice(0,2);
       const t = focusMusicTranslations[lang] || focusMusicTranslations['ar'];
       document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
       const back = document.getElementById('back-link');
       if (back) back.textContent = t['back-link'] || '';
       const toolTitle = document.getElementById('tool-title');
       if (toolTitle) toolTitle.innerHTML = `<i class="fa fa-music"></i> ${t['tool-title'] || ''}`;
-
+      const help = document.getElementById('tool-help');
+      if (help) help.textContent = t['tool-help'] || '';
       const musicLabel = document.getElementById('music-label');
       if (musicLabel) musicLabel.textContent = t['music-label'] || '';
       const ms = document.getElementById('music-select');
       if (ms && ms.options) {
-        ms.options[0].text = t['music-white'] || '';
-        ms.options[1].text = t['music-rain'] || '';
-        ms.options[2].text = t['music-alpha'] || '';
-        ms.options[3].text = t['music-classical'] || '';
-        ms.options[4].text = t['music-ocean'] || '';
-        ms.options[5].text = t['music-cafe'] || '';
+        ms.options[0].text = t['music-white'] || 'ضوضاء بيضاء';
+        ms.options[1].text = t['music-rain'] || 'مطر';
+        ms.options[2].text = t['music-alpha'] || 'موجات ألفا';
+        ms.options[3].text = t['music-classical'] || 'موسيقى كلاسيك';
+        ms.options[4].text = t['music-ocean'] || 'أمواج البحر';
+        ms.options[5].text = t['music-cafe'] || 'أجواء مقهى';
       }
       const loopText = document.getElementById('loop-label-text');
-      if (loopText) loopText.textContent = t['loop-label'] || '';
+      if (loopText) loopText.textContent = t['loop-label'] || 'تكرار المقطع';
       const playBtn = document.getElementById('play-btn');
-      if (playBtn) playBtn.textContent = t['play'] || '';
-      const pauseBtn = document.getElementById('pause-btn');
-      if (pauseBtn) pauseBtn.textContent = t['pause'] || '';
+      if (playBtn) playBtn.textContent = t['play'] || 'تشغيل';
       const stopBtn = document.getElementById('stop-btn');
-      if (stopBtn) stopBtn.textContent = t['stop'] || '';
+      if (stopBtn) stopBtn.textContent = t['stop'] || 'إيقاف';
+      const faqTitle = document.getElementById('faq-title');
+      if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
+      const faqList = document.getElementById('faq-list');
+      if (faqList) faqList.innerHTML = t['faq-list'] || '';
+      const readBtn = document.getElementById('read-guide-btn');
+      if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'اقرأ المقال الكامل'; readBtn.href = t['howto-article-link'] || 'https://timerhaven.com/ar/focus-music/focus-music-index.html'; }
     }
-
-    window.addEventListener('storage', function (e) {
-      if (e.key === 'timerhavenLang') applyLanguage((e.newValue || 'ar').slice(0, 2));
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'timerhavenLang') applyLanguage((e.newValue || 'ar').slice(0,2));
     });
-
     function playMusic() {
-      const sel = document.getElementById("music-select").value;
-      const audio = document.getElementById("focus-audio");
-      if (audio.src !== tracks[sel]) {
-        audio.src = tracks[sel];
-        audio.load();
-      }
-      audio.loop = document.getElementById("music-loop").checked;
-      audio.style.display = "block";
-      audio.play().catch((e) => { console.warn("Playback failed", e); });
+      const sel = document.getElementById('music-select').value;
+      const audio = document.getElementById('focus-audio');
+      audio.src = tracks[sel];
+      audio.loop = document.getElementById('music-loop').checked;
+      audio.style.display = 'block';
+      audio.load();
+      audio.play().catch(()=>{ /* ignore autoplay restrictions */ });
     }
-
-    function pauseMusic() {
-      const audio = document.getElementById("focus-audio");
-      if (audio) audio.pause();
-    }
-
     function stopMusic() {
-      const audio = document.getElementById("focus-audio");
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-        audio.style.display = "none";
-      }
+      const audio = document.getElementById('focus-audio');
+      audio.pause();
+      audio.currentTime = 0;
+      audio.style.display = 'none';
     }
-
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
       applyLanguage(getLang());
       const playBtn = document.getElementById('play-btn');
-      const pauseBtn = document.getElementById('pause-btn');
       const stopBtn = document.getElementById('stop-btn');
       const loopCb = document.getElementById('music-loop');
       if (playBtn) playBtn.addEventListener('click', playMusic);
-      if (pauseBtn) pauseBtn.addEventListener('click', pauseMusic);
       if (stopBtn) stopBtn.addEventListener('click', stopMusic);
-      if (loopCb) loopCb.addEventListener('change', function () { const a = document.getElementById("focus-audio"); if (a) a.loop = this.checked; });
+      if (loopCb) loopCb.addEventListener('change', function(){ document.getElementById('focus-audio').loop = this.checked; });
+      // Ensure option labels are populated in local-file cases
+      const ms = document.getElementById('music-select');
+      if (ms && (!ms.options[0].text || ms.options[0].text.trim() === "")) applyLanguage(getLang());
     });
   </script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">إعلان</span>
+</div>
+<footer style="direction:rtl; text-align:right; margin-top:1.2rem; color:var(--muted);">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>focus music online</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. جميع الأدوات مجانية وتحترم الخصوصية.<br/>
+    <a href="privacy.html">سياسة الخصوصية</a> ·
+    <a href="terms.html">الشروط</a> ·
+    <a href="contact.html">اتصل بنا</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="rtl" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: right;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">موسيقى التركيز</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">نغمات هادئة لتحفيز العمل العميق والتركيز.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">التاريخ</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">كيفية الاستخدام</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-right: 1.25rem;"><li>اختر نوع الموسيقى.</li><li>استخدم سماعات الرأس.</li><li>ابدأ جلسة التركيز.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"نغمات البيانو والضوضاء البيضاء هي الأفضل للدراسة."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">المزيد من أدوات الإنتاجية المجانية</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">مؤقت المهام</a> <a href="stopwatch-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">ساعة الإيقاف</a> <a href="pomodoro-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">بومودورو</a> <a href="unit-converter-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">محول الوحدات</a> <a href="weather-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الطقس</a> <a href="world-clock-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الساعة العالمية</a> <a href="calendar-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">التقويم</a> <a href="clipboard-manager-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الحافظة</a> <a href="countdown-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العد التنازلي</a> <a href="currency-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العملات</a> <a href="focus-music-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">موسيقى التركيز</a> <a href="habit-tracker-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العادات</a> <a href="meeting-planner-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الاجتماعات</a> <a href="notes-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الملاحظات</a> <a href="password-generator-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">كلمات المرور</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <p style="margin-top:1rem; text-align:right;"><a class="cta" href="ar/focus-music/focus-music-index.html">اقرأ المقال الكامل</a></p>
+
+<nav class="th-page-nav" aria-label="الرئيسية / رجوع" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; الرئيسية</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; رجوع</button>
+</nav>
+<button type="button" data-th-top aria-label="إلى الأعلى" title="إلى الأعلى" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

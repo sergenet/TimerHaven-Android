@@ -1,311 +1,347 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
-
 <head>
-  <!-- Local Version: External trackers removed -->
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1" name="viewport" />
   <title>Einheitenumrechner</title>
-  <meta name="description"
-    content="Konvertieren Sie Länge, Gewicht, Temperatur und mehr. Erfahren Sie, wie der Umrechner funktioniert, erhalten Sie Tipps und Artikel.">
-  <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-en.html" hreflang="x-default" />
+<meta name="description" content="Konvertieren Sie Länge, Gewicht, Temperatur und mehr. Erfahren Sie, wie der Umrechner funktioniert, erhalten Sie Tipps und Artikel.">
+  <meta
+    content="Konvertieren Sie Länge, Gewicht, Temperatur und mehr. Erfahren Sie, wie der Umrechner funktioniert, erhalten Sie Tipps und Artikel."
+    name="description" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
   <style>
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
     }
-
-    .main-container {
+    .page-wrap {
       max-width: 1200px;
       margin: 2rem auto;
       padding: 0 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      min-height: 90vh;
-      box-sizing: border-box;
     }
-
+    .top-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: .6rem;
+      margin-bottom: .6rem;
+    }
+    .language-select {
+      width: 220px;
+      border-radius: 10px;
+      padding: .28rem .6rem;
+      border: 1px solid rgba(13, 110, 253, 0.25);
+      background: #fff;
+      color: #0d6efd;
+    }
+    .center-row {
+      display: flex;
+      gap: 1.6rem;
+      justify-content: center;
+      align-items: stretch;
+    }
+    /* stretch children to same height */
+    .article-card,
     .tool-card {
       background: #fff;
       border-radius: 16px;
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-      width: 520px;
-      padding: 1.6rem 1.5rem;
+      padding: 1.3rem;
       box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
     }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: .75rem;
-      color: var(--brand, #0d6efd) !important;
-      text-decoration: none;
-      font-weight: 700;
+    /* Set matching minimum heights so left and right cards align visually */
+    .article-card {
+      width: 330px;
+      min-width: 200px;
+      min-height: 340px;
+      justify-content: space-between;
+      align-items: flex-start;
     }
-
-    .tool-title {
+    .tool-card {
+      width: 520px;
+      min-width: 240px;
+      min-height: 340px;
+    }
+    .article-card h2 {
+      color: #185a9d;
+      font-size: 1.25rem;
+      margin-bottom: .6rem;
+    }
+    .tool-card h3 {
       color: #185a9d;
       font-size: 1.35rem;
-      margin: 0 0 .6rem 0;
-      display: flex;
-      align-items: center;
-      gap: .5rem;
+      margin-bottom: .5rem;
     }
-
+    .converter-form {
+      display: flex;
+      gap: .5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
     .converter-result {
       font-weight: 700;
       font-size: 1.12em;
       margin-bottom: 1rem;
-      color: #102a43;
       display: flex;
       gap: .6rem;
       align-items: center;
     }
-
     .faq-section {
       margin-top: 1rem;
       background: #f7fafc;
       border-radius: 8px;
       padding: 1rem;
-      box-shadow: 0 1px 4px #e0e7ef;
     }
-
-    .mobile-summary {
-      display: none;
-      margin-bottom: .6rem;
-      color: #51606b;
-      font-size: .95rem;
+    .btn-small {
+      padding: .35rem .7rem;
+      font-size: .9rem;
     }
-
-    @media (max-width:520px) {
-      .mobile-summary {
-        display: block;
-      }
-
-      .unit-section {
-        order: 1;
-      }
-
-      .tool-intro {
-        order: 2;
-      }
-
-      .tool-intro p {
-        display: none;
-      }
-
-      .tool-card {
-        width: 94vw;
-        padding: 12px;
-      }
+    .unit-filter {
+      max-width: 220px;
     }
-
-    @media (max-width:900px) {
-      .tool-card {
-        width: 98vw;
-        padding: 1rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .unit-row {
-        flex-direction: column !important;
-        align-items: stretch !important;
-      }
-
-      .unit-row select {
-        width: 100% !important;
-        min-width: 0 !important;
-      }
-
-      .swap-btn {
-        align-self: center;
-        transform: rotate(90deg);
-      }
-    }
-
-    /* Basic Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      color: #fff;
-      background-color: #0d6efd;
-      border-color: #0d6efd;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-outline-success {
-      color: #198754;
-      border-color: #198754;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control,
-    .form-select {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
-
-    .small-muted {
-      font-size: 0.85rem;
-      color: #6b7c89;
-    }
-
     .swap-btn,
     .copy-btn {
-      background: #f7fafc;
-      border: 1px solid #d0d0d0;
-      padding: 4px 8px;
-      border-radius: 4px;
-      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid #e6eef8;
+      background: #fff;
+      padding: .35rem .6rem;
+      cursor: pointer
     }
-
-    .swap-btn.active {
-      background: #0d6efd;
-      color: #fff;
-      border-color: #0d6efd;
+    .data-mode {
+      display: flex;
+      gap: .25rem;
     }
-
-    .hidden {
+    footer.site {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #6b7280;
+    }
+    @media (max-width:900px) {
+      .center-row {
+        flex-direction: column;
+        align-items: center;
+      }
+      .article-card,
+      .tool-card {
+        width: 98%;
+        max-width: 540px;
+      }
+    }
+    /* HIDE the visible language selector while keeping the markup and JS intact */
+    .top-row {
       display: none !important;
     }
+    .small-muted {
+      color: #6b7280;
+      font-size: .9rem;
+    }
   </style>
-  <script>
-  </script>
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Einheitenumrechner">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/unit-converter-de.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Einheitenumrechner">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="online unit converter, metric to imperial converter, unit conversion tool, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Einheitenumrechner",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Ein Einheitenumrechner ist ein Werkzeug, mit dem eine Messung von einer Einheit in eine andere umgerechnet werden kann, ohne die tatsأ¤chliche Menge zu verأ¤ndern. Er ist fأ¼r Wissenschaft, Technik und den Alltag unerlأ¤sslich.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
-    <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" onclick="window.location.href='index.html'; return false;">← Zurück zum
-        Hauptmenü</a>
-      <h3 id="tool-title" class="tool-title"><i class="fa fa-ruler-combined"></i> Einheitenumrechner</h3>
-      <div class="tool-intro" id="tool-help" data-preserve="true"
-        style="margin-bottom:.8rem;color:#374151;line-height:1.5;display:none;">
-      </div>
-      <!-- Converter UI -->
-      <div class="unit-section">
-        <form class="converter-form" id="unitForm" aria-label="Einheitenumrechner">
-          <label for="typeSelect" class="small-muted" style="align-self:center;">Kategorie</label>
-          <select id="typeSelect" class="form-select" style="max-width:160px;" aria-label="Kategorie">
-            <option value="length">Länge</option>
-            <option value="weight">Gewicht</option>
-            <option value="temperature">Temperatur</option>
-            <option value="volume">Volumen</option>
-            <option value="area">Fläche</option>
-            <option value="speed">Geschwindigkeit</option>
-            <option value="time">Zeit</option>
-            <option value="pressure">Druck</option>
-            <option value="energy">Energie</option>
-            <option value="power">Leistung</option>
-            <option value="data">Daten</option>
-            <option value="fuel">Kraftstoffverbrauch</option>
-            <option value="angle">Winkel</option>
-            <option value="frequency">Frequenz</option>
-          </select>
-          <input type="number" id="inputValue" class="form-control" placeholder="Wert" style="max-width:120px;"
-            aria-label="Wert" step="any">
-          <div style="display:flex;flex-direction:column;gap:.35rem;">
-            <input id="unitFilter" class="form-control unit-filter" placeholder="Einheiten filtern..."
-              title="Einheiten filtern..." />
-            <div class="unit-row" style="display:flex;gap:.5rem;align-items:center;">
-              <select id="fromUnit" class="form-select" style="min-width:160px; flex:1;" aria-label="From"></select>
-              <button type="button" id="swapBtn" class="swap-btn" title="Einheiten tauschen"
-                aria-label="Einheiten tauschen">&#8644;</button>
-              <select id="toUnit" class="form-select" style="min-width:160px; flex:1;" aria-label="To"></select>
-            </div>
+    <div class="page-wrap">
+    <div class="top-row">
+      <label for="language-select-top" style="align-self:center; font-weight:600; margin-right:.5rem;">Language:</label>
+      <select aria-label="Language selector" class="language-select" id="language-select-top">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option selected="" value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+        <option value="el">Ελληνικά</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+    <div class="text-center mb-4">
+      <h1 style="margin-bottom:.25rem;">Einheitenumrechner</h1>
+      <p class="lead" style="color:#374151; margin-bottom:1rem;">Konvertieren Sie Länge, Gewicht, Temperatur und mehr.
+        Erfahren Sie, wie der Umrechner funktioniert, erhalten Sie Tipps und Artikel.</p>
+    </div>
+    <div class="center-row">
+      <!-- Tool card (converter) -->
+      <div aria-label="Unit Converter" class="tool-card" role="region">
+        <a class="back-link" href="index.html">← Zurück zum Hauptmenü</a>
+        <h3><i class="fa fa-ruler-combined"></i> Einheitenumrechner</h3>
+        <div style="display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:.6rem;">
+          <div style="flex:1;min-width:220px;">
+            <label class="small-muted" for="typeSelect">Kategorie</label>
+            <select class="form-select" id="typeSelect" style="width:100%;">
+              <option value="length">Länge</option>
+              <option value="weight">Gewicht</option>
+              <option value="temperature">Temperatur</option>
+              <option value="volume">Volumen</option>
+              <option value="area">Fläche</option>
+              <option value="speed">Geschwindigkeit</option>
+              <option value="time">Zeit</option>
+              <option value="pressure">Druck</option>
+              <option value="energy">Energie</option>
+              <option value="power">Leistung</option>
+              <option value="data">Daten</option>
+              <option value="fuel">Kraftstoffverbrauch</option>
+              <option value="angle">Winkel</option>
+              <option value="frequency">Frequenz</option>
+            </select>
           </div>
-          <div style="display:flex;flex-direction:column;gap:.35rem;align-items:flex-end;">
-            <label for="precisionSelect" class="small-muted" style="margin:0;">Genauigkeit</label>
-            <select id="precisionSelect" class="form-select" style="max-width:96px;" aria-label="Genauigkeit">
+          <div style="min-width:140px;">
+            <label class="small-muted" for="precisionSelect">Genauigkeit</label>
+            <select id="precisionSelect" class="form-select" style="width:100%;">
               <option value="6">6</option>
               <option value="5">5</option>
-              <option value="4">4</option>
+              <option value="4" selected>4</option>
               <option value="3">3</option>
-              <option value="2" selected>2</option>
+              <option value="2">2</option>
               <option value="1">1</option>
               <option value="0">0</option>
             </select>
           </div>
-          <div style="width:100%"></div>
-          <div style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem;">
-            <button type="submit" class="btn btn-primary" id="convertBtn">Konvertieren</button>
-            <button type="button" class="btn btn-outline-danger" id="clearBtn">Löschen</button>
-            <button type="button" id="copyBtn" class="btn btn-outline-success" title="Ergebnis kopieren"><i
-                class="fa fa-copy"></i> Kopieren</button>
-            <div id="dataModeContainer" style="display:flex;flex-direction:column;gap:.25rem;margin-left:6px;">
-              <label class="small-muted" style="margin:0;">Datenmodus</label>
-              <div style="display:flex;gap:.25rem;">
-                <button type="button" id="dataModeSI" class="swap-btn active" title="SI (1000)">SI</button>
-                <button type="button" id="dataModeBin" class="swap-btn" title="Binary (1024)">Bin</button>
-              </div>
-            </div>
+          <div style="min-width:160px;">
+            <label class="small-muted" for="unitFilter">Einheiten filtern</label>
+            <input id="unitFilter" class="form-control unit-filter" data-template="Filter Einheiten..." placeholder="Filter Einheiten..." />
           </div>
+        </div>
+        <form class="converter-form" id="unitForm" aria-label="Converter form">
+          <input type="number" id="inputValue" class="form-control" placeholder="Wert" style="max-width:140px;"
+            aria-label="Eingabewert" step="any">
+          <select id="fromUnit" class="form-select" style="min-width:160px;"></select>
+          <button type="button" id="swapBtn" class="swap-btn" title="Einheiten tauschen"
+            aria-label="Einheiten tauschen"><i class="fa fa-exchange-alt"></i></button>
+          <select id="toUnit" class="form-select" style="min-width:160px;"></select>
+          <button type="submit" class="btn btn-primary btn-sm" id="convertBtn">Konvertieren</button>
+          <button type="button" id="copyBtn" class="copy-btn" title="Ergebnis kopieren"
+            aria-label="Ergebnis kopieren"><i class="fa fa-copy"></i></button>
         </form>
-        <div id="unitResult" class="converter-result" aria-live="polite">
+        <div style="display:flex;gap:0.6rem;align-items:center;margin-bottom:.6rem;">
+          <div class="small-muted">Datenmodus:</div>
+          <div class="data-mode" role="group" aria-label="Datenmodus">
+            <button type="button" id="dataModeSI" class="swap-btn">SI</button>
+            <button type="button" id="dataModeBin" class="swap-btn">Bin</button>
+          </div>
+        </div>
+        <div class="converter-result" id="unitResult" aria-live="polite">
           <span id="unitResultText">Ergebnis erscheint hier.</span>
           <span id="resultExtras" class="small-muted"></span>
         </div>
+        <div style="margin-top:0.8rem;color:#6b7280;font-size:.9rem;">
+          <a href="https://timerhaven.com/de/unit-converter/unit-converter-index.html"
+            style="font-weight:700;color:#0b63a0;text-decoration:none;">Vollständige Anleitung lesen</a>
+        </div>
       </div>
+    </div>
+    <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anzeige</span>
+</div>
+<footer class="site" style="text-align:center; margin-top:1.5rem; color:#6b7280;">
+      © 2025 TimerHaven. <a href="privacy.html">Datenschutz</a>
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Einheitenumrechner</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Ein Einheitenumrechner ist ein Werkzeug, mit dem eine Messung von einer Einheit in eine andere umgerechnet werden kann, ohne die tatsأ¤chliche Menge zu verأ¤ndern. Er ist fأ¼r Wissenschaft, Technik und den Alltag unerlأ¤sslich.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Geschichte</h3>
+                <p style="line-height: 1.7; color: #4b5563;">Moderne Messsysteme entwickelten sich aus Schأ¤tzungen von Kأ¶rperteilen (Ellen), die in أ„gypten und Mesopotamien (3. Jahrtausend v. Chr.) verwendet wurden. Das metrische System, das 1799 in Frankreich offiziell eingefأ¼hrt wurde, fأ¼hrte eine universelle Dezimallogik ein, die den Welthandel verأ¤nderte.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Anleitung</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Wأ¤hlen Sie Ihre Ausgangs- und Zieleinheit aus.</li><li>Geben Sie den Wert ein, den Sie umrechnen mأ¶chten.</li><li>Das Tool berechnet das Ergebnis sofort mithilfe standardisierter Umrechnungsfaktoren.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Wenn Sie von einer grأ¶أںeren Einheit in eine kleinere Einheit umrechnen (z. B. Meter in Zentimeter), multiplizieren Sie immer mit dem Umrechnungsfaktor."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Weitere kostenlose Produktivitäts-Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Aufgaben-Timer</a> <a href="stopwatch-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stoppuhr</a> <a href="pomodoro-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Einheitenumrechner</a> <a href="weather-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Wetter</a> <a href="world-clock-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weltuhr</a> <a href="calendar-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Kalender</a> <a href="clipboard-manager-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Zwischenablage</a> <a href="countdown-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Währungsrechner</a> <a href="focus-music-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Fokus-Musik</a> <a href="habit-tracker-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Gewohnheiten</a> <a href="meeting-planner-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting-Planer</a> <a href="notes-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notizen</a> <a href="password-generator-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwörter</a></div>
+        </div>
     </section>
-  </main>
+    
+</footer>
+  </div>
   <script>
-    // --- Extended unitTypes with conversion functions ---
+    // --- Extended unitTypes (same canonical factors as English version) ---
     const unitTypes = {
       length: {
-        units: { "Meter": 1, "Kilometer": 1000, "Zentimeter": 0.01, "Millimeter": 0.001, "Meile": 1609.344, "Yard": 0.9144, "Fuß": 0.3048, "Zoll": 0.0254 },
+        units: { "Meter": 1, "Kilometer": 1000, "Centimeter": 0.01, "Millimeter": 0.001, "Mile": 1609.344, "Yard": 0.9144, "Foot": 0.3048, "Inch": 0.0254 },
         convert: (val, from, to) => val * unitTypes.length.units[from] / unitTypes.length.units[to]
       },
       weight: {
-        units: { "Kilogramm": 1, "Gramm": 0.001, "Milligramm": 0.000001, "Pfund": 0.45359237, "Unze": 0.028349523125, "Tonne (metrisch)": 1000 },
+        units: { "Kilogram": 1, "Gram": 0.001, "Milligram": 0.000001, "Pound": 0.45359237, "Ounce": 0.028349523125, "Ton (metric)": 1000 },
         convert: (val, from, to) => val * unitTypes.weight.units[from] / unitTypes.weight.units[to]
       },
       temperature: {
@@ -321,19 +357,38 @@
         }
       },
       volume: {
-        units: { "Liter": 1, "Milliliter": 0.001, "Kubikmeter": 1000, "US-Gallone": 3.785411784, "US-Quart": 0.946352946, "US-Pinte": 0.473176473, "Imperiale Gallone": 4.54609, "Kubikzoll": 0.016387064, "Kubikfuß": 28.316846592 },
+        units: {
+          "Liter": 1,
+          "Milliliter": 0.001,
+          "Cubic meter": 1000,
+          "US gallon": 3.785411784,
+          "US quart": 0.946352946,
+          "US pint": 0.473176473,
+          "Imperial gallon": 4.54609,
+          "Cubic inch": 0.016387064,
+          "Cubic foot": 28.316846592
+        },
         convert: (val, from, to) => val * unitTypes.volume.units[from] / unitTypes.volume.units[to]
       },
       area: {
-        units: { "Quadratmeter": 1, "Quadratkilometer": 1e6, "Hektar": 10000, "Acre": 4046.8564224, "Quadratmeile": 2589988.110336, "Quadratfuß": 0.09290304, "Quadratyard": 0.83612736, "Quadratzoll": 0.00064516 },
+        units: {
+          "Square meter": 1,
+          "Square kilometer": 1e6,
+          "Hectare": 10000,
+          "Acre": 4046.8564224,
+          "Square mile": 2589988.110336,
+          "Square foot": 0.09290304,
+          "Square yard": 0.83612736,
+          "Square inch": 0.00064516
+        },
         convert: (val, from, to) => val * unitTypes.area.units[from] / unitTypes.area.units[to]
       },
       speed: {
-        units: { "m/s": 1, "km/h": 1 / 3.6, "mph": 0.44704, "Knoten": 0.514444 },
+        units: { "m/s": 1, "km/h": 1 / 3.6, "mph": 0.44704, "knots": 0.514444 },
         convert: (val, from, to) => val * unitTypes.speed.units[from] / unitTypes.speed.units[to]
       },
       time: {
-        units: { "Sekunde": 1, "Minute": 60, "Stunde": 3600, "Tag": 86400, "Woche": 604800 },
+        units: { "Second": 1, "Minute": 60, "Hour": 3600, "Day": 86400, "Week": 604800 },
         convert: (val, from, to) => val * unitTypes.time.units[from] / unitTypes.time.units[to]
       },
       pressure: {
@@ -341,11 +396,11 @@
         convert: (val, from, to) => val * unitTypes.pressure.units[from] / unitTypes.pressure.units[to]
       },
       energy: {
-        units: { "Joule": 1, "Kilojoule": 1000, "Kalorie": 4.184, "kcal": 4184, "Wh": 3600 },
+        units: { "Joule": 1, "Kilojoule": 1000, "Calorie": 4.184, "kcal": 4184, "Wh": 3600 },
         convert: (val, from, to) => val * unitTypes.energy.units[from] / unitTypes.energy.units[to]
       },
       power: {
-        units: { "Watt": 1, "Kilowatt": 1000, "Pferdestärke (metrisch)": 735.49875, "Pferdestärke (mechanisch)": 745.69987158227022 },
+        units: { "Watt": 1, "Kilowatt": 1000, "Horsepower (metric)": 735.49875, "Horsepower (mechanical)": 745.69987158227022 },
         convert: (val, from, to) => val * unitTypes.power.units[from] / unitTypes.power.units[to]
       },
       data: {
@@ -361,13 +416,22 @@
         units: { "L/100km": "L100", "mpg (US)": "mpgus", "mpg (UK)": "mpguk" },
         convert: (val, from, to) => {
           if (from === to) return val;
-          const toL100 = (v, src) => { if (src === "L/100km") return v; if (src === "mpg (US)") return 235.214583 / v; if (src === "mpg (UK)") return 282.480936 / v; };
-          const fromL100 = (l100, dst) => { if (dst === "L/100km") return l100; if (dst === "mpg (US)") return 235.214583 / l100; if (dst === "mpg (UK)") return 282.480936 / l100; };
-          return fromL100(toL100(val, from), to);
+          const toL100 = (v, src) => {
+            if (src === "L/100km") return v;
+            if (src === "mpg (US)") return 235.214583 / v;
+            if (src === "mpg (UK)") return 282.480936 / v;
+          };
+          const fromL100 = (l100, dst) => {
+            if (dst === "L/100km") return l100;
+            if (dst === "mpg (US)") return 235.214583 / l100;
+            if (dst === "mpg (UK)") return 282.480936 / l100;
+          };
+          const l100 = toL100(val, from);
+          return fromL100(l100, to);
         }
       },
       angle: {
-        units: { "Grad": 1, "Radiant": (180 / Math.PI), "Gonian": 0.9 },
+        units: { "Degree": 1, "Radian": (180 / Math.PI), "Gradian": 0.9 },
         convert: (val, from, to) => val * unitTypes.angle.units[from] / unitTypes.angle.units[to]
       },
       frequency: {
@@ -375,16 +439,18 @@
         convert: (val, from, to) => val * unitTypes.frequency.units[from] / unitTypes.frequency.units[to]
       }
     };
+    // Persistence keys
     const LS_KEYS = {
-      lastType: 'th_unit_lastType_de',
-      lastFrom: 'th_unit_lastFrom_de',
-      lastTo: 'th_unit_lastTo_de',
-      lastValue: 'th_unit_lastValue_de',
-      lastPrecision: 'th_unit_lastPrecision_de',
-      dataMode: 'th_unit_dataMode_de'
+      lastType: 'th_unit_lastType',
+      lastFrom: 'th_unit_lastFrom',
+      lastTo: 'th_unit_lastTo',
+      lastValue: 'th_unit_lastValue',
+      lastPrecision: 'th_unit_lastPrecision',
+      dataMode: 'th_unit_dataMode'
     };
     function saveState(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
     function loadState(k, def) { try { const v = localStorage.getItem(k); return v !== null ? v : def; } catch (e) { return def; } }
+    // UI elements
     const typeSelect = document.getElementById('typeSelect');
     const fromUnit = document.getElementById('fromUnit');
     const toUnit = document.getElementById('toUnit');
@@ -397,15 +463,10 @@
     const dataModeBin = document.getElementById('dataModeBin');
     const copyBtn = document.getElementById('copyBtn');
     const swapBtn = document.getElementById('swapBtn');
-    const dataModeContainer = document.getElementById('dataModeContainer');
     let currentDataMode = loadState(LS_KEYS.dataMode, 'SI');
     function setDataModeUI() {
       if (currentDataMode === 'SI') { dataModeSI.classList.add('active'); dataModeBin.classList.remove('active'); }
       else { dataModeBin.classList.add('active'); dataModeSI.classList.remove('active'); }
-    }
-    function setDataModeVisibility(type) {
-      if (type === 'data') { dataModeContainer.classList.remove('hidden'); }
-      else { dataModeContainer.classList.add('hidden'); }
     }
     function getUnitsForType(type) {
       if (type === 'data') return (currentDataMode === 'Bin') ? Object.keys(unitTypes.data.unitsBin) : Object.keys(unitTypes.data.unitsSI);
@@ -414,6 +475,19 @@
       return [];
     }
     function populateUnits(type) {
+      const allU = getUnitsForType(type);
+      if (allU.length > 0) {
+        let example = allU[0].toLowerCase().split(' ')[0];
+        if (type === 'temperature') example = 'celsius';
+        if (type === 'speed') example = 'km/h';
+        if (type === 'length') example = 'meter';
+        if (type === 'area') example = 'square';
+        if (type === 'volume') example = 'liter';
+        if (type === 'data') example = 'byte';
+        if (type === 'frequency') example = 'hz';
+        const template = document.getElementById('unitFilter').getAttribute('data-template') || "Filter Einheiten...";
+        document.getElementById('unitFilter').placeholder = template.replace('{ex}', example);
+      }
       const allUnits = getUnitsForType(type);
       fromUnit.innerHTML = ''; toUnit.innerHTML = '';
       allUnits.forEach(u => {
@@ -421,7 +495,8 @@
         const o2 = document.createElement('option'); o2.value = u; o2.textContent = u; toUnit.appendChild(o2);
       });
       applyUnitFilter();
-      setDataModeVisibility(type);
+      setDataModeUI();
+      // restore last selections if valid
       const lastFrom = loadState(LS_KEYS.lastFrom, '');
       const lastTo = loadState(LS_KEYS.lastTo, '');
       if (lastFrom && Array.from(fromUnit.options).some(o => o.value === lastFrom)) fromUnit.value = lastFrom;
@@ -459,36 +534,24 @@
       if (!isFinite(result)) { unitResultText.textContent = 'Konversion nicht verfügbar.'; resultExtras.textContent = ''; return; }
       const formatted = Number.isFinite(result) ? Number(result).toFixed(precision) : String(result);
       unitResultText.textContent = `${val} ${from} = ${formatted} ${to}`;
-      if (parseFloat(formatted) !== result) { resultExtras.textContent = ` (raw ${result})`; }
-      else { resultExtras.textContent = ''; }
+      resultExtras.textContent = (parseFloat(formatted) !== result) — ` (raw ${result})` : '';
       saveState(LS_KEYS.lastType, type); saveState(LS_KEYS.lastFrom, from); saveState(LS_KEYS.lastTo, to);
       saveState(LS_KEYS.lastValue, inputValue.value); saveState(LS_KEYS.lastPrecision, precisionSelect.value);
     }
+    // Event wiring
+    document.getElementById('unitForm').addEventListener('submit', function (e) { e.preventDefault(); doConvert(); });
+    typeSelect.addEventListener('change', function () { unitFilter.value = ''; populateUnits(this.value); });
+    unitFilter.addEventListener('input', applyUnitFilter);
+    precisionSelect.addEventListener('change', doConvert);
+    fromUnit.addEventListener('change', doConvert);
+    toUnit.addEventListener('change', doConvert);
     swapBtn.addEventListener('click', function () { const a = fromUnit.value, b = toUnit.value; fromUnit.value = b; toUnit.value = a; doConvert(); });
-    copyBtn.addEventListener('click', function () {
-      const text = unitResultText.textContent + (resultExtras.textContent ? ' ' + resultExtras.textContent : '');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          copyBtn.innerHTML = '<i class="fa fa-check"></i> Kopieren'; setTimeout(() => { copyBtn.innerHTML = '<i class="fa fa-copy"></i> Kopieren'; }, 1200);
-        }).catch(() => { alert('Kopieren fehlgeschlagen'); });
-      } else {
-        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); copyBtn.innerHTML = '<i class="fa fa-check"></i> Kopieren'; setTimeout(() => { copyBtn.innerHTML = '<i class="fa fa-copy"></i> Kopieren'; }, 1200); } catch (e) { alert('Kopieren fehlgeschlagen'); }
-        ta.remove();
-      }
-    });
-    document.getElementById('clearBtn').addEventListener('click', function () {
-      inputValue.value = '';
-      unitResultText.textContent = 'Ergebnis erscheint hier.';
-      resultExtras.textContent = '';
-      saveState(LS_KEYS.lastValue, '');
-    });
+    copyBtn.addEventListener('click', function () { const text = unitResultText.textContent + (resultExtras.textContent ? ' ' + resultExtras.textContent : ''); if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => { copyBtn.innerHTML = '<i class="fa fa-check"></i>'; setTimeout(() => { copyBtn.innerHTML = '<i class="fa fa-copy"></i>'; }, 1200); }).catch(() => { alert('Kopieren fehlgeschlagen'); }); } else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); copyBtn.innerHTML = '<i class="fa fa-check"></i>'; setTimeout(() => { copyBtn.innerHTML = '<i class="fa fa-copy"></i>'; }, 1200); } catch (e) { alert('Kopieren nicht unterstützt'); } ta.remove(); } });
     dataModeSI.addEventListener('click', () => { currentDataMode = 'SI'; saveState(LS_KEYS.dataMode, 'SI'); setDataModeUI(); if (typeSelect.value === 'data') populateUnits('data'); });
     dataModeBin.addEventListener('click', () => { currentDataMode = 'Bin'; saveState(LS_KEYS.dataMode, 'Bin'); setDataModeUI(); if (typeSelect.value === 'data') populateUnits('data'); });
-    document.getElementById('unitForm').addEventListener('submit', function (e) { e.preventDefault(); doConvert(); });
-    typeSelect.addEventListener('change', function () { unitFilter.value = ''; populateUnits(this.value); const lastVal = loadState(LS_KEYS.lastValue, ''); if (lastVal) inputValue.value = lastVal; });
-    unitFilter.addEventListener('input', function () { applyUnitFilter(); });
+    // Shortcuts
     document.addEventListener('keydown', function (e) { if (e.ctrlKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); inputValue.focus(); inputValue.select(); } });
+    // init
     (function init() {
       setDataModeUI();
       const lastType = loadState(LS_KEYS.lastType, 'length');
@@ -498,17 +561,98 @@
       if (lastFrom && Array.from(fromUnit.options).some(o => o.value === lastFrom)) fromUnit.value = lastFrom;
       if (lastTo && Array.from(toUnit.options).some(o => o.value === lastTo)) toUnit.value = lastTo;
       const lastVal = loadState(LS_KEYS.lastValue, ''); if (lastVal) inputValue.value = lastVal;
-      const lastPrecision = loadState(LS_KEYS.lastPrecision, '');
-      if (lastPrecision && Array.from(precisionSelect.options).some(o => o.value === lastPrecision)) precisionSelect.value = lastPrecision;
-      if (!fromUnit.value && fromUnit.options.length) fromUnit.selectedIndex = 0;
-      if (!toUnit.value && toUnit.options.length) toUnit.selectedIndex = Math.min(1, toUnit.options.length - 1);
+      const lastPrecision = loadState(LS_KEYS.lastPrecision, '4'); if (lastPrecision && Array.from(precisionSelect.options).some(o => o.value === lastPrecision)) precisionSelect.value = lastPrecision;
       if (inputValue.value) doConvert();
     })();
-    [fromUnit, toUnit, precisionSelect].forEach(el => el.addEventListener('change', () => doConvert()));
-    const observer = new MutationObserver(() => { document.getElementById('unitResult').setAttribute('aria-live', 'polite'); });
-    observer.observe(unitResultText, { childList: true, characterData: true, subtree: true });
+    // language selector redirect (markup hidden but behavior kept)
+    (function () { var sel = document.getElementById('language-select-top'); if (sel) sel.addEventListener('change', function () { window.location.href = 'unit-converter-' + (this.value || 'en') + '.html'; }); })();
   </script>
-  <!-- External JS dependencies removed -->
-</body>
+  <footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>online unit converter</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Alle Werkzeuge sind kostenlos und datenschutzfreundlich.<br>
+    <a href="privacy.html">Datenschutz</a> ·
+    <a href="terms.html">Nutzungsbedingungen</a> ·
+    <a href="contact.html">Kontakt</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Einheitenumrechner</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Ein Einheitenumrechner ist ein Werkzeug, mit dem eine Messung von einer Einheit in eine andere umgerechnet werden kann, ohne die tatsأ¤chliche Menge zu verأ¤ndern. Er ist fأ¼r Wissenschaft, Technik und den Alltag unerlأ¤sslich.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Geschichte</h3>
+                <p style="line-height: 1.7; color: #4b5563;">Moderne Messsysteme entwickelten sich aus Schأ¤tzungen von Kأ¶rperteilen (Ellen), die in أ„gypten und Mesopotamien (3. Jahrtausend v. Chr.) verwendet wurden. Das metrische System, das 1799 in Frankreich offiziell eingefأ¼hrt wurde, fأ¼hrte eine universelle Dezimallogik ein, die den Welthandel verأ¤nderte.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Anleitung</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Wأ¤hlen Sie Ihre Ausgangs- und Zieleinheit aus.</li><li>Geben Sie den Wert ein, den Sie umrechnen mأ¶chten.</li><li>Das Tool berechnet das Ergebnis sofort mithilfe standardisierter Umrechnungsfaktoren.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Wenn Sie von einer grأ¶أںeren Einheit in eine kleinere Einheit umrechnen (z. B. Meter in Zentimeter), multiplizieren Sie immer mit dem Umrechnungsfaktor."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Weitere kostenlose Produktivitäts-Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Aufgaben-Timer</a> <a href="stopwatch-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stoppuhr</a> <a href="pomodoro-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Einheitenumrechner</a> <a href="weather-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Wetter</a> <a href="world-clock-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weltuhr</a> <a href="calendar-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Kalender</a> <a href="clipboard-manager-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Zwischenablage</a> <a href="countdown-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Währungsrechner</a> <a href="focus-music-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Fokus-Musik</a> <a href="habit-tracker-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Gewohnheiten</a> <a href="meeting-planner-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting-Planer</a> <a href="notes-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notizen</a> <a href="password-generator-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwörter</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<nav class="th-page-nav" aria-label="Startseite / Zurück" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Startseite</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Zurück</button>
+</nav>
+<button type="button" data-th-top aria-label="Nach oben" title="Nach oben" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

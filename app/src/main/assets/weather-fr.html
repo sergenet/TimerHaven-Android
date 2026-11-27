@@ -1,63 +1,50 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/weather-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/weather-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/weather-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/weather-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/weather-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/weather-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/weather-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/weather-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Weather — TimerHaven">
-  <meta property="og:description" content="Boost your productivity with our free Weather. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/weather-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/weather-fr.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Weather — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Weather to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/weather-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
 
   <title>Météo mondiale — TimerHaven</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description" content="Consultez la météo des villes du monde instantanément.">
-  <link href="assets/fontawesome/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
   <style>
     :root {
       --brand: #0d6efd;
       --muted: #6b7c89
     }
-
     html,
     body {
       height: 100%;
     }
-
     body {
       background: #f4f7fb;
-      font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+      font-family: 'Inter', 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
     .main-container {
       max-width: 920px;
       margin: 2rem auto;
@@ -68,7 +55,6 @@
       min-height: 80vh;
       box-sizing: border-box;
     }
-
     .card {
       background: #fff;
       border-radius: 12px;
@@ -77,7 +63,6 @@
       padding: 1.6rem 1.5rem;
       box-sizing: border-box;
     }
-
     .back-link {
       display: inline-block;
       margin-bottom: .75rem;
@@ -85,11 +70,9 @@
       text-decoration: none;
       font-weight: 700;
     }
-
     .back-link:hover {
       text-decoration: underline;
     }
-
     .tool-title {
       color: #185a9d;
       font-size: 1.35rem;
@@ -99,15 +82,33 @@
       gap: .5rem;
       font-weight: 700;
     }
-
+    .read-guide-wrap {
+      display: inline-block;
+      margin-bottom: .6rem;
+    }
     /* prevents wrapper expanding full width */
     /* READ GUIDE: keep inline size ALWAYS (no mobile fallback) */
+    .read-guide {
+      display: inline-flex !important;
+      width: auto !important;
+      max-width: none !important;
+      align-items: center;
+      justify-content: center;
+      padding: .45rem .85rem;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
     .lead {
       color: #374151;
       margin: 0 0 0.9rem 0;
       font-size: 1.05rem;
     }
-
     .weather-form-row {
       display: flex;
       gap: .5rem;
@@ -115,7 +116,6 @@
       align-items: center;
       flex-wrap: wrap;
     }
-
     .weather-result {
       margin-top: 1rem;
       background: #f7fafc;
@@ -124,13 +124,11 @@
       font-size: 1.15em;
       min-height: 48px;
     }
-
     .powered-by {
       margin-top: 0.6rem;
       font-size: 0.92rem;
       color: var(--muted);
     }
-
     .action-row {
       display: flex;
       gap: .7rem;
@@ -138,7 +136,6 @@
       align-items: center;
       margin-top: .4rem;
     }
-
     #getWeatherBtn {
       min-width: 175px;
       height: 42px;
@@ -152,7 +149,6 @@
       cursor: pointer;
       padding: 0 1.1rem;
     }
-
     #useLocationBtn {
       min-width: 175px;
       height: 42px;
@@ -170,14 +166,12 @@
       text-align: center;
       white-space: nowrap;
     }
-
     .unit-toggle {
       display: inline-flex;
       gap: 6px;
       align-items: center;
       margin-left: 6px;
     }
-
     .unit-toggle button {
       border-radius: 8px;
       padding: 6px 10px;
@@ -186,13 +180,11 @@
       cursor: pointer;
       font-weight: 700;
     }
-
     .unit-toggle button.active {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
     }
-
     .faq-section {
       margin-top: 1rem;
       background: #f7fafc;
@@ -200,20 +192,17 @@
       padding: 1rem;
       box-shadow: 0 1px 4px #e0e7ef;
     }
-
     .forecast-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-top: 0.6rem;
     }
-
     @media(min-width:560px) {
       .forecast-grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
-
     .forecast-day {
       background: #fff;
       border-radius: 8px;
@@ -222,59 +211,126 @@
       text-align: center;
       font-size: 0.95rem;
     }
-
     .forecast-day .day {
       font-weight: 700;
       color: #0b2545;
       margin-bottom: .25rem;
     }
-
     .weather-icon {
       font-size: 1.4rem;
       margin-bottom: .25rem;
       display: block;
     }
-
     .forecast-day .desc {
       color: #374151;
       font-size: .86rem;
       margin-top: .25rem;
     }
-
     .forecast-day .temp {
       margin-top: .3rem;
       color: #185a9d;
     }
-
     @media (max-width:750px) {
-
       #getWeatherBtn,
       #useLocationBtn {
         width: 100%;
       }
-
       .weather-form-row {
         flex-direction: column;
         align-items: stretch;
       }
-
       .action-row {
         flex-direction: column;
       }
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Météo mondiale — TimerHaven">
+  <meta property="og:description" content="Consultez la météo des villes du monde instantanément.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/weather-fr.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Météo mondiale — TimerHaven">
+  <meta name="twitter:description" content="Consultez la météo des villes du monde instantanément.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="local weather, world weather forecast, current temperature, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Outil de Prأ©visions Mأ©tأ©orologiques",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Un outil mأ©tأ©o fournit des donnأ©es atmosphأ©riques et des prأ©visions en temps rأ©el, vous aidant أ  planifier votre journأ©e en fonction de la tempأ©rature, des prأ©cipitations et du vent.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
+    <main class="main-container" role="main">
     <article class="card" aria-labelledby="title">
       <a href="index.html" class="back-link">&larr; Retour au menu principal</a>
       <div id="title" class="tool-title"><i class="fa fa-cloud-sun"></i> Météo mondiale</div>
+      <div class="read-guide-wrap">
+        <a id="read-guide-btn" class="read-guide" href="https://timerhaven.com/fr/weather/weather-index.html"
+          target="_blank" rel="noopener">Lire le guide complet</a>
+      </div>
       <p class="lead">Consultez la météo des villes du monde instantanément.</p>
       <form id="weatherForm" autocomplete="off">
         <div class="weather-form-row">
           <select id="cityDropdown" class="form-select" title="Sélectionnez une ville..." style="min-width:140px;">
             <option value="">Sélectionnez une ville...</option>
+            <option value="New York">New York</option>
+            <option value="London">Londres</option>
+            <option value="Paris">Paris</option>
+            <option value="Berlin">Berlin</option>
+            <option value="Tokyo">Tokyo</option>
+            <option value="Sydney">Sydney</option>
+            <option value="São Paulo">São Paulo</option>
+            <option value="Moscow">Moscou</option>
+            <option value="Dubai">Dubaï</option>
+            <option value="Istanbul">Istanbul</option>
+            <option value="Johannesburg">Johannesburg</option>
+            <option value="Toronto">Toronto</option>
+            <option value="Mexico City">Mexico City</option>
+            <option value="Los Angeles">Los Angeles</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Cairo">Le Caire</option>
+            <option value="Singapore">Singapour</option>
+            <option value="Hong Kong">Hong Kong</option>
+            <option value="Bangkok">Bangkok</option>
+            <option value="Seoul">Séoul</option>
+            <option value="San Francisco">San Francisco</option>
+            <option value="Rome">Rome</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Jakarta">Jakarta</option>
+            <option value="Madrid">Madrid</option>
+            <option value="Cape Town">Le Cap</option>
+            <option value="Lagos">Lagos</option>
+            <option value="Melbourne">Melbourne</option>
+            <option value="Beijing">Pékin</option>
+            <option value="Chicago">Chicago</option>
+            <option value="Vancouver">Vancouver</option>
+            <option value="Auckland">Auckland</option>
+            <option value="Hanoi">Hanoï</option>
+            <option value="Manila">Manille</option>
+            <option value="Warsaw">Varsovie</option>
           </select>
           <input type="text" id="cityInput" class="form-control" placeholder="Ou saisissez la ville..."
             title="Ou saisissez la ville..." style="min-width:160px;">
@@ -291,112 +347,18 @@
       <div id="weatherResult" class="weather-result" aria-live="polite"></div>
       <div class="powered-by">Données de <a href="https://open-meteo.com" target="_blank" rel="noopener">Open‑Meteo</a>
       </div>
+      <details class="faq-section" style="margin-top:1rem;">
+        <summary style="font-weight:700; font-size:1rem;">FAQ</summary>
+        <ul style="padding-left:1.1rem; color:#374151;">
+          <li><strong>Quelle est la précision des données ?</strong> Les données proviennent d'Open‑Meteo et de services
+            similaires.</li>
+          <li><strong>Puis-je utiliser ma position ?</strong> Oui — appuyez sur <strong>Utiliser ma position</strong>.
+          </li>
+          <li><strong>Puis-je saisir n'importe quelle ville ?</strong> Oui — tapez le nom de la ville.</li>
+        </ul>
+      </details>
     </article>
   </main>
-  <!-- Robust city population script via Open-Meteo Autocomplete -->
-  <script>
-    (function () {
-      const select = document.getElementById('cityDropdown');
-      const cityInput = document.getElementById('cityInput');
-      if (!select) return;
-
-      function escapeHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-      }
-
-      const FALLBACK_CITIES = [
-        "Auckland", "Bangkok", "Beijing", "Berlin", "Cairo", "Cape Town", "Chicago", "Dhaka", "Delhi", "Dubai",
-        "Hanoi", "Helsinki", "Hong Kong", "Istanbul", "Jakarta", "Johannesburg", "Kolkata", "Kuala Lumpur",
-        "Lagos", "Lahore", "Lima", "Lisbon", "London", "Los Angeles", "Madrid", "Manila", "Melbourne",
-        "Mexico City", "Milan", "Montreal", "Moscow", "Mumbai", "Nairobi", "New York", "Osaka", "Oslo",
-        "Paris", "Perth", "Prague", "Quito", "Rio de Janeiro", "Riyadh", "Rome", "San Francisco", "Santiago",
-        "São Paulo", "Seoul", "Shanghai", "Shenzhen", "Singapore", "Stockholm", "Sydney", "Taipei", "Tokyo",
-        "Toronto", "Vancouver", "Vienna", "Warsaw", "Wellington"
-      ];
-
-      function getOrCreateList(inputEl) {
-        let ul = inputEl.nextElementSibling;
-        if (!ul || !ul.classList.contains('autocomplete-list')) {
-          ul = document.createElement('ul');
-          ul.className = 'autocomplete-list';
-          ul.style.cssText = 'position:absolute; left:0; right:0; z-index:1000; background:#fff; border:1px solid #ced4da; border-radius:0 0 .25rem .25rem; max-height:200px; overflow-y:auto; margin:0; padding:0; list-style:none; box-shadow:0 4px 6px rgba(0,0,0,0.1); display:none; text-align:left;';
-          inputEl.parentNode.style.position = 'relative';
-          inputEl.parentNode.insertBefore(ul, inputEl.nextSibling);
-        }
-        return ul;
-      }
-
-      function renderAutocomplete(entries, inputEl, targetSel) {
-        const ul = getOrCreateList(inputEl);
-        if (!entries || entries.length === 0) {
-          ul.style.display = 'none';
-          return;
-        }
-        ul.innerHTML = entries.map(c => `<li style="padding:.5rem .75rem; cursor:pointer; font-size:.95rem; border-bottom:1px solid #f0f0f0; color:#333;" data-val="${escapeHtml(c)}">${escapeHtml(c)}</li>`).join('');
-        ul.style.display = 'block';
-
-        ul.querySelectorAll('li').forEach(li => {
-          li.onclick = function () {
-            const val = this.getAttribute('data-val');
-            targetSel.innerHTML = `<option value="${val}" selected>${val}</option>`;
-            targetSel.value = val;
-            inputEl.value = val;
-            ul.style.display = 'none';
-            targetSel.dispatchEvent(new Event('change'));
-          };
-        });
-      }
-
-      let latestQuery = '';
-      async function fetchCities(query, inputEl, targetSel) {
-        latestQuery = query;
-        if (!query || query.length < 2) {
-          renderAutocomplete(FALLBACK_CITIES, inputEl, targetSel);
-          return;
-        }
-        try {
-          let lang = 'en';
-          if (document.documentElement && document.documentElement.lang) {
-            lang = document.documentElement.lang.slice(0, 2);
-          }
-          const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${lang}&format=json`);
-          const data = await res.json();
-          if (latestQuery !== query) return; // Prevent race conditions
-          if (data && data.results && data.results.length > 0) {
-            const mapped = data.results.map(r => r.name + (r.admin1 ? ', ' + r.admin1 : '') + (r.country ? ', ' + r.country : ''));
-            renderAutocomplete(Array.from(new Set(mapped)), inputEl, targetSel);
-            return;
-          }
-        } catch (e) { console.warn("Open-Meteo fetch failed.", e); }
-        if (latestQuery !== query) return;
-        const q = query.toLowerCase();
-        renderAutocomplete(FALLBACK_CITIES.filter(e => e.toLowerCase().includes(q)), inputEl, targetSel);
-      }
-
-      let debounceTimer;
-      if (cityInput) {
-        cityInput.addEventListener('input', (e) => {
-          clearTimeout(debounceTimer);
-          debounceTimer = setTimeout(() => fetchCities(e.target.value.trim(), cityInput, select), 400);
-        });
-        cityInput.addEventListener('focus', (e) => {
-          if (!e.target.value.trim()) fetchCities('', cityInput, select);
-        });
-      }
-
-      document.addEventListener('click', e => {
-        document.querySelectorAll('.autocomplete-list').forEach(ul => {
-          if (!ul.contains(e.target) && e.target !== ul.previousElementSibling) {
-            ul.style.display = 'none';
-          }
-        });
-      });
-
-      select.innerHTML = '<option value="">Sélectionnez une ville...</option>' + FALLBACK_CITIES.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-
-    })();
-  </script>
-  <!-- full weather logic (unchanged) -->
   <script>
     // Full FR page JS with robust mobile-friendly geolocation helper
     const DEFAULT_PAGE_LANG = 'fr';
@@ -454,45 +416,10 @@
         fetchBackendCity(LAST_QUERY.city);
       }
     }
-
-    // ---- Robust unit toggle handlers (no debug helpers exposed) ----
-    (function () {
-      function switchUnit(u) {
-        try {
-          setStoredUnit(u);
-          applyUnitUI();
-          // small delay so UI updates before re-querying
-          setTimeout(reapplyLastQuery, 50);
-        } catch (err) {
-          console.warn('[unit] switch error', err);
-        }
-      }
-      const btnC = document.getElementById('unitC');
-      const btnF = document.getElementById('unitF');
-      function addHandlers(btn, unit) {
-        if (!btn) return;
-        // click
-        btn.addEventListener('click', function (e) { e.preventDefault(); switchUnit(unit); });
-        // touch (for some WebViews)
-        try { btn.addEventListener('touchend', function (e) { e.preventDefault(); switchUnit(unit); }, { passive: false }); } catch (e) { }
-        // keyboard
-        btn.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); switchUnit(unit); } });
-      }
-      addHandlers(btnC, 'C');
-      addHandlers(btnF, 'F');
-      // Document-level delegated fallback
-      document.addEventListener('click', function (e) {
-        try {
-          const t = e.target;
-          const unitBtn = t.closest && t.closest('#unitC, #unitF');
-          if (unitBtn) {
-            e.preventDefault();
-            switchUnit(unitBtn.id === 'unitC' ? 'C' : 'F');
-          }
-        } catch (er) { }
-      });
-    })();
-    // ---- end unit handlers ----
+    try {
+      document.getElementById('unitC').addEventListener('click', function () { setStoredUnit('C'); applyUnitUI(); reapplyLastQuery(); });
+      document.getElementById('unitF').addEventListener('click', function () { setStoredUnit('F'); applyUnitUI(); reapplyLastQuery(); });
+    } catch (e) { }
     function t(key, vars) {
       const dict = UI_STRINGS[PAGE_LANG] || UI_STRINGS[DEFAULT_PAGE_LANG] || {};
       let s = dict[key] || '';
@@ -559,8 +486,7 @@
       return parts.join('');
     }
     function geocodeCity(city) {
-      const cityName = city.split(",")[0].trim();
-      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=1&language=${PAGE_LANG}`;
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=${PAGE_LANG}`;
       return fetch(url).then(r => r.json()).then(j => {
         if (j && Array.isArray(j.results) && j.results.length > 0) {
           const r0 = j.results[0];
@@ -634,49 +560,69 @@
         }
       }).catch(() => fetchBackendCity(city));
     }
-
     // UI wiring
-    try {
-      const dd = document.getElementById('cityDropdown');
-      if (dd) {
-        dd.addEventListener('change', function () {
-          const input = document.getElementById('cityInput');
-          if (input) input.value = this.value;
-          if (this.value) fetchWeather(this.value);
-        });
-      }
-      const cityInput = document.getElementById('cityInput');
-      if (cityInput) {
-        cityInput.addEventListener('input', function () {
-          const val = this.value.trim();
-          const dd2 = document.getElementById('cityDropdown');
-          let found = false;
-          if (dd2) {
-            for (let i = 0; i < dd2.options.length; i++) {
-              if (dd2.options[i].value.toLowerCase() === val.toLowerCase()) { dd2.selectedIndex = i; found = true; break; }
-            }
-            if (!found) dd2.selectedIndex = 0;
+    const TRY_PATHS = ['/world-cities.json', '/cities.json', '/assets/data/cities.json'];
+    const FALLBACK_CITIES = ["Paris", "Lyon", "Marseille", "Toulouse", "Bordeaux", "Lille", "Nantes", "Strasbourg"];
+    let CITIES_DATA = null;
+    async function loadCitiesData() {
+      if (CITIES_DATA) return CITIES_DATA;
+      for (const path of TRY_PATHS) {
+        try {
+          const response = await fetch(path, { cache: 'no-cache' });
+          if (response.ok) {
+            const data = await response.json();
+            CITIES_DATA = data;
+            return data;
           }
-        });
+        } catch (e) { console.warn(`Failed to load cities from ${path}:`, e); }
       }
-      const form = document.getElementById('weatherForm');
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          const city = (document.getElementById('cityInput') && document.getElementById('cityInput').value.trim()) || (document.getElementById('cityDropdown') && document.getElementById('cityDropdown').value);
-          fetchWeather(city);
-        });
+      return null;
+    }
+    async function populateCityDropdown() {
+      const select = document.getElementById('cityDropdown');
+      if (!select) return;
+      const cities = await loadCitiesData();
+      let list = [];
+      if (cities) {
+        if (Array.isArray(cities)) list = cities;
+        else if (cities.cities && Array.isArray(cities.cities)) list = cities.cities;
       }
-    } catch (e) { console.warn(e); }
-
-
+      if (!list || list.length === 0) list = FALLBACK_CITIES.map(n => ({ name: n }));
+      const names = list.map(item => typeof item === 'object' ? item.name : item);
+      const unique = Array.from(new Set(names.map(s => (s || '').trim()).filter(Boolean)));
+      unique.sort((a, b) => a.localeCompare(b, PAGE_LANG, { sensitivity: 'base' }));
+      const placeholder = select.querySelector('option[value=""]') ? select.querySelector('option[value=""]').outerHTML : '<option value="">Sélectionnez une ville...</option>';
+      select.innerHTML = placeholder + unique.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+    }
+    function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    document.getElementById('cityDropdown').addEventListener('change', function () {
+      document.getElementById('cityInput').value = this.value;
+      if (this.value) fetchWeather(this.value);
+    });
+    document.getElementById('cityInput').addEventListener('input', function () {
+      const val = this.value.trim();
+      const dd = document.getElementById('cityDropdown');
+      let found = false;
+      for (let i = 0; i < dd.options.length; i++) {
+        if (dd.options[i].value.toLowerCase() === val.toLowerCase()) { dd.selectedIndex = i; found = true; break; }
+      }
+      if (!found) dd.selectedIndex = 0;
+    });
+    document.getElementById('weatherForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const city = document.getElementById('cityInput').value.trim() || document.getElementById('cityDropdown').value;
+      fetchWeather(city);
+    });
+    try { if (!localStorage.getItem(TEMP_UNIT_KEY)) localStorage.setItem(TEMP_UNIT_KEY, DEFAULT_UNIT); } catch (e) { }
+    applyUnitUI();
+    populateCityDropdown();
     // Exposed helper for native app bridge or external injection
     window._injectedFetchByCoords = window._injectedFetchByCoords || function (lat, lon, placeName) {
       try {
         if (typeof fetchOpenMeteoForecast === 'function' && typeof renderOpenMeteo === 'function') {
           fetchOpenMeteoForecast(lat, lon).then(fore => {
             try {
-              LAST_QUERY = { type: 'coords', lat: lat, lon: lon, placeName: placeName || '' };
+              window.LAST_QUERY = { type: 'coords', lat: lat, lon: lon, placeName: placeName || '' };
               document.getElementById('weatherResult').innerHTML = renderOpenMeteo(fore, placeName || '');
             } catch (e) {
               console.error('renderOpenMeteo error', e);
@@ -823,7 +769,97 @@
       };
     })();
   </script>
-  <script src="assets/fontawesome/js/all.min.js"></script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Publicité</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>local weather</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Tous les outils sont gratuits et respectueux de la vie privée.<br>
+    <a href="privacy.html">Confidentialité</a> ·
+    <a href="terms.html">Conditions d'utilisation</a> ·
+    <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Outil de Prأ©visions Mأ©tأ©orologiques</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Un outil mأ©tأ©o fournit des donnأ©es atmosphأ©riques et des prأ©visions en temps rأ©el, vous aidant أ  planifier votre journأ©e en fonction de la tempأ©rature, des prأ©cipitations et du vent.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Histoire</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Comment utiliser</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Autorisez l'accأ¨s أ  la localisation ou entrez le nom de votre ville.</li><li>Consultez la tempأ©rature actuelle, l'humiditأ© et l'icأ´ne d'أ©tat.</li><li>Vأ©rifiez les prأ©visions sur 7 jours pour une planification أ  long terme.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Vأ©rifiez toujours la 'Tempأ©rature ressentie', qui tient compte du refroidissement أ©olien et de l'humiditأ© pour une meilleure évaluation extأ©rieure."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Plus d'Outils de Productivité Gratuits</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Minuteur de Tâches</a> <a href="stopwatch-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Chronomètre</a> <a href="pomodoro-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Convertisseur d'Unités</a> <a href="weather-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Météo</a> <a href="world-clock-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Horloge Mondiale</a> <a href="calendar-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendrier</a> <a href="clipboard-manager-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Presse-papiers</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Compte à Rebours</a> <a href="currency-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Devises</a> <a href="focus-music-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Musique Focus</a> <a href="habit-tracker-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habitudes</a> <a href="meeting-planner-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Réunions</a> <a href="notes-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Mots de Passe</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+
+<nav class="th-page-nav" aria-label="Accueil / Retour" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Accueil</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Retour</button>
+</nav>
+<button type="button" data-th-top aria-label="Haut de page" title="Haut de page" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>
+

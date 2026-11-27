@@ -1,141 +1,249 @@
 ﻿<!doctype html>
 <html lang="de">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-X7WBE4P25');
-</script>
-
+  
+  
   <meta charset="utf-8">
-  <title>Task Timer — Zeit messen, Schtzungen verbessern | TimerHaven</title>
-  <meta name="description" content="Wie Sie mit dem Task Timer echte Arbeitszeiten erfassen, Unterbrechungen analysieren und Schtzungen verbessern. Enthlt HowTo, FAQ, herunterladbare CSV-Vorlage und strukturierte Daten.">
+  <title>Task Timer — Zeit messen, Schätzungen verbessern (Leitfaden)</title>
+  <meta name="description" content="Ausführlicher Leitfaden: Task Timer nutzen, um echte Aufwandszeiten zu erfassen, Unterbrechungen zu analysieren und die Planung zu verbessern.">>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="canonical" href="https://timerhaven.com/de/task-timer/task-timer-index.html">
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <meta name="author" content="Serge Shammas">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "Aufgabenzeit erfassen und auswerten mit dem Task Timer",
-    "description": "Ein Workflow, um tatschliche Arbeitszeit an Aufgaben zu messen, Unterbrechungen zu bercksichtigen und diese Daten fr bessere Planung zu nutzen.",
-    "image": "/assets/images/tasktimer-snapshot.png"
+    "@graph": [
+      {
+        "@type": "HowTo",
+        "name": "Task Timer verwenden, um Arbeitszeiten zu messen und bessere Schätzungen zu erhalten",
+        "description": "Schritt‑für‑Schritt‑Workflow zum Anlegen von Aufgaben, Aufzeichnen von Sessions, Protokollieren von Unterbrechungen und Exportieren für die Analyse.",
+        "image": "https://timerhaven.com/assets/images/tasktimer-snapshot.webp",
+        "totalTime": "PT1H",
+        "supply": [
+          "Task Timer (TimerHaven)",
+          "Notizen",
+          "Tabellenkalkulation (Google Sheets/Excel)"
+        ],
+        "step": [
+          {"@type":"HowToStep","name":"Aufgabe anlegen","text":"Erstelle einen klaren Task‑Titel, trage ein erwartetes Zeitbudget und Tags ein."},
+          {"@type":"HowToStep","name":"Timer starten & Unterbrechungen protokollieren","text":"Starte den Task Timer beim Beginn. Notiere Unterbrechungen und kurze Notizen während der Arbeit."},
+          {"@type":"HowToStep","name":"Stoppen & Ergebnis dokumentieren","text":"Stoppe den Timer bei Ende der Session, ergänze tatsächliche Dauer, Interruptions‑Count und ein kurzes Ergebnis."},
+          {"@type":"HowToStep","name":"Export & Analyse","text":"Exportiere wöchentlich die CSVs und berechne Kennzahlen wie Durchschnitt, Median und Unterbrechungsrate."}
+        ]
+      },
+      {
+        "@type":"FAQPage",
+        "mainEntity":[
+          {"@type":"Question","name":"Wie erfasse ich Unterbrechungen korrekt?","acceptedAnswer":{"@type":"Answer","text":"Notiere jede Unterbrechung kurz mit Start/Endzeit oder als Zählwert; für die Analyse sind Anzahl und geschätzte Dauer pro Session wichtig."}},
+          {"@type":"Question","name":"Kann ich CSVs in Excel importieren?","acceptedAnswer":{"@type":"Answer","text":"Ja — exportiere die CSV aus dem Task Timer und öffne sie in Excel oder Google Sheets. Achte auf UTF‑8 und Semikolon/Komma abhängig von den Ländereinstellungen."}},
+          {"@type":"Question","name":"Wie sicher sind meine Daten?","acceptedAnswer":{"@type":"Answer","text":"Standardmäßig werden Sessions lokal im Browser gespeichert; Exporte erfolgen clientseitig. Speichere Backups lokal oder in deinem Cloud‑Workflow."}}
+        ]
+      }
+    ]
   }
   </script>
   <style>
-    :root{--brand:#0b63a0;--brand-dark:#09507a;--muted:#6b7c89;--card:#fff;--bg:#fbfeff;--link-blue:#0d6efd}
+    :root{--brand:#0b63a0;--muted:#6b7c89;--bg:#fbfeff}
     body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:#102a43;margin:0;padding:2rem;line-height:1.6;}
     .container{max-width:920px;margin:0 auto;}
-    .card{background:var(--card);padding:2rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06);}
+    .card{background:#fff;padding:2rem;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.06);}
     h1{color:var(--brand);margin-top:0;font-size:1.8rem;}
     .meta{color:var(--muted);font-size:0.95rem;margin-bottom:1rem;}
-    .lead{font-size:1.05rem;margin-top:0;margin-bottom:1rem;}
+    .lead{font-size:1.05rem;margin:0 0 1rem 0;}
+    nav.toc{margin:0.75rem 0;padding:0.5rem 0;border-left:3px solid #eef5fb;}
+    nav.toc a{display:inline-block;margin-right:1rem;color:var(--brand);text-decoration:none;font-weight:600;}
     .section{margin-top:1.1rem;}
     .workflow{background:#fff7f0;border-left:4px solid #ffd1a7;padding:0.9rem;border-radius:8px;margin-bottom:0.9rem;}
     .cta{display:inline-block;padding:0.6rem 1rem;border-radius:8px;background:var(--brand);color:#fff;text-decoration:none;}
     .muted{color:var(--muted);}
-    .author{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;}
-    .author img{width:56px;height:56px;border-radius:50%;object-fit:cover;}
     pre.template{background:#f3f7fb;padding:0.75rem;border-radius:6px;overflow:auto;}
-    nav.toc{margin:0.75rem 0;padding:0.5rem 0;border-left:3px solid #eef5fb;}
-    nav.toc a{display:inline-block;margin-right:1rem;color:var(--brand);text-decoration:none;font-weight:600;}
-    /* Back link and read-guide button colors explicit to blue */
-    .back-link{display:inline-block;margin-bottom:.75rem;color:var(--link-blue) !important;text-decoration:none;font-weight:700}
-    .back-link:hover{text-decoration:underline}
-    .read-guide-btn{display:inline-block;padding:.45rem .7rem;border-radius:8px;background:var(--link-blue);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;border:none}
-    @media (max-width:520px) { .card{padding:1rem} }
-    /* Floating return pill styling */
-    .return-pill { position:fixed; right:26px; bottom:26px; z-index:2147483647; display:inline-flex; align-items:center; gap:12px; padding:11px 16px; border-radius:999px; background:linear-gradient(180deg,#2faaff,#0b63a0); color:#fff; font-weight:700; text-decoration:none; box-shadow:0 18px 40px rgba(3,56,102,0.22); cursor:pointer; min-height:48px; -webkit-tap-highlight-color:transparent; backface-visibility:hidden; transform:translateZ(0); }
-    .return-pill .icon { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:10px; background:rgba(255,255,255,0.12); color:#fff; font-size:18px; flex:0 0 44px; }
-    @media (max-width:520px) { .return-pill .label { display:none; } }
+    table.sample{border-collapse:collapse;margin-top:0.5rem;width:100%;max-width:740px;}
+    table.sample td, table.sample th{border:1px solid #eef5fb;padding:0.35rem 0.6rem;text-align:left;}
+    .tips{background:#f0f8ff;border-left:4px solid #bfe7ff;padding:.7rem;border-radius:8px;margin-top:.7rem}
   </style>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Task Timer — Zeit messen, Schtzungen verbessern | TimerHaven">
-  <meta property="og:description" content="Wie Sie mit dem Task Timer echte Arbeitszeiten erfassen, Unterbrechungen analysieren und Schtzungen verbessern. Enthlt HowTo, FAQ, herunterladbare CSV-Vorlage und strukturierte Daten.">
-  <meta property="og:image" content="https://timerhaven.com/images/social-banner.png">
-  <meta property="og:url" content="https://timerhaven.com/de/task-timer/task-timer-index.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta property="og:locale" content="de_DE">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Task Timer — Zeit messen, Schtzungen verbessern | TimerHaven">
-  <meta name="twitter:description" content="Wie Sie mit dem Task Timer echte Arbeitszeiten erfassen, Unterbrechungen analysieren und Schtzungen verbessern. Enthlt HowTo, FAQ, herunterladbare CSV-Vorlage und strukturierte Daten.">
-  <meta name="twitter:image" content="https://timerhaven.com/images/social-banner.png">
-</head>
+    
+    <!-- Social preview (added: page previously had none) -->
+    <meta property="og:title" content="Task Timer — Zeit messen, Schätzungen verbessern (Leitfaden) | TimerHaven">
+    <meta property="og:description" content="Ausführlicher Leitfaden: Task Timer nutzen, um echte Aufwandszeiten zu erfassen, Unterbrechungen zu analysieren und die Planung zu verbessern. Enthält Step‑by‑Step, CSV‑Vorlagen, Analyse‑Rezepte und FAQ.">
+    <meta property="og:url" content="https://timerhaven.com/de/task-timer/task-timer-index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TimerHaven">
+    <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Task Timer — Zeit messen, Schätzungen verbessern (Leitfaden) | TimerHaven">
+    <meta name="twitter:description" content="Ausführlicher Leitfaden: Task Timer nutzen, um echte Aufwandszeiten zu erfassen, Unterbrechungen zu analysieren und die Planung zu verbessern. Enthält Step‑by‑Step, CSV‑Vorlagen, Analyse‑Rezepte und FAQ.">
+    <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <link rel="stylesheet" href="../../assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  </head>
 <body>
+    <div style="background: linear-gradient(90deg, #185a9d, #43cea2); color: #fff; text-align: center; font-size: 0.85rem; padding: 6px; font-weight: 600;"><a href="https://chromewebstore.google.com/detail/timerhaven-pomodoro-focus/hanaohaanjchdnobojdceammonokodof" target="_blank" rel="noopener" style="color: #fff; text-decoration: underline;">✨ TimerHaven Chrome Extension is now live on the Chrome Web Store! Add to Chrome for free &rarr;</a></div>
+
   <main class="container">
     <article class="card" aria-labelledby="title">
-      <a href="/index-de.html" class="back-link" id="back-link">&larr;&nbsp;Zur?ck zum Hauptmen?</a>
-      <h1 id="title">Task Timer — Zeit messen, Schtzungen verbessern</h1>
-      <div class="author" role="articleauthor" aria-label="Autor">
-        <img src="/assets/images/authors/serge-shammas-200.jpg" srcset="/assets/images/authors/serge-shammas-400.jpg 2x" width="56" height="56" alt="Serge Shammas  Productivity Writer & UX Researcher" loading="lazy">
-        <div>
-          <div class="byline"><strong>Von Serge Shammas</strong>  Productivity-Autor & UX-Forscher</div>
-          <div class="meta">Ver?ffentlicht: 2025-10-25  Zuletzt aktualisiert: 2025-11-21  Lesezeit: 710 Min.</div>
-        </div>
-      </div>
-      <p class="lead">Der Task Timer hilft, die tatschlich an Aufgaben verbrachte Zeit zu erfassen, Unterschtzungen zu erkennen, Unterbrechungen zu messen und die Planung zu verbessern. Dieser Leitfaden erklrt Einrichtung, Erfassungspraktiken, CSV-Export und Analyse-Rezepte.</p>
+      <h1 id="title">Task Timer — Zeit messen, Schätzungen verbessern</h1>
+
+      <div class="meta">Von Serge Shammas — Veröffentlicht: 2025‑10‑25 · Letzte Aktualisierung: 2025‑11‑22 · Lesezeit: ~12 Minuten</div>
+
+      <p class="lead">Der Task Timer hilft dir, echte Arbeitszeiten zu erfassen, Unterbrechungen zu protokollieren und datenbasiert bessere Schätzungen zu erstellen. In diesem Leitfaden findest du Praxisanleitungen, Vorlagen, typische Analyse‑Rezepte und Tipps zur Fehlerbehebung.</p>
+
       <nav class="toc" aria-label="Inhaltsverzeichnis">
-        <a href="#setup">Einrichtung</a>
-        <a href="#howto">Wie erfassen</a>
-        <a href="#analysis">Export & Analyse</a>
-        <a href="#download">CSV-Download</a>
-        <a href="#case-studies">Fallbeispiele</a>
+        <a href="#setup">Einrichtung & Namenskonvention</a>
+        <a href="#record">Session aufzeichnen</a>
+        <a href="#interruptions">Unterbrechungen erfassen</a>
+        <a href="#export">Export & Analyse</a>
+        <a href="#recipes">Rezepte & Wochenreview</a>
+        <a href="#advanced">Fortgeschrittene Tipps</a>
+        <a href="#case-studies">Fallstudien</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <section class="section" id="setup" aria-labelledby="setup">
-        <h2 id="setup">Einrichtung & Benennung</h2>
-        <p>Verwenden Sie aussagekrftige Task-Namen und fgen Sie erwartete Dauer in Klammern hinzu (z. B. <em>Unit-Tests schreiben (45m)</em>). Tags fr Projekt und Typ sind n?tzlich. Konsistente Tags (project-alpha, meeting, review) erleichtern die sptere CSV-Analyse.</p>
+
+      <section id="setup" class="section" aria-labelledby="setup">
+        <div class="th-ad-slot" data-ad-placement="in-article" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anzeige</span>
+</div>
+<h2>Einrichtung & Namenskonvention</h2>
+        <p>Eine konsistente Namenskonvention macht spätere Auswertungen deutlich einfacher. Empfohlen:</p>
+        <ul>
+          <li><strong>Task‑Titel:</strong> klar und outcome‑orientiert (z. B. „Intro schreiben — Projekt X“).</li>
+          <li><strong>Erwartung:</strong> erwartete Dauer in Minuten oder als kurzer Kommentar (z. B. 45m).</li>
+          <li><strong>Tags:</strong> kurze, standardisierte Tags (z. B. project‑alpha, meeting, review).</li>
+        </ul>
+
+        <p class="muted">Warum? Einheitliche Felder erlauben Filter, Pivot‑Analysen und automatisierte Auswertungen nach Projekt, Typ oder Priorität.</p>
       </section>
-      <section class="section" id="howto" aria-labelledby="howto">
-        <h2>Wie man eine Session erfasst</h2>
+
+      <section id="record" class="section" aria-labelledby="record">
+        <h2>Session aufzeichnen — Schritt für Schritt</h2>
+
         <div class="workflow">
-          <strong>Erfassung</strong>
+          <strong>Schnellstart</strong>
           <ol>
-            <li>Lege einen Task-Eintrag mit erwarteter Dauer und Tags an.</li>
-            <li>Starte den Task Timer beim Arbeitsbeginn; notiere Unterbrechungen im Notizfeld.</li>
-            <li>Stoppe den Timer bei Abschluss und ergnze eine kurze Zusammenfassung zum Ergebnis.</li>
+            <li>Erstelle einen Task‑Eintrag mit Titel, erwarteter Zeit und Tags.</li>
+            <li>Start: Drücke «Start» im Task Timer, wenn du loslegst.</li>
+            <li>Wähle während der Arbeit behutsam, ob du pausierst oder weiterarbeitest bei kurzen Unterbrechungen.</li>
+            <li>Stop: Beende die Session, trage eine kurze Ergebnisnote ein (1–2 Sätze).</li>
           </ol>
         </div>
+
+        <p>Halte jede Session kurz und präzise — für die langfristige Analyse sind Datum, erwartete vs. tatsächliche Zeit und Unterbrechungsanzahl ausreichend.</p>
       </section>
-      <section class="section" id="analysis" aria-labelledby="analysis">
-        <h2>Export & Auswertung</h2>
-        <p>Exportieren Sie wchentliche CSVs und berechnen Sie Mittelwerte pro Tag/Tag/Projekt. Wichtige Kennzahlen: durchschnittliche Dauer pro Task, Median (robust gegen Ausrei?er) und Unterbrechungsrate (% der Sessions mit Unterbrechungen).</p>
+
+      <section id="interruptions" class="section" aria-labelledby="interruptions">
+        <h2>Unterbrechungen erfassen</h2>
+        <p>Unterbrechungen sind oft die größte Quelle für Fehleinschätzungen. Erfasste Daten helfen, Muster zu erkennen und Maßnahmen zu setzen.</p>
+
+        <h3>Erfassungsmethoden</h3>
+        <ul>
+          <li><strong>Einfach zählen:</strong> Notiere die Anzahl Unterbrechungen pro Session (schnell und robust).</li>
+          <li><strong>Dauer schätzen:</strong> Für detailliertere Analysen gib Start/Endzeit der Unterbrechung an.</li>
+          <li><strong>Typ taggen:</strong> z. B. #meeting, #interrupt_personal, #system — das hilft bei der Ursachenanalyse.</li>
+        </ul>
+
+        <div class="tips">
+          <strong>Tipp:</strong> Wenn du viele Unterbrechungen hast, analysiere ihre Quelle (Kollegen, Notifications, Meetings) und verhandle Fokusfenster oder Timing‑Änderungen.
+        </div>
+      </section>
+
+      <section id="export" class="section" aria-labelledby="export">
+        <h2>Export & Analyse</h2>
+        <p>Exportiere wöchentlich CSVs und analysiere in Google Sheets / Excel. Nützliche Kennzahlen:</p>
+        <ul>
+          <li><strong>Durchschnittliche Dauer</strong> pro Tag, Projekt oder Tag.</li>
+          <li><strong>Median</strong> (robust gegenüber Ausreißern).</li>
+          <li><strong>Unterbrechungsrate</strong> = Sessions mit Unterbrechungen / Gesamt.</li>
+          <li><strong>Absolvierte vs geplante Zeit</strong> (Über‑/Unterschätzung).</li>
+        </ul>
+
+        <h3>Beispiel‑Formeln (Google Sheets)</h3>
+        <pre class="template">=AVERAGEIF(TagRange,"project-alpha",ActualMinutesRange)
+=MEDIAN(IF(TagRange="project-alpha",ActualMinutesRange))  // als Array‑Formel
+=COUNTIFS(TagRange,"project-alpha",InterruptionsRange,">0") / COUNTIF(TagRange,"project-alpha")</pre>
+
+        <h3>Sample CSV</h3>
+        <table class="sample" aria-hidden="false">
+          <thead><tr><th>date</th><th>task</th><th>tag</th><th>expected_minutes</th><th>actual_minutes</th><th>interruptions</th><th>notes</th></tr></thead>
+          <tbody>
+            <tr><td>2025-11-03</td><td>Code Review</td><td>project-alpha</td><td>60</td><td>75</td><td>1</td><td>Diskussion mit PM</td></tr>
+            <tr><td>2025-11-04</td><td>Feature X</td><td>project-alpha</td><td>120</td><td>110</td><td>0</td><td>Fokuszeit</td></tr>
+          </tbody>
+        </table>
+
+        <p class="muted">Exportiere als UTF‑8 CSV; bei lokalen Ländereinstellungen ggf. Semikolon/Komma beachten.</p>
+      </section>
+
+      <section id="recipes" class="section" aria-labelledby="recipes">
+        <h2>Rezepte & Wochen‑Review</h2>
+
         <div class="workflow">
-          <strong>Rezept  Wchentlicher Review</strong>
+          <strong>Wöchentliches Review (30–45 Min.)</strong>
           <ol>
-            <li>Exportieren Sie die Sessions der Woche als CSV.</li>
-            <li>Berechnen Sie in einer Tabelle Durchschnittsdauern pro Tag/Tag und sortieren Sie die lngsten Tasks, um Schtzungen anzupassen.</li>
-            <li>Nutzen Sie Erkenntnisse, um kommende Pomodoro-Bl?cke und Kalendereintrge besser auszurichten.</li>
+            <li>CSV der Woche exportieren.</li>
+            <li>Spalten: task, tag, expected_minutes, actual_minutes, interruptions.</li>
+            <li>Ermittle die Top‑5 zeitraubenden Tasks und prüfe, ob Schätzungen systematisch zu niedrig sind.</li>
+            <li>Plane nächste Woche realistische Blöcke, reduziere Multitasking und experimentiere mit Pomodoro/90‑Minuten‑Blöcken.</li>
           </ol>
         </div>
-        <div class="section" aria-labelledby="example">
-          <h3 id="example">Tabellen-Beispiel</h3>
-          <table class="sample" aria-hidden="false">
-            <thead><tr><th>Datum</th><th>Task</th><th>Tats?chl. (min)</th><th>Unterbrech.</th></tr></thead>
-            <tbody>
-              <tr><td>2025-11-03</td><td>Code-Review</td><td>60</td><td>1</td></tr>
-              <tr><td>2025-11-04</td><td>Feature X</td><td>120</td><td>0</td></tr>
-              <tr><td>2025-11-06</td><td>Bugfix</td><td>45</td><td>1</td></tr>
-            </tbody>
-          </table>
+
+        <div class="workflow">
+          <strong>Analyse‑Quick‑Wins</strong>
+          <ul>
+            <li>Hohe Unterbrechungsrate? Verhandle Fokusfenster oder Notfallkanal.</li>
+            <li>Tasks mit großen Differenzen (tatsächlich vs. geplant): Aufgaben in kleinere Teilaufgaben zerlegen.</li>
+            <li>Wiederkehrende Unterbrechungen von Dritten? Plane synchronisierte Team‑Pomodoros.</li>
+          </ul>
         </div>
       </section>
-      <section class="section" id="download" aria-labelledby="download">
-        <h2>Download  Task Timer CSV-Vorlage</h2>
-        <p class="muted">Verwenden Sie diese CSV, um Sessions manuell anzulegen oder Importe/Exporte zu testen.</p>
-        <p><a href="#" id="downloadTaskCsv" class="cta" aria-label="CSV-Vorlage herunterladen">CSV-Vorlage herunterladen</a></p>
+
+      <section id="advanced" class="section" aria-labelledby="advanced">
+        <h2>Fortgeschrittene Tipps</h2>
+        <ul>
+          <li><strong>Tags strukturieren:</strong> Nutze Hierarchien (project:name, type:review) für Pivot‑Tabellen.</li>
+          <li><strong>Automatisierte Warnungen:</strong> Skripte in Google Sheets, die ungewöhnliche Ausreißer markieren.</li>
+          <li><strong>Langzeit‑Metriken:</strong> 4‑Wochen‑Rolling‑Average statt wöchentlicher Schwankungen anzeigen.</li>
+          <li><strong>Team‑Metriken:</strong> Aggragiere Sessions für Team‑Planning und Kapazitätsplanung.</li>
+        </ul>
+      </section>
+
+      <section id="case-studies" class="section" aria-labelledby="case-studies">
+        <h2>Fallstudien & Tipps</h2>
+
+        <div class="workflow">
+          <strong>Developer — Paolo</strong>
+          <p>Nach zwei Wochen stellte Paolo fest, dass Code‑Reviews 20% seiner Zeit beanspruchen. Er schlug feste Review‑Blöcke vor und reduzierte ad‑hoc Review‑Unterbrechungen.</p>
+        </div>
+
+        <div class="workflow">
+          <strong>Consultant — Rina</strong>
+          <p>Rina protokollierte Kunden‑Calls als Unterbrechungen und reservierte nun Pufferzeit zwischen Kundenaufträgen, um Übercommitment zu vermeiden.</p>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq">
+        <h2>FAQ</h2>
+        <div class="muted">
+          <p><strong>Q:</strong> Laufen Sessions auch offline?<br><strong>A:</strong> Ja — Task Timer speichert lokal; Exporte sind clientseitig verfügbar.</p>
+
+          <p><strong>Q:</strong> Kann ich CSVs aus anderen Tools importieren?<br><strong>A:</strong> Ja — mappe die Felder in dein Import‑Format (date, task, tag, expected_minutes, actual_minutes, interruptions, notes).</p>
+
+          <p><strong>Q:</strong> Wie verhindere ich Messfehler durch Pausen?<br><strong>A:</strong> Entscheide vorab, ob kurze Pausen (≤2 Min.) zur Session gehören oder als Unterbrechung gezählt werden; konsistente Regeln sind wichtiger als perfekte Genauigkeit.</p>
+        </div>
+      </section>
+
+      <section id="download" class="section" aria-labelledby="download">
+        <h2 id="download">Download — CSV‑Vorlage</h2>
+        <p class="muted">Vorlage zum manuellen Befüllen oder Testen von Import/Export.</p>
+        <p><a href="#" id="downloadTaskCsv" class="cta">CSV‑Vorlage herunterladen</a></p>
         <pre id="taskCsvTemplate" class="template" aria-hidden="true">date,task,tag,expected_minutes,actual_minutes,interruptions,notes
-2025-11-01,Write feature X,project-alpha,45,50,1,"Unterbrechung: Meeting"</pre>
+2025-11-01,Feature X implementieren,project-alpha,90,120,1,"Unterbrechung: Abstimmung mit PM"</pre>
         <script>
           document.getElementById('downloadTaskCsv').addEventListener('click', function(e){
             e.preventDefault();
             var text = document.getElementById('taskCsvTemplate').textContent;
-            var blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+            var blob = new Blob([text], {type:'text/csv;charset=utf-8'});
             var url = URL.createObjectURL(blob);
             var a = document.createElement('a');
             a.href = url;
@@ -146,72 +254,93 @@
           });
         </script>
       </section>
-      <section class="section" id="case-studies" aria-labelledby="case-studies">
-        <h2>Fallbeispiele & Tipps</h2>
-        <div class="workflow">
-          <strong>Entwickler  Paolo</strong>
-          <p>Nach zwei Wochen Trackings stellte Paolo fest, dass Code-Reviews 20 % seines Tages verursachen. Er plant nun feste Review-Bl?cke und reduziert Kontextwechsel.</p>
+
+      <p class="muted" style="margin-top:1rem;">Verwandte Tools: <a href="../notes/notes-index.html">Notes</a> · <a href="../../pomodoro-de.html">Pomodoro</a> · <a href="../calendar-planning/calendar-planning-index.html">Kalender</a></p>
+
+      <p style="margin-top:1.2rem;"><a href="../../timer-de.html" class="cta" aria-label="Task Timer öffnen">Task Timer öffnen</a></p>
+
+      <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anzeige</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+        &copy; 2025 TimerHaven. Alle Tools sind kostenlos und respektieren Ihre Privatsphäre.<br>
+        <a href="../../privacy.html">Datenschutz</a> ·
+        <a href="../../terms.html">Nutzungsbedingungen</a> ·
+        <a href="../../contact.html">Kontakt</a>
+      
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Aufgaben-Timer</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Ein flexibles Countdown-Werkzeug fأ¼r Arbeitsblأ¶cke, Kochzeiten oder Fokus-Sitzungen.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Geschichte</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Anleitung</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Stellen Sie die Zeit ein.</li><li>Klicken Sie auf 'Start'.</li><li>Das Tool benachrichtigt Sie bei Ablauf.</li></ul>
+            </div>
         </div>
-        <div class="workflow">
-          <strong>Consultant  Rina</strong>
-          <p>Rina protokollierte Kundenanrufe als Unterbrechungen; sie puffert jetzt Fokus-Bl?cke und plant erwartete Meeting-Dauer, um ?berbuchungen zu vermeiden.</p>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Nutzen Sie das 'Sitzungsprotokoll', um festzuhalten, was Sie erreicht haben – das schafft ein Bewusstsein fأ¼r Produktivitأ¤t."</p>
         </div>
-      </section>
-      <section class="section" id="faq" aria-labelledby="faq">
-        <h2 id="faq">FAQ</h2>
-        <div class="muted">
-          <p><strong>F:</strong> Luft der Task Timer parallel zum Pomodoro?<br><strong>A:</strong> Ja  nutzen Sie den Task Timer zur detaillierten Protokollierung und Pomodoro fr Fokus-Bl?cke; verknpfen Sie vor dem Start einen Task-Eintrag mit einem Pomodoro fr sauberere Daten.</p>
-          <p><strong>F:</strong> Gibt es einen Offline-Export?<br><strong>A:</strong> Ja  der CSV-Export luft clientseitig und funktioniert offline; speichern Sie Dateien lokal fr Backups.</p>
-          <p><strong>F:</strong> Kann ich CSVs aus anderen Tools importieren?<br><strong>A:</strong> Die Vorlagenfelder sind einfach (date, task, tag, expected_minutes, actual_minutes, interruptions, notes). Ordnen Sie Felder anderer Exporte diesen Spalten zu, um Importe durchzuf?hren.</p>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Weitere kostenlose Produktivitäts-Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="../../timer-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Aufgaben-Timer</a> <a href="../../stopwatch-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stoppuhr</a> <a href="../../pomodoro.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="../../unit-converter-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Einheitenumrechner</a> <a href="../../weather-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Wetter</a> <a href="../../world-clock-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weltuhr</a> <a href="../../calendar-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Kalender</a> <a href="../../clipboard-manager-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Zwischenablage</a> <a href="../../countdown-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="../../currency-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Währungsrechner</a> <a href="../../focus-music-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Fokus-Musik</a> <a href="../../habit-tracker-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Gewohnheiten</a> <a href="../../meeting-planner-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting-Planer</a> <a href="../../notes-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notizen</a> <a href="../../password-generator-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwörter</a></div>
         </div>
-      </section>
-      <p class="muted" style="margin-top:1rem;">Verwandte Tools: <a href="/notes-de.html">Notes</a>  <a href="/pomodoro-de.html">Pomodoro</a>  <a href="/calendar-de.html">Kalender</a></p>
-      <p style="margin-top:1.2rem;"><a href="/timer-de.html#startBtn" class="cta" aria-label="Task Timer ?ffnen" rel="help">Task Timer ?ffnen</a></p>
-      <footer style="margin-top:1.4rem;color:var(--muted);font-size:0.95rem;">
-        <p>Fragen oder Feedback? Kontaktieren Sie uns unter <a href="mailto:support@timerhaven.com">support@timerhaven.com</a>. Lesen Sie unsere <a href="/privacy.html">Datenschutzerkl?rung</a>.</p>
-      </footer>
+    </section>
+    
+</footer>
     </article>
   </main>
-  <!-- Floating pill inline (Zur?ck zum Task Timer) -->
-  <a
-    href="/timer-de.html#startBtn"
-    role="button"
-    aria-label="Zur?ck zum Task Timer"
-    title="Zur?ck zum Task Timer"
-    data-return-pill="tasktimer"
-    class="return-pill"
-  >
-    <span class="icon" aria-hidden="true">↩</span>
-    <span class="label">Zum Task Timer</span>
-  </a>
-  <script>
-    // Keyboard activation + entrance animation (respects reduced-motion)
-    (function(){
-      try {
-        var pill = document.querySelector('[data-return-pill="tasktimer"]');
-        if (!pill) return;
-        if (!pill.hasAttribute('tabindex')) pill.setAttribute('tabindex','0');
-        pill.addEventListener('keydown', function(e){
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pill.click(); }
-        });
-        try {
-          var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-          if (!mq || !mq.matches) {
-            pill.style.opacity = '0';
-            pill.style.transform = 'translateY(8px)';
-            window.addEventListener('load', function(){
-              setTimeout(function(){
-                pill.style.transition = 'transform .32s cubic-bezier(.2,.9,.2,1), opacity .28s ease';
-                pill.style.opacity = '1';
-                pill.style.transform = 'translateY(0)';
-              }, 110);
-            });
-          }
-        } catch(e){}
-      } catch(err) { /* silent */ }
-    })();
-  </script>
+
+<nav class="th-page-nav" aria-label="Startseite / Zurück" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="../../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Startseite</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Zurück</button>
+</nav>
+<button type="button" data-th-top aria-label="Nach oben" title="Nach oben" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = '../../index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
 </body>
 </html>
-
-

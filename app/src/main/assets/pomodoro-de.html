@@ -1,45 +1,39 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="de">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  
 
   <meta charset="utf-8" />
   <meta content="width=device-width,initial-scale=1" name="viewport" />
   <title>Pomodoro-Timer — TimerHaven</title>
+<meta name="description" content="Steigern Sie Ihre Konzentration mit der Pomodoro-Technik. Erfahren Sie, wie der Pomodoro-Timer funktioniert, erhalten Sie Tipps und FAQs.">
   <meta
     content="Steigern Sie Ihre Konzentration mit der Pomodoro-Technik. Erfahren Sie, wie der Pomodoro-Timer funktioniert, erhalten Sie Tipps und FAQs."
     name="description" />
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet" />
-  <link href="assets/fontawesome/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <style>
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
     }
-
     .page-wrap {
       max-width: 1200px;
       margin: 2rem auto;
       padding: 0 1rem;
     }
-
     .center-row {
       display: flex;
       gap: 1.6rem;
       justify-content: center;
       align-items: flex-start;
     }
-
     .article-card,
     .tool-card {
       background: #fff;
@@ -48,33 +42,28 @@
       width: 340px;
       padding: 1.3rem;
     }
-
     .article-card h2 {
       color: #185a9d;
       font-size: 1.25rem;
       margin-bottom: .6rem;
     }
-
     .tool-card h3 {
       color: #185a9d;
       font-size: 1.35rem;
       margin-bottom: .5rem;
     }
-
     .form-inline {
       display: flex;
       gap: .6rem;
       align-items: center;
       flex-wrap: wrap;
     }
-
     .pomodoro-display {
       font-weight: 700;
       font-size: 1.25rem;
       margin-top: .5rem;
       margin-bottom: .5rem;
     }
-
     .controls-row {
       display: flex;
       gap: .5rem;
@@ -82,7 +71,6 @@
       flex-wrap: wrap;
       margin-top: .5rem;
     }
-
     .toggles {
       margin-top: .6rem;
       display: flex;
@@ -90,58 +78,62 @@
       flex-wrap: wrap;
       align-items: center;
     }
-
     .faq-section {
       margin-top: 1rem;
       background: #f7fafc;
       border-radius: 8px;
       padding: 1rem;
     }
-
     .btn-small {
       padding: .35rem .7rem;
       font-size: .9rem;
     }
-
     footer.site {
       text-align: center;
       margin-top: 1.5rem;
       color: #6b7280;
     }
-
     /* Pomodoro icon styling (tomato emoji + stopwatch) */
     .pomodoro-emoji {
       font-size: 1.2rem;
       line-height: 1;
       margin-right: .25rem;
     }
-
     .pomodoro-fa {
       font-size: 1.0rem;
       color: #e24b3a;
       margin-right: .25rem;
     }
-
     @media (max-width:900px) {
       .center-row {
         flex-direction: column;
         align-items: center;
       }
-
       .article-card,
       .tool-card {
         width: 98%;
         max-width: 540px;
       }
     }
-
+    /* small readable styles for read-guide/mobilesummary (matches en behaviour) */
     .mobile-summary {
       display: none;
       margin-bottom: .6rem;
       color: #51606b;
       font-size: .95rem;
     }
-
+    .read-guide {
+      display: inline-block;
+      margin: .35rem 0 .8rem 0;
+      padding: .45rem .7rem;
+      border-radius: 8px;
+      background: #0d6efd;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+    }
     @media (max-width:520px) {
       .mobile-summary {
         display: block;
@@ -151,31 +143,51 @@
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/pomodoro-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pomodoro Timer — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Pomodoro Timer. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/pomodoro-share-image.png">
+  <meta property="og:title" content="Pomodoro-Timer — TimerHaven">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta property="og:url" content="https://timerhaven.com/pomodoro-de.html">
   <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pomodoro Timer — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Pomodoro Timer to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/pomodoro-share-image.png">
+  <meta name="twitter:title" content="Pomodoro-Timer — TimerHaven">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pomodoro-Timer",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Die Pomodoro-Technik ist eine Zeitmanagementmethode, bei der ein Timer verwendet wird, um die Arbeit in Intervalle zu unterteilen, die traditionell 25 Minuten lang sind und durch kurze Pausen unterbrochen werden.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <div class="page-wrap">
-
+    <div class="page-wrap">
+    <div class="text-center mb-4">
+      <h1 style="margin-bottom:.25rem;">Pomodoro-Timer</h1>
+      <p class="lead" style="color:#374151; margin-bottom:1rem;">Steigern Sie Ihre Konzentration mit der
+        Pomodoro-Technik. Erfahren Sie, wie der Pomodoro-Timer funktioniert, erhalten Sie Tipps und FAQs.</p>
+    </div>
     <div class="center-row">
       <div aria-label="Pomodoro timer" class="tool-card" role="region">
         <!-- Back to main menu (translated and id for accessibility) -->
@@ -186,8 +198,10 @@
         <!-- Replaced Apple icon with Pomodoro visuals -->
         <h3><span class="pomodoro-emoji" aria-hidden="true">🍅</span><i class="fa fa-stopwatch pomodoro-fa"
             aria-hidden="true"></i> Pomodoro-Timer</h3>
-
-
+        <div class="mobile-summary">Pomodoro quick start — <a href="de/pomodoro-timer/pomodoro-index.html">Vollständige
+            Anleitung lesen</a></div>
+        <a id="read-guide-btn" class="read-guide" href="pomodoro-de.html"
+          role="button">Vollständige Anleitung lesen</a>
         <div aria-live="polite" class="pomodoro-section">
           <div class="form-inline mb-2">
             <label style="font-weight:600;">Arbeit (min):
@@ -211,13 +225,102 @@
           <div aria-hidden="false" class="toggles" style="margin-top:.5rem;">
             <label style="display:flex; align-items:center; gap:.35rem;"><input id="beepToggle" type="checkbox" />
               Signalton am Ende</label>
-
+            <label style="display:flex; align-items:center; gap:.35rem;"><input id="notifyToggle" type="checkbox" />
+              Desktop-Benachrichtigung</label>
             <label style="display:flex; align-items:center; gap:.35rem;"><input id="autoStartToggle" type="checkbox" />
               Automatisch nächste Periode starten</label>
           </div>
-
+          <details class="faq-section" style="margin-top:1rem;">
+            <summary style="font-weight:700; font-size:1rem;">Häufig gestellte Fragen</summary>
+            <ul style="padding-left:1.1rem; color:#374151;">
+              <li><b>Was ist Pomodoro?</b> Eine Produktivitätstechnik mit Fokus-/Pausenzyklen.</li>
+              <li><b>Kann ich den Timer anpassen?</b> Ja — passen Sie die Dauer an Ihre Arbeit an.</li>
+              <li><b>Werden Sitzungen gespeichert?</b> Nein — sie werden nach dem Neuladen zurückgesetzt.</li>
+            </ul>
+          </details>
         </div>
       </div>
+      <!-- Newsletter Signup Section -->
+      <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
+        <div class="newsletter-container">
+          <div class="newsletter-icon">📬</div>
+          <h3 class="newsletter-title">Fokussiert Bleiben</h3>
+          <p class="newsletter-description">
+            Erhalten Sie wöchentlich Produktivitäts-Einblicke, Buchzusammenfassungen und exklusive Tool-Tipps direkt in
+            Ihr Postfach.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <div class="form-group">
+              <input type="email" name="email" class="newsletter-input" placeholder="Ihre E-Mail-Adresse" required
+                aria-label="Email address">
+              <button type="submit" class="newsletter-button">Jetzt Beitreten</button>
+            </div>
+            <p id="newsletterMessage" style="display: none;"></p>
+            <p class="newsletter-privacy">
+              <small>Wir respektieren Ihren Posteingang. Siehe unsere <a
+                  href="privacy.html">Datenschutzerklärung</a>.</small>
+            </p>
+          </form>
+        </div>
+      </div>
+      <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anzeige</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+        &copy; 2025 TimerHaven. Alle Werkzeuge sind kostenlos und datenschutzfreundlich.<br>
+        <a href="privacy.html">Datenschutz</a> ·
+        <a href="terms.html">Nutzungsbedingungen</a> ·
+        <a href="contact.html">Kontakt</a>
+      
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Pomodoro-Timer</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Die Pomodoro-Technik ist eine Zeitmanagementmethode, bei der ein Timer verwendet wird, um die Arbeit in Intervalle zu unterteilen, die traditionell 25 Minuten lang sind und durch kurze Pausen unterbrochen werden.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Geschichte</h3>
+                <p style="line-height: 1.7; color: #4b5563;">Entwickelt von Francesco Cirillo in den spأ¤ten 1980er Jahren. Cirillo benutzte eine kأ¼chenuhr in Form einer Tomate (italienisch: pomodoro), um sein Studium zu organisieren und Burnout zu bekأ¤mpfen.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Anleitung</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Wأ¤hlen Sie eine Aufgabe aus.</li><li>Stellen Sie den Timer auf 25 Minuten ein.</li><li>Arbeiten Sie konzentriert, bis der Timer klingelt.</li><li>Machen Sie eine 5-minأ¼tige Pause.</li><li>Machen Sie nach vier 'Pomodoros' eine lأ¤ngere Pause von 15 bis 30 Minuten.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Nutzen Sie die Pausen, um sich zu bewegen oder etwas zu trinken – das beugt geistiger Ermأ¼dung vor und hأ¤lt den Fokus scharf."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Weitere kostenlose Produktivitäts-Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Aufgaben-Timer</a> <a href="stopwatch-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stoppuhr</a> <a href="pomodoro-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Einheitenumrechner</a> <a href="weather-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Wetter</a> <a href="world-clock-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weltuhr</a> <a href="calendar-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Kalender</a> <a href="clipboard-manager-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Zwischenablage</a> <a href="countdown-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Währungsrechner</a> <a href="focus-music-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Fokus-Musik</a> <a href="habit-tracker-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Gewohnheiten</a> <a href="meeting-planner-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting-Planer</a> <a href="notes-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notizen</a> <a href="password-generator-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwörter</a></div>
+        </div>
+    </section>
+    
+</footer>
     </div>
     <script>
       (function () {
@@ -227,25 +330,6 @@
         var isWork = true;
         var timeLeft = 25 * 60;
         var cycleCount = 0;
-        // Play beep sound when timer ends (WebAudio oscillator, Android-friendly)
-        function playBeep() {
-          try {
-            var ctx = new (window.AudioContext || window.webkitAudioContext)();
-            if (ctx.state === 'suspended') ctx.resume();
-            var osc = ctx.createOscillator();
-            var gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(800, ctx.currentTime);
-            gain.gain.setValueAtTime(1.0, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1.0);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 1.0);
-          } catch (e) {
-            if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
-          }
-        }
         function updateDisplay() {
           var min = Math.floor(timeLeft / 60);
           var sec = timeLeft % 60;
@@ -290,48 +374,52 @@
           isWork = true;
           setLengths();
         });
-        // Native bridge: let the Android app mirror this session (notification + widget).
-        window.TimerHavenPomodoro = {
-          getState: function () {
-            function num(id, fallback) {
-              var el = document.getElementById(id);
-              var value = el ? parseInt(el.value, 10) : NaN;
-              return isNaN(value) ? fallback : value;
-            }
-            return {
-              running: running,
-              phase: isWork ? 'work' : 'break',
-              remaining: timeLeft,
-              workMin: num('workLength', 25),
-              breakMin: num('breakLength', 5),
-              cycles: cycleCount
-            };
-          },
-          restore: function (state) {
-            if (!state) return;
-            var workEl = document.getElementById('workLength');
-            var breakEl = document.getElementById('breakLength');
-            if (workEl && state.workMin) workEl.value = state.workMin;
-            if (breakEl && state.breakMin) breakEl.value = state.breakMin;
-            isWork = state.phase !== 'break';
-            cycleCount = state.cycles || 0;
-            if (typeof state.remaining === 'number') timeLeft = state.remaining;
-            if (timer) clearInterval(timer);
-            running = false;
-            updateDisplay();
-            if (state.running && timeLeft > 0) {
-              var startBtn = document.getElementById('startBtn');
-              if (startBtn) startBtn.click();
-            }
-          }
-        };
-
         setLengths();
       })();
     </script>
-    <script src="assets/vendor/bootstrap.bundle.min.js"></script>
-    <script src="assets/fontawesome/js/all.min.js"></script>
-<script src="native-timer.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+    <script defer src="assets/newsletter.js"></script>
+    <p style="margin-top:1rem;"><a class="cta" href="pomodoro-de.html">Vollständige Anleitung lesen</a>
+    </p>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
+      }
+    });
+  </script>
 
+<nav class="th-page-nav" aria-label="Startseite / Zurück" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Startseite</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Zurück</button>
+</nav>
+<button type="button" data-th-top aria-label="Nach oben" title="Nach oben" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

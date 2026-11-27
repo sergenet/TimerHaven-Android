@@ -1,646 +1,417 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar">
-
 <head>
-  <!-- Local Version: External trackers removed -->
+  
+  
 
-  <meta charset="UTF-8">
-  <title>مؤقت العد التنازلي — TimerHaven</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="قم بتعيين مؤقت للعد التنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-  <meta name="author" content="Serge Shammas">
-  <meta name="datePublished" content="2025-10-09">
-  <meta name="dateModified" content="2026-01-06">
-  <!-- External CDN dependencies removed -->
-  <link rel="canonical" href="https://timerhaven.com/countdown-ar.html" />
+<meta charset="utf-8"/>
+<title>عداد تنازلي — TimerHaven</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/countdown-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/countdown-ar.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description" content="قم بتعيين عد تنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات."/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet"/>
+<style>
+  body { background:#f4f7fb; font-family:'Montserrat', Arial, sans-serif; font-display: swap; }
+  .main-container { max-width:1200px; margin:2.5em auto; display:flex; justify-content:center; align-items:center; min-height:78vh; padding:0 16px; }
+  .center-row { width:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+  .tool-card { background:#fff; border-radius:16px; box-shadow:0 2px 12px #e0e7ef; max-width:520px; width:480px; min-height:420px; display:flex; flex-direction:column; padding:1.6em; box-sizing:border-box; text-align:left; }
+  .tool-card[dir="rtl"] { text-align:right; }
+  .tool-card h3 { font-size:1.8em; font-weight:700; margin:0.1em 0 0.6em 0; color:#185a9d; display:flex; align-items:center; gap:0.5em; justify-content:flex-start; }
+  .read-guide{
+    display:inline-flex;
+    align-self:flex-start;
+    justify-content:center;
+    min-width:132px;
+    max-width:220px;
+    padding:0.45rem 0.9rem;
+    border-radius:10px;
+    background:#0d6efd;
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    white-space:nowrap;
+    box-shadow:0 2px 6px rgba(13,110,253,0.12);
+    line-height:1;
+    margin-top:0.45rem;
+  }
+  @media (max-width:900px){ .read-guide{ min-width:120px; } }
+  .countdown-section { margin-bottom:1.2em; }
+  /* flex-shrink let the three fields narrow on phones (110px -> 91px at a
+     360px viewport), which clipped the seconds hint: "Sekunden" became
+     "Sekunde", "Δευτερόλεπτα" lost its last two letters. The fields now keep
+     their width and the row wraps instead. */
+  .countdown-section .inputs { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+  .countdown-section input[type="number"] { width:110px; flex:0 0 110px; display:inline-block; }
+  .countdown-section .btn { margin-right:0.4em; min-width:90px; margin-bottom:0.3em; }
+  #display { font-size:2.1em; margin-top:1em; font-weight:700; color:#185a9d; }
+  .help-section { margin-bottom:0.8em; font-size:1em; color:#2b2b2b; }
+  .faq-section { margin-top:1.1em; margin-bottom:0.3em; font-size:1em; background:#f7fafc; border-radius:8px; padding:0.9em; box-shadow:0 1px 4px #e0e7ef; }
+  .faq-section summary { font-weight:700; font-size:1.03em; cursor:pointer; margin-bottom:0.35em; }
+  .back-link { display:inline-block; margin-bottom:0.6em; color:#0d6efd; text-decoration:none; font-weight:700; font-size:0.98em; }
+  .back-link:hover { text-decoration:underline; }
+  footer { text-align:center; margin-top:2.4rem; color:#6b7280; }
+  /* beep indicator styling */
+  .beep-indicator { display:inline-block; margin-left:0.6rem; padding:0.25rem 0.5rem; border-radius:999px; font-weight:700; color:#fff; background:#ffb703; font-size:0.85rem; }
+  @media (max-width:900px){ .tool-card{ width:96vw; max-width:520px; padding:1.2em; } .main-container{ margin:1.2em auto; min-height:auto; } }
+  details[open] summary::after { content: " ▲"; font-size:0.9em; }
+  details summary { cursor:pointer; padding:0.35em 0; font-weight:700; font-size:1.03em; }
+  details:not([open]) summary::after { content: " ▼"; font-size:0.9em; }
+</style>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="مؤقت العد التنازلي — TimerHaven">
-  <meta property="og:description" content="قم بتعيين مؤقت للعد التنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.">
-  <meta property="og:image" content="https://timerhaven.com/countdown-share-image.png">
+  <meta property="og:title" content="عداد تنازلي — TimerHaven">
+  <meta property="og:description" content="قم بتعيين عد تنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
   <meta property="og:url" content="https://timerhaven.com/countdown-ar.html">
   <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ar_AR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="مؤقت العد التنازلي — TimerHaven">
-  <meta name="twitter:description" content="قم بتعيين مؤقت للعد التنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.">
-  <meta name="twitter:image" content="https://timerhaven.com/countdown-share-image.png">
-
-  <!-- Multilingual SEO -->
-  <!-- Social Media Optimization -->
-
-
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"TechArticle",
-    "headline":"Countdown Timer — Set timers for events and deadlines",
-    "description":"Countdown Timer for scheduling short tasks, meetings and deadlines. Includes pause/resume and simple user controls.",
-    "author":{"@type":"Person","name":"Serge Shammas","url":"https://timerhaven.com/authors/serge-shammas"},
-    "datePublished":"2025-10-09",
-    "dateModified":"2026-01-06",
-    "mainEntityOfPage":{"@type":"WebPage","@id":"https://timerhaven.com/countdown-ar.html"}
-  }
-  </script>
-
-  <style>
-    body {
-      background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+  <meta name="twitter:title" content="عداد تنازلي — TimerHaven">
+  <meta name="twitter:description" content="قم بتعيين عد تنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="event countdown timer, online countdown, days until counter, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ظ…ط¤ظ‚طھ ط§ظ„ط¹ط¯ ط§ظ„طھظ†ط§ط²ظ„ظٹ",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "ط£ط¯ط§ط© طھط­ط³ط¨ ط§ظ„ظˆظ‚طھ طھظ†ط§ط²ظ„ظٹط§ظ‹ ظ…ظ† ظˆظ‚طھ ظ…ط­ط¯ط¯ ظ„ظ„ط¥ط´ط§ط±ط© ط¥ظ„ظ‰ ط¨ط¯ط، ط£ظˆ ظ†ظ‡ط§ظٹط© ط­ط¯ط«.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
     }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
 
-    .main-container {
-      max-width: 1200px;
-      margin: 2rem auto;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      min-height: 90vh;
-      padding: 0 1rem;
-      box-sizing: border-box;
-    }
-
-    .tool-card {
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 2px 12px #e0e7ef;
-      width: 420px;
-      padding: 1.5rem 1.3rem;
-      box-sizing: border-box;
-    }
-
-    .tool-card h3 {
-      font-size: 1.35em;
-      font-weight: 700;
-      margin-bottom: .45rem;
-      display: flex;
-      align-items: center;
-      gap: .3rem;
-      color: #185a9d;
-    }
-
-    .small-muted {
-      color: #6b7c89;
-      font-size: .95rem;
-      margin-bottom: .8rem;
-    }
-
-    .countdown-row {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: .6rem;
-    }
-
-    .countdown-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .2rem;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .countdown-label {
-      font-weight: 600;
-      color: #64748b;
-      font-size: 0.75rem;
-      text-align: center;
-      min-width: 0;
-    }
-
-    .countdown-input-container {
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-
-    .countdown-input {
-      width: 100% !important;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      padding: .375rem .25rem;
-      min-width: 0;
-      font-size: 1.1rem;
-    }
-
-    .spin {
-      display: inline-flex;
-      flex-direction: column;
-      border-radius: 4px;
-      overflow: hidden;
-      border: 1px solid #ced4da;
-      margin-left: 2px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .spin button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 16px;
-      border: none;
-      background: #fff;
-      padding: 0;
-      margin: 0;
-      line-height: 1;
-      cursor: pointer;
-      font-size: 8px;
-    }
-
-    .spin button:active {
-      background: #f1f5f9;
-    }
-
-    .spin .up {
-      border-bottom: 1px solid #eef2f6;
-    }
-
-    .spin .icon {
-      font-size: 8px;
-      color: #374151;
-    }
-
-    #display {
-      font-size: 2em;
-      margin-top: 1em;
-      text-align: center;
-    }
-
-    .faq-section {
-      margin-top: 1.1rem;
-      margin-bottom: 0.3rem;
-      font-size: 1rem;
-      background: #f7fafc;
-      border-radius: 8px;
-      padding: 1rem;
-      box-shadow: 0 1px 4px #e0e7ef;
-    }
-
-    .faq-section summary {
-      font-weight: 700;
-      font-size: 1.02rem;
-      cursor: pointer;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 0.8rem;
-      color: var(--brand, #0d6efd);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
-    }
-
-    .tool-intro-in-card {
-      font-size: 1rem;
-      color: #415a6b;
-      margin-bottom: .9rem;
-      max-width: 820px;
-    }
-
-    .tool-intro-in-card p:first-child {
-      margin: 0 0 .35rem 0;
-      line-height: 1.5;
-    }
-
-    .tool-intro-in-card strong {
-      color: #22313f;
-    }
-
-    .mobile-summary {
-      display: none;
-      margin-bottom: .6rem;
-      color: #51606b;
-      font-size: .95rem;
-    }
-
-    @media (max-width:520px) {
-      .mobile-summary {
-        display: block;
-      }
-
-      .tool-intro-in-card {
-        order: 2;
-      }
-
-      .countdown-row,
-      #display {
-        order: 1;
-      }
-
-      .tool-intro-in-card p {
-        display: none;
-      }
-
-      .tool-card {
-        width: 94vw;
-        padding: 12px;
-      }
-    }
-
-    @media (max-width:900px) {
-      .tool-card {
-        width: 94vw;
-        padding: 1rem;
-      }
-
-      .countdown-row {
-        justify-content: center;
-      }
-
-      .countdown-label {
-        min-width: 0;
-        text-align: left;
-      }
-    }
-
-    /* Basic Bootstrap Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-success {
-      color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
-    }
-
-    .btn-secondary {
-      color: #fff;
-      background-color: #6c757d;
-      border-color: #6c757d;
-    }
-
-    .btn-danger {
-      color: #fff;
-      background-color: #dc3545;
-      border-color: #dc3545;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
-  </style>
-  <script>
-
-  </script>
-</head>
-
+<!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
+  </head>
 <body>
-
-  <main class="main-container">
-    <section class="tool-card" role="main" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link" onclick="window.location.href='index.html'; return false;">←
-        Back to Main Menu</a>
-
-      <h3 id="tool-title"><i class="fa fa-stopwatch-20"></i> Countdown Timer</h3>
-
-      <!-- Replaced previous small muted intro with richer server-rendered in-card intro -->
-      <div class="tool-intro-in-card" id="tool-help" data-preserve="true">
-        <p>Set a countdown timer for deadlines, events, or meetings. Timers run while the page is open.</p>
-      </div>
-
-      <!-- Inputs are text to allow "00" display; custom spinner controls provide arrows -->
-      <div class="countdown-row" aria-label="Countdown inputs">
-        <div class="countdown-group" style="flex:1;">
-          <label class="countdown-label" for="hours">ساعات:</label>
-          <div style="display:flex; align-items:center;">
-            <input type="text" id="hours" class="form-control countdown-input" inputmode="numeric" pattern="[0-9]*"
-              placeholder="00" aria-label="Hours" maxlength="2">
-            <div class="spin" aria-hidden="true">
-              <button type="button" class="up" data-target="hours" data-delta="1" title="Increase hours"><span
-                  class="icon">▲</span></button>
-              <button type="button" class="down" data-target="hours" data-delta="-1" title="Decrease hours"><span
-                  class="icon">▼</span></button>
-            </div>
-          </div>
+    <script>try{ localStorage.setItem('timerhavenLang','ar'); }catch(e){}</script>
+<div class="main-container">
+  <div class="center-row">
+    <div class="tool-card" id="tool-card-root" dir="rtl">
+      <a class="back-link" href="index.html" id="back-link"></a>
+      <h3 id="tool-title"></h3>
+      <!-- corrected: read-guide now points to the full guide under /ar/countdown/ -->
+      <a id="read-guide" class="read-guide" href="ar/countdown/countdown-index.html" role="button" target="_blank" rel="noopener"></a>
+      <div class="help-section" id="tool-help"></div>
+      <div class="countdown-section">
+        <div class="inputs">
+          <input aria-label="ساعات" class="form-control" id="hours" min="0" placeholder="" type="number"/>
+          <input aria-label="دقائق" class="form-control" id="minutes" min="0" placeholder="" type="number"/>
+          <input aria-label="ثواني" class="form-control" id="seconds" max="59" min="0" placeholder="" type="number"/>
         </div>
-
-        <div class="countdown-group" style="flex:1;">
-          <label class="countdown-label" for="minutes">دقائق:</label>
-          <div style="display:flex; align-items:center;">
-            <input type="text" id="minutes" class="form-control countdown-input" inputmode="numeric" pattern="[0-9]*"
-              placeholder="00" aria-label="Minutes" maxlength="2">
-            <div class="spin" aria-hidden="true">
-              <button type="button" class="up" data-target="minutes" data-delta="1" title="Increase minutes"><span
-                  class="icon">▲</span></button>
-              <button type="button" class="down" data-target="minutes" data-delta="-1" title="Decrease minutes"><span
-                  class="icon">▼</span></button>
-            </div>
-          </div>
+        <div style="margin-top:0.8em;">
+          <button class="btn btn-success" id="startBtn"></button>
+          <button class="btn btn-secondary" id="pauseBtn"></button>
+          <button class="btn btn-danger" id="resetBtn"></button>
+          <button class="btn btn-outline-secondary" id="stopBeepBtn" disabled>إيقاف الصوت</button>
+          <span id="beepIndicator" class="beep-indicator" style="display:none">صوت</span>
         </div>
-
-        <div class="countdown-group" style="flex:1;">
-          <label class="countdown-label" for="seconds">ثوانٍ:</label>
-          <div style="display:flex; align-items:center;">
-            <input type="text" id="seconds" class="form-control countdown-input" inputmode="numeric" pattern="[0-9]*"
-              placeholder="00" aria-label="Seconds" maxlength="2">
-            <div class="spin" aria-hidden="true">
-              <button type="button" class="up" data-target="seconds" data-delta="1" title="Increase seconds"><span
-                  class="icon">▲</span></button>
-              <button type="button" class="down" data-target="seconds" data-delta="-1" title="Decrease seconds"><span
-                  class="icon">▼</span></button>
-            </div>
-          </div>
-        </div>
+        <div aria-live="polite" id="display">00:00</div>
       </div>
-
-      <div id="display">00:00:00</div>
-
-      <div class="controls-center">
-        <button class="btn btn-success" id="startBtn"><i class="fa fa-play"></i> Start</button>
-        <button class="btn btn-secondary" id="pauseBtn"><i class="fa fa-pause"></i> Pause</button>
-        <button class="btn btn-danger" id="resetBtn"><i class="fa fa-refresh"></i> Reset</button>
-      </div>
-
-    </section>
-  </main>
-
-  <script>
-    localStorage.setItem('timerhavenLang', 'ar');
-
-    const countdownTranslations = {
-      ar: { "back-link": "← العودة للقائمة الرئيسية", "tool-title": "مؤقت العد التنازلي", "tool-help": "قم بتعيين مؤقت للعد التنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.", "hours": "ساعات", "minutes": "دقائق", "seconds": "ثواني", "start": "بدء", "pause": "إيقاف مؤقت", "resume": "استئناف", "reset": "إعادة تعيين", "display": "00:00:00", "alert-end": "انتهى الوقت!", "faq-title": "الأسئلة الشائعة", "faq-list": `<li><b>هل سيستمر المؤقت إذا قمت بتغيير علامات التبويب؟</b> نعم.</li><li><b>هل يمكنني ضبط الساعات؟</b> نعم، يمكنك الآن ضبط الساعات والدقائق والثواني.</li><li><b>هل يمكنني إيقاف المؤقت مؤقتًا؟</b> نعم.</li>`, "howto-article-btn": "اقرأ الدليل", "howto-article-link": "/ar/countdown/countdown-index.html" }
-    };
-
-    function getLang() {
-      try { return (localStorage.getItem('timerhavenLang') || 'ar').slice(0, 2); } catch (e) { return 'en'; }
+      <details class="faq-section">
+        <summary id="faq-title">الأسئلة الشائعة</summary>
+        <ul id="faq-list" style="padding-left:1em;">
+          <li><b>هل سيستمر العد إذا غيّرت التبويب؟</b> نعم، طالما بقيت هذه الصفحة مفتوحة.</li>
+          <li><b>هل يمكنني ضبط مؤقت لساعات؟</b> أدخل الساعات أو الدقائق التي تحتاجها.</li>
+          <li><b>هل يمكن إيقاف العداد مؤقتًا؟</b> نعم، استخدم زر "إيقاف مؤقت".</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</div>
+<script>
+  const countdownTranslations = {
+    en: {
+      "back-link":"Back to Main Menu",
+      "tool-title":"Countdown Timer",
+      "tool-help":"Set a countdown timer for deadlines, events, or meetings.",
+      "hours":"Hours","minutes":"Minutes","seconds":"Seconds",
+      "start":"Start","pause":"Pause","resume":"Resume","reset":"Reset",
+      "display":"00:00","alert-end":"Time's up!",
+      "faq-title":"FAQs",
+      "faq-list":`<li><b>Will the timer keep running if I switch tabs?</b> Yes, as long as this page is open.</li>
+                 <li><b>Can I set a timer for hours?</b> Enter minutes up to any value you need.</li>
+                 <li><b>Can I pause the timer?</b> Yes, use the "Pause" button.</li>`,
+      "howto-article-btn":"Read Full Article","howto-article-link":"/en/countdown/countdown-index.html"
+    },
+    ar: {
+      "back-link":"العودة إلى القائمة الرئيسية",
+      "tool-title":"عداد تنازلي",
+      "tool-help":"قم بتعيين عد تنازلي للمواعيد النهائية أو الأحداث أو الاجتماعات.",
+      "hours":"ساعات","minutes":"دقائق","seconds":"ثواني",
+      "start":"ابدأ","pause":"إيقاف مؤقت","resume":"استئناف","reset":"إعادة تعيين",
+      "display":"00:00","alert-end":"انتهى الوقت!",
+      "faq-title":"الأسئلة الشائعة",
+      "faq-list":`<li><b>هل سيستمر العد إذا غيّرت التبويب؟</b> نعم، طالما بقيت هذه الصفحة مفتوحة.</li>
+                 <li><b>هل يمكنني ضبط مؤقت لساعات؟</b> أدخل الساعات أو الدقائق التي تحتاجها.</li>
+                 <li><b>هل يمكن إيقاف العداد مؤقتًا؟</b> نعم، استخدم زر "إيقاف مؤقت".</li>`,
+      /* fixed: link now points to the Arabic guide in the /ar/countdown/ path */
+      "howto-article-btn":"اقرأ المقال الكامل","howto-article-link":"/ar/countdown/countdown-index.html"
     }
-
-    function pad2(n) {
-      const s = String(Math.abs(parseInt(n, 10) || 0));
-      return s.length < 2 ? ('0' + s) : s;
+  };
+  function getLang() {
+    try { const l = localStorage.getItem('timerhavenLang') || 'ar'; return (l && l.slice(0,2)) || 'ar'; } catch(e){ return 'ar'; }
+  }
+  function applyLanguage(lang) {
+    lang = (lang || getLang()).slice(0,2);
+    const t = countdownTranslations[lang] || countdownTranslations['ar'];
+    document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    const back = document.getElementById('back-link'); if (back) back.textContent = t['back-link'] || '';
+    const toolTitle = document.getElementById('tool-title'); if (toolTitle) toolTitle.innerHTML = `<i class="fa fa-stopwatch-20"></i> ${t['tool-title'] || ''}`;
+    const readGuide = document.getElementById('read-guide'); if (readGuide) { readGuide.textContent = t['howto-article-btn'] || ''; readGuide.href = t['howto-article-link'] || '#'; }
+    const help = document.getElementById('tool-help'); if (help) help.textContent = t['tool-help'] || '';
+    const hrs = document.getElementById('hours'); const mins = document.getElementById('minutes'); const secs = document.getElementById('seconds');
+    if (hrs) hrs.placeholder = t['hours'] || '';
+    if (mins) mins.placeholder = t['minutes'] || '';
+    if (secs) secs.placeholder = t['seconds'] || '';
+    const startBtn = document.getElementById('startBtn'); const pauseBtn = document.getElementById('pauseBtn'); const resetBtn = document.getElementById('resetBtn');
+    if (startBtn) startBtn.textContent = t['start'] || 'Start';
+    if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Pause';
+    if (resetBtn) resetBtn.textContent = t['reset'] || 'Reset';
+    const faqTitle = document.getElementById('faq-title'); if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
+    const faqList = document.getElementById('faq-list'); if (faqList) faqList.innerHTML = t['faq-list'] || '';
+    const disp = document.getElementById('display'); if (disp) disp.textContent = t['display'] || '00:00';
+  }
+  // --- Minimal WebAudio beep helpers (robust, non-destructive) ---
+  let audioCtx = null, beepOsc = null, beepGain = null, beepPlaying = false;
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { audioCtx = null; }
     }
-
-    function parseInputValueText(el) {
-      if (!el) return 0;
-      const v = String(el.value || '').replace(/[^\d]/g, '');
-      if (v === '') return 0;
-      const n = parseInt(v, 10);
-      return Number.isFinite(n) ? n : 0;
-    }
-
-    function applyLanguage(lang) {
-      lang = lang || getLang();
-      const t = countdownTranslations[lang] || countdownTranslations['ar'];
-      document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-
-      const back = document.getElementById('back-link'); if (back) back.textContent = t['back-link'];
-      const toolTitle = document.getElementById('tool-title'); if (toolTitle) toolTitle.innerHTML = `<i class="fa fa-stopwatch-20"></i> ${t['tool-title']}`;
-      const help = document.getElementById('tool-help'); if (help) {
-        if (!(help.dataset && help.dataset.preserve === 'true')) {
-          help.textContent = t['tool-help'];
-        } else {
-          console.info('[i18n] preserved server-rendered tool intro (data-preserve=true)');
-        }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+    return !!audioCtx;
+  }
+  function updateStopBeepUI() {
+    const btn = document.getElementById('stopBeepBtn');
+    const ind = document.getElementById('beepIndicator');
+    if (!btn) return;
+    btn.disabled = !beepPlaying;
+    if (ind) ind.style.display = beepPlaying ? 'inline-block' : 'none';
+  }
+  function startContinuousBeep(frequency = 880, gainLevel = 0.18) {
+    try {
+      if (!ensureAudioContext()) return false;
+      try { stopBeep(); } catch(e){}
+      beepOsc = audioCtx.createOscillator();
+      beepGain = audioCtx.createGain();
+      beepOsc.type = 'sine';
+      beepOsc.frequency.value = frequency;
+      beepOsc.connect(beepGain);
+      beepGain.connect(audioCtx.destination);
+      try {
+        const now = audioCtx.currentTime || 0;
+        beepGain.gain.setValueAtTime(gainLevel, now);
+      } catch(e) {
+        try { beepGain.gain.value = gainLevel; } catch(_) {}
       }
-
-      const startBtn = document.getElementById('startBtn'); if (startBtn) startBtn.textContent = ' ' + (t['start'] || 'Start');
-      const pauseBtn = document.getElementById('pauseBtn'); if (pauseBtn) pauseBtn.textContent = ' ' + (t['pause'] || 'Pause');
-      const resetBtn = document.getElementById('resetBtn'); if (resetBtn) resetBtn.textContent = ' ' + (t['reset'] || 'Reset');
-
-      const faqTitle = document.getElementById('faq-title'); if (faqTitle) faqTitle.textContent = t['faq-title'];
-      const faqList = document.getElementById('faq-list'); if (faqList) faqList.innerHTML = t['faq-list'];
-      const disp = document.getElementById('display'); if (disp) disp.textContent = t['display'] || '00:00:00';
+      try { beepOsc.start(); } catch(e) {
+        try { beepOsc.start(audioCtx.currentTime || 0); } catch(_) {}
+      }
+      beepPlaying = true;
+      updateStopBeepUI();
+      return true;
+    } catch (err) {
+      console.warn('startContinuousBeep error', err);
+      try { if (beepOsc) { beepOsc.disconnect(); beepOsc = null; } } catch(e){}
+      try { if (beepGain) { beepGain.disconnect(); beepGain = null; } } catch(e){}
+      beepPlaying = false;
+      updateStopBeepUI();
+      return false;
     }
-
-    let timerInterval = null;
-    let totalSeconds = 0;
-    let paused = false;
-
-    function updateDisplayAndInputs() {
+  }
+  function stopBeep() {
+    try {
+      if (beepOsc) { try { beepOsc.stop(); } catch(e){} try { beepOsc.disconnect(); } catch(e){} }
+    } catch(e){}
+    beepOsc = null;
+    try { if (beepGain) { try { beepGain.disconnect(); } catch(e){} } } catch(e){}
+    beepGain = null;
+    beepPlaying = false;
+    updateStopBeepUI();
+  }
+  // --- end beep helpers ---
+  document.addEventListener("DOMContentLoaded", function() {
+    applyLanguage(getLang());
+    let timerInterval = null; let totalSeconds = 0; let paused = false;
+    function updateDisplay() {
       const hrs = Math.floor(totalSeconds / 3600);
       const mins = Math.floor((totalSeconds % 3600) / 60);
       const secs = totalSeconds % 60;
       const disp = document.getElementById('display');
-      if (disp) disp.textContent = String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
-
-      const hrInput = document.getElementById('hours');
-      const minInput = document.getElementById('minutes');
-      const secInput = document.getElementById('seconds');
-      if (hrInput) hrInput.value = pad2(hrs);
-      if (minInput) minInput.value = pad2(mins);
-      if (secInput) secInput.value = pad2(secs);
-    }
-
-    function adjustInput(targetId, delta) {
-      const el = document.getElementById(targetId);
-      if (!el) return;
-      let n = parseInputValueText(el);
-      n = Math.max(0, n + delta);
-      if (targetId === 'minutes' || targetId === 'seconds') {
-        if (n > 59) n = 59;
-      }
-      el.value = pad2(n);
-      const hrs = parseInputValueText(document.getElementById('hours'));
-      const mins = parseInputValueText(document.getElementById('minutes'));
-      const secs = parseInputValueText(document.getElementById('seconds'));
-      totalSeconds = Math.max(0, hrs * 3600 + mins * 60 + secs);
-      updateDisplayAndInputs();
-    }
-
-    function handleInputKey(e) {
-      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        const delta = e.key === 'ArrowUp' ? 1 : -1;
-        adjustInput(e.target.id, delta);
+      if (!disp) return;
+      if (hrs > 0) {
+        disp.textContent = String(hrs).padStart(2,'0') + ':' + String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
+      } else {
+        disp.textContent = String(mins).padStart(2,'0') + ':' + String(secs).padStart(2,'0');
       }
     }
-
-    function attachSpinnerRepeat(button) {
-      let timer = null;
-      const delta = parseInt(button.getAttribute('data-delta'), 10) || 1;
-      const target = button.getAttribute('data-target');
-      const step = () => adjustInput(target, delta);
-      button.addEventListener('mousedown', (ev) => {
-        ev.preventDefault();
-        step();
-        timer = setInterval(step, 120);
-      });
-      ['mouseup', 'mouseleave', 'mouseout'].forEach(evt => {
-        button.addEventListener(evt, () => { if (timer) { clearInterval(timer); timer = null; } });
-      });
-      button.addEventListener('click', (ev) => { ev.preventDefault(); });
-    }
-
-    // Buzzer sound using Web Audio API (no external files needed)
-    function playBuzzer() {
-      try {
-        var AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        var ctx = new AudioCtx();
-        var beepCount = 3;
-        var beepDuration = 0.3;
-        var pauseDuration = 0.2;
-        for (var i = 0; i < beepCount; i++) {
-          var osc = ctx.createOscillator();
-          var gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.type = 'square';
-          osc.frequency.value = 800;
-          gain.gain.value = 0.5;
-          var startTime = ctx.currentTime + i * (beepDuration + pauseDuration);
-          osc.start(startTime);
-          osc.stop(startTime + beepDuration);
-        }
-      } catch (e) {
-        console.error('Buzzer error', e);
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      applyLanguage(getLang());
-
-      totalSeconds = 0;
-      const hrInput = document.getElementById('hours');
-      const minInput = document.getElementById('minutes');
-      const secInput = document.getElementById('seconds');
-      if (hrInput) hrInput.value = '00';
-      if (minInput) minInput.value = '00';
-      if (secInput) secInput.value = '00';
-      updateDisplayAndInputs();
-
-      [hrInput, minInput, secInput].forEach(el => {
-        if (!el) return;
-        el.addEventListener('keydown', function (e) {
-          if (['Backspace', 'Delete', 'Tab', 'Escape', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-          if (e.ctrlKey || e.metaKey) return;
-          if (!/^\d$/.test(e.key)) e.preventDefault();
-        });
-        el.addEventListener('blur', function (e) {
-          const id = e.target.id;
-          const n = parseInputValueText(e.target);
-          if (id === 'minutes' || id === 'seconds') {
-            const v = Math.max(0, Math.min(59, n));
-            e.target.value = pad2(v);
-          } else {
-            e.target.value = pad2(n);
-          }
-          const hrs = parseInputValueText(document.getElementById('hours'));
-          const mins = parseInputValueText(document.getElementById('minutes'));
-          const secs = parseInputValueText(document.getElementById('seconds'));
-          totalSeconds = Math.max(0, hrs * 3600 + mins * 60 + secs);
-          updateDisplayAndInputs();
-        });
-        el.addEventListener('focus', function () { if (this.value === '00') this.value = ''; });
-        el.addEventListener('keyup', handleInputKey);
-      });
-
-      document.querySelectorAll('.spin button').forEach(btn => attachSpinnerRepeat(btn));
-
-      const startBtn = document.getElementById('startBtn');
-      const pauseBtn = document.getElementById('pauseBtn');
-      const resetBtn = document.getElementById('resetBtn');
-
-      startBtn && startBtn.addEventListener('click', function () {
+    const startBtn = document.getElementById('startBtn'); const pauseBtn = document.getElementById('pauseBtn'); const resetBtn = document.getElementById('resetBtn'); const stopBeepBtn = document.getElementById('stopBeepBtn');
+    if (startBtn) {
+      startBtn.addEventListener('click', function() {
+        // ensure AudioContext is created by a user gesture so the beep is allowed later
+        ensureAudioContext();
         if (timerInterval) return;
-
-        const hrsVal = parseInputValueText(document.getElementById('hours'));
-        const minsVal = parseInputValueText(document.getElementById('minutes'));
-        const secsVal = parseInputValueText(document.getElementById('seconds'));
-        totalSeconds = Math.max(0, hrsVal * 3600 + minsVal * 60 + secsVal);
-        if (totalSeconds <= 0) {
-          updateDisplayAndInputs();
-          return;
-        }
-
+        const h = parseInt(document.getElementById('hours').value,10);
+        const m = parseInt(document.getElementById('minutes').value,10);
+        const s = parseInt(document.getElementById('seconds').value,10);
+        const hours = isNaN(h) ? 0 : h;
+        const minutes = isNaN(m) ? 0 : m;
+        const seconds = isNaN(s) ? 0 : s;
+        totalSeconds = hours*3600 + minutes*60 + seconds;
+        updateDisplay();
+        if (totalSeconds <= 0) return;
+        const lang = getLang(); const t = countdownTranslations[lang] || countdownTranslations['ar'];
         paused = false;
-        if (pauseBtn) pauseBtn.textContent = ' ' + (countdownTranslations[getLang()]?.pause || 'Pause');
-
-        updateDisplayAndInputs();
-
-        timerInterval = setInterval(function () {
-          if (!paused && totalSeconds > 0) {
-            totalSeconds--;
-            updateDisplayAndInputs();
-          }
+        if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Pause';
+        timerInterval = setInterval(function() {
+          if (!paused && totalSeconds > 0) { totalSeconds--; updateDisplay(); }
           if (totalSeconds <= 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            const t = countdownTranslations[getLang()] || countdownTranslations['ar'];
-            playBuzzer();
-            var disp = document.getElementById('display');
-            if (disp) {
-              disp.style.color = '#dc3545';
-              disp.textContent = t['alert-end'] || "Time's up!";
-              setTimeout(function () { disp.style.color = ''; }, 5000);
-            }
+            clearInterval(timerInterval); timerInterval = null;
+            totalSeconds = 0;
+            updateDisplay();
+            try { startContinuousBeep(920, 0.18); } catch(e){}
+            updateStopBeepUI();
+            try { alert(t['alert-end'] || "انتهى الوقت!"); } catch(e) {}
+            if (pauseBtn) pauseBtn.textContent = t['pause'] || 'Pause';
           }
         }, 1000);
       });
-
-      pauseBtn && pauseBtn.addEventListener('click', function () {
+    }
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function() {
         paused = !paused;
-        const t = countdownTranslations[getLang()] || countdownTranslations['ar'];
-        this.textContent = ' ' + (paused ? (t['resume'] || 'Resume') : (t['pause'] || 'Pause'));
+        const lang = getLang(); const t = countdownTranslations[lang] || countdownTranslations['ar'];
+        this.textContent = paused ? (t['resume'] || 'استئناف') : (t['pause'] || 'إيقاف مؤقت');
       });
-
-      resetBtn && resetBtn.addEventListener('click', function () {
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function() {
         if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        paused = false;
-        totalSeconds = 0;
-        const hrInputEl = document.getElementById('hours');
-        const minInputEl = document.getElementById('minutes');
-        const secInputEl = document.getElementById('seconds');
-        if (hrInputEl) hrInputEl.value = '00';
-        if (minInputEl) minInputEl.value = '00';
-        if (secInputEl) secInputEl.value = '00';
-        updateDisplayAndInputs();
-        const t = countdownTranslations[getLang()] || countdownTranslations['ar'];
-        const pauseBtnEl = document.getElementById('pauseBtn');
-        if (pauseBtnEl) pauseBtnEl.textContent = ' ' + (t['pause'] || 'Pause');
+        totalSeconds = 0; paused = false;
+        // stop any playing beep and reset beep UI
+        stopBeep();
+        // clear the input fields to 00
+        const hrsEl = document.getElementById('hours');
+        const minsEl = document.getElementById('minutes');
+        const secsEl = document.getElementById('seconds');
+        if (hrsEl) hrsEl.value = '00';
+        if (minsEl) minsEl.value = '00';
+        if (secsEl) secsEl.value = '00';
+        updateDisplay();
+        const lang = getLang(); const t = countdownTranslations[lang] || countdownTranslations['ar'];
+        const pauseBtnEl = document.getElementById('pauseBtn'); if (pauseBtnEl) pauseBtnEl.textContent = t['pause'] || 'إيقاف مؤقت';
       });
-    });
-  </script>
-</body>
+    }
+    if (stopBeepBtn) {
+      stopBeepBtn.addEventListener('click', function() {
+        stopBeep();
+      });
+    }
+    // init display & beep UI state
+    totalSeconds = 0; updateDisplay(); updateStopBeepUI();
+  });
+</script>
+<div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">إعلان</span>
+</div>
+<footer>
+  © 2025 TimerHaven. كل الأدوات مجانية وتحترم الخصوصية.<br/>
+  <a href="privacy.html">الخصوصية</a> • <a href="terms.html">الشروط</a> • <a href="contact.html">اتصل</a>
 
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="rtl" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: right;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">العد التنازلي للأحداث</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">تتبع الوقت المتبقي لأهم مناسباتك.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">التاريخ</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">كيفية الاستخدام</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-right: 1.25rem;"><li>حدد تاريخ المناسبة.</li><li>ابدأ العد.</li><li>شارك العداد مع الآخرين.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"استخدم العد التنازلي لإدارة المواعيد النهائية للمشاريع."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">المزيد من أدوات الإنتاجية المجانية</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">مؤقت المهام</a> <a href="stopwatch-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">ساعة الإيقاف</a> <a href="pomodoro-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">بومودورو</a> <a href="unit-converter-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">محول الوحدات</a> <a href="weather-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الطقس</a> <a href="world-clock-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الساعة العالمية</a> <a href="calendar-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">التقويم</a> <a href="clipboard-manager-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الحافظة</a> <a href="countdown-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العد التنازلي</a> <a href="currency-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العملات</a> <a href="focus-music-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">موسيقى التركيز</a> <a href="habit-tracker-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">العادات</a> <a href="meeting-planner-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الاجتماعات</a> <a href="notes-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">الملاحظات</a> <a href="password-generator-ar.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">كلمات المرور</a></div>
+        </div>
+    </section>
+    
+</footer>
+
+<nav class="th-page-nav" aria-label="الرئيسية / رجوع" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; الرئيسية</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; رجوع</button>
+</nav>
+<button type="button" data-th-top aria-label="إلى الأعلى" title="إلى الأعلى" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

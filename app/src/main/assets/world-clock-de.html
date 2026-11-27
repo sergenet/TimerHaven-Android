@@ -1,63 +1,118 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="de">
-
 <head>
+  
+  
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/world-clock-en.html" hreflang="x-default" />
-  <title>Weltuhr &mdash; TimerHaven</title>
-  <meta name="description" content="Sehen Sie die Uhrzeit überall auf der Welt sofort.">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+
+  <title>Weltuhr — TimerHaven</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <meta name="description" content="Sehen Sie die Uhrzeit überall auf der Welt sofort." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/awesomplete/1.1.5/awesomplete.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/awesomplete/1.1.5/awesomplete.min.js"></script>
   <style>
+    :root {
+      --brand: #0b63a0;
+      --link-blue: #0d6efd;
+      --card: #fff;
+      --bg: #fbfeff
+    }
+    html,
     body {
-      background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      height: 100%
+    }
+    body {
+      background: var(--bg);
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
       margin: 0;
+      padding: 2rem;
     }
-
-    .main-container {
-      max-width: 1200px;
-      margin: 2.4rem auto;
-      padding: 0 1rem;
-      box-sizing: border-box;
-      display: flex;
-      justify-content: center;
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
     }
-
-    .tool-card {
-      background: #fff;
-      border-radius: 18px;
-      box-shadow: 0 6px 20px rgba(11, 37, 69, 0.06);
-      width: 480px;
+    .card {
+      background: var(--card);
+      border-radius: 12px;
       padding: 1.6rem;
-      box-sizing: border-box;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     }
-
     .back-link {
-      color: #0d6efd;
       display: inline-block;
-      margin-bottom: .6rem;
+      margin-bottom: .75rem;
+      color: var(--link-blue) !important;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 700
     }
-
+    .back-link:hover {
+      text-decoration: underline
+    }
     .tool-title {
       color: #185a9d;
       font-size: 1.35rem;
       margin: 0 0 .6rem 0;
       display: flex;
       align-items: center;
-      gap: .5rem;
+      gap: .5rem
     }
-
+    .lead {
+      color: #374151;
+      margin: 0 0 .8rem 0
+    }
+    article.card a.read-guide {
+      background: var(--link-blue) !important;
+      color: #fff !important;
+      border-radius: 8px;
+      padding: .45rem .7rem;
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      border: none;
+      box-shadow: 0 6px 18px rgba(13, 110, 253, 0.12);
+    }
+    article.card a.read-guide:hover {
+      background: #09507a !important;
+      color: #fff !important
+    }
+    .form-row-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      margin-bottom: 1rem
+    }
+    .form-inline {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      flex-wrap: wrap
+    }
+    .clock-list {
+      margin-top: .6rem
+    }
     .clock-item {
       background: #f7fafc;
       border-radius: 8px;
@@ -65,317 +120,453 @@
       margin-bottom: .6rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: space-between
     }
-
-    @media (max-width:900px) {
-      .tool-card {
-        width: 98vw;
-      }
-    }
-
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      text-decoration: none;
-    }
-
-    .btn-success {
+    .btn-add {
+      background: #198754;
+      border-color: #198754;
       color: #fff;
-      background-color: #28a745;
-      border-color: #28a745;
+      border-radius: 6px;
+      padding: .35rem .6rem
     }
-
-    .btn-outline-secondary {
-      color: #6c757d;
-      border-color: #6c757d;
-      background-color: transparent;
+    .btn-clear {
+      background: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: #374151;
+      border-radius: 6px;
+      padding: .35rem .6rem
     }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
+    .faq-section {
+      margin-top: 1rem;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 4px rgba(224, 231, 239, 0.9)
     }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
+    footer.site {
+      text-align: center;
+      margin-top: 1.6rem;
+      color: #6b7280
     }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      color: #495057;
-      background-color: #fff;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-      box-sizing: border-box;
-    }
-
-    .autocomplete-wrap {
-      position: relative;
-    }
-
-    .autocomplete-list {
-      position: absolute;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background: #fff;
-      border: 1px solid #ced4da;
-      border-radius: 0 0 .25rem .25rem;
-      max-height: 220px;
-      overflow-y: auto;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      display: none;
-    }
-
-    .autocomplete-list li {
-      padding: .5rem .75rem;
-      cursor: pointer;
-      font-size: .95rem;
-      border-bottom: 1px solid #f0f0f0;
-      color: #333;
-    }
-
-    .autocomplete-list li:hover,
-    .autocomplete-list li.active {
-      background: #e9f0ff;
-    }
-
-    .analog-clock {
-      width: 50px;
-      height: 50px;
-      flex-shrink: 0;
-    }
-
-    @media (max-width:520px) {
-      .tool-card {
-        padding: 12px;
+    @media (max-width:900px) {
+      body {
+        padding: 1rem
       }
+      .container {
+        padding: 0
+      }
+    }
+    /* Keep header language selector markup (used by other scripts) but it's hidden in templates */
+    .top-row {
+      display: none !important;
+      visibility: hidden !important;
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Weltuhr — TimerHaven">
+  <meta property="og:description" content="Sehen Sie die Uhrzeit überall auf der Welt sofort.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/world-clock-de.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Weltuhr — TimerHaven">
+  <meta name="twitter:description" content="Sehen Sie die Uhrzeit überall auf der Welt sofort.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="world clock, global time zones, current time world, city time converter, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Weltuhr & Zeitzonen",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Eine Weltuhr zeigt die aktuelle Zeit fأ¼r verschiedene Orte auf der ganzen Welt an und berأ¼cksichtigt das komplexe Geflecht internationaler Zeitzonen und Sommerzeitumstellungen.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
-    <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" onclick="window.location.href='index.html'; return false;">&larr; Zurück
-        zum Hauptmenü</a>
-      <h3 id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Weltuhr</h3>
-      <div style="margin-bottom:.8rem;color:#374151;line-height:1.5;">
-        <p>Fügen Sie Städte hinzu oder geben Sie eine IANA-Zeitzone ein, um Ortszeiten zu vergleichen.</p>
-      </div>
-      <div>
-        <form id="clockForm" onsubmit="return false;">
-          <div class="autocomplete-wrap">
-            <input type="text" id="cityInput" class="form-control" placeholder="Stadtname eingeben..."
-              autocomplete="off">
-            <ul class="autocomplete-list" id="autocompleteList"></ul>
+    <main class="container" role="main">
+    <article class="card" aria-labelledby="tool-title">
+      <a href="index.html" class="back-link">← Zurück zum Hauptmenü</a>
+      <div id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Weltuhr</div>
+      <p style="margin:0 0 .6rem 0;">
+        <a id="read-guide-btn" class="read-guide" href="de/world-clock/world-clock-index.html" role="button"
+          aria-label="Ganzen Artikel lesen">Ganzen Artikel lesen</a>
+      </p>
+      <p class="lead">Sehen Sie die Uhrzeit überall auf der Welt sofort.</p>
+      <form class="clock-form" id="clockForm" autocomplete="off">
+        <div class="form-row-vertical">
+          <select class="form-select city-dropdown" id="cityDropdown" aria-label="Stadt auswählen">
+            <option value="">Stadt auswählen...</option>
+          </select>
+          <input autocomplete="off" class="form-control awesomplete" id="cityInput"
+            placeholder="Oder Stadt/Zeitzone eingeben (z. B. Berlin, Europe/Berlin, GMT+2)" type="text" />
+          <div class="form-inline" style="margin-top:.4rem">
+            <button class="btn btn-sm btn-add" type="submit" id="addClockBtn"><i class="fa fa-plus"></i>&nbsp;Uhr
+              hinzufügen</button>
+            <button class="btn btn-sm btn-clear" type="button" id="clearAllBtn">Alles löschen</button>
           </div>
-          <div style="display:flex; gap:.5rem; margin-top:.5rem;">
-            <select id="citySelect" class="form-control" style="flex:1;">
-              <option value="" disabled selected>Aus Liste wählen</option>
-            </select>
-            <button id="addClockBtn" class="btn btn-success btn-sm" type="button" style="min-width:80px;"><i
-                class="fa fa-plus"></i> Hinzufügen</button>
-          </div>
-          <div style="margin-top:.6rem;">
-            <button id="clearClocksBtn" class="btn btn-outline-secondary btn-sm" type="button">Alle löschen</button>
-          </div>
-        </form>
-        <div id="errorMsg" style="color:#b00;margin-top:.6rem;"></div>
-        <div id="clockList" style="margin-top:.8rem;"></div>
-      </div>
-    </section>
+        </div>
+      </form>
+      <div id="errorMsg" style="color:#b00;margin-bottom:.6em;"></div>
+      <div class="clock-list" id="clockList"></div>
+      <details class="faq-section">
+        <summary>Häufig gestellte Fragen</summary>
+        <ul style="padding-left:1.1rem;">
+          <li><b>Stadt hinzufügen:</b> Verwenden Sie das Auswahlmenü oder beginnen Sie mit der Eingabe des Stadtnamens.
+          </li>
+          <li><b>Zeiten vergleichen:</b> Fügen Sie mehrere Städte hinzu, um Zeiten nebeneinander zu sehen.</li>
+          <li><b>Entfernen:</b> Klicken Sie auf Entfernen, um eine Stadt aus Ihrer Liste zu löschen.</li>
+          <li>Vollständige Liste der Zeitzonen: <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones"
+              target="_blank" rel="noopener">Hier ansehen</a></li>
+        </ul>
+      </details>
+    </article>
   </main>
-  <script src="assets/vendor/luxon.min.js"></script>
-  <script>if (typeof luxon === 'undefined') window.luxon = { DateTime: { now: () => ({ setZone: () => ({ isValid: false, toFormat: () => 'missing' }) }) } };</script>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anzeige</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>world clock</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Alle Tools sind kostenlos und datenschutzfreundlich.<br>
+    <a href="privacy.html">Datenschutz</a> ·
+    <a href="terms.html">Bedingungen</a> ·
+    <a href="contact.html">Kontakt</a>
+  
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Weltuhr & Zeitzonen</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Eine Weltuhr zeigt die aktuelle Zeit fأ¼r verschiedene Orte auf der ganzen Welt an und berأ¼cksichtigt das komplexe Geflecht internationaler Zeitzonen und Sommerzeitumstellungen.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Geschichte</h3>
+                <p style="line-height: 1.7; color: #4b5563;">Die Standardzeit wurde im 19. Jahrhundert durch die Eisenbahn popularisiert. Sir Sandford Fleming schlug 1878 das 24-Zonen-System vor, und der Greenwich-Meridian wurde 1884 als 'Nullmeridian' festgelegt.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Anleitung</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Wأ¤hlen Sie die Stadt oder das Land aus.</li><li>Das Tool berechnet den Offset zur koordinierten Weltzeit (UTC).</li><li>Prأ¼fen Sie die Anzeige fأ¼r Sommerzeit ffأ¼r die korrekte Ortszeit.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"UTC (Atomzeit) ist prأ¤ziser als GMT (Sonnenzeit) und der bevorzugte Standard fأ¼r Wissenschaft und Technik."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Weitere kostenlose Produktivitäts-Tools</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Aufgaben-Timer</a> <a href="stopwatch-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Stoppuhr</a> <a href="pomodoro-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Einheitenumrechner</a> <a href="weather-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Wetter</a> <a href="world-clock-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Weltuhr</a> <a href="calendar-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Kalender</a> <a href="clipboard-manager-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Zwischenablage</a> <a href="countdown-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Countdown</a> <a href="currency-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Währungsrechner</a> <a href="focus-music-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Fokus-Musik</a> <a href="habit-tracker-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Gewohnheiten</a> <a href="meeting-planner-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting-Planer</a> <a href="notes-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notizen</a> <a href="password-generator-de.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwörter</a></div>
+        </div>
+    </section>
+    
+</footer>
   <script>
-    const PAGE_LANG = 'de';
+    // Localized world clock (German)
     const { DateTime } = luxon;
+    function normalizeKey(s) { if (!s) return ''; try { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); } catch (e) { return String(s).toLowerCase().trim(); } }
     function escapeHtml(s) { if (!s) return ''; return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;'); }
-
-    function drawAnalogClock(canvas, tz) {
-      const ctx = canvas.getContext('2d');
-      const size = canvas.width, r = size / 2;
-      ctx.clearRect(0, 0, size, size);
-      let now;
-      try { now = DateTime.now().setZone(tz); if (!now.isValid) return; } catch { return; }
-      const h = now.hour % 12, m = now.minute, s = now.second;
-      ctx.save(); ctx.translate(r, r);
-      ctx.beginPath(); ctx.arc(0, 0, r - 2, 0, 2 * Math.PI); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#185a9d'; ctx.lineWidth = 2; ctx.stroke();
-      for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, inn = r - 8, out = r - 3; ctx.beginPath(); ctx.moveTo(inn * Math.sin(a), -inn * Math.cos(a)); ctx.lineTo(out * Math.sin(a), -out * Math.cos(a)); ctx.strokeStyle = '#0b2545'; ctx.lineWidth = i % 3 === 0 ? 2 : 1; ctx.stroke(); }
-      const hA = ((h + m / 60) * Math.PI) / 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo((r * 0.5) * Math.sin(hA), -(r * 0.5) * Math.cos(hA)); ctx.strokeStyle = '#0b2545'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke();
-      const mA = ((m + s / 60) * Math.PI) / 30; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo((r * 0.7) * Math.sin(mA), -(r * 0.7) * Math.cos(mA)); ctx.strokeStyle = '#185a9d'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke();
-      const sA = (s * Math.PI) / 30; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo((r * 0.75) * Math.sin(sA), -(r * 0.75) * Math.cos(sA)); ctx.strokeStyle = '#dc3545'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.beginPath(); ctx.arc(0, 0, 2, 0, 2 * Math.PI); ctx.fillStyle = '#0b2545'; ctx.fill();
-      ctx.restore();
+    function pageLang() {
+      const sel = document.getElementById('language-select-top');
+      if (sel && sel.value) return sel.value.toLowerCase();
+      if (document.documentElement && document.documentElement.lang) return document.documentElement.lang.slice(0, 2).toLowerCase();
+      return 'en';
     }
-
-    const FALLBACK_CITIES = [
-      { name: "Athens", timezone: "Europe/Athens" }, { name: "Bangkok", timezone: "Asia/Bangkok" },
-      { name: "Beijing", timezone: "Asia/Shanghai" }, { name: "Berlin", timezone: "Europe/Berlin" },
-      { name: "Boston", timezone: "America/New_York" }, { name: "Buenos Aires", timezone: "America/Argentina/Buenos_Aires" },
-      { name: "Cairo", timezone: "Africa/Cairo" }, { name: "Chicago", timezone: "America/Chicago" },
-      { name: "Dubai", timezone: "Asia/Dubai" }, { name: "London", timezone: "Europe/London" },
-      { name: "Madrid", timezone: "Europe/Madrid" }, { name: "Mexico City", timezone: "America/Mexico_City" },
-      { name: "Mumbai", timezone: "Asia/Kolkata" }, { name: "New York", timezone: "America/New_York" },
-      { name: "Paris", timezone: "Europe/Paris" }, { name: "Rome", timezone: "Europe/Rome" },
-      { name: "San Francisco", timezone: "America/Los_Angeles" }, { name: "Sao Paulo", timezone: "America/Sao_Paulo" },
-      { name: "Seoul", timezone: "Asia/Seoul" }, { name: "Sydney", timezone: "Australia/Sydney" },
-      { name: "Tokyo", timezone: "Asia/Tokyo" }, { name: "Toronto", timezone: "America/Toronto" }
-    ];
-
-    let selectedCity = null, latestQuery = '', activeIdx = -1;
-    const cityInput = document.getElementById('cityInput');
-    const acList = document.getElementById('autocompleteList');
-    const citySelect = document.getElementById('citySelect');
-
-    // Populate dropdown
-    FALLBACK_CITIES.forEach(c => {
-      const opt = document.createElement('option');
-      opt.value = c.name + '|' + c.timezone;
-      opt.textContent = c.name + ' (' + c.timezone + ')';
-      citySelect.appendChild(opt);
-    });
-
-    // Dropdown auto-add
-    citySelect.addEventListener('change', function () {
-      const val = this.value;
-      if (!val) return;
-      const [name, tz] = val.split('|');
-      addClock(name, tz);
-      this.selectedIndex = 0;
-      cityInput.value = '';
-    });
-
-    function renderAC(entries) {
-      activeIdx = -1;
-      if (!entries || entries.length === 0) { acList.style.display = 'none'; return; }
-      acList.innerHTML = entries.map((e, i) => {
-        let label = e.name;
-        if (e.countryName) label += ` \u2014 ${e.countryName}`;
-        return `<li data-idx="${i}" data-name="${escapeHtml(e.name)}" data-tz="${escapeHtml(e.timezone)}" data-label="${escapeHtml(label)}">${escapeHtml(label)} (${escapeHtml(e.timezone)})</li>`;
-      }).join('');
-      acList.style.display = 'block';
-      acList.querySelectorAll('li').forEach(li => { li.addEventListener('mousedown', function (ev) { ev.preventDefault(); pickItem(this); }); });
+    function displayFor(city, lang) {
+      if (!city) return '';
+      if (lang && city.localizedNames && city.localizedNames[lang]) return city.localizedNames[lang];
+      if (city.nativeName) return city.nativeName;
+      return city.name || '';
     }
-
-    function pickItem(li) {
-      const name = li.getAttribute('data-name'), tz = li.getAttribute('data-tz'), label = li.getAttribute('data-label');
-      acList.style.display = 'none';
-      addClock(label, tz);
-      cityInput.value = '';
-      selectedCity = null;
-    }
-
-    async function fetchCities(query) {
-      latestQuery = query;
-      if (!query || query.length < 3) { renderAC([]); return; }
+    function localizedCountryName(countryCode, lang) {
       try {
-        const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=10&language=${PAGE_LANG}&format=json`);
-        const data = await res.json();
-        if (latestQuery !== query) return;
-        if (data && data.results && data.results.length > 0) {
-          const mapped = data.results.map(r => ({ name: r.name, countryName: r.admin1 ? `${r.admin1}, ${r.country || ''}` : (r.country || ''), timezone: r.timezone || 'UTC' }));
-          renderAC(mapped);
-          return;
-        }
-      } catch (e) { console.warn("Open-Meteo fetch failed.", e); }
-      if (latestQuery !== query) return;
-      const q = query.toLowerCase();
-      renderAC(FALLBACK_CITIES.filter(e => e.name.toLowerCase().includes(q) || e.timezone.toLowerCase().includes(q)));
+        if (!countryCode || typeof Intl === 'undefined' || !Intl.DisplayNames) return '';
+        const dn = new Intl.DisplayNames([lang], { type: 'region' });
+        return dn.of(countryCode.toUpperCase()) || '';
+      } catch (e) { return ''; }
     }
-
-    let debounceTimer;
-    cityInput.addEventListener('input', function () { selectedCity = null; clearTimeout(debounceTimer); debounceTimer = setTimeout(() => fetchCities(this.value.trim()), 300); });
-    cityInput.addEventListener('keydown', function (e) {
-      const items = acList.querySelectorAll('li');
-      if (!items.length) return;
-      if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, items.length - 1); items.forEach((li, i) => li.classList.toggle('active', i === activeIdx)); items[activeIdx].scrollIntoView({ block: 'nearest' }); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); items.forEach((li, i) => li.classList.toggle('active', i === activeIdx)); items[activeIdx].scrollIntoView({ block: 'nearest' }); }
-      else if (e.key === 'Enter') { e.preventDefault(); if (activeIdx >= 0 && activeIdx < items.length) pickItem(items[activeIdx]); else if (this.value.trim()) manualAdd(this.value.trim()); }
-    });
-    cityInput.addEventListener('blur', function () { setTimeout(() => { acList.style.display = 'none'; }, 200); });
-
-    let clocks = JSON.parse(localStorage.getItem('worldClocks_de') || '[]');
-    function saveClocks() { localStorage.setItem('worldClocks_de', JSON.stringify(clocks)); }
-
+    const locale = pageLang() || 'de';
+    // Tolerant loader & population
+    let cityList = [], cityToZone = {}, cityNames = [], awesompleteInstance = null;
+    (async function loadCities() {
+      const dropdown = document.getElementById('cityDropdown');
+      const input = document.getElementById('cityInput');
+      const lang = pageLang();
+      const PATHS = ['/world-cities.json', '/assets/data/world-cities.json', '/world-cities.json?cachebust=' + Date.now()];
+      async function tryFetchPaths(paths) {
+        for (const p of paths) {
+          try {
+            const res = await fetch(p, { cache: 'no-cache' });
+            if (!res.ok) continue;
+            const json = await res.json();
+            if (Array.isArray(json)) return json;
+            if (json && Array.isArray(json.cities)) return json.cities;
+          } catch (e) { }
+        }
+        return null;
+      }
+      const FALLBACK = [
+        { name: "London", timezone: "Europe/London", countryCode: "GB" },
+        { name: "New York", timezone: "America/New_York", countryCode: "US" },
+        { name: "Boston", timezone: "America/New_York", countryCode: "US" },
+        { name: "Tokyo", timezone: "Asia/Tokyo", countryCode: "JP" },
+        { name: "Sydney", timezone: "Australia/Sydney", countryCode: "AU" },
+        { name: "Paris", timezone: "Europe/Paris", countryCode: "FR" },
+        { name: "Berlin", timezone: "Europe/Berlin", countryCode: "DE" },
+        { name: "Los Angeles", timezone: "America/Los_Angeles", countryCode: "US" },
+        { name: "Toronto", timezone: "America/Toronto", countryCode: "CA" },
+        { name: "Dubai", timezone: "Asia/Dubai", countryCode: "AE" },
+        { name: "Singapore", timezone: "Asia/Singapore", countryCode: "SG" },
+        { name: "Mumbai", timezone: "Asia/Kolkata", countryCode: "IN" }
+      ];
+      try {
+        let raw = await tryFetchPaths(PATHS);
+        if (!raw || !raw.length) {
+          console.info('World Clock: falling back to embedded list');
+          raw = FALLBACK;
+        }
+        const list = raw.map(item => {
+          return {
+            name: item.name || item.city || '',
+            timezone: item.timezone || item.tz || item.IANA || '',
+            countryCode: item.countryCode || item.country || '',
+            localizedNames: item.localizedNames || {},
+            nativeName: item.nativeName || ''
+          };
+        }).filter(it => it.name);
+        // Deduplicate
+        const map = new Map();
+        list.forEach(i => {
+          const key = normalizeKey(i.name);
+          if (!map.has(key)) map.set(key, i);
+        });
+        const entries = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name, lang, { sensitivity: 'base' }));
+        cityList = entries;
+        cityToZone = {};
+        cityNames = [];
+        if (dropdown) {
+          const placeholder = dropdown.querySelector('option[value=""]') ? dropdown.querySelector('option[value=""]').outerHTML : '<option value="">Stadt auswählen...</option>';
+          dropdown.innerHTML = placeholder;
+        }
+        entries.forEach(e => {
+          const key = normalizeKey(e.name);
+          cityToZone[key] = e.timezone || '';
+          const label = displayFor(e, lang) || e.name;
+          cityNames.push(label);
+          if (dropdown) {
+            const opt = document.createElement('option');
+            opt.value = e.timezone || '';
+            const country = e.countryCode ? localizedCountryName(e.countryCode, lang) : '';
+            opt.textContent = country ? `${label} · ${country}` : label;
+            dropdown.appendChild(opt);
+          }
+        });
+        if (typeof Awesomplete !== 'undefined' && input) {
+          if (input.awesomplete) input.awesomplete.list = cityNames;
+          else awesompleteInstance = new Awesomplete(input, { list: cityNames, minChars: 1, maxItems: 12, autoFirst: true });
+        }
+        console.info('world-cities: populated', entries.length, 'entries');
+      } catch (err) {
+        console.warn('world-cities load failed', err);
+      }
+    })();
+    let clocks = JSON.parse(localStorage.getItem('worldClocks') || '[]');
+    function saveClocks() { localStorage.setItem('worldClocks', JSON.stringify(clocks)); }
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+    function normalizeInput(input) { return input.trim().toLowerCase().replace(/[\s\-_]+/g, ' '); }
     function renderClocks() {
       const list = document.getElementById('clockList');
       list.innerHTML = '';
-      if (!clocks || clocks.length === 0) { list.innerHTML = '<div style="color:#888;">Keine Uhren hinzugefügt.</div>'; return; }
+      if (!clocks || clocks.length === 0) {
+        list.innerHTML = '<div style="color:#888;">Noch keine Uhren hinzugefügt.</div>';
+        return;
+      }
       clocks.forEach((clock, idx) => {
-        let timeStr = '...'; let error = false;
+        let timeHtml = '...';
+        let error = false;
         try {
-          const now = DateTime.now().setZone(clock.tz);
-          if (!now.isValid) throw new Error('invalid');
-          timeStr = now.toFormat('cccc, dd LLL yyyy') + '<br>' + now.toFormat('HH:mm:ss');
-        } catch { timeStr = 'Ungültige Zeitzone'; error = true; }
-        const div = document.createElement('div');
-        div.className = 'clock-item';
-        const canvasId = 'clock-canvas-' + idx;
-        div.innerHTML = `
-        <div style="display:flex;gap:.9rem;align-items:center;">
-          <canvas id="${canvasId}" class="analog-clock" width="100" height="100"></canvas>
-          <div style="min-width:0;">
-            <div style="font-weight:700;">${escapeHtml(clock.label)}</div>
-            <div style="font-size:.95rem;color:#444;">${timeStr}${error ? ' <span style="color:#b00;">(Zeitzone prüfen)</span>' : ''}</div>
+          const now = DateTime.now().setZone(clock.tz).setLocale(locale);
+          if (!now.isValid) throw new Error('Invalid zone');
+          const datePart = now.toFormat("cccc, dd LLLL yyyy"); // localized weekday + month long
+          const timePart = now.toFormat("HH:mm:ss");
+          timeHtml = `${datePart}<br>${timePart}`;
+        } catch (e) {
+          timeHtml = 'Ungültige Zeitzone';
+          error = true;
+        }
+        const item = document.createElement('div');
+        item.className = 'clock-item';
+        item.innerHTML = `
+        <div style="display:flex;gap:.6rem;align-items:center;">
+          <i class="fa fa-clock"></i>
+          <div style="line-height:1.1">
+            <strong>${escapeHtml(clock.label)}</strong><br>
+            <span>${timeHtml}${error ? ' <span style="color:#b00;">(Überprüfen Sie die Schreibweise oder verwenden Sie eine gültige IANA-Zeitzone)</span>' : ''}</span>
           </div>
         </div>
-        <div><button class="btn btn-outline-danger btn-sm" onclick="deleteClock(${idx})" aria-label="Delete"><i class="fa fa-trash"></i></button></div>`;
-        list.appendChild(div);
-        const canvas = document.getElementById(canvasId);
-        if (canvas && !error) drawAnalogClock(canvas, clock.tz);
+        <div style="display:flex;gap:.5rem;align-items:center;">
+          <button class="btn btn-outline-danger btn-sm" data-idx="${idx}" title="Entfernen"><i class="fa fa-trash"></i></button>
+        </div>
+      `;
+        list.appendChild(item);
+      });
+      // attach delete handlers
+      list.querySelectorAll('button[data-idx]').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(this.getAttribute('data-idx'), 10);
+          deleteClock(idx);
+        });
       });
     }
-
-    function addClock(label, tz) { clocks.push({ label, tz }); saveClocks(); renderClocks(); document.getElementById('errorMsg').textContent = ''; }
-    function manualAdd(input) {
-      if (/^[A-Za-z]+\/[A-Za-z_+\-\/]+$/.test(input) || /^(GMT|UTC)[+-]?\d*$/i.test(input)) {
-        try { const test = DateTime.now().setZone(input); if (test.isValid) { addClock(input, input); cityInput.value = ''; return; } } catch { }
-      }
-      document.getElementById('errorMsg').textContent = 'Stadt nicht gefunden. Geben Sie mindestens 3 Zeichen ein, oder eine IANA-Zeitzone (z.B. Europe/Berlin).';
+    function addClock(label, tz) {
+      clocks.push({ label, tz });
+      saveClocks();
+      renderClocks();
     }
-
-    document.getElementById('addClockBtn').addEventListener('click', function () {
+    function clearAll() {
+      clocks = [];
+      saveClocks();
+      renderClocks();
+    }
+    function deleteClock(idx) {
+      if (idx >= 0 && idx < clocks.length) {
+        clocks.splice(idx, 1);
+        saveClocks();
+        renderClocks();
+      }
+    }
+    document.getElementById('clockForm').addEventListener('submit', function (e) {
+      e.preventDefault();
       document.getElementById('errorMsg').textContent = '';
-      if (selectedCity) { addClock(selectedCity.label, selectedCity.timezone); cityInput.value = ''; selectedCity = null; return; }
-      const dropVal = citySelect.value;
-      if (dropVal) { const [name, tz] = dropVal.split('|'); addClock(name, tz); citySelect.selectedIndex = 0; return; }
-      const val = cityInput.value.trim();
-      if (!val) { document.getElementById('errorMsg').textContent = 'Bitte wählen oder geben Sie einen Stadtnamen ein.'; return; }
-      manualAdd(val);
+      const cityInput = document.getElementById('cityInput').value.trim();
+      const dropdownVal = document.getElementById('cityDropdown').value;
+      let label = '';
+      let zone = '';
+      if (dropdownVal) {
+        const dd = document.getElementById('cityDropdown');
+        label = dd.options[dd.selectedIndex].textContent;
+        zone = dropdownVal;
+      } else if (cityInput) {
+        label = cityInput;
+        if (/^[A-Za-z]+\/[A-Za-z_+-]+$/.test(cityInput)) {
+          zone = cityInput;
+        } else {
+          const norm = normalizeInput(cityInput);
+          if (cityToZone[norm]) {
+            zone = cityToZone[norm];
+          } else {
+            document.getElementById('errorMsg').innerHTML = 'Stadt nicht erkannt. Verwenden Sie die Auswahl, Autocomplete oder geben Sie eine gültige IANA-Zeitzone ein (z. B. Europe/Berlin). <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones" target="_blank" rel="noopener">Vollständige Liste hier</a>.';
+            return;
+          }
+        }
+      } else {
+        document.getElementById('errorMsg').textContent = 'Bitte wählen oder geben Sie eine Stadt oder Zeitzone ein.';
+        return;
+      }
+      addClock(label, zone);
+      document.getElementById('cityInput').value = '';
+      document.getElementById('cityDropdown').selectedIndex = 0;
     });
-    document.getElementById('clearClocksBtn').addEventListener('click', function () {
-      if (!clocks || clocks.length === 0) return;
-      if (!confirm('Alle Uhren löschen?')) return;
-      clocks = []; saveClocks(); renderClocks();
-    });
-    window.deleteClock = function (idx) { clocks.splice(idx, 1); saveClocks(); renderClocks(); }
-    setInterval(() => renderClocks(), 1000);
+    document.getElementById('clearAllBtn')?.addEventListener('click', function () { clearAll(); });
+    // update clocks every second
+    setInterval(renderClocks, 1000);
     renderClocks();
   </script>
-</body>
+  <!-- Header language selector kept in DOM (hidden) to allow switching pages -->
+  <script>
+    (function () {
+      const LANGS = [
+        { code: 'en', name: 'English' },
+        { code: 'fr', name: 'Français' },
+        { code: 'es', name: 'Español' },
+        { code: 'de', name: 'Deutsch' },
+        { code: 'ru', name: 'Русский' },
+        { code: 'el', name: 'Ελληνικά' },
+        { code: 'ar', name: 'العربية' }
+      ];
+      const sel = document.getElementById('language-select-top');
+      if (!sel) return;
+      sel.innerHTML = '';
+      LANGS.forEach(l => {
+        const o = document.createElement('option');
+        o.value = l.code;
+        o.textContent = l.name;
+        if (l.code === 'de') o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        const code = this.value || 'de';
+        window.location.href = 'world-clock-' + code + '.html';
+      });
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<nav class="th-page-nav" aria-label="Startseite / Zurück" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Startseite</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Zurück</button>
+</nav>
+<button type="button" data-th-top aria-label="Nach oben" title="Nach oben" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

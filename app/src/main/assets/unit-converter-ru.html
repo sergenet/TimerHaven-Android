@@ -1,244 +1,170 @@
-﻿<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-
 <head>
-  <!-- Local Version: External trackers removed -->
+  <meta name="apple-itunes-app" content="app-id=6756510490">
+  
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta content="width=device-width,initial-scale=1" name="viewport" />
   <title>Конвертер единиц — TimerHaven</title>
-  <meta name="description"
-    content="Конвертируйте длину, вес, температуру, объём, площадь, скорость, данные и многое другое. Удобный инструмент с точностью отображения и полезными опциями.">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-  <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/unit-converter-en.html" hreflang="x-default" />
+<meta name="description" content="Конвертер единиц - бесплатный онлайн-инструмент и практическое руководство TimerHaven.">
+  <meta
+    content="Конвертируйте длину, вес, температуру, объём, площадь, скорость, данные и многое другое. Удобный инструмент с точностью отображения и полезными опциями."
+    name="description" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
   <style>
+    :root {
+      --brand: #0b63a0;
+      --muted: #6b7280
+    }
     body {
       background: #f4f7fb;
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: #0b2545;
     }
-
-    .main-container {
-      max-width: 1200px;
+    .page-wrap {
+      max-width: 920px;
       margin: 2rem auto;
       padding: 0 1rem;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      min-height: 90vh;
-      box-sizing: border-box;
     }
-
+    h1 {
+      color: var(--brand);
+      margin-bottom: .4rem;
+    }
     .tool-card {
       background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-      width: 520px;
-      padding: 1.6rem 1.5rem;
-      box-sizing: border-box;
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: .75rem;
-      color: var(--brand, #0d6efd) !important;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .tool-title {
-      color: #185a9d;
-      font-size: 1.35rem;
-      margin: 0 0 .6rem 0;
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-    }
-
-    .converter-result {
-      font-weight: 700;
-      font-size: 1.12em;
-      margin-bottom: 1rem;
-      color: #102a43;
+    .controls {
       display: flex;
       gap: .6rem;
+      flex-wrap: wrap;
       align-items: center;
+      margin-bottom: .8rem;
     }
-
-    .faq-section {
-      margin-top: 1rem;
-      background: #f7fafc;
-      border-radius: 8px;
-      padding: 1rem;
-      box-shadow: 0 1px 4px #e0e7ef;
-    }
-
-    .mobile-summary {
-      display: none;
+    .converter-form {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      align-items: center;
       margin-bottom: .6rem;
-      color: #51606b;
-      font-size: .95rem;
     }
-
-    @media (max-width:520px) {
-      .mobile-summary {
-        display: block;
-      }
-
-      .unit-section {
-        order: 1;
-      }
-
-      .tool-intro {
-        order: 2;
-      }
-
-      .tool-intro p {
-        display: none;
-      }
-
-      .tool-card {
-        width: 94vw;
-        padding: 12px;
-      }
+    .converter-result {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: .6rem;
+      min-height: 1.4em;
     }
-
-    @media (max-width:900px) {
-      .tool-card {
-        width: 98vw;
-        padding: 1rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .unit-row {
-        flex-direction: column !important;
-        align-items: stretch !important;
-      }
-
-      .unit-row select {
-        width: 100% !important;
-        min-width: 0 !important;
-      }
-
-      .swap-btn {
-        align-self: center;
-        transform: rotate(90deg);
-      }
-    }
-
-    /* Basic Button Fallbacks */
-    .btn {
-      display: inline-block;
-      font-weight: 400;
-      text-align: center;
-      vertical-align: middle;
-      cursor: pointer;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      line-height: 1.5;
-      border-radius: .25rem;
-      border: 1px solid transparent;
-      transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      color: #fff;
-      background-color: #0d6efd;
-      border-color: #0d6efd;
-    }
-
-    .btn-outline-danger {
-      color: #dc3545;
-      border-color: #dc3545;
-      background-color: transparent;
-    }
-
-    .btn-outline-success {
-      color: #198754;
-      border-color: #198754;
-      background-color: transparent;
-    }
-
-    .btn-sm {
-      padding: .25rem .5rem;
-      font-size: .875rem;
-      border-radius: .2rem;
-    }
-
-    .btn:active {
-      opacity: 0.8;
-      transform: scale(0.98);
-    }
-
-    .form-control,
-    .form-select {
-      display: block;
-      width: 100%;
-      padding: .375rem .75rem;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #495057;
-      background-color: #fff;
-      background-clip: padding-box;
-      border: 1px solid #ced4da;
-      border-radius: .25rem;
-    }
-
     .small-muted {
-      font-size: 0.85rem;
-      color: #6b7c89;
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: .4rem;
+      display: block;
     }
-
+    .unit-filter {
+      max-width: 260px;
+    }
     .swap-btn,
-    .copy-btn {
-      background: #f7fafc;
-      border: 1px solid #d0d0d0;
-      padding: 4px 8px;
-      border-radius: 4px;
+    .copy-btn,
+    .mode-btn {
+      border-radius: 8px;
+      border: 1px solid #e6eef5;
+      background: #fff;
+      padding: .35rem .6rem;
       cursor: pointer;
     }
-
-    .swap-btn.active {
-      background: #0d6efd;
-      color: #fff;
-      border-color: #0d6efd;
+    input[type="number"] {
+      direction: ltr;
+      text-align: left;
     }
-
-    .hidden {
+    .top-row {
       display: none !important;
     }
+    #dataModeContainer {
+      display: none;
+      gap: .6rem;
+      align-items: center;
+      margin-top: .4rem;
+      justify-content: flex-end;
+    }
+    .cta {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    @media (max-width:640px) {
+      .controls {
+        justify-content: stretch;
+      }
+      .converter-form {
+        justify-content: stretch;
+      }
+    }
   </style>
-  <script>
-  </script>
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  <!-- Multilingual SEO -->
+  <!-- Social Media Optimization -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Конвертер единиц — TimerHaven">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/unit-converter-ru.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Конвертер единиц — TimerHaven">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="online unit converter, metric to imperial converter, unit conversion tool, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ذڑذ¾ذ½ذ²ذµر€ر‚ذµر€ ذµذ´ذ¸ذ½ذ¸ر†",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "ذڑذ¾ذ½ذ²ذµر€ر‚ذµر€ ذµذ´ذ¸ذ½ذ¸ر† â€” رچر‚ذ¾ ذ¸ذ½رپر‚ر€رƒذ¼ذµذ½ر‚, ذ¸رپذ؟ذ¾ذ»رŒذ·رƒذµذ¼ر‹ذ¹ ذ´ذ»رڈ ذ؟ذµر€ذµذ²ذ¾ذ´ذ° ذ¸ذ·ذ¼ذµر€ذµذ½ذ¸ذ¹ ذ¸ذ· ذ¾ذ´ذ½ذ¾ذ¹ ذµذ´ذ¸ذ½ذ¸ر†ر‹ ذ² ذ´ر€رƒذ³رƒرژ ذ±ذµذ· ذ¸ذ·ذ¼ذµذ½ذµذ½ذ¸رڈ ر„ذ°ذ؛ر‚ذ¸ر‡ذµرپذ؛ذ¾ذ³ذ¾ ذ؛ذ¾ذ»ذ¸ر‡ذµرپر‚ذ²ذ°. ذ‍ذ½ ذ½ذµذ¾ذ±ر…ذ¾ذ´ذ¸ذ¼ ذ² ذ½ذ°رƒذ؛ذµ, ر‚ذµر…ذ½ذ¸ذ؛ذµ ذ¸ ذ؟ذ¾ذ²رپذµذ´ذ½ذµذ²ذ½ذ¾ذ¹ ذ¶ذ¸ذ·ذ½ذ¸.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <main class="main-container" role="main">
-    <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" onclick="window.location.href='index.html'; return false;">← Назад в
-        главное меню</a>
-      <h3 id="tool-title" class="tool-title">📏 Конвертер единиц</h3>
-      <div class="tool-intro" id="tool-help" data-preserve="true"
-        style="margin-bottom:.8rem;color:#374151;line-height:1.5;display:none;">
-      </div>
-      <!-- Converter UI -->
-      <div class="unit-section">
-        <form class="converter-form" id="unitForm" aria-label="Конвертер единиц">
-          <label for="typeSelect" class="small-muted" style="align-self:center;">Категория</label>
-          <select id="typeSelect" class="form-select" style="max-width:160px;" aria-label="Категория">
+    <div class="page-wrap">
+    <header class="text-center mb-3">
+      <h1>Конвертер единиц</h1>
+      <p class="lead" style="color:#374151; margin:0;">Быстрая конвертация длины, веса, температуры, объёма, площади,
+        скорости, данных и прочего.</p>
+    </header>
+    <section class="tool-card" aria-labelledby="tool-title" role="region">
+      <a class="back-link" href="index.html" style="text-decoration:none; color:var(--brand); font-weight:600;">← Назад
+        в главное меню</a>
+      <div class="controls" role="toolbar" aria-label="Controls">
+        <div style="min-width:180px;">
+          <label class="small-muted" for="typeSelect">Категория</label>
+          <select id="typeSelect" class="form-select">
             <option value="length">Длина</option>
-            <option value="weight">Масса</option>
+            <option value="weight">Вес</option>
             <option value="temperature">Температура</option>
             <option value="volume">Объём</option>
             <option value="area">Площадь</option>
@@ -248,303 +174,266 @@
             <option value="energy">Энергия</option>
             <option value="power">Мощность</option>
             <option value="data">Данные</option>
-            <option value="fuel">Расход топлива</option>
+            <option value="fuel">Топливная экономичность</option>
             <option value="angle">Угол</option>
             <option value="frequency">Частота</option>
           </select>
-          <input type="number" id="inputValue" class="form-control" placeholder="Значение" style="max-width:120px;"
-            aria-label="Значение" step="any">
-          <div style="display:flex;flex-direction:column;gap:.35rem;">
-            <input id="unitFilter" class="form-control unit-filter" placeholder="Фильтровать единицы..."
-              title="Фильтровать единицы..." />
-            <div class="unit-row" style="display:flex;gap:.5rem;align-items:center;">
-              <select id="fromUnit" class="form-select" style="min-width:160px; flex:1;" aria-label="From"></select>
-              <button type="button" id="swapBtn" class="swap-btn" title="Поменять единицы"
-                aria-label="Поменять единицы">&#8644;</button>
-              <select id="toUnit" class="form-select" style="min-width:160px; flex:1;" aria-label="To"></select>
-            </div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:.35rem;align-items:flex-end;">
-            <label for="precisionSelect" class="small-muted" style="margin:0;">Точность</label>
-            <select id="precisionSelect" class="form-select" style="max-width:96px;" aria-label="Точность">
-              <option value="6">6</option>
-              <option value="5">5</option>
-              <option value="4">4</option>
-              <option value="3">3</option>
-              <option value="2" selected>2</option>
-              <option value="1">1</option>
-              <option value="0">0</option>
-            </select>
-          </div>
-          <div style="width:100%"></div>
-          <div style="display:flex;gap:.5rem;align-items:center;margin-top:.6rem;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary" id="convertBtn"
-              style="flex:1; min-width:140px;">Конвертировать</button>
-            <button type="button" class="btn btn-outline-danger" id="clearBtn"
-              style="flex:1; min-width:100px;">Очистить</button>
-            <button type="button" id="copyBtn" class="btn btn-outline-success" title="Копировать результат"
-              style="flex:1; min-width:120px;">📋 Копировать</button>
-            <div id="dataModeContainer" style="display:flex;flex-direction:column;gap:.25rem;margin-left:6px;">
-              <label class="small-muted" style="margin:0;">Режим данных</label>
-              <div style="display:flex;gap:.25rem;">
-                <button type="button" id="dataModeSI" class="swap-btn active" title="SI (1000)">SI</button>
-                <button type="button" id="dataModeBin" class="swap-btn" title="Binary (1024)">Bin</button>
-              </div>
-            </div>
-          </div>
-        </form>
-        <div id="unitResult" class="converter-result" aria-live="polite">
-          <span id="unitResultText">Результат появится здесь.</span>
-          <span id="resultExtras" class="small-muted"></span>
+        </div>
+        <div style="min-width:140px;">
+          <label class="small-muted" for="precisionSelect">Точность (знаков)</label>
+          <select id="precisionSelect" class="form-select">
+            <option value="6">6</option>
+            <option value="5">5</option>
+            <option value="4" selected>4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+            <option value="0">0</option>
+          </select>
+        </div>
+        <div style="min-width:220px;">
+          <label class="small-muted" for="unitFilter">Фильтр единиц</label>
+          <input id="unitFilter" class="form-control unit-filter" data-template="Фильтр (например: {ex} or m)" placeholder="Фильтр (например: liter or m)" />
         </div>
       </div>
+      <form id="unitForm" class="converter-form" aria-label="Converter form">
+        <input id="inputValue" type="number" step="any" class="form-control" placeholder="Значение"
+          style="max-width:130px;" aria-label="Значение" />
+        <select id="fromUnit" class="form-select" style="min-width:170px;"></select>
+        <button type="button" id="swapBtn" class="swap-btn" title="Поменять местами" aria-label="Поменять местами"><i
+            class="fa fa-exchange-alt"></i></button>
+        <select id="toUnit" class="form-select" style="min-width:170px;"></select>
+        <button type="submit" class="btn btn-primary btn-sm" id="convertBtn">Преобразовать</button>
+        <button type="button" id="copyBtn" class="copy-btn" title="Копировать результат"
+          aria-label="Копировать результат"><i class="fa fa-copy"></i></button>
+      </form>
+      <div id="dataModeContainer">
+        <div class="small-muted">Режим данных:</div>
+        <div>
+          <button id="dataModeSI" class="mode-btn">SI</button>
+          <button id="dataModeBin" class="mode-btn">Bin</button>
+        </div>
+      </div>
+      <div id="unitResult" class="converter-result" aria-live="polite"></div>
+      <div class="small-muted" style="margin-top:.8rem;">Источник: общеупотребительные эталонные коэффициенты. Для
+        инженерных задач храните канонические коэффициенты у себя.</div>
+      <p style="margin-top:1rem; text-align:right;"><a class="cta"
+          href="ru/unit-converter/unit-converter-index.html">Читать полное руководство</a></p>
     </section>
-  </main>
+  </div>
   <script>
-    // --- Extended unitTypes with conversion functions ---
+    // full set of units & conversions (canonical keys)
     const unitTypes = {
-      length: {
-        units: { "Meter": 1, "Kilometer": 1000, "Centimeter": 0.01, "Millimeter": 0.001, "Mile": 1609.344, "Yard": 0.9144, "Foot": 0.3048, "Inch": 0.0254 },
-        convert: (val, from, to) => val * unitTypes.length.units[from] / unitTypes.length.units[to]
-      },
-      weight: {
-        units: { "Kilogram": 1, "Gram": 0.001, "Milligram": 0.000001, "Pound": 0.45359237, "Ounce": 0.028349523125, "Ton (metric)": 1000 },
-        convert: (val, from, to) => val * unitTypes.weight.units[from] / unitTypes.weight.units[to]
-      },
-      temperature: {
-        units: { "Celsius": "C", "Fahrenheit": "F", "Kelvin": "K" },
-        convert: (val, from, to) => {
-          if (from === to) return val;
-          if (from === "Celsius" && to === "Fahrenheit") return val * 9 / 5 + 32;
-          if (from === "Fahrenheit" && to === "Celsius") return (val - 32) * 5 / 9;
-          if (from === "Celsius" && to === "Kelvin") return val + 273.15;
-          if (from === "Kelvin" && to === "Celsius") return val - 273.15;
-          if (from === "Fahrenheit" && to === "Kelvin") return (val - 32) * 5 / 9 + 273.15;
-          if (from === "Kelvin" && to === "Fahrenheit") return (val - 273.15) * 9 / 5 + 32;
-        }
-      },
-      volume: {
-        units: { "Liter": 1, "Milliliter": 0.001, "Cubic meter": 1000, "US gallon": 3.785411784, "US quart": 0.946352946, "US pint": 0.473176473, "Imperial gallon": 4.54609, "Cubic inch": 0.016387064, "Cubic foot": 28.316846592 },
-        convert: (val, from, to) => val * unitTypes.volume.units[from] / unitTypes.volume.units[to]
-      },
-      area: {
-        units: { "Square meter": 1, "Square kilometer": 1e6, "Hectare": 10000, "Acre": 4046.8564224, "Square mile": 2589988.110336, "Square foot": 0.09290304, "Square yard": 0.83612736, "Square inch": 0.00064516 },
-        convert: (val, from, to) => val * unitTypes.area.units[from] / unitTypes.area.units[to]
-      },
-      speed: {
-        units: { "m/s": 1, "km/h": 1 / 3.6, "mph": 0.44704, "knots": 0.514444 },
-        convert: (val, from, to) => val * unitTypes.speed.units[from] / unitTypes.speed.units[to]
-      },
-      time: {
-        units: { "Second": 1, "Minute": 60, "Hour": 3600, "Day": 86400, "Week": 604800 },
-        convert: (val, from, to) => val * unitTypes.time.units[from] / unitTypes.time.units[to]
-      },
-      pressure: {
-        units: { "Pascal": 1, "kPa": 1000, "Bar": 100000, "atm": 101325, "psi": 6894.757293168 },
-        convert: (val, from, to) => val * unitTypes.pressure.units[from] / unitTypes.pressure.units[to]
-      },
-      energy: {
-        units: { "Joule": 1, "Kilojoule": 1000, "Calorie": 4.184, "kcal": 4184, "Wh": 3600 },
-        convert: (val, from, to) => val * unitTypes.energy.units[from] / unitTypes.energy.units[to]
-      },
-      power: {
-        units: { "Watt": 1, "Kilowatt": 1000, "Horsepower (metric)": 735.49875, "Horsepower (mechanical)": 745.69987158227022 },
-        convert: (val, from, to) => val * unitTypes.power.units[from] / unitTypes.power.units[to]
-      },
-      data: {
-        unitsSI: { "Byte": 1, "KB": 1e3, "MB": 1e6, "GB": 1e9, "TB": 1e12 },
-        unitsBin: { "Byte": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3, "TiB": 1024 ** 4 },
-        convert: (val, from, to, mode = 'SI') => {
-          const table = (mode === 'Bin') ? unitTypes.data.unitsBin : unitTypes.data.unitsSI;
-          if (!table[from] || !table[to]) return NaN;
-          return val * table[from] / table[to];
-        }
-      },
-      fuel: {
-        units: { "L/100km": "L100", "mpg (US)": "mpgus", "mpg (UK)": "mpguk" },
-        convert: (val, from, to) => {
-          if (from === to) return val;
-          const toL100 = (v, src) => { if (src === "L/100km") return v; if (src === "mpg (US)") return 235.214583 / v; if (src === "mpg (UK)") return 282.480936 / v; };
-          const fromL100 = (l100, dst) => { if (dst === "L/100km") return l100; if (dst === "mpg (US)") return 235.214583 / l100; if (dst === "mpg (UK)") return 282.480936 / l100; };
-          return fromL100(toL100(val, from), to);
-        }
-      },
-      angle: {
-        units: { "Degree": 1, "Radian": (180 / Math.PI), "Gradian": 0.9 },
-        convert: (val, from, to) => val * unitTypes.angle.units[from] / unitTypes.angle.units[to]
-      },
-      frequency: {
-        units: { "Hz": 1, "kHz": 1e3, "MHz": 1e6, "GHz": 1e9 },
-        convert: (val, from, to) => val * unitTypes.frequency.units[from] / unitTypes.frequency.units[to]
-      }
+      length: { units: { "Meter": 1, "Kilometer": 1000, "Centimeter": 0.01, "Millimeter": 0.001, "Mile": 1609.344, "Yard": 0.9144, "Foot": 0.3048, "Inch": 0.0254 }, convert: (v, f, t) => v * unitTypes.length.units[f] / unitTypes.length.units[t] },
+      weight: { units: { "Kilogram": 1, "Gram": 0.001, "Milligram": 0.000001, "Pound": 0.45359237, "Ounce": 0.028349523125, "Ton (metric)": 1000 }, convert: (v, f, t) => v * unitTypes.weight.units[f] / unitTypes.weight.units[t] },
+      temperature: { units: { "Celsius": "C", "Fahrenheit": "F", "Kelvin": "K" }, convert: (val, from, to) => { if (from === to) return val; if (from === "Celsius" && to === "Fahrenheit") return val * 9 / 5 + 32; if (from === "Fahrenheit" && to === "Celsius") return (val - 32) * 5 / 9; if (from === "Celsius" && to === "Kelvin") return val + 273.15; if (from === "Kelvin" && to === "Celsius") return val - 273.15; if (from === "Fahrenheit" && to === "Kelvin") return (val - 32) * 5 / 9 + 273.15; if (from === "Kelvin" && to === "Fahrenheit") return (val - 273.15) * 9 / 5 + 32 } },
+      volume: { units: { "Liter": 1, "Milliliter": 0.001, "Cubic meter": 1000, "US gallon": 3.785411784, "US quart": 0.946352946, "US pint": 0.473176473, "Imperial gallon": 4.54609, "Cubic inch": 0.016387064, "Cubic foot": 28.316846592 }, convert: (v, f, t) => v * unitTypes.volume.units[f] / unitTypes.volume.units[t] },
+      area: { units: { "Square meter": 1, "Square kilometer": 1e6, "Hectare": 10000, "Acre": 4046.8564224, "Square mile": 2589988.110336, "Square foot": 0.09290304, "Square yard": 0.83612736, "Square inch": 0.00064516 }, convert: (v, f, t) => v * unitTypes.area.units[f] / unitTypes.area.units[t] },
+      speed: { units: { "m/s": 1, "km/h": 1 / 3.6, "mph": 0.44704, "knots": 0.514444 }, convert: (v, f, t) => v * unitTypes.speed.units[f] / unitTypes.speed.units[t] },
+      time: { units: { "Second": 1, "Minute": 60, "Hour": 3600, "Day": 86400, "Week": 604800 }, convert: (v, f, t) => v * unitTypes.time.units[f] / unitTypes.time.units[t] },
+      pressure: { units: { "Pascal": 1, "kPa": 1000, "Bar": 100000, "atm": 101325, "psi": 6894.757293168 }, convert: (v, f, t) => v * unitTypes.pressure.units[f] / unitTypes.pressure.units[t] },
+      energy: { units: { "Joule": 1, "Kilojoule": 1000, "Calorie": 4.184, "kcal": 4184, "Wh": 3600 }, convert: (v, f, t) => v * unitTypes.energy.units[f] / unitTypes.energy.units[t] },
+      power: { units: { "Watt": 1, "Kilowatt": 1000, "Horsepower (metric)": 735.49875, "Horsepower (mechanical)": 745.69987158227022 }, convert: (v, f, t) => v * unitTypes.power.units[f] / unitTypes.power.units[t] },
+      data: { unitsSI: { "Byte": 1, "KB": 1e3, "MB": 1e6, "GB": 1e9, "TB": 1e12 }, unitsBin: { "Byte": 1, "KiB": 1024, "MiB": 1024 ** 2, "GiB": 1024 ** 3, "TiB": 1024 ** 4 }, convert: (v, f, t, mode = 'SI') => { const table = (mode === 'Bin') ? unitTypes.data.unitsBin : unitTypes.data.unitsSI; if (!table[f] || !table[t]) return NaN; return v * table[f] / table[t]; } },
+      fuel: { units: { "L/100km": "L100", "mpg (US)": "mpgus", "mpg (UK)": "mpguk" }, convert: (val, from, to) => { if (from === to) return val; const toL100 = (v, src) => { if (src === "L/100km") return v; if (src === "mpg (US)") return 235.214583 / v; if (src === "mpg (UK)") return 282.480936 / v; }; const fromL100 = (l100, dst) => { if (dst === "L/100km") return l100; if (dst === "mpg (US)") return 235.214583 / l100; if (dst === "mpg (UK)") return 282.480936 / l100; }; const l100 = toL100(val, from); return fromL100(l100, to); } },
+      angle: { units: { "Degree": 1, "Radian": (180 / Math.PI), "Gradian": 0.9 }, convert: (v, f, t) => v * unitTypes.angle.units[f] / unitTypes.angle.units[t] },
+      frequency: { units: { "Hz": 1, "kHz": 1e3, "MHz": 1e6, "GHz": 1e9 }, convert: (v, f, t) => v * unitTypes.frequency.units[f] / unitTypes.frequency.units[t] }
     };
-    const LS_KEYS = {
-      lastType: 'th_unit_lastType_ru',
-      lastFrom: 'th_unit_lastFrom_ru',
-      lastTo: 'th_unit_lastTo_ru',
-      lastValue: 'th_unit_lastValue_ru',
-      lastPrecision: 'th_unit_lastPrecision_ru',
-      dataMode: 'th_unit_dataMode_ru'
-    };
+    // localStorage keys
+    const LS_KEYS = { lastType: 'th_unit_lastType_ru', lastFrom: 'th_unit_lastFrom_ru', lastTo: 'th_unit_lastTo_ru', lastValue: 'th_unit_lastValue_ru', lastPrecision: 'th_unit_lastPrecision_ru', dataMode: 'th_unit_dataMode_ru' };
     function saveState(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
     function loadState(k, def) { try { const v = localStorage.getItem(k); return v !== null ? v : def; } catch (e) { return def; } }
+    // UI refs
     const typeSelect = document.getElementById('typeSelect');
     const fromUnit = document.getElementById('fromUnit');
     const toUnit = document.getElementById('toUnit');
     const inputValue = document.getElementById('inputValue');
     const unitFilter = document.getElementById('unitFilter');
     const precisionSelect = document.getElementById('precisionSelect');
-    const unitResultText = document.getElementById('unitResultText');
-    const resultExtras = document.getElementById('resultExtras');
+    const dataModeContainer = document.getElementById('dataModeContainer');
     const dataModeSI = document.getElementById('dataModeSI');
     const dataModeBin = document.getElementById('dataModeBin');
-    const copyBtn = document.getElementById('copyBtn');
-    const swapBtn = document.getElementById('swapBtn');
-    const dataModeContainer = document.getElementById('dataModeContainer');
     let currentDataMode = loadState(LS_KEYS.dataMode, 'SI');
-    function setDataModeUI() {
-      if (currentDataMode === 'SI') { dataModeSI.classList.add('active'); dataModeBin.classList.remove('active'); }
-      else { dataModeBin.classList.add('active'); dataModeSI.classList.remove('active'); }
-    }
-    function setDataModeVisibility(type) {
-      if (type === 'data') { dataModeContainer.classList.remove('hidden'); }
-      else { dataModeContainer.classList.add('hidden'); }
-    }
+    function setDataModeUI() { if (currentDataMode === 'SI') { dataModeSI.style.opacity = '1'; dataModeBin.style.opacity = '0.6'; } else { dataModeBin.style.opacity = '1'; dataModeSI.style.opacity = '0.6'; } }
     function getUnitsForType(type) {
       if (type === 'data') return (currentDataMode === 'Bin') ? Object.keys(unitTypes.data.unitsBin) : Object.keys(unitTypes.data.unitsSI);
       if (unitTypes[type] && unitTypes[type].units) return Object.keys(unitTypes[type].units);
-      if (unitTypes[type] && unitTypes[type].unitsSI) return Object.keys(unitTypes[type].unitsSI);
       return [];
     }
-    const unitLabels = {
-      // Length
-      "Meter": "Метр", "Kilometer": "Километр", "Centimeter": "Сантиметр", "Millimeter": "Миллиметр", "Mile": "Миля", "Yard": "Ярд", "Foot": "Фут", "Inch": "Дюйм",
-      // Weight
-      "Kilogram": "Килограмм", "Gram": "Грамм", "Milligram": "Миллиграмм", "Pound": "Фунт", "Ounce": "Унция", "Ton (metric)": "Метрическая тонна",
-      // Temperature
-      "Celsius": "Цельсий", "Fahrenheit": "Фаренгейт", "Kelvin": "Кельвин",
-      // Volume
-      "Liter": "Литр", "Milliliter": "Миллилитр", "Cubic meter": "Кубический метр", "US gallon": "Галлон (США)", "US quart": "Кварта (США)", "US pint": "Пинта (США)", "Imperial gallon": "Галлон (Великобритания)", "Cubic inch": "Кубический дюйм", "Cubic foot": "Кубический фут",
-      // Time
-      "Second": "Секунда", "Minute": "Минута", "Hour": "Час", "Day": "День", "Week": "Неделя",
-      // Area
-      "Square meter": "Квадратный метр", "Square kilometer": "Квадратный километр", "Hectare": "Гектар", "Acre": "Акр", "Square mile": "Квадратная миля", "Square foot": "Квадратный фут", "Square yard": "Квадратный ярд", "Square inch": "Квадратный дюйм",
-      // Speed
-      "m/s": "м/с", "km/h": "км/ч", "mph": "миль/ч", "knots": "узлы",
-      // Pressure
-      "Pascal": "Паскаль", "kPa": "кПа", "Bar": "Бар", "atm": "Атмосфера", "psi": "фунтов на кв. дюйм",
-      // Energy
-      "Joule": "Джоуль", "Kilojoule": "Килоджоуль", "Calorie": "Калория", "kcal": "Ккал", "Wh": "Вт·ч",
-      // Power
-      "Watt": "Ватт", "Kilowatt": "Киловатт", "Horsepower (metric)": "Лошадиная сила (метрическая)", "Horsepower (mechanical)": "Лошадиная сила (механическая)",
-      // Digital Storage
-      "Byte": "Байт", "KB": "КБ", "MB": "МБ", "GB": "ГБ", "TB": "ТБ", "KiB": "КиБ", "MiB": "МиБ", "GiB": "ГиБ", "TiB": "ТиБ",
-      // Fuel Consumption
-      "L/100km": "л/100км", "mpg (US)": "миль на галлон (США)", "mpg (UK)": "миль на галлон (Великобритания)",
-      // Angle
-      "Degree": "Градус", "Radian": "Радиан", "Gradian": "Град",
-      // Frequency
-      "Hz": "Гц", "kHz": "кГц", "MHz": "МГц", "GHz": "ГГц"
-    };
-
     function populateUnits(type) {
-      const allUnits = getUnitsForType(type);
+      const allU = getUnitsForType(type);
+      if (allU.length > 0) {
+        let example = allU[0].toLowerCase().split(' ')[0];
+        if (type === 'temperature') example = 'celsius';
+        if (type === 'speed') example = 'km/h';
+        if (type === 'length') example = 'meter';
+        if (type === 'area') example = 'square';
+        if (type === 'volume') example = 'liter';
+        if (type === 'data') example = 'byte';
+        if (type === 'frequency') example = 'hz';
+        const template = document.getElementById('unitFilter').getAttribute('data-template') || "Фильтр (например: {ex} or m)";
+        document.getElementById('unitFilter').placeholder = template.replace('{ex}', example);
+      }
+      const units = getUnitsForType(type);
       fromUnit.innerHTML = ''; toUnit.innerHTML = '';
-      allUnits.forEach(u => {
-        const o1 = document.createElement('option'); o1.value = u; o1.textContent = unitLabels[u] || u; fromUnit.appendChild(o1);
-        const o2 = document.createElement('option'); o2.value = u; o2.textContent = unitLabels[u] || u; toUnit.appendChild(o2);
+      units.forEach(u => {
+        fromUnit.innerHTML += `<option value="${u}">${u}</option>`;
+        toUnit.innerHTML += `<option value="${u}">${u}</option>`;
       });
       applyUnitFilter();
-      setDataModeVisibility(type);
-      const lastFrom = loadState(LS_KEYS.lastFrom, '');
-      const lastTo = loadState(LS_KEYS.lastTo, '');
-      if (lastFrom && Array.from(fromUnit.options).some(o => o.value === lastFrom)) fromUnit.value = lastFrom;
-      if (lastTo && Array.from(toUnit.options).some(o => o.value === lastTo)) toUnit.value = lastTo;
+      setDataModeUI();
+      dataModeContainer.style.display = (type === 'data') ? 'flex' : 'none';
+      // restore selections
+      const lf = loadState(LS_KEYS.lastFrom, ''); const lt = loadState(LS_KEYS.lastTo, '');
+      if (lf && Array.from(fromUnit.options).some(o => o.value === lf)) fromUnit.value = lf;
+      if (lt && Array.from(toUnit.options).some(o => o.value === lt)) toUnit.value = lt;
       if (!fromUnit.value && fromUnit.options.length) fromUnit.selectedIndex = 0;
       if (!toUnit.value && toUnit.options.length) toUnit.selectedIndex = Math.min(1, toUnit.options.length - 1);
     }
     function applyUnitFilter() {
       const q = (unitFilter.value || '').toLowerCase().trim();
-      const type = typeSelect.value;
-      const allUnits = getUnitsForType(type);
-      const filtered = q ? allUnits.filter(u => (unitLabels[u] || u).toLowerCase().includes(q)) : allUnits.slice();
-      const final = filtered.length ? filtered : allUnits;
+      const all = getUnitsForType(typeSelect.value);
+      const filtered = q ? all.filter(u => (u.toLowerCase().includes(q))) : all.slice();
+      const final = filtered.length ? filtered : all;
       fromUnit.innerHTML = ''; toUnit.innerHTML = '';
-      final.forEach(u => {
-        const o1 = document.createElement('option'); o1.value = u; o1.textContent = unitLabels[u] || u; fromUnit.appendChild(o1);
-        const o2 = document.createElement('option'); o2.value = u; o2.textContent = unitLabels[u] || u; toUnit.appendChild(o2);
-      });
+      final.forEach(u => { fromUnit.innerHTML += `<option value="${u}">${u}</option>`; toUnit.innerHTML += `<option value="${u}">${u}</option>`; });
     }
+    function fmt(n, prec) { if (!isFinite(n)) return String(n); return Number(n).toFixed(prec).replace(/\.?0+$/, ''); }
     function doConvert() {
       const type = typeSelect.value;
       const val = parseFloat(inputValue.value);
       const from = fromUnit.value;
       const to = toUnit.value;
-      const precision = parseInt(precisionSelect.value, 10);
-      if (!isFinite(val)) { unitResultText.textContent = 'Введите допустимое значение.'; resultExtras.textContent = ''; return; }
+      const prec = parseInt(precisionSelect.value, 10);
+      const resultEl = document.getElementById('unitResult');
+      if (!isFinite(val)) { resultEl.innerText = 'Пожалуйста, введите корректное число.'; return; }
       let result;
       try {
         if (type === 'data') result = unitTypes.data.convert(val, from, to, currentDataMode === 'Bin' ? 'Bin' : 'SI');
         else if (type === 'fuel') result = unitTypes.fuel.convert(val, from, to);
-        else if (type === 'temperature') result = unitTypes.temperature.convert(val, from, to);
-        else if (unitTypes[type] && typeof unitTypes[type].convert === 'function') result = unitTypes[type].convert(val, from, to);
-        else result = NaN;
-      } catch (e) { console.error('convert error', e); result = NaN; }
-      if (!isFinite(result)) { unitResultText.textContent = 'Конвертация недоступна.'; resultExtras.textContent = ''; return; }
-      const formatted = Number.isFinite(result) ? Number(result).toFixed(precision) : String(result);
-      const fLabel = unitLabels[from] || from;
-      const tLabel = unitLabels[to] || to;
-      unitResultText.textContent = `${val} ${fLabel} = ${formatted} ${tLabel}`;
-      if (parseFloat(formatted) !== result) { resultExtras.textContent = ` (raw ${result})`; }
-      else { resultExtras.textContent = ''; }
-      saveState(LS_KEYS.lastType, type); saveState(LS_KEYS.lastFrom, from); saveState(LS_KEYS.lastTo, to);
-      saveState(LS_KEYS.lastValue, inputValue.value); saveState(LS_KEYS.lastPrecision, precisionSelect.value);
+        else result = unitTypes[type].convert(val, from, to);
+      } catch (e) { result = NaN; }
+      if (!isFinite(result)) { resultEl.innerText = 'Конвертация недоступна для выбранных единиц.'; return; }
+      const formatted = fmt(result, prec);
+      resultEl.innerText = `${fmt(val, prec)} ${from} = ${formatted} ${to}`;
+      saveState(LS_KEYS.lastType, type); saveState(LS_KEYS.lastFrom, from); saveState(LS_KEYS.lastTo, to); saveState(LS_KEYS.lastValue, inputValue.value); saveState(LS_KEYS.lastPrecision, precisionSelect.value);
     }
-    swapBtn.addEventListener('click', function () { const a = fromUnit.value, b = toUnit.value; fromUnit.value = b; toUnit.value = a; doConvert(); });
-    copyBtn.addEventListener('click', function () {
-      const text = unitResultText.textContent + (resultExtras.textContent ? ' ' + resultExtras.textContent : '');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          copyBtn.innerHTML = '✅ Копировать'; setTimeout(() => { copyBtn.innerHTML = '📋 Копировать'; }, 1200);
-        }).catch(() => { alert('Не удалось скопировать'); });
-      } else {
-        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); copyBtn.innerHTML = '✅ Копировать'; setTimeout(() => { copyBtn.innerHTML = '📋 Копировать'; }, 1200); } catch (e) { alert('Не удалось скопировать'); }
-        ta.remove();
-      }
-    });
-    document.getElementById('clearBtn').addEventListener('click', function () {
-      inputValue.value = '';
-      unitResultText.textContent = 'Результат появится здесь.';
-      resultExtras.textContent = '';
-      saveState(LS_KEYS.lastValue, '');
-    });
+    // events
+    document.getElementById('unitForm').addEventListener('submit', function (e) { e.preventDefault(); doConvert(); });
+    typeSelect.addEventListener('change', function () { unitFilter.value = ''; populateUnits(this.value); });
+    unitFilter.addEventListener('input', applyUnitFilter);
+    precisionSelect.addEventListener('change', doConvert);
+    fromUnit.addEventListener('change', doConvert);
+    toUnit.addEventListener('change', doConvert);
+    document.getElementById('swapBtn').addEventListener('click', () => { const a = fromUnit.value, b = toUnit.value; fromUnit.value = b; toUnit.value = a; doConvert(); });
+    document.getElementById('copyBtn').addEventListener('click', () => { const text = document.getElementById('unitResult').innerText || ''; if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => { const btn = document.getElementById('copyBtn'); btn.innerHTML = '<i class="fa fa-check"></i>'; setTimeout(() => btn.innerHTML = '<i class="fa fa-copy"></i>', 900); }).catch(() => alert('Не удалось скопировать')); } else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) { alert('Копирование не поддерживается'); } ta.remove(); } });
     dataModeSI.addEventListener('click', () => { currentDataMode = 'SI'; saveState(LS_KEYS.dataMode, 'SI'); setDataModeUI(); if (typeSelect.value === 'data') populateUnits('data'); });
     dataModeBin.addEventListener('click', () => { currentDataMode = 'Bin'; saveState(LS_KEYS.dataMode, 'Bin'); setDataModeUI(); if (typeSelect.value === 'data') populateUnits('data'); });
-    document.getElementById('unitForm').addEventListener('submit', function (e) { e.preventDefault(); doConvert(); });
-    typeSelect.addEventListener('change', function () { unitFilter.value = ''; populateUnits(this.value); const lastVal = loadState(LS_KEYS.lastValue, ''); if (lastVal) inputValue.value = lastVal; });
-    unitFilter.addEventListener('input', function () { applyUnitFilter(); });
+    // shortcut Ctrl+K focus
     document.addEventListener('keydown', function (e) { if (e.ctrlKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); inputValue.focus(); inputValue.select(); } });
+    // init
     (function init() {
       setDataModeUI();
       const lastType = loadState(LS_KEYS.lastType, 'length');
       if (Array.from(typeSelect.options).some(o => o.value === lastType)) typeSelect.value = lastType;
       populateUnits(typeSelect.value);
-      const lastFrom = loadState(LS_KEYS.lastFrom, ''); const lastTo = loadState(LS_KEYS.lastTo, '');
+      const lastFrom = loadState(LS_KEYS.lastFrom, ''), lastTo = loadState(LS_KEYS.lastTo, '');
       if (lastFrom && Array.from(fromUnit.options).some(o => o.value === lastFrom)) fromUnit.value = lastFrom;
       if (lastTo && Array.from(toUnit.options).some(o => o.value === lastTo)) toUnit.value = lastTo;
       const lastVal = loadState(LS_KEYS.lastValue, ''); if (lastVal) inputValue.value = lastVal;
-      const lastPrecision = loadState(LS_KEYS.lastPrecision, '');
-      if (lastPrecision && Array.from(precisionSelect.options).some(o => o.value === lastPrecision)) precisionSelect.value = lastPrecision;
-      if (!fromUnit.value && fromUnit.options.length) fromUnit.selectedIndex = 0;
-      if (!toUnit.value && toUnit.options.length) toUnit.selectedIndex = Math.min(1, toUnit.options.length - 1);
+      const lastPrecision = loadState(LS_KEYS.lastPrecision, '4'); if (lastPrecision && Array.from(precisionSelect.options).some(o => o.value === lastPrecision)) precisionSelect.value = lastPrecision;
       if (inputValue.value) doConvert();
     })();
-    [fromUnit, toUnit, precisionSelect].forEach(el => el.addEventListener('change', () => doConvert()));
-    const observer = new MutationObserver(() => { document.getElementById('unitResult').setAttribute('aria-live', 'polite'); });
-    observer.observe(unitResultText, { childList: true, characterData: true, subtree: true });
   </script>
-  <!-- External JS dependencies removed -->
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Реклама</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>online unit converter</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Все инструменты бесплатны и уважают вашу конфиденциальность.<br>
+    <a href="privacy.html">Конфиденциальность</a> ·
+    <a href="terms.html">Условия использования</a> ·
+    <a href="contact.html">Контакт</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">ذڑذ¾ذ½ذ²ذµر€ر‚ذµر€ ذµذ´ذ¸ذ½ذ¸ر†</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">ذڑذ¾ذ½ذ²ذµر€ر‚ذµر€ ذµذ´ذ¸ذ½ذ¸ر† â€” رچر‚ذ¾ ذ¸ذ½رپر‚ر€رƒذ¼ذµذ½ر‚, ذ¸رپذ؟ذ¾ذ»رŒذ·رƒذµذ¼ر‹ذ¹ ذ´ذ»رڈ ذ؟ذµر€ذµذ²ذ¾ذ´ذ° ذ¸ذ·ذ¼ذµر€ذµذ½ذ¸ذ¹ ذ¸ذ· ذ¾ذ´ذ½ذ¾ذ¹ ذµذ´ذ¸ذ½ذ¸ر†ر‹ ذ² ذ´ر€رƒذ³رƒرژ ذ±ذµذ· ذ¸ذ·ذ¼ذµذ½ذµذ½ذ¸رڈ ر„ذ°ذ؛ر‚ذ¸ر‡ذµرپذ؛ذ¾ذ³ذ¾ ذ؛ذ¾ذ»ذ¸ر‡ذµرپر‚ذ²ذ°. ذ‍ذ½ ذ½ذµذ¾ذ±ر…ذ¾ذ´ذ¸ذ¼ ذ² ذ½ذ°رƒذ؛ذµ, ر‚ذµر…ذ½ذ¸ذ؛ذµ ذ¸ ذ؟ذ¾ذ²رپذµذ´ذ½ذµذ²ذ½ذ¾ذ¹ ذ¶ذ¸ذ·ذ½ذ¸.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">История</h3>
+                <p style="line-height: 1.7; color: #4b5563;">ذ،ذ¾ذ²ر€ذµذ¼ذµذ½ذ½ر‹ذµ رپذ¸رپر‚ذµذ¼ر‹ ذ¸ذ·ذ¼ذµر€ذµذ½ذ¸رڈ ر€ذ°ذ·ذ²ذ¸ذ»ذ¸رپرŒ ذ¸ذ· ذ؟ر€ذ¸ذ¼ذµر€ذ½ر‹ر… ذ¾ر†ذµذ½ذ¾ذ؛ ر‡ذ°رپر‚ذµذ¹ ر‚ذµذ»ذ° (ذ»ذ¾ذ؛ر‚ذµذ¹), ذ¸رپذ؟ذ¾ذ»رŒذ·ذ¾ذ²ذ°ذ²رˆذ¸ر…رپرڈ ذ² ذ•ذ³ذ¸ذ؟ر‚ذµ ذ¸ ذœذµرپذ¾ذ؟ذ¾ر‚ذ°ذ¼ذ¸ذ¸ (3-ذµ ر‚ر‹رپرڈر‡ذµذ»ذµر‚ذ¸ذµ ذ´ذ¾ ذ½.رچ.). ذœذµر‚ر€ذ¸ر‡ذµرپذ؛ذ°رڈ رپذ¸رپر‚ذµذ¼ذ°, ذ¾ر„ذ¸ر†ذ¸ذ°ذ»رŒذ½ذ¾ ذ؟ر€ذ¸ذ½رڈر‚ذ°رڈ ذ²ذ¾ ذ¤ر€ذ°ذ½ر†ذ¸ذ¸ ذ² 1799 ذ³ذ¾ذ´رƒ, ذ²ذ²ذµذ»ذ° رƒذ½ذ¸ذ²ذµر€رپذ°ذ»رŒذ½رƒرژ ذ´ذµرپرڈر‚ذ¸ر‡ذ½رƒرژ ذ»ذ¾ذ³ذ¸ذ؛رƒ, ذ؛ذ¾ر‚ذ¾ر€ذ°رڈ ر€ذµذ²ذ¾ذ»رژر†ذ¸ذ¾ذ½ذ¸ر€ذ¾ذ²ذ°ذ»ذ° ذ¼ذ¸ر€ذ¾ذ²رƒرژ ر‚ذ¾ر€ذ³ذ¾ذ²ذ»رژ.</p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Как пользоваться</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>ذ’ر‹ذ±ذµر€ذ¸ر‚ذµ ذ¸رپر…ذ¾ذ´ذ½رƒرژ ذ¸ ر†ذµذ»ذµذ²رƒرژ ذµذ´ذ¸ذ½ذ¸ر†ر‹.</li><li>ذ’ذ²ذµذ´ذ¸ر‚ذµ ذ·ذ½ذ°ر‡ذµذ½ذ¸ذµ, ذ؛ذ¾ر‚ذ¾ر€ذ¾ذµ ر…ذ¾ر‚ذ¸ر‚ذµ ذ؛ذ¾ذ½ذ²ذµر€ر‚ذ¸ر€ذ¾ذ²ذ°ر‚رŒ.</li><li>ذکذ½رپر‚ر€رƒذ¼ذµذ½ر‚ ذ¼ذ³ذ½ذ¾ذ²ذµذ½ذ½ذ¾ ر€ذ°رپرپر‡ذ¸ر‚ذ°ذµر‚ ر€ذµذ·رƒذ»رŒر‚ذ°ر‚, ذ¸رپذ؟ذ¾ذ»رŒذ·رƒرڈ رپر‚ذ°ذ½ذ´ذ°ر€ر‚ذ½ر‹ذµ ذ؛ذ¾رچر„ر„ذ¸ر†ذ¸ذµذ½ر‚ر‹ ذ؟ذµر€ذµرپر‡ذµر‚ذ°.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"ذںر€ذ¸ ذ؟ذµر€ذµذ²ذ¾ذ´ذµ ذ¸ذ· ذ±ذ¾ذ»ذµذµ ذ؛ر€رƒذ؟ذ½ذ¾ذ¹ ذµذ´ذ¸ذ½ذ¸ر†ر‹ ذ² ذ±ذ¾ذ»ذµذµ ذ¼ذµذ»ذ؛رƒرژ (ذ½ذ°ذ؟ر€ذ¸ذ¼ذµر€, ذ¸ذ· ذ¼ذµر‚ر€ذ¾ذ² ذ² رپذ°ذ½ر‚ذ¸ذ¼ذµر‚ر€ر‹) ذ²رپذµذ³ذ´ذ° رƒذ¼ذ½ذ¾ذ¶ذ°ذ¹ر‚ذµ ذ½ذ° ذ؛ذ¾ذچر„ر„ذ¸ر†ذ¸ذµذ½ر‚ ذ؟ذµر€ذµرپر‡ذµر‚ذ°."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Больше бесплатных инструментов</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Таймер задач</a> <a href="stopwatch-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Секуندوмер</a> <a href="pomodoro-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Помодоро</a> <a href="unit-converter-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Конвертер единиц</a> <a href="weather-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Погода</a> <a href="world-clock-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Мировые часы</a> <a href="calendar-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Календарь</a> <a href="clipboard-manager-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Буфер обмена</a> <a href="countdown-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Обратный отсчет</a> <a href="currency-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Валюта</a> <a href="focus-music-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Музыка Фокус</a> <a href="habit-tracker-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Привычки</a> <a href="meeting-planner-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Встречи</a> <a href="notes-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Заметки</a> <a href="password-generator-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Пароли</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<nav class="th-page-nav" aria-label="Главная / Назад" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Главная</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Назад</button>
+</nav>
+<button type="button" data-th-top aria-label="Наверх" title="Наверх" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>

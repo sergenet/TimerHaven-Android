@@ -1,51 +1,36 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X7WBE4P25"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-X7WBE4P25');
-  </script>
+  
+  
 
   <meta charset="UTF-8">
   <title>Suivi d'Habitudes — TimerHaven</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-itunes-app" content="app-id=6756510490">
   <!-- Multilingual SEO -->
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-en.html" hreflang="en" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-fr.html" hreflang="fr" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-es.html" hreflang="es" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-de.html" hreflang="de" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-ru.html" hreflang="ru" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-el.html" hreflang="el" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-ar.html" hreflang="ar" />
-  <link rel="alternate" href="https://timerhaven.com/habit-tracker-en.html" hreflang="x-default" />
   <!-- Social Media Optimization -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Habit Tracker — TimerHaven">
-  <meta property="og:description"
-    content="Boost your productivity with our free Habit Tracker. No trackers, pure focus.">
-  <meta property="og:image" content="https://timerhaven.com/habit-tracker-share-image.png">
-  <meta property="og:url" content="https://timerhaven.com/habit-tracker-fr.html">
-  <meta property="og:site_name" content="TimerHaven">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Habit Tracker — TimerHaven">
-  <meta name="twitter:description" content="Use our privacy-friendly Habit Tracker to master your day.">
-  <meta name="twitter:image" content="https://timerhaven.com/habit-tracker-share-image.png">
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   <!-- Multilingual SEO -->
   <!-- Social Media Optimization -->
-
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <meta name="description"
     content="Suivez vos habitudes quotidiennes et construisez de nouvelles routines. Apprenez à utiliser le Suivi d'Habitudes, obtenez des conseils de productivité, FAQ et lisez des articles d'experts.">
-  <link href="assets/vendor/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tool-theme.css">
-  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
-  <link rel="stylesheet" href="assets/newsletter.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tool-theme.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"  media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/newsletter.css"  media="print" onload="this.media='all'">
   <script src="assets/js/syncManager.js"></script>
   <style>
     :root {
@@ -54,25 +39,21 @@
       --card: #fff;
       --bg: #fbfeff
     }
-
     html,
     body {
       height: 100%
     }
-
     body {
       background: var(--bg);
-      font-family: 'Montserrat', Arial, sans-serif;
+      font-family: 'Montserrat', Arial, sans-serif; font-display: swap;
       color: var(--text-dark, #102a43);
       margin: 0;
       padding: 2rem
     }
-
     .container {
       max-width: 720px;
       margin: 0 auto
     }
-
     .card {
       background: var(--card);
       border-radius: 16px;
@@ -80,7 +61,6 @@
       padding: 1.6rem 1.5rem;
       box-sizing: border-box
     }
-
     /* Use consistent blue (#007bff) for Back and Read full guide to match other tools */
     .back-link {
       display: inline-block;
@@ -89,11 +69,9 @@
       text-decoration: none;
       font-weight: 700
     }
-
     .back-link:hover {
       text-decoration: underline
     }
-
     .tool-title {
       font-size: 1.35rem;
       margin: 0 0 .4rem 0;
@@ -102,7 +80,6 @@
       gap: .4rem;
       color: #185a9d
     }
-
     /* Read full guide styled as the other tools (explicit blue) */
     .cta {
       display: inline-block;
@@ -117,7 +94,6 @@
       border: none;
       box-shadow: 0 6px 18px rgba(0, 123, 255, 0.08);
     }
-
     .stats-bar {
       background: #f6fbfa;
       border-radius: 10px;
@@ -131,27 +107,22 @@
       align-items: center;
       justify-content: space-between
     }
-
     .habit-form {
       margin-bottom: 1rem;
       display: flex;
       gap: .5rem;
       flex-wrap: wrap;
     }
-
     .habit-form input {
       flex: 1;
       min-width: 200px;
     }
-
     .habit-form button {
       flex: 0 0 auto;
     }
-
     .habit-list {
       margin-bottom: 1rem
     }
-
     .habit-item {
       background: #f7fafc;
       border-radius: 7px;
@@ -162,7 +133,6 @@
       justify-content: space-between;
       flex-wrap: wrap
     }
-
     .dot {
       width: 15px;
       height: 15px;
@@ -172,16 +142,13 @@
       border: 1px solid #d0d0d0;
       margin-left: 3px
     }
-
     .dot.done {
       background: #43cea2;
       border: 1.5px solid #185a9d
     }
-
     .dot.today {
       border: 2px solid #43cea2
     }
-
     .archive-btn {
       font-size: .9em;
       margin-left: .6em;
@@ -191,41 +158,76 @@
       border-radius: 6px;
       padding: .15rem .7rem
     }
-
     .archive-btn.archived {
       opacity: .65;
       color: #888;
       border-color: #d0d0d0
     }
-
     .faq-section summary {
       cursor: pointer;
       padding: .2rem 0;
       font-weight: 700
     }
-
     .faq-section ul {
       margin-top: .5rem;
       color: var(--muted);
       padding-left: 1rem
     }
-
     @media (max-width:900px) {
       .card {
         padding: 1rem
       }
     }
   </style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Suivi d'Habitudes — TimerHaven">
+  <meta property="og:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta property="og:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta property="og:url" content="https://timerhaven.com/habit-tracker-fr.html">
+  <meta property="og:site_name" content="TimerHaven">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Suivi d'Habitudes — TimerHaven">
+  <meta name="twitter:description" content="Master your focus with TimerHaven's free productivity tools.">
+  <meta name="twitter:image" content="https://timerhaven.com/assets/images/social-share-image.webp">
+  <meta name="keywords" content="free habit tracker no account, daily routine tracker, habitify alternative, simple habit tracking, productivity tools, privacy-first, no login">
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Suivi des Habitudes",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web",
+    "description": "Un outil de science comportementale designed to help build and maintain positive routines through consistency and self-monitoring.",
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+    }
+}
+    </script>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
+  
+  <!-- th-pwa:begin -->
+  
+  <meta name="theme-color" content="#185a9d">
+  
+  
+  <!-- th-pwa:end -->
 </head>
-
 <body>
-  <script>try { localStorage.setItem('timerhavenLang', 'fr'); } catch (e) { }</script>
+    <script>try { localStorage.setItem('timerhavenLang', 'fr'); } catch (e) { }</script>
   <main class="container" role="main">
     <section class="card tool-card" aria-labelledby="tool-title">
       <a href="index.html" class="back-link" id="back-link">← Retour au menu principal</a>
       <div id="tool-title" class="tool-title"><i class="fa fa-check-double"></i> Suivi d'Habitudes</div>
       <!-- Read full guide button (canonical absolute path) -->
-      <p style="margin:0 0 .6rem 0;"></p>
+      <p style="margin:0 0 .6rem 0;">
+        <a id="read-guide-btn" class="cta" href="https://timerhaven.com/fr/habit-tracker/habit-tracker-index.html"
+          role="button" target="_blank" rel="noopener">Lire l'article complet</a>
+      </p>
       <div id="banner" class="banner" style="display:none;"></div>
       <div id="stats-bar" class="stats-bar">Suivies: 0 · Fait aujourd'hui: 0 · Meilleure série: 0</div>
       <div class="habit-section">
@@ -235,9 +237,34 @@
         </form>
         <div id="habitList" class="habit-list"></div>
       </div>
-
+      <details class="faq-section">
+        <summary id="faq-title">Foire aux questions</summary>
+        <ul id="faq-list" style="padding-left:1em;"></ul>
+      </details>
     </section>
-
+    <!-- Newsletter Signup Section -->
+    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
+      <div class="newsletter-container">
+        <div class="newsletter-icon">📬</div>
+        <h3 class="newsletter-title">Développez de Meilleures Habitudes</h3>
+        <p class="newsletter-description">
+          Rejoignez plus de 50 000 lecteurs recevant chaque semaine des stratégies fondées sur la recherche et des mises
+          à jour d'outils.
+        </p>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="form-group">
+            <input type="email" name="email" class="newsletter-input" placeholder="Votre adresse e-mail" required
+              aria-label="Email address">
+            <button type="submit" class="newsletter-button">S'abonner</button>
+          </div>
+          <p id="newsletterMessage" style="display: none;"></p>
+          <p class="newsletter-privacy">
+            <small>Respectueux de votre vie privée. Consultez notre <a href="privacy.html">Politique de
+                confidentialité</a>.</small>
+          </p>
+        </form>
+      </div>
+    </div>
   </main>
   <script>
     const habitTranslations = {
@@ -298,7 +325,7 @@
       }
       return arr;
     }
-    let habits = JSON.parse(localStorage.getItem('habits_v1') || '[]');
+    let habits = JSON.parse(localStorage.getItem('habits') || '[]');
     function getLang() {
       try {
         const l = localStorage.getItem('timerhavenLang') || 'fr';
@@ -317,6 +344,7 @@
       const addBtn = document.getElementById('add-btn'); if (addBtn) addBtn.textContent = t['add-btn'] || '';
       const faqTitle = document.getElementById('faq-title'); if (faqTitle) faqTitle.textContent = t['faq-title'] || '';
       const faqList = document.getElementById('faq-list'); if (faqList) faqList.innerHTML = t['faq-list'] || '';
+      const readBtn = document.getElementById('read-guide-btn'); if (readBtn) { readBtn.textContent = t['howto-article-btn'] || 'Lire l\'article complet'; readBtn.href = t['howto-article-link'] || 'https://timerhaven.com/fr/habit-tracker/habit-tracker-index.html'; readBtn.target = '_blank'; readBtn.rel = 'noopener'; }
     }
     function resetHabitsIfNeeded() {
       const today = getTodayStr();
@@ -341,7 +369,7 @@
       });
       if (changed) saveHabits();
     }
-    function saveHabits() { localStorage.setItem('habits_v1', JSON.stringify(habits)); }
+    function saveHabits() { localStorage.setItem('habits', JSON.stringify(habits)); }
     function refreshUI() {
       if (typeof requestAnimationFrame !== 'undefined') {
         requestAnimationFrame(() => renderHabits());
@@ -531,7 +559,105 @@
       if (window.SyncManager && window.SyncManager.isAvailable()) window.SyncManager.initialize();
     });
   </script>
-  <script src="assets/newsletter.js"></script>
-</body>
+  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
+<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Publicité</span>
+</div>
+<footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
+    <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>free habit tracker no account</strong> and other <strong>privacy-first productivity tools</strong>.</div>
+    &copy; 2025 TimerHaven. Tous les outils sont gratuits et respectueux de la vie privée.<br>
+    <a href="privacy.html">Confidentialité</a> ·
+    <a href="terms.html">Conditions d'utilisation</a> ·
+    <a href="pricing.html">Pricing</a> · <a href="contact.html">Contact</a>
+  
+    
+    
 
+    
+    
+    
+
+    
+    
+    
+
+    
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    
+    
+
+    <!-- SEO Content Section -->
+    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
+        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Suivi des Habitudes</h2>
+        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Un outil de science comportementale designed to help build and maintain positive routines through consistency and self-monitoring.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Histoire</h3>
+                <p style="line-height: 1.7; color: #4b5563;"></p>
+            </div>
+            <div>
+                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Comment utiliser</h3>
+                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Dأ©finissez 1 أ  3 habitudes simples.</li><li>Cochez chaque habitude chaque jour.</li><li>Suivez votre 'sأ©rie' pour crأ©er un élan et un engagement psychologique.</li></ul>
+            </div>
+        </div>
+        <pre style="display:none">Pro Tip Section</pre>
+        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
+            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
+            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"La rأ©gularitأ© avant la perfection : mأھme une petite coche un mauvais jour aide أ  maintenir les voies neuronales de l'habitude."</p>
+        </div>
+        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
+            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Plus d'Outils de Productivité Gratuits</h4>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Minuteur de Tâches</a> <a href="stopwatch-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Chronomètre</a> <a href="pomodoro-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Convertisseur d'Unités</a> <a href="weather-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Météo</a> <a href="world-clock-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Horloge Mondiale</a> <a href="calendar-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendrier</a> <a href="clipboard-manager-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Presse-papiers</a> <a href="countdown.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Compte à Rebours</a> <a href="currency-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Devises</a> <a href="focus-music-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Musique Focus</a> <a href="habit-tracker-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habitudes</a> <a href="meeting-planner-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Réunions</a> <a href="notes-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Mots de Passe</a></div>
+        </div>
+    </section>
+    
+</footer>
+  <script defer src="assets/newsletter.js"></script>
+  <script>
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(function() {
+          // Initialize non-critical widgets here if needed
+        });
+      }
+    });
+  </script>
+
+<nav class="th-page-nav" aria-label="Accueil / Retour" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Accueil</a>
+  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Retour</button>
+</nav>
+<button type="button" data-th-top aria-label="Haut de page" title="Haut de page" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+<script>
+(function () {
+  var back = document.querySelector('[data-th-back]');
+  if (back) back.addEventListener('click', function () {
+    if (window.history.length > 1) { window.history.back(); } else { window.location.href = 'index.html'; }
+  });
+  var top = document.querySelector('[data-th-top]');
+  if (top) {
+    var toggle = function () { top.style.display = window.scrollY > 300 ? 'block' : 'none'; };
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    top.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+
+
+
+
+<!-- th-pwa:begin -->
+
+<!-- th-pwa:end -->
+</body>
 </html>
+
