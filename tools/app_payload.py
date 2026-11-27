@@ -68,6 +68,19 @@ TARGETS = {
         # an iOS build: the banner's sole action was a dead end and its badge
         # fetched a Play-hosted image from a WebView that cannot open Play.
         'drop_play_store': True,
+        'drop_app_store': False,
+        # With the banner and the Android hero gone, their translation entries
+        # and stylesheet rules have nothing left to style or label.
+        'dead_i18n_keys': ['app-banner-title', 'app-banner-subtitle', 'app-banner-btn',
+                           'hero-title', 'hero-subtitle'],
+        # .app-promo-section and .store-badge stay: they carry the App Store badge
+        # this payload does keep. Everything else here styled the Play banner or
+        # the Android hero, and no shipped page uses it any more.
+        'dead_css_selectors': ['.app-promo-banner', '.app-promo-content', '.app-promo-icon',
+                               '.app-promo-text', '.app-promo-actions', '.btn-app-store',
+                               '.btn-app-store:hover',
+                               '.hero-app-promo', '.hero-app-promo h2', '.hero-app-visuals',
+                               '.hero-app-visuals img'],
     },
     'android': {
         'label': 'Android asset tree',
@@ -78,6 +91,11 @@ TARGETS = {
         'copy_dirs': [],
         'extra_entries': ['privacy.html', 'contact.html', 'support.html', 'terms.html'],
         'drop_play_store': False,
+        # The mirror image of the iOS case: an App Store badge in an Android app
+        # offers an install this platform cannot perform.
+        'drop_app_store': True,
+        'dead_i18n_keys': [],
+        'dead_css_selectors': [],
     },
 }
 
@@ -159,13 +177,24 @@ SKIP_EXT = {'.mp4', '.mov', '.zip', '.jar', '.php', '.asp', '.aspx', '.cgi'}
 # website, so the call is pointed there.
 ENDPOINT_RE = re.compile(r'(["\'])(/api/[^"\'\s]*)\1')
 
-# Google Play promotion, removed from the iOS payload only.
+# Store promotion, removed per target: Play from the iOS payload, the App Store
+# from the Android one. Each app keeps the store that can actually install it.
 PROMO_BANNER_RE = re.compile(
     r'<div\b[^>]*class=["\'][^"\']*\bapp-promo-banner\b[^"\']*["\'][^>]*>', re.I)
+# The hero block is not a store link: it is copy and Android screenshots headed
+# "take productivity with you ... our free Android app". Dropping the Play badge
+# while leaving the block still advertises, inside the iOS build, a platform that
+# package cannot install.
+PROMO_HERO_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\bhero-app-promo\b[^"\']*["\'][^>]*>', re.I)
 PLAY_ANCHOR_RE = re.compile(
     r'<a\b[^>]*\bhref=["\']https?://play\.google\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
 PLAY_IMAGE_RE = re.compile(
     r'<img\b[^>]*\bsrc=["\']https?://play\.google\.com/[^"\']*["\'][^>]*>\s*', re.I)
+APPLE_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*\bhref=["\']https?://apps\.apple\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
+APPLE_IMAGE_RE = re.compile(
+    r'<img\b[^>]*\bsrc=["\']https?://tools\.applemediaservices\.com/[^"\']*["\'][^>]*>\s*', re.I)
 
 # The tip jar is a website widget: it is kept when the payload ships the script it
 # loads, and dropped when it does not, so the tag never points at nothing.
@@ -384,7 +413,9 @@ def remove_div_block(text, opener_re):
         tag = tag_re.search(text, pos)
         if not tag:
             return text                      # unbalanced: leave it alone
-        closing = text[tag.start():tag.start() + 6].lower() == '</div'
+        # '</div' is five characters: slicing six compared '</div>' against it,
+        # so depth only ever grew and every removal bailed out unchanged.
+        closing = text[tag.start():tag.start() + 5].lower() == '</div'
         depth += -1 if closing else 1
         pos = tag.end()
         if depth == 0:
@@ -394,11 +425,43 @@ def remove_div_block(text, opener_re):
             return text[:opener.start()] + text[end + 1:]
 
 
-def drop_play_store(text):
-    """Remove the Google Play promotion from a page bundled into the iOS app."""
-    text = remove_div_block(text, PROMO_BANNER_RE)
-    text = PLAY_ANCHOR_RE.sub('', text)
-    return PLAY_IMAGE_RE.sub('', text)
+def drop_store_promos(text, cfg):
+    """Remove the store promotion this app cannot honour."""
+    if cfg['drop_play_store']:
+        text = remove_div_block(text, PROMO_BANNER_RE)
+        text = remove_div_block(text, PROMO_HERO_RE)
+        text = PLAY_ANCHOR_RE.sub('', text)
+        text = PLAY_IMAGE_RE.sub('', text)
+    if cfg['drop_app_store']:
+        text = APPLE_ANCHOR_RE.sub('', text)
+        text = APPLE_IMAGE_RE.sub('', text)
+    return text
+
+
+def strip_i18n_keys(text, keys):
+    """Drop translation entries whose markup is gone from this payload."""
+    for key in keys:
+        text = re.sub(
+            r'[ \t]*["\']' + re.escape(key) + r'["\']\s*:\s*"(?:[^"\\]|\\.)*"\s*,?[ \t]*\r?\n?',
+            '', text)
+    return text
+
+
+def strip_css_rules(text, selectors):
+    """Drop rule blocks whose selector only matches markup this payload omits.
+
+    The leading newline is matched and put back: consuming it (the old pattern
+    started at the selector) joined the previous rule's closing brace to whatever
+    followed, and removing the last rule inside a media query left "@media (...) {}"
+    sitting against the brace before it.
+    """
+    for selector in selectors:
+        text = re.sub(
+            r'(?:^|\n)[ \t]*[^{}\n]*' + re.escape(selector) + r'[^{}\n]*\{[^{}]*\}',
+            '\n', text)
+    # A media query whose every rule was just removed has nothing left to say.
+    text = re.sub(r'\n?[ \t]*@media[^{}]*\{\s*\}', '', text)
+    return re.sub(r'\n{3,}', '\n\n', text)
 
 
 def inject_shim(text):
@@ -588,6 +651,9 @@ def copy_asset(build, rel, from_rel):
         # would show up as a whole-file rewrite.
         with io.open(source, encoding='utf-8', errors='replace', newline='') as fh:
             payload = absolutise_endpoints(fh.read())
+    elif ext == '.css' and build.cfg['dead_css_selectors']:
+        with io.open(source, encoding='utf-8', errors='replace', newline='') as fh:
+            payload = strip_css_rules(fh.read(), build.cfg['dead_css_selectors'])
 
     must_copy = True
     if os.path.isfile(dest):
@@ -650,8 +716,9 @@ def bundle(build, rel):
 
     before = len(re.findall(r'googletagmanager|adsbygoogle|gtag\s*\(', raw, re.I))
     text = strip_website_only(raw)
-    if build.cfg['drop_play_store']:
-        text = drop_play_store(text)
+    text = drop_store_promos(text, build.cfg)
+    if build.cfg['dead_i18n_keys']:
+        text = strip_i18n_keys(text, build.cfg['dead_i18n_keys'])
     if not build.available('ko-fi-widget.js'):
         text = KO_FI_RE.sub('', text)
     text = inject_shim(rewrite_refs(build, text, rel))
