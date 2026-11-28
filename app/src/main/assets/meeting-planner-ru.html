@@ -495,7 +495,7 @@
           console.info('Meeting Planner: falling back to embedded list');
           raw = FALLBACK;
         }
-        const dn = (typeof Intl !== 'undefined' && Intl.DisplayNames) — new Intl.DisplayNames([lang], { type: 'region' }) : null;
+        const dn = (typeof Intl !== 'undefined' && Intl.DisplayNames) ? new Intl.DisplayNames([lang], { type: 'region' }) : null;
         const list = raw.map(item => {
           const name = item.name || item.city || '';
           const timezone = item.timezone || item.tz || item.IANA || '';
@@ -684,7 +684,7 @@
             const mDate = dateInput ? DateTime.fromISO(dateInput + 'T' + timeInput, { zone: orgTz }) : DateTime.now().setZone(orgTz).set({ hour: mHour, minute: mMin, second: 0 });
             labelText = mDate.setZone(actualTz).toFormat('h:mm a');
           }
-          const hourLabel = isSelected — `<div class="hour-label">${labelText}</div>` : '';
+          const hourLabel = isSelected ? `<div class="hour-label">${labelText}</div>` : '';
           timelineHtml += `<div class="hour-block ${statusClass} ${isSelected ? 'selected' : ''}" title="${pTime.toFormat('HH:mm')} (${actualTz})">${hourLabel}</div>`;
         }
         const dateStr = DateTime.fromISO(dateInput).toLocaleString(DateTime.DATE_HUGE);
@@ -1003,9 +1003,6 @@
   }
 })();
 </script>
-
-
-
 
 <!-- th-pwa:begin -->
 

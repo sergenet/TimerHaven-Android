@@ -239,20 +239,6 @@
     }
 
     /* Pro Plan Banner */
-    .pro-upsell-box {
-      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-      border: 2px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 1rem 1.2rem;
-      margin-top: 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .pro-upsell-box:hover {
-      border-color: #185a9d;
-      background: #f0f7ff;
-    }
 
     /* Ringing Alert Modal */
     .ringing-overlay {
@@ -470,27 +456,14 @@
         <!-- Alarms List -->
         <div class="d-flex justify-content-between align-items-center">
           <h3 style="font-size: 1.15rem; font-weight: 700; color: #1e293b; margin: 0;">Tus alarmas (<span id="alarmCountBadge">0</span>)</h3>
-          <span style="font-size: 0.8rem; color: #64748b;" id="freeLimitBadge">Plan gratis: 1 alarma activa</span>
+          
         </div>
 
         <div class="alarms-list" id="alarmsContainer">
           <!-- Dynamically populated -->
         </div>
 
-        <!-- Pro Upsell Card (The Tester's Motivation Trigger) -->
-        <div class="pro-upsell-box" onclick="openProModal()">
-          <div class="d-flex align-items-center justify-content-between">
-            <div class="text-start">
-              <div style="font-weight: 700; color: #185a9d; font-size: 0.95rem;">
-                <i class="fa fa-crown text-warning me-1"></i> Mejorar a TimerHaven Pro
-              </div>
-              <div style="font-size: 0.82rem; color: #64748b;">
-                Desbloquea alarmas ilimitadas, descarte con puzles, sonidos binaurales y gráficos de rachas.
-              </div>
-            </div>
-            <button class="btn btn-sm btn-primary px-3" style="border-radius: 20px; font-weight: 700;">Descubrir Pro</button>
-          </div>
-        </div>
+        
 
         <!-- FAQs -->
         <details class="faq-section mt-4" style="background: #f8fafc; border-radius: 10px; padding: 1rem; border: 1px solid #e2e8f0;">
@@ -523,40 +496,7 @@
     </div>
   </div>
 
-  <!-- Pro Upgrade Modal -->
-  <div class="modal fade" id="proModal" tabindex="-1" aria-labelledby="proModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content" style="border-radius: 20px; overflow: hidden; border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
-        <div class="modal-header text-white" style="background: linear-gradient(135deg, #185a9d 0%, #43cea2 100%); padding: 1.5rem;">
-          <div>
-            <h5 class="modal-title fw-bold" id="proModalLabel"><i class="fa fa-crown text-warning me-2"></i> TimerHaven Pro</h5>
-            <p class="mb-0 small opacity-90">Impulsa tu concentración diaria y el dominio de tu rutina.</p>
-          </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-        </div>
-        <div class="modal-body p-4">
-          <p class="text-muted small mb-3">Mejora desde nuestro plan gratuito para desbloquear herramientas pensadas para quien duerme profundo, estudiantes y profesionales del trabajo concentrado:</p>
-          
-          <ul class="list-unstyled mb-4" style="line-height: 2;">
-            <li><i class="fa fa-check-circle text-success me-2"></i> <strong>Alarmas activas ilimitadas</strong> (frente a 1 en el plan gratis)</li>
-            <li><i class="fa fa-check-circle text-success me-2"></i> <strong>Descarte con puzle matemático</strong> (despertar garantizado)</li>
-            <li><i class="fa fa-check-circle text-success me-2"></i> <strong>Más de 15 paisajes sonoros HD</strong> (binaurales y Lo-Fi)</li>
-            <li><i class="fa fa-check-circle text-success me-2"></i> <strong>Análisis semanal de concentración y mapas de calor</strong></li>
-            <li><i class="fa fa-check-circle text-success me-2"></i> <strong>Tema negro absoluto AMOLED</strong> y iconos de app personalizados</li>
-            <li><i class="fa fa-check-circle text-success me-2"></i> <strong>Copia de seguridad en la nube</strong> y sincronización entre dispositivos</li>
-          </ul>
-
-          <div class="p-3 rounded-3 text-center mb-3" style="background: #f1f5f9; border: 1px solid #cbd5e1;">
-            <div class="text-muted small fw-bold text-uppercase">Acceso de primeros seguidores</div>
-            <div style="font-size: 1.8rem; font-weight: 800; color: #185a9d;">$1.99 <span style="font-size: 0.9rem; font-weight: 500; color: #64748b;">/ mes</span> <span style="font-size: 1rem; color: #94a3b8; font-weight: 400;">o</span> $14.99 <span style="font-size: 0.9rem; font-weight: 500; color: #64748b;">de por vida</span></div>
-            <div class="small text-success fw-bold"><i class="fa fa-tag me-1"></i> 100 % sin anuncios y con actualizaciones garantizadas</div>
-          </div>
-
-          
-        </div>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- SEO Content Section -->
   <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
@@ -742,12 +682,6 @@
 
     // --- Save & Manage Alarms ---
     function saveNewAlarm() {
-      // Free plan allows 1 active alarm
-      const activeCount = alarms.filter(a => a.enabled).length;
-      if (activeCount >= 1) {
-        openProModal();
-        return;
-      }
 
       let hour = parseInt(document.getElementById('alarmHour').value, 10);
       let minute = parseInt(document.getElementById('alarmMinute').value, 10);
@@ -958,15 +892,6 @@
 
       alarms.push(snoozed);
       saveAlarms();
-    }
-
-    // --- Pro Modal Trigger ---
-    let proModalInstance = null;
-    function openProModal() {
-      if (!proModalInstance) {
-        proModalInstance = new bootstrap.Modal(document.getElementById('proModal'));
-      }
-      proModalInstance.show();
     }
 
     // Initialize

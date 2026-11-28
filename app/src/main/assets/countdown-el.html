@@ -78,9 +78,6 @@
   <link rel="stylesheet" href="assets/css/consent.css" media="print" onload="this.media='all'">
   
 
-
-
-
 <!-- th-pwa:begin -->
   
   <meta name="theme-color" content="#185a9d">
@@ -177,7 +174,7 @@
       readGuide.textContent = t['howto-article-btn'] || readGuide.textContent;
       // set href robustly: prefer full path provided in translations, fallback to known Greek guide path
       const linkVal = t['howto-article-link'];
-      readGuide.href = (linkVal && (linkVal.startsWith('index.html') ? linkVal : ('index.html' + linkVal))) || 'https://timerhaven.com/el/countdown/countdown-index.html';
+      readGuide.href = (linkVal && (linkVal.startsWith('/') ? linkVal : ('/' + linkVal))) || 'https://timerhaven.com/el/countdown/countdown-index.html';
     }
     const help = document.getElementById('tool-help'); if (help) help.textContent = t['tool-help'] || '';
     const hrs = document.getElementById('hours'); const mins = document.getElementById('minutes'); const secs = document.getElementById('seconds');
@@ -388,9 +385,6 @@
   }
 })();
 </script>
-
-
-
 
 <!-- th-pwa:begin -->
 

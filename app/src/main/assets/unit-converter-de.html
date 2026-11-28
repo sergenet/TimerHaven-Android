@@ -548,7 +548,7 @@
       if (!isFinite(result)) { unitResultText.textContent = 'Konversion nicht verfügbar.'; resultExtras.textContent = ''; return; }
       const formatted = Number.isFinite(result) ? Number(result).toFixed(precision) : String(result);
       unitResultText.textContent = `${val} ${from} = ${formatted} ${to}`;
-      resultExtras.textContent = (parseFloat(formatted) !== result) — ` (raw ${result})` : '';
+      resultExtras.textContent = (parseFloat(formatted) !== result) ? ` (raw ${result})` : '';
       saveState(LS_KEYS.lastType, type); saveState(LS_KEYS.lastFrom, from); saveState(LS_KEYS.lastTo, to);
       saveState(LS_KEYS.lastValue, inputValue.value); saveState(LS_KEYS.lastPrecision, precisionSelect.value);
     }
@@ -658,9 +658,6 @@
   }
 })();
 </script>
-
-
-
 
 <!-- th-pwa:begin -->
 

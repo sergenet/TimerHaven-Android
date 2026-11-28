@@ -493,7 +493,7 @@
           console.info('Meeting Planner: falling back to embedded list');
           raw = FALLBACK;
         }
-        const dn = (typeof Intl !== 'undefined' && Intl.DisplayNames) — new Intl.DisplayNames([lang], { type: 'region' }) : null;
+        const dn = (typeof Intl !== 'undefined' && Intl.DisplayNames) ? new Intl.DisplayNames([lang], { type: 'region' }) : null;
         const list = raw.map(item => {
           const name = item.name || item.city || '';
           const timezone = item.timezone || item.tz || item.IANA || '';
@@ -682,7 +682,7 @@
             const mDate = dateInput ? DateTime.fromISO(dateInput + 'T' + timeInput, { zone: orgTz }) : DateTime.now().setZone(orgTz).set({ hour: mHour, minute: mMin, second: 0 });
             labelText = mDate.setZone(actualTz).toFormat('h:mm a');
           }
-          const hourLabel = isSelected — `<div class="hour-label">${labelText}</div>` : '';
+          const hourLabel = isSelected ? `<div class="hour-label">${labelText}</div>` : '';
           timelineHtml += `<div class="hour-block ${statusClass} ${isSelected ? 'selected' : ''}" title="${pTime.toFormat('HH:mm')} (${actualTz})">${hourLabel}</div>`;
         }
         const dateStr = DateTime.fromISO(dateInput).toLocaleString(DateTime.DATE_HUGE);
@@ -917,7 +917,7 @@
           const supported = ['es', 'fr', 'de', 'ru', 'el', 'ar'];
           if (supported.indexOf(lang) !== -1) {
             const localized = location.pathname.replace(/(meeting-planner)(\.html)?$/i, '$1-' + lang + '.html');
-            const target = (localized === location.pathname) — ('meeting-planner-' + lang + '.html') : localized;
+            const target = (localized === location.pathname) ? ('meeting-planner-' + lang + '.html') : localized;
             if (target && (target !== location.pathname + location.search + location.hash)) {
               location.replace(target + location.search + location.hash);
             }
@@ -1014,9 +1014,6 @@
   }
 })();
 </script>
-
-
-
 
 <!-- th-pwa:begin -->
 

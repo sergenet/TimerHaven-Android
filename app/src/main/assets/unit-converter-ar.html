@@ -417,7 +417,7 @@
       const fromLabel = displayLabel(from);
       const toLabel = displayLabel(to);
       const html = `<span dir="ltr">${valStr}</span>&nbsp;<span dir="rtl">${fromLabel}</span>&nbsp;=&nbsp;<span dir="ltr">${resStr}</span>&nbsp;<span dir="rtl">${toLabel}</span>`;
-      const rawNote = (Number(resStr) !== result) — `&nbsp;<span style="color:#6b7280;font-weight:400;">(raw ${result})</span>` : '';
+      const rawNote = (Number(resStr) !== result) ? `&nbsp;<span style="color:#6b7280;font-weight:400;">(raw ${result})</span>` : '';
       unitResult.innerHTML = html + rawNote;
       // persist
       saveState(LS_KEYS.lastType, type);

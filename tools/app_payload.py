@@ -54,7 +54,9 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 import urllib.parse
 
 # --------------------------------------------------------------------------- #
@@ -153,6 +155,12 @@ FOOTER_COLUMN_RE = re.compile(
 FOOTER_LINKS_RE = re.compile(
     r'<div\b[^>]*class=["\'][^"\']*\bfooter-links\b[^"\']*["\'][^>]*>', re.I)
 
+# Inline page scripts (no src=). A tool's whole UI lives in one of these, so a
+# syntax error in it is not a cosmetic defect: the page loads, every onclick
+# resolves to nothing, and the tool is dead while looking fine.
+INLINE_SCRIPT_RE = re.compile(r'(<script\b(?![^>]*\bsrc\s*=)[^>]*>)([\s\S]*?)</script>', re.I)
+NON_JS_TYPE_RE = re.compile(r'\btype\s*=\s*["\']([^"\']+)["\']', re.I)
+
 ANCHOR_RE = re.compile(r'<a\b[^>]*>[\s\S]*?</a\s*>', re.I)
 HREF_RE = re.compile(r'\bhref\s*=\s*(["\'])(.*?)\1', re.I)
 DATA_TOOL_RE = re.compile(r'\s+data-tool\s*=\s*(["\'])(?P<value>[^"\']*)\1', re.I)
@@ -193,7 +201,9 @@ LDJSON_RE = re.compile(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>
 # under file:///android_asset, so the request fails and the tool quietly falls
 # back to a stub list - the city pickers in world clock, weather and meeting
 # planner were all degraded this way while their markup looked clean.
-LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>/(?![/*])[^"\'<> \t]*)(?P=q)')
+# One character must follow the slash, so a bare '/' - a path separator in
+# `origin + '/' + href`, not a reference - is not treated as one.
+LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>/(?![/*])[^"\'<> \t]+)(?P=q)')
 CSS_URL_RE = re.compile(r'url\(\s*["\']?(/[^"\')]*)["\']?\s*\)', re.I)
 # Long-form guide pages in the locale folders (es/task-timer/task-timer-index.html
 # and the other 100-odd of them) are articles, like blog posts: they belong on
@@ -258,6 +268,14 @@ PLAY_BADGE_LOCAL = 'assets/images/store/google-play-badge.png'
 PLAY_BADGE_RE = re.compile(
     r'https?://play\.google\.com/[^"\'\s>]*/badges/[^"\'\s>]*\.(?:webp|png)', re.I)
 
+# The Chrome Web Store promotion: a browser extension neither app can install, so
+# inside a phone app the banner and the badge are a dead end to a desktop-only
+# product. The website keeps both, where they are the point.
+CHROME_EXT_BANNER_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\bextension-announcement-banner\b[^"\']*["\'][^>]*>', re.I)
+CHROME_STORE_ANCHOR_RE = re.compile(
+    r'<a\b[^>]*\bhref=["\']https?://chromewebstore\.google\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
+
 APPLE_ANCHOR_RE = re.compile(
     r'<a\b[^>]*\bhref=["\']https?://apps\.apple\.com/[^"\']*["\'][\s\S]*?</a>\s*', re.I)
 APPLE_IMAGE_RE = re.compile(
@@ -267,6 +285,28 @@ APPLE_IMAGE_RE = re.compile(
 # loads, and dropped when it does not, so the tag never points at nothing.
 KO_FI_RE = re.compile(
     r'<script\b[^>]*\bsrc=["\'][^"\']*ko-fi[^"\']*["\'][^>]*>\s*</script>\s*', re.I)
+
+# The website's alarm tool sells a Pro tier: one free alarm, then a modal with a
+# $1.99/month offer and an "Upgrade to TimerHaven Pro" card. Inside the app that
+# is a paywall standing in front of a tool - and the price cannot be charged
+# there (no in-app purchase is wired), so the whole upsell goes: the gate, the
+# free-plan badge, the card, the modal and the code that opened it.
+PRO_UPSELL_COMMENT_RE = re.compile(r'<!--[^>]*Pro Upsell Card[^>]*-->\s*', re.I)
+PRO_MODAL_COMMENT_RE = re.compile(r'<!--[^>]*Pro Upgrade Modal[^>]*-->\s*', re.I)
+PRO_UPSELL_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\bpro-upsell-box\b[^"\']*["\'][^>]*>', re.I)
+PRO_MODAL_RE = re.compile(r'<div\b[^>]*\bid=["\']proModal["\'][^>]*>', re.I)
+FREE_LIMIT_RE = re.compile(r'<span\b[^>]*\bid=["\']freeLimitBadge["\'][^>]*>', re.I)
+FREE_GATE_RE = re.compile(
+    r'\n[ \t]*// Free plan allows 1 active alarm[^\n]*\n'
+    r'[ \t]*const activeCount[^\n]*\n'
+    r'[ \t]*if \(activeCount >= 1\) \{\n'
+    r'[ \t]*openProModal\(\);\n'
+    r'[ \t]*return;\n'
+    r'[ \t]*\}\n')
+PRO_MODAL_JS_RE = re.compile(
+    r'\n[ \t]*// --- Pro Modal Trigger ---\n'
+    r'[ \t]*let proModalInstance = null;\n')
 
 # One small pointer to the content the app deliberately leaves on the website.
 SITE_LINK_URL = 'https://timerhaven.com/guides.html'
@@ -528,6 +568,55 @@ def strip_website_only(text):
     return text
 
 
+def remove_js_function(text, name):
+    """Remove `function name(...) { ... }`, counting braces to the real end.
+
+    A lazy regex stopped at the first `}` it found, which closed the function's
+    inner `if` and left the rest of the body - a leftover call and a stray brace
+    that made the whole page script a SyntaxError. The alarm tool was then dead
+    on load: every onclick resolved to nothing.
+    """
+    opener = re.compile(r'\n[ \t]*(?:async\s+)?function\s+' + re.escape(name) + r'\s*\([^)]*\)\s*\{')
+    m = opener.search(text)
+    if not m:
+        return text
+    i = text.find('{', m.start())
+    depth = 0
+    while i < len(text):
+        ch = text[i]
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            depth -= 1
+            if depth == 0:
+                end = text.find('\n', i)
+                end = len(text) if end == -1 else end + 1
+                return text[:m.start() + 1] + text[end:]
+        i += 1
+    return text                      # unbalanced: leave it alone
+
+
+def strip_monetization(text):
+    """Take the website's Pro upsell out of a tool page.
+
+    Only the app payloads are affected: timerhaven.com keeps its free tier, its
+    upsell card and its pricing. The app ships the tool, so its alarm clock takes
+    as many alarms as the user wants and never opens a pay window.
+    """
+    text = PRO_UPSELL_COMMENT_RE.sub('', text)
+    text = PRO_MODAL_COMMENT_RE.sub('', text)
+    text = remove_all_elements(text, PRO_UPSELL_RE, 'div')
+    text = remove_element(text, PRO_MODAL_RE, 'div')
+    text = remove_element(text, FREE_LIMIT_RE, 'span')
+    text = FREE_GATE_RE.sub('\n', text)
+    text = PRO_MODAL_JS_RE.sub('\n', text)
+    text = remove_js_function(text, 'openProModal')
+    text = re.sub(r'\n[ \t]*openProModal\(\);[ \t]*(?=\n)', '', text)
+    # The card's styles only matched the markup just removed.
+    text = strip_css_rules(text, ['.pro-upsell-box'])
+    return re.sub(r'\n{3,}', '\n\n', text)
+
+
 def absolutise_endpoints(text):
     """Point /api/... calls at the website, which is the only place they exist."""
     # The path may be written with or without its leading slash, so the host and
@@ -728,6 +817,8 @@ def fix_tool_count(text):
 
 def drop_store_promos(text, cfg):
     """Remove the store promotion this app cannot honour."""
+    text = remove_div_block(text, CHROME_EXT_BANNER_RE)
+    text = CHROME_STORE_ANCHOR_RE.sub('', text)
     if cfg['drop_play_store']:
         text = remove_div_block(text, PROMO_BANNER_RE)
         text = remove_div_block(text, PROMO_HERO_RE)
@@ -844,6 +935,12 @@ def rewrite_refs(build, text, page):
     def literal(m):
         url = m.group('url')
         if not url.startswith('/'):
+            return m.group(0)
+        if url == '/':
+            # A bare slash in a string literal is a path separator, as in
+            # `location.origin.replace(/\/$/, '') + '/' + href`. Rewriting it to
+            # index.html spliced 'index.html' into every URL built that way, so a
+            # localized launcher navigated to https://hostindex.htmlcalendar-fr.html.
             return m.group(0)
         target = build.resolve(page, url)
         if target is not None and build.available(target):
@@ -1032,6 +1129,7 @@ def bundle(build, rel):
 
     before = len(re.findall(r'googletagmanager|adsbygoogle|gtag\s*\(', raw, re.I))
     text = strip_website_only(raw)
+    text = strip_monetization(text)
     text = drop_store_promos(text, build.cfg)
     if build.cfg['dead_i18n_keys']:
         text = strip_i18n_keys(text, build.cfg['dead_i18n_keys'])
@@ -1102,6 +1200,55 @@ def write_manifest(build):
     return len(files)
 
 
+# One node process compiles every inline script: two extras (subprocess,
+# tempfile) and a few milliseconds, against a class of bug that shipped a page
+# whose tool could not run at all.
+SCRIPT_CHECK_JS = """const fs = require('fs');
+const items = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const bad = [];
+for (const item of items) {
+  try { new Function(item.code); } catch (e) { bad.push(item.label + ': ' + e.message); }
+}
+process.stdout.write(JSON.stringify(bad));
+"""
+
+
+def find_node():
+    for name in ('node', 'node.exe'):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def check_script_syntax(scripts):
+    """Compile every inline page script, returning the ones that do not parse.
+
+    Skipped when node is not on PATH: the payload build does not need it, and
+    both app repos ship their own for Metro anyway.
+    """
+    node = find_node()
+    if not node or not scripts:
+        return []
+    tmp = tempfile.mkdtemp(prefix='th-scripts-')
+    try:
+        checker = os.path.join(tmp, 'check.js')
+        payload = os.path.join(tmp, 'scripts.json')
+        with io.open(checker, 'w', encoding='utf-8') as fh:
+            fh.write(SCRIPT_CHECK_JS)
+        with io.open(payload, 'w', encoding='utf-8') as fh:
+            json.dump([{'label': l, 'code': c} for l, c in scripts], fh)
+        proc = subprocess.run([node, checker, payload], capture_output=True, text=True)
+        if proc.returncode != 0:
+            return []                   # checker itself failed: not a page fault
+        try:
+            return json.loads(proc.stdout or '[]')
+        except ValueError:
+            return []
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def self_check(build):
     """Confirm the tree really is app-safe: no ref may point at the device root.
 
@@ -1110,6 +1257,7 @@ def self_check(build):
     tried in order, and one that resolves to nothing is dead on the website too.
     """
     bad_attrs, bad_literals, bad_json, dangling = [], [], [], []
+    scripts = []
     for dirpath, _, filenames in os.walk(build.out):
         for name in filenames:
             path = os.path.join(dirpath, name)
@@ -1139,6 +1287,15 @@ def self_check(build):
                 bad_attrs.append('%s: %s' % (rel, m.group(0)[:60]))
             for m in LITERAL_RE.finditer(text):
                 bad_literals.append('%s: %s' % (rel, m.group('url')[:60]))
+            for m in INLINE_SCRIPT_RE.finditer(text):
+                # JSON-LD and other data blocks are not JavaScript; compiling them
+                # reported every article page as a broken script.
+                kind = NON_JS_TYPE_RE.search(m.group(1))
+                if kind and 'javascript' not in kind.group(1).lower() and kind.group(1).lower() != 'module':
+                    continue
+                # Tiny blocks are snippets and config, not the tool's logic.
+                if len(m.group(2).strip()) > 200:
+                    scripts.append((rel, m.group(2)))
             # A page link the payload cannot answer is the defect that shipped in
             # 1.1.6: the launcher offered Blog and the tap loaded nothing.
             for m in ANCHOR_RE.finditer(text):
@@ -1150,7 +1307,7 @@ def self_check(build):
                     continue
                 if not os.path.isfile(build.out_path(target)):
                     dangling.append('%s -> %s' % (rel, target))
-    return bad_attrs, bad_literals, bad_json, dangling
+    return bad_attrs, bad_literals, bad_json, dangling, check_script_syntax(scripts)
 
 
 def rmrf(path):
@@ -1268,9 +1425,9 @@ def run(target, src, out, dry=False, verbose=False):
     if build.stripped:
         print('  ad/analytics stripped from : %d page(s)' % len(build.stripped))
 
-    bad_attrs = bad_literals = bad_json = dangling = []
+    bad_attrs = bad_literals = bad_json = dangling = bad_js = []
     if not dry:
-        bad_attrs, bad_literals, bad_json, dangling = self_check(build)
+        bad_attrs, bad_literals, bad_json, dangling, bad_js = self_check(build)
         print('  root-relative refs left    : %d' % len(set(bad_attrs)))
         for b in sorted(set(bad_attrs))[:10]:
             print('    ! %s' % b)
@@ -1281,9 +1438,15 @@ def run(target, src, out, dry=False, verbose=False):
         print('  links to missing pages      : %d' % len(set(dangling)))
         for d in sorted(set(dangling))[:10]:
             print('    ! %s' % d)
+        print('  inline scripts unparseable  : %d' % len(bad_js))
+        for b in bad_js[:8]:
+            print('    ! %s' % b)
 
     if not dry and bad_json:
         raise SystemExit('unparseable data file(s): %s' % ', '.join(bad_json))
+    # A tool page whose script does not compile loads and then ignores every tap.
+    if not dry and bad_js:
+        raise SystemExit('inline page script(s) do not parse: %s' % '; '.join(bad_js[:6]))
     # A tap that loads nothing is worse than a missing page: it strands the user.
     if not dry and dangling:
         raise SystemExit('pages link to files the payload does not ship: %s'
