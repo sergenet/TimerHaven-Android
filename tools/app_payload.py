@@ -164,6 +164,14 @@ SUFFIX_RE = re.compile(r'-(ar|de|el|es|fr|ru)\.html$')
 # only matches root-relative strings, so they were copied once and never
 # refreshed: the app's city list stayed at 474 entries while the site served 490.
 DATA_LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>(?!/)[^"\'<> \t]*?cities\.json)(?P=q)')
+
+# A page is inspected after its refs were rewritten, so a data file named in a
+# string literal already reads 'world-cities.json.asset'. Neither LITERAL_RE (it
+# wants a leading slash) nor DATA_LITERAL_RE (it wants the name to end in
+# cities.json) matches that, so the file was referenced by the page and never
+# copied by the walk: the request 404'd and every city picker fell back to its
+# stub list. Scripts land through their src attribute, which ATTR_RE covers.
+ASSET_LITERAL_RE = re.compile(r'(?P<q>["\'])(?P<url>[^"\'<> \t]*\.(?:js|json)\.asset)(?P=q)')
 # The data files themselves, wherever a page names them.
 DATA_NAMES_RE = re.compile(r'(?P<q>["\'])(?P<url>(?:assets/data/)?(?:world-)?cities\.json)(?P=q)')
 
@@ -605,6 +613,8 @@ def extract_refs(text):
     for m in re.finditer(r'url\(\s*["\']?([^"\')]+)["\']?\s*\)', text, re.I):
         refs.append(m.group(1))
     for m in DATA_LITERAL_RE.finditer(text):
+        refs.append(m.group('url'))
+    for m in ASSET_LITERAL_RE.finditer(text):
         refs.append(m.group('url'))
     for m in LITERAL_RE.finditer(text):
         url = m.group('url')
