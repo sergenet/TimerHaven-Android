@@ -182,8 +182,10 @@ SKIP_EXT = {'.mp4', '.mov', '.zip', '.jar', '.php', '.asp', '.aspx', '.cgi'}
 # A payload has no PHP behind it, so a script calling fetch('/api/...') got no
 # answer at all: the newsletter widget in the app failed silently while the form
 # action beside it was already being made absolute. The endpoint lives on the
-# website, so the call is pointed there.
-ENDPOINT_RE = re.compile(r'(["\'])(/api/[^"\'\s]*)\1')
+# website, so the call is pointed there. A page may also name the endpoint
+# without the leading slash ('api/contact.php'), which resolved to a file the
+# payload does not contain, so the contact form died inside the app.
+ENDPOINT_RE = re.compile(r'(["\'])(/?api/[^"\'\s]*)\1')
 
 # Store promotion, removed per target: Play from the iOS payload, the App Store
 # from the Android one. Each app keeps the store that can actually install it.
@@ -384,10 +386,44 @@ class Build:
 # Transforms
 # --------------------------------------------------------------------------- #
 
+# Below this size an inline block is the snippet itself rather than a page script.
+TRACKER_ONLY_BODY = 600
+# Inside a kept block the tracker calls stay where they are: they run against
+# these no-ops instead. Editing the lines out was not safe - a catch clause shares
+# a line with the call it handles often enough that removing one broke six pages.
+TRACKER_STUB = ('window.dataLayer = window.dataLayer || [];'
+                'window.gtag = window.gtag || function () {};'
+                'window.adsbygoogle = window.adsbygoogle || [];\n')
+
+
+def strip_third_party_scripts(text):
+    """Remove tracker tags without deleting the page code that shares a block.
+
+    An inline <script> can hold the page's own UI code next to one tracker line.
+    A 10 kB block that defined the translations, the language switch and the
+    contact form's send handler was dropped whole because a single line set the
+    AdSense client id, which left the contact form dead inside the app.
+    """
+    def one(m):
+        block = m.group(0)
+        if not THIRD_PARTY_RE.search(block):
+            return block
+        open_end = block.find('>')
+        head = block[:open_end + 1]
+        if re.search(r'\bsrc\s*=', head, re.I):
+            return ''                       # a file on someone else's server
+        body_end = block.rfind('</script>')
+        body = block[open_end + 1:body_end]
+        if len(body.strip()) <= TRACKER_ONLY_BODY:
+            return ''                       # the snippet itself, nothing else
+        return head + TRACKER_STUB + body + block[body_end:]
+
+    return re.sub(r'<script\b[\s\S]*?</script>', one, text, flags=re.I)
+
+
 def strip_website_only(text):
     """Drop everything that only means something on timerhaven.com."""
-    text = re.sub(r'<script\b[\s\S]*?</script>',
-                  lambda m: '' if THIRD_PARTY_RE.search(m.group(0)) else m.group(0), text, flags=re.I)
+    text = strip_third_party_scripts(text)
     text = re.sub(r'<ins\b[^>]*adsbygoogle[^>]*>[\s\S]*?</ins>\s*', '', text, flags=re.I)
     text = re.sub(r'<script\b[^>]*>\s*</script>',
                   lambda m: '' if WEBSITE_ONLY_RE.search(m.group(0)) else m.group(0), text, flags=re.I)
@@ -410,8 +446,11 @@ def strip_website_only(text):
 
 def absolutise_endpoints(text):
     """Point /api/... calls at the website, which is the only place they exist."""
+    # The path may be written with or without its leading slash, so the host and
+    # the path are joined explicitly instead of assumed to line up.
     return ENDPOINT_RE.sub(
-        lambda m: m.group(1) + 'https://timerhaven.com' + m.group(2) + m.group(1), text)
+        lambda m: m.group(1) + 'https://timerhaven.com/' + m.group(2).lstrip('/') + m.group(1),
+        text)
 
 
 def remove_div_block(text, opener_re):
@@ -744,7 +783,9 @@ def bundle(build, rel):
         text = strip_i18n_keys(text, build.cfg['dead_i18n_keys'])
     if not build.available('ko-fi-widget.js'):
         text = KO_FI_RE.sub('', text)
-    text = inject_shim(rewrite_refs(build, text, rel))
+    # Absolutise after the ref pass: a local /api/ path is unresolvable in the
+    # payload, and rewrite_refs leaves it untouched, which is what this needs.
+    text = inject_shim(absolutise_endpoints(rewrite_refs(build, text, rel)))
     if before:
         build.stripped.append(rel)
 
