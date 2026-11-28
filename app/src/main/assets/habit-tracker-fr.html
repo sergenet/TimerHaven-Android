@@ -306,7 +306,7 @@
           <li><b>Suivez quotidiennement :</b> La constance est la clé—cochez chaque jour.</li>
           <li><b>Célébrez les progrès :</b> Reconnaissez les petites victoires pour rester motivé.</li>`,
         "tips-article-btn": "Lire l'article complet",
-        "tips-article-link": "app-articles-fr.html",
+        "tips-article-link": "https://timerhaven.com/habit-tips-fr.html",
         "faq-title": "Foire aux questions",
         "faq-list": `<li><b>Mes habitudes sont-elles sauvegardées ?</b> Oui, dans votre navigateur jusqu'à ce que vous les supprimiez.</li>
           <li><b>Puis-je suivre plusieurs habitudes ?</b> Oui ! Ajoutez autant d'habitudes que vous le souhaitez.</li>
@@ -575,9 +575,7 @@
       if (window.SyncManager && window.SyncManager.isAvailable()) window.SyncManager.initialize();
     });
   </script>
-  <div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
-<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Publicité</span>
-</div>
+  
 <footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
     <div style="font-size: 0.85em; color: #6b7c89; margin-bottom: 1em; max-width: 600px; margin-left: auto; margin-right: auto; text-align: center;">TimerHaven is your go-to destination for <strong>free habit tracker no account</strong> and other <strong>privacy-first productivity tools</strong>.</div>
     &copy; 2025 TimerHaven. Tous les outils sont gratuits et respectueux de la vie privée.<br>
@@ -633,6 +631,7 @@
         </div>
     </section>
     
+<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Plus de guides et d'articles sur timerhaven.com</a></div>
 </footer>
   <script defer src="assets/newsletter.js"></script>
   <script>
@@ -645,11 +644,7 @@
     });
   </script>
 
-<nav class="th-page-nav" aria-label="Accueil / Retour" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Accueil</a>
-  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Retour</button>
-</nav>
-<button type="button" data-th-top aria-label="Haut de page" title="Haut de page" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+
 <script>
 (function () {
   var back = document.querySelector('[data-th-back]');
@@ -674,6 +669,25 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
+<style data-timerhaven="app-nav-style">
+  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
+  body{padding-bottom:76px !important}
+</style>
+<nav class="th-appnav" data-timerhaven="app-nav">
+  <button type="button" id="th-appnav-back">← Retour</button>
+  <a href="index-fr.html" id="th-appnav-home">🏠 Accueil</a>
+</nav>
+<script data-timerhaven="app-nav-script">
+(function () {
+  var home = "index-fr.html";
+  var back = document.getElementById("th-appnav-back");
+  if (back) back.addEventListener("click", function () {
+    if (history.length > 1) history.back(); else location.href = home;
+  });
+})();
+</script>
 </body>
 </html>
 

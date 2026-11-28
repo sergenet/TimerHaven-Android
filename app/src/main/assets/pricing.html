@@ -259,7 +259,7 @@
           </ul>
         </div>
 
-        <a href="support.html" class="plan-btn plan-btn-primary"><i class="fa fa-crown me-2"></i> Get TimerHaven Pro</a>
+        
       </div>
     </div>
 
@@ -283,10 +283,26 @@
     </div>
   </div>
 
-  <nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:2rem auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
-    <a href="alarm.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#128276; Alarm Clock</a>
-    <a href="pomodoro-en.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#9201; Pomodoro</a>
-  </nav>
+  
+<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">More guides and articles on timerhaven.com</a></div>
+<style data-timerhaven="app-nav-style">
+  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
+  body{padding-bottom:76px !important}
+</style>
+<nav class="th-appnav" data-timerhaven="app-nav">
+  <button type="button" id="th-appnav-back">← Back</button>
+  <a href="index.html" id="th-appnav-home">🏠 Home</a>
+</nav>
+<script data-timerhaven="app-nav-script">
+(function () {
+  var home = "index.html";
+  var back = document.getElementById("th-appnav-back");
+  if (back) back.addEventListener("click", function () {
+    if (history.length > 1) history.back(); else location.href = home;
+  });
+})();
+</script>
 </body>
 </html>

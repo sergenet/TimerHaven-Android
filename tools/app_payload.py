@@ -38,6 +38,13 @@ shared code:
     ios      fresh output, .js as <name>.js.asset, .json as <name>.json.asset,
              a Metro require() manifest, and the whole of assets/css|js|data
     android  merge into the checked-in tree, plain .js/.json, stale .html pruned
+
+Both apps are the sixteen tools and nothing else. The blog, the long-form
+guides and the website's marketing pages stay on timerhaven.com: inside the app
+a link to one resolved to a page the payload does not contain, so tapping Blog
+in 1.1.6 loaded nothing and stranded the user on a dead page. Each page keeps
+one small link back to the website, and every tool page carries a floating
+Back/Home pill because the app has no browser chrome of its own.
 """
 
 import filecmp
@@ -62,7 +69,9 @@ TARGETS = {
         'json_asset': True,          # ... and data files as .json.asset
         'write_manifest': True,      # register every file for Metro
         'copy_dirs': ['assets/css', 'assets/js', 'assets/data'],
-        'extra_entries': ['privacy.html', 'contact.html', 'pricing.html'],
+        # Non-tool pages the app keeps: the policy an app store expects, plus the
+        # pages that policy links to. Everything else stays on the website.
+        'extra_entries': ['privacy.html', 'contact.html', 'terms.html', 'pricing.html'],
         # The promo banner and hero badges send people to a store. Inside the iOS
         # app the only store they offered was Google Play, which cannot install
         # an iOS build: the banner's sole action was a dead end and its badge
@@ -89,7 +98,7 @@ TARGETS = {
         'json_asset': False,
         'write_manifest': False,
         'copy_dirs': [],
-        'extra_entries': ['privacy.html', 'contact.html', 'support.html', 'terms.html'],
+        'extra_entries': ['privacy.html', 'contact.html', 'terms.html', 'pricing.html'],
         'drop_play_store': False,
         # The mirror image of the iOS case: an App Store badge in an Android app
         # offers an install this platform cannot perform.
@@ -113,6 +122,41 @@ TOOLS = ['alarm', 'calendar', 'clipboard-manager', 'countdown', 'currency', 'foc
          'stopwatch', 'timer', 'unit-converter', 'weather', 'world-clock']
 NO_EN_TWIN = {'alarm'}
 
+# Website pages the apps do not ship. Matched against the resolved target, so a
+# link is removed whether it was written as app-articles-fr.html, /guides.html or
+# ../about.html. Articles and guides are matched by Build.is_article instead.
+REMOVED_PAGE_RE = re.compile(
+    r'^(?:app-articles(?:-[a-z]{2})?|guides|about|contact|support|pricing|terms)\.html$',
+    re.I)
+
+# The site's own navigation. Inside the app it listed the blog, the guides and
+# the marketing pages - five of its seven links led nowhere.
+NAV_BLOCK_RE = re.compile(r'<nav\b[^>]*class=["\'][^"\']*\bmain-nav\b[^"\']*["\'][^>]*>', re.I)
+# The site's other page bar: an inline Back/Home strip that scrolls away, plus a
+# scroll-to-top circle parked in the corner the app's floating pill occupies.
+PAGE_NAV_RE = re.compile(r'<nav\b[^>]*class=["\'][^"\']*\bth-page-nav\b[^"\']*["\'][^>]*>', re.I)
+SCROLL_TOP_RE = re.compile(r'<button\b[^>]*\bdata-th-top\b[^>]*>[\s\S]*?</button>\s*', re.I)
+# Ad placeholders the website fills with AdSense. The app serves its own banner
+# natively, so in the payload these are an "Advertisement" caption over an empty
+# box at whatever width the media query does not hide.
+AD_SLOT_RE = re.compile(r'<div\b[^>]*class=["\'][^"\']*\bth-ad-slot\b[^"\']*["\'][^>]*>', re.I)
+AD_WRAPPER_RE = re.compile(r'<div\b[^>]*class=["\'][^"\']*\bad-wrapper\b[^"\']*["\'][^>]*>', re.I)
+# The "featured guides" grid: three cards whose links are all blog articles.
+ARTICLES_SECTION_RE = re.compile(
+    r'<(?:section|div)\b[^>]*class=["\'][^"\']*\bfeatured-articles-section\b[^"\']*["\'][^>]*>', re.I)
+# The other guide promo on the launcher: "Productivity Guides & Insights", three
+# cards headed by the articles-title heading and linked to guide pages.
+GUIDES_SECTION_RE = re.compile(
+    r'<section\b[^>]*\baria-labelledby=["\']articles-title["\'][^>]*>', re.I)
+FOOTER_COLUMN_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\bfooter-column\b[^"\']*["\'][^>]*>', re.I)
+FOOTER_LINKS_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\bfooter-links\b[^"\']*["\'][^>]*>', re.I)
+
+ANCHOR_RE = re.compile(r'<a\b[^>]*>[\s\S]*?</a\s*>', re.I)
+HREF_RE = re.compile(r'\bhref\s*=\s*(["\'])(.*?)\1', re.I)
+DATA_TOOL_RE = re.compile(r'\s+data-tool\s*=\s*(["\'])(?P<value>[^"\']*)\1', re.I)
+
 # Pages whose bundled copy comes from a different source file: the app's privacy
 # link must open a policy that describes the app, while timerhaven.com keeps its
 # website policy at /privacy.html.
@@ -120,7 +164,7 @@ PAGE_OVERRIDES = {'privacy.html': 'app-privacy.html'}
 
 # Website-only scripts. The site serves from timerhaven.com, where ads and
 # analytics are legitimate; in the app they would run from a local file:// origin.
-SKIP_FILES = {'assets/js/consent.js'}
+SKIP_FILES = {'assets/js/consent.js', 'tool-toolbar.js'}
 
 THIRD_PARTY_RE = re.compile(
     r'googletagmanager|googlesyndication|adsbygoogle|dataLayer|gtag\s*\(|'
@@ -128,7 +172,11 @@ THIRD_PARTY_RE = re.compile(
 WEBSITE_ONLY_RE = re.compile(
     r'/manifests/[^"\']+|/assets/css/install\.css|/assets/js/install\.js|'
     r'/assets/icons/[^"\']+|/assets/images/(?:social-share-image|[a-z-]+-share-image|app-icon)\.webp|'
-    r'/assets/css/tool-directory\.css|/assets/js/tool-directory\.js', re.I)
+    r'/assets/css/tool-directory\.css|/assets/js/tool-directory\.js|'
+    # Injects a Tips / How-to / Android App chip row above every tool card, wired to
+    # the guide pages - none of which the app ships, so the chips pointed nowhere
+    # and advertised the app to people already inside it.
+    r'(?:^|["/])tool-toolbar\.js', re.I)
 
 ATTR_RE = re.compile(r'(?P<lead>\b(?:href|src)\s*=\s*)(?P<q>["\'])(?P<url>[^"\']*)(?P=q)', re.I)
 SRCSET_RE = re.compile(r'(?P<lead>\b(?:srcset|imagesrcset)\s*=\s*)(?P<q>["\'])(?P<list>[^"\']*)(?P=q)', re.I)
@@ -220,6 +268,38 @@ APPLE_IMAGE_RE = re.compile(
 KO_FI_RE = re.compile(
     r'<script\b[^>]*\bsrc=["\'][^"\']*ko-fi[^"\']*["\'][^>]*>\s*</script>\s*', re.I)
 
+# One small pointer to the content the app deliberately leaves on the website.
+SITE_LINK_URL = 'https://timerhaven.com/guides.html'
+SITE_LINK_TEXT = {
+    'en': 'More guides and articles on timerhaven.com',
+    'ar': 'المزيد من الأدلة والمقالات على timerhaven.com',
+    'de': 'Weitere Anleitungen und Artikel auf timerhaven.com',
+    'el': 'Περισσότεροι οδηγοί και άρθρα στο timerhaven.com',
+    'es': 'Más guías y artículos en timerhaven.com',
+    'fr': "Plus de guides et d'articles sur timerhaven.com",
+    'ru': 'Больше руководств и статей на timerhaven.com',
+}
+
+# Floating Back/Home for every page that is not the launcher. The WebView has no
+# chrome of its own, so without this a tool page was a one-way trip: a locale
+# build of 1.1.6 left its testers with nothing to tap.
+NAV_LABELS = {
+    'en': ('Back', 'Home'),
+    'ar': ('رجوع', 'الرئيسية'),
+    'de': ('Zurück', 'Start'),
+    'el': ('Πίσω', 'Αρχική'),
+    'es': ('Atrás', 'Inicio'),
+    'fr': ('Retour', 'Accueil'),
+    'ru': ('Назад', 'Домой'),
+}
+
+APP_NAV_STYLE = """<style data-timerhaven="app-nav-style">
+  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
+  body{padding-bottom:76px !important}
+</style>"""
+
 MANIFEST_EXTS = {'.html', '.htm', '.css', '.asset', '.woff2', '.woff', '.ttf', '.otf',
                  '.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif'}
 
@@ -282,6 +362,10 @@ class Build:
         self.stripped = []
         self.queue = []
         self.seen = set()
+        # Pages this build ships as entry points; the chrome pass consults it so a
+        # kept page (privacy and the pages it links to) is not pruned as a
+        # website-only one.
+        self.shipped = set()
 
         self.root_files = set()
         for base in (self.src, self.out):
@@ -453,32 +537,193 @@ def absolutise_endpoints(text):
         text)
 
 
-def remove_div_block(text, opener_re):
-    """Remove the first element an opener pattern matches, contents and all.
+def element_span(text, opener_re, tag, start=0):
+    """(start, end) of the first element `opener_re` matches, nesting counted.
 
-    A regex cannot reliably match a nested element, so the div depth is counted
-    from the opening tag. Returns the text unchanged when the opener is absent.
+    A regex cannot reliably match a nested element, so same-name tags are counted
+    from the opening tag. Returns None when absent or unbalanced.
     """
-    opener = opener_re.search(text)
+    opener = opener_re.search(text, start)
     if not opener:
-        return text
-    tag_re = re.compile(r'</?div\b', re.I)
+        return None
+    tag_re = re.compile(r'</?%s\b' % tag, re.I)
+    closing_prefix = '</' + tag
     depth = 0
     pos = opener.start()
     while True:
-        tag = tag_re.search(text, pos)
-        if not tag:
-            return text                      # unbalanced: leave it alone
-        # '</div' is five characters: slicing six compared '</div>' against it,
-        # so depth only ever grew and every removal bailed out unchanged.
-        closing = text[tag.start():tag.start() + 5].lower() == '</div'
+        tag_match = tag_re.search(text, pos)
+        if not tag_match:
+            return None                      # unbalanced: leave it alone
+        closing = text[tag_match.start():tag_match.start() + len(closing_prefix)].lower() == closing_prefix
         depth += -1 if closing else 1
-        pos = tag.end()
+        pos = tag_match.end()
         if depth == 0:
             end = text.find('>', pos)
             if end == -1:
-                return text
-            return text[:opener.start()] + text[end + 1:]
+                return None
+            return (opener.start(), end + 1)
+
+
+def remove_element(text, opener_re, tag='div'):
+    """Remove the first element an opener pattern matches, contents and all."""
+    span = element_span(text, opener_re, tag)
+    if span is None:
+        return text
+    return text[:span[0]] + text[span[1]:]
+
+
+def remove_div_block(text, opener_re):
+    return remove_element(text, opener_re, 'div')
+
+
+def remove_all_elements(text, opener_re, tag='div'):
+    """Remove every element an opener pattern matches, not just the first."""
+    while True:
+        trimmed = remove_element(text, opener_re, tag)
+        if trimmed == text:
+            return text
+        text = trimmed
+
+
+def drop_empty_blocks(text, opener_re, tag='div'):
+    """Remove blocks that matched a class but hold no link any more.
+
+    Pruning the Blog/Guides/Pricing links leaves the footer column that held them
+    as a heading with nothing under it, so the container goes too.
+    """
+    while True:
+        removed = False
+        pos = 0
+        while True:
+            span = element_span(text, opener_re, tag, pos)
+            if span is None:
+                break
+            if re.search(r'<a\b', text[span[0]:span[1]], re.I):
+                pos = span[1]
+                continue
+            text = text[:span[0]] + text[span[1]:]
+            removed = True
+            break
+        if not removed:
+            return text
+
+
+def strip_site_chrome(build, text, page):
+    """Take the website's navigation and article promos out of an app page.
+
+    The app ships the tools only, so every link that pointed at the blog, a guide
+    or one of the marketing pages is removed rather than rewritten: there is no
+    in-app page for it to land on, and a rewritten link to a file the payload does
+    not contain is exactly what made Blog fail inside 1.1.6.
+    """
+    text = remove_element(text, NAV_BLOCK_RE, 'nav')
+    # One nav, not three: the site's inline strip and its scroll-to-top button
+    # are replaced by the floating pill injected on every page below.
+    text = remove_element(text, PAGE_NAV_RE, 'nav')
+    text = SCROLL_TOP_RE.sub('', text)
+    text = remove_element(text, ARTICLES_SECTION_RE, 'section')
+    text = remove_element(text, ARTICLES_SECTION_RE, 'div')
+    text = remove_element(text, GUIDES_SECTION_RE, 'section')
+    text = remove_all_elements(text, AD_SLOT_RE, 'div')
+    text = remove_all_elements(text, AD_WRAPPER_RE, 'div')
+
+    def one(m):
+        href = HREF_RE.search(m.group(0))
+        if not href:
+            return m.group(0)
+        target = build.resolve(page, href.group(2))
+        if target is None:
+            return m.group(0)                # external, #anchor, mailto: - kept
+        if REMOVED_PAGE_RE.match(target) and target not in build.shipped:
+            return ''
+        if build.is_article(target):
+            return ''
+        return m.group(0)
+
+    text = ANCHOR_RE.sub(one, text)
+    text = drop_non_tool_data_tools(text)
+    text = drop_empty_blocks(text, FOOTER_COLUMN_RE, 'div')
+    text = drop_empty_blocks(text, FOOTER_LINKS_RE, 'div')
+    return text
+
+
+def drop_non_tool_data_tools(text):
+    """Remove data-tool from anchors that do not name a shipped tool.
+
+    The launcher's script rebuilds every data-tool anchor as tool-<lang>.html at
+    run time, so a guide value (task-timer/task-timer-index) or a blog slug became
+    a filename the payload has no page for - a dead tile produced after the build,
+    where no static check could see it. Dropping the attribute leaves the href the
+    build already resolved, which points at a real page.
+    """
+
+    def one(m):
+        stem = re.sub(r'\.html$', '', m.group('value').strip(), flags=re.I)
+        stem = re.sub(r'-[a-z]{2}$', '', stem)
+        return m.group(0) if stem in TOOLS else ''
+
+    return DATA_TOOL_RE.sub(one, text)
+
+
+def inject_site_link(text, lang):
+    """One small pointer to the guides and articles that live on the website."""
+    if 'data-timerhaven="site-link"' in text:
+        return text
+    block = ('<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;'
+             'text-align:center;font-size:0.9rem;">'
+             '<a href="%s" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">%s</a>'
+             '</div>\n' % (SITE_LINK_URL, SITE_LINK_TEXT.get(lang, SITE_LINK_TEXT['en'])))
+    i = text.lower().rfind('</footer>')
+    if i >= 0:
+        return text[:i] + block + text[i:]
+    i = text.lower().rfind('</body>')
+    if i >= 0:
+        return text[:i] + block + text[i:]
+    return text + block
+
+
+def inject_app_nav(text, page, build):
+    """Add the floating Back/Home pill to every page but the launcher."""
+    if 'data-timerhaven="app-nav"' in text:
+        return text
+    if re.match(r'^index(?:-[a-z]{2})?\.html$', page, re.I):
+        return text                         # the launcher is Home already
+    lang = build.lang_of(page)
+    back, home = NAV_LABELS.get(lang, NAV_LABELS['en'])
+    home_page = 'index-%s.html' % lang if lang != 'en' else 'index.html'
+    if not build.available(home_page):
+        home_page = 'index.html'
+    block = (APP_NAV_STYLE + '\n'
+             '<nav class="th-appnav" data-timerhaven="app-nav">\n'
+             '  <button type="button" id="th-appnav-back">← ' + back + '</button>\n'
+             '  <a href="' + home_page + '" id="th-appnav-home">🏠 ' + home + '</a>\n'
+             '</nav>\n'
+             '<script data-timerhaven="app-nav-script">\n'
+             '(function () {\n'
+             '  var home = ' + json.dumps(home_page) + ';\n'
+             '  var back = document.getElementById("th-appnav-back");\n'
+             '  if (back) back.addEventListener("click", function () {\n'
+             '    if (history.length > 1) history.back(); else location.href = home;\n'
+             '  });\n'
+             '})();\n'
+             '</script>\n')
+    i = text.lower().rfind('</body>')
+    if i >= 0:
+        return text[:i] + block + text[i:]
+    return text + block
+
+
+def fix_tool_count(text):
+    """Make the "All Tools (n)" pill count the cards actually on the page.
+
+    The label was typed by hand, so it still said 15 when the launcher showed 16.
+    """
+    cards = len(re.findall(r'class=["\'][^"\']*\bmenu-card\b', text))
+    if not cards:
+        return text
+    return re.sub(r'(data-category=["\']all["\'][^>]*>)([^<]*?)\b\d+(\s*\))',
+                  lambda m: m.group(1) + m.group(2) + str(cards) + m.group(3),
+                  text, flags=re.I)
 
 
 def drop_store_promos(text, cfg):
@@ -550,7 +795,8 @@ def rewrite_refs(build, text, page):
             target = target[:-len('.asset')]
         tail = build.tail_of(url)
         if build.is_article(target):
-            return build.relative_to(page, build.articles_page(page)) + tail
+            # The app ships no articles, so this one stays where it is published.
+            return 'https://timerhaven.com/' + target + tail
         if not target.endswith('.html'):
             # Root-relative asset paths are meaningless under file:///android_asset.
             if url.startswith('/') and build.available(target):
@@ -622,7 +868,7 @@ def rewrite_refs(build, text, page):
         target = build.resolve(page, m.group('url'))
         if target is None or not build.is_article(target):
             return m.group(0)
-        return m.group('q') + build.relative_to(page, build.articles_page(page)) + m.group('q')
+        return m.group('q') + 'https://timerhaven.com/' + target + m.group('q')
 
     def data_literal(m):
         target = build.resolve(page, m.group('url'))
@@ -771,7 +1017,15 @@ def bundle(build, rel):
     source_rel = PAGE_OVERRIDES.get(rel, rel)
     source = build.src_path(source_rel)
     if not os.path.isfile(source):
-        return                                  # app-only page: kept as it is
+        # An app-only page - the privacy policy the apps ship instead of the
+        # website's - has no source on the site, so it is read from the tree it
+        # already sits in. Returning early left it untouched: it kept a full
+        # website footer, links to pages the payload does not contain, and none of
+        # the app chrome every other page gets.
+        existing = build.out_path(rel)
+        if not os.path.isfile(existing):
+            return
+        source = existing
 
     with io.open(source, encoding='utf-8', errors='replace') as fh:
         raw = fh.read()
@@ -781,11 +1035,20 @@ def bundle(build, rel):
     text = drop_store_promos(text, build.cfg)
     if build.cfg['dead_i18n_keys']:
         text = strip_i18n_keys(text, build.cfg['dead_i18n_keys'])
-    if not build.available('ko-fi-widget.js'):
-        text = KO_FI_RE.sub('', text)
+    # The tip jar is a website widget that floats over the tool grid. The app has
+    # its own support flow, and its Support page is not shipped, so the widget is
+    # an orphan button over the tools: dropped whether or not its script is here.
+    text = KO_FI_RE.sub('', text)
+    # Before the ref pass: the links the chrome carries are named the way the
+    # website names them, so they are removed while their targets are still
+    # recognisable rather than after being rewritten into local filenames.
+    text = strip_site_chrome(build, text, rel)
     # Absolutise after the ref pass: a local /api/ path is unresolvable in the
     # payload, and rewrite_refs leaves it untouched, which is what this needs.
     text = inject_shim(absolutise_endpoints(rewrite_refs(build, text, rel)))
+    text = fix_tool_count(text)
+    text = inject_site_link(text, build.lang_of(rel))
+    text = inject_app_nav(text, rel, build)
     if before:
         build.stripped.append(rel)
 
@@ -846,7 +1109,7 @@ def self_check(build):
     be empty. Script fallback lists are listed but not fatal: their entries are
     tried in order, and one that resolves to nothing is dead on the website too.
     """
-    bad_attrs, bad_literals, bad_json = [], [], []
+    bad_attrs, bad_literals, bad_json, dangling = [], [], [], []
     for dirpath, _, filenames in os.walk(build.out):
         for name in filenames:
             path = os.path.join(dirpath, name)
@@ -876,7 +1139,18 @@ def self_check(build):
                 bad_attrs.append('%s: %s' % (rel, m.group(0)[:60]))
             for m in LITERAL_RE.finditer(text):
                 bad_literals.append('%s: %s' % (rel, m.group('url')[:60]))
-    return bad_attrs, bad_literals, bad_json
+            # A page link the payload cannot answer is the defect that shipped in
+            # 1.1.6: the launcher offered Blog and the tap loaded nothing.
+            for m in ANCHOR_RE.finditer(text):
+                href = HREF_RE.search(m.group(0))
+                if not href:
+                    continue
+                target = build.resolve(rel, href.group(2))
+                if target is None or not target.endswith('.html'):
+                    continue
+                if not os.path.isfile(build.out_path(target)):
+                    dangling.append('%s -> %s' % (rel, target))
+    return bad_attrs, bad_literals, bad_json, dangling
 
 
 def rmrf(path):
@@ -929,6 +1203,7 @@ def run(target, src, out, dry=False, verbose=False):
         os.makedirs(out, exist_ok=True)
 
     entries = entries_for(build)
+    build.shipped = set(entries)
     missing = [e for e in entries if not os.path.isfile(build.src_path(e))]
     for rel in entries:
         if rel not in missing:
@@ -957,8 +1232,7 @@ def run(target, src, out, dry=False, verbose=False):
     # Prune pages the walk did not keep. A fresh target is rebuilt from scratch,
     # so only the merge target (which also holds the app's own files) has any.
     if not build.cfg['fresh']:
-        keep = set(build.queue) | {'app-articles%s.html' % ('' if l == 'en' else '-' + l)
-                                   for l in ['en'] + LANGS}
+        keep = set(build.queue)
         for dirpath, _, filenames in os.walk(out):
             for name in filenames:
                 if not name.endswith('.html'):
@@ -994,9 +1268,9 @@ def run(target, src, out, dry=False, verbose=False):
     if build.stripped:
         print('  ad/analytics stripped from : %d page(s)' % len(build.stripped))
 
-    bad_attrs = bad_literals = bad_json = []
+    bad_attrs = bad_literals = bad_json = dangling = []
     if not dry:
-        bad_attrs, bad_literals, bad_json = self_check(build)
+        bad_attrs, bad_literals, bad_json, dangling = self_check(build)
         print('  root-relative refs left    : %d' % len(set(bad_attrs)))
         for b in sorted(set(bad_attrs))[:10]:
             print('    ! %s' % b)
@@ -1004,9 +1278,16 @@ def run(target, src, out, dry=False, verbose=False):
         for b in bad_json:
             print('    ! %s' % b)
         print('  script fallbacks left      : %d (dead outside the app too)' % len(set(bad_literals)))
+        print('  links to missing pages      : %d' % len(set(dangling)))
+        for d in sorted(set(dangling))[:10]:
+            print('    ! %s' % d)
 
     if not dry and bad_json:
         raise SystemExit('unparseable data file(s): %s' % ', '.join(bad_json))
+    # A tap that loads nothing is worse than a missing page: it strands the user.
+    if not dry and dangling:
+        raise SystemExit('pages link to files the payload does not ship: %s'
+                         % ', '.join(sorted(set(dangling))[:6]))
     # A missing tool page is the failure that once shipped a build with seven
     # blank tools, so it fails the build rather than warning.
     fatal = [e for e in missing if e.split('-')[0] in TOOLS or e in ('index.html',)]

@@ -356,9 +356,7 @@
       <!-- Article 1 (Desktop side panel) -->
       <div class="article-card">
         <div>
-          <div class="th-ad-slot" data-ad-placement="in-article" style="margin:12px auto;max-width:300px;text-align:center;">
-            <span class="th-ad-label" style="display:block;font-size:10px;text-transform:uppercase;opacity:.55;margin-bottom:4px">Advertisement</span>
-            </div>
+          
           <h2 style="color:#185a9d; font-size: 1.25rem;"><i class="fa fa-bell"></i> How to Use Alarm Clock</h2>
           <ol style="padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6; color: #475569;">
             <li><b>Set Time:</b> Choose your target hour, minute, and AM/PM.</li>
@@ -554,9 +552,7 @@
             <div class="small text-success fw-bold"><i class="fa fa-tag me-1"></i> 100% Ad-Free & Guaranteed Updates</div>
           </div>
 
-          <a href="support.html" class="btn btn-primary w-100 py-3 fw-bold" style="border-radius: 12px; background: linear-gradient(135deg, #185a9d 0%, #43cea2 100%); border: none;">
-            Get TimerHaven Pro
-          </a>
+          
         </div>
       </div>
     </div>
@@ -586,15 +582,10 @@
   </section>
 
   <!-- Navigation Footer -->
-  <nav class="th-page-nav" aria-label="Home / Back" style="max-width:1100px;margin:2rem auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-    <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Home</a>
-    <a href="pomodoro-en.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#9201; Pomodoro</a>
-    <a href="timer-en.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#9200; Task Timer</a>
-    <a href="stopwatch-en.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#9202; Stopwatch</a>
-  </nav>
+  
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="tool-toolbar.js"></script>
+  
 
   <script>
     // --- Audio Context Synthesis Engine ---
@@ -981,5 +972,25 @@
     // Initialize
     loadAlarms();
   </script>
+<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">More guides and articles on timerhaven.com</a></div>
+<style data-timerhaven="app-nav-style">
+  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
+  body{padding-bottom:76px !important}
+</style>
+<nav class="th-appnav" data-timerhaven="app-nav">
+  <button type="button" id="th-appnav-back">← Back</button>
+  <a href="index.html" id="th-appnav-home">🏠 Home</a>
+</nav>
+<script data-timerhaven="app-nav-script">
+(function () {
+  var home = "index.html";
+  var back = document.getElementById("th-appnav-back");
+  if (back) back.addEventListener("click", function () {
+    if (history.length > 1) history.back(); else location.href = home;
+  });
+})();
+</script>
 </body>
 </html>

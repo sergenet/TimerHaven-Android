@@ -123,7 +123,7 @@
     <div class="tool-card" id="tool-card-root">
       <a class="back-link" href="index.html" id="back-link"></a>
       <h3 id="tool-title"></h3>
-      <a id="read-guide" class="read-guide" href="app-articles-es.html" role="button"></a>
+      
       <div class="help-section" id="tool-help"></div>
       <div class="countdown-section">
         <div class="inputs">
@@ -161,7 +161,7 @@
       "start":"Start","pause":"Pause","resume":"Resume","reset":"Reset",
       "display":"00:00","alert-end":"Time's up!","faq-title":"FAQs",
       "faq-list":"<li><b>Will the timer keep running if I switch tabs?</b> Yes.</li><li><b>Can I set a timer for hours?</b> Enter minutes up to any value you need.</li><li><b>Can I pause the timer?</b> Yes, use the \"Pause\" button.</li>",
-      "howto-article-btn":"Read Full Article","howto-article-link":"app-articles-es.html",
+      "howto-article-btn":"Read Full Article","howto-article-link":"https://timerhaven.com/en/countdown-timer/countdown-index.html",
       "stop-beep":"Stop beep"
     },
     es: {
@@ -172,7 +172,7 @@
       "start":"Iniciar","pause":"Pausa","resume":"Continuar","reset":"Restablecer",
       "display":"00:00","alert-end":"¡Se acabó el tiempo!","faq-title":"Preguntas frecuentes",
       "faq-list":"<li><b>¿Seguirá funcionando si cambio de pestaña?</b> Sí, mientras la página esté abierta.</li><li><b>¿Puedo configurar un temporizador por horas?</b> Introduce las horas o minutos que necesites.</li><li><b>¿Puedo pausar el temporizador?</b> Sí, usa el botón \"Pausa\".</li>",
-      "howto-article-btn":"Leer artículo completo","howto-article-link":"app-articles-es.html",
+      "howto-article-btn":"Leer artículo completo","howto-article-link":"https://timerhaven.com/es/countdown/countdown-index.html",
       "stop-beep":"Detener pitido"
     }
   };
@@ -337,9 +337,7 @@
     totalSeconds = 0; updateDisplay(); updateStopBeepUI();
   });
 </script>
-<div class="th-ad-slot" data-ad-placement="footer" style="margin:24px auto;max-width:728px;min-height:90px;text-align:center;overflow:hidden">
-<span class="th-ad-label" style="display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:4px">Anuncio</span>
-</div>
+
 <footer>
   © 2025 TimerHaven. Todas las herramientas son gratuitas y respetan la privacidad.<br/>
   <a href="privacy.html">Privacidad</a> • <a href="terms.html">Términos</a> • <a href="contact.html">Contacto</a>
@@ -392,13 +390,10 @@
         </div>
     </section>
     
+<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Más guías y artículos en timerhaven.com</a></div>
 </footer>
 
-<nav class="th-page-nav" aria-label="Inicio / Atrás" style="max-width:1100px;margin:0 auto 8px;padding:8px 16px 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-  <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-size:14px;opacity:.85">&#8962; Inicio</a>
-  <button type="button" data-th-back style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;opacity:.85">&#8592; Atrás</button>
-</nav>
-<button type="button" data-th-top aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:18px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#222;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none">&#8593;</button>
+
 <script>
 (function () {
   var back = document.querySelector('[data-th-back]');
@@ -423,5 +418,24 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
+<style data-timerhaven="app-nav-style">
+  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
+  body{padding-bottom:76px !important}
+</style>
+<nav class="th-appnav" data-timerhaven="app-nav">
+  <button type="button" id="th-appnav-back">← Atrás</button>
+  <a href="index-es.html" id="th-appnav-home">🏠 Inicio</a>
+</nav>
+<script data-timerhaven="app-nav-script">
+(function () {
+  var home = "index-es.html";
+  var back = document.getElementById("th-appnav-back");
+  if (back) back.addEventListener("click", function () {
+    if (history.length > 1) history.back(); else location.href = home;
+  });
+})();
+</script>
 </body>
 </html>
