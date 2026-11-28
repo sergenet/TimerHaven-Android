@@ -24,6 +24,7 @@ object ToolCatalog {
     const val HOME_PAGE = "index.html"
 
     val tools: List<Tool> = listOf(
+        Tool("alarm", "Alarm Clock", "Alarm", "alarm.html", R.drawable.ic_tool_countdown),
         Tool("pomodoro", "Pomodoro Timer", "Pomodoro", "pomodoro-en.html", R.drawable.ic_tool_pomodoro),
         Tool("countdown", "Countdown Timer", "Countdown", "countdown-en.html", R.drawable.ic_tool_countdown),
         Tool("stopwatch", "Stopwatch", "Stopwatch", "stopwatch-en.html", R.drawable.ic_tool_stopwatch),
