@@ -76,12 +76,19 @@ repo says it should? It opens a read-only Play edit, reads all seven listings, c
 with the fastlane files, and deletes the edit again. It never uploads or commits anything.
 
 ```bash
-export PLAY_ACCESS_TOKEN=$(gcloud auth print-access-token \
-    --scopes=https://www.googleapis.com/auth/androidpublisher \
-    --account=play-publisher-sa@timerhaven-translation.iam.gserviceaccount.com)
-
 python tools/check_store_listings.py           # per-line report
 python tools/check_store_listings.py --json    # same findings as JSON
+```
+
+No environment setup is needed: the check mints its own token from the service-account
+key. [tools/play_token.py](tools/play_token.py) documents the order it looks in —
+`PLAY_SERVICE_ACCOUNT_JSON` (inline JSON or a path), then `GOOGLE_APPLICATION_CREDENTIALS`,
+then `play-service-account.json` in the repo root, then `gcloud`. A `GOOGLE_APPLICATION_CREDENTIALS`
+that names a directory holding a single key is accepted, since that is easy to point one
+level off. To reuse a token you already hold:
+
+```bash
+export PLAY_ACCESS_TOKEN=$(python tools/play_token.py)
 ```
 
 Exit status is `0` when everything matches, `1` when a locale has drifted, and `2` when the

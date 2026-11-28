@@ -26,8 +26,9 @@ Reasoning and tool details live in [README.md](README.md).
 - [ ] `./gradlew bundleRelease`
 - [ ] The `checkStoreListings` task runs first: real drift fails the build, so a green build
       means Play and fastlane agree at build time
-- [ ] If it prints `checkStoreListings skipped`, the listing was **not** verified — export
-      `PLAY_ACCESS_TOKEN` (command in the README) and build again
+- [ ] If it prints `checkStoreListings skipped`, no Play credential could be minted, so the
+      listing was **not** verified — run `python tools/play_token.py` to see which source failed,
+      fix it, and build again
 - [ ] Bundle lands at `app/build/outputs/bundle/release/app-release.aab` (git-ignored)
 - [ ] Commit the version bump before uploading, so history matches what shipped
 

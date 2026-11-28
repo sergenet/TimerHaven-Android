@@ -183,8 +183,9 @@ val checkStoreListings by tasks.registering(Exec::class) {
         when (executionResult.get().exitValue) {
             0 -> Unit
             2 -> logger.warn(
-                "checkStoreListings skipped: the listing could not be checked " +
-                    "(set PLAY_ACCESS_TOKEN, and see the message above); uploading unverified."
+                "checkStoreListings skipped: no Play credential could be minted, so the " +
+                    "listing was NOT verified (run 'python tools/play_token.py' to see " +
+                    "which source failed); uploading unverified."
             )
             else -> throw GradleException(
                 "Store listing drift: fastlane and the live Play listing disagree. " +

@@ -22,7 +22,8 @@ Publishing writes a live store asset: it opens one Play edit, PUTs all seven
 listings, commits the edit and then re-runs the comparison. Nothing is sent
 unless drift exists and the prompt is answered (or --yes is given).
 
-The Play calls need PLAY_ACCESS_TOKEN; without it the script says so and
+The Play calls need an access token. It is minted from the service-account key
+by tools/play_token.py; if none can be minted, the script says why and
 continues, exactly like the Gradle release guard.
 """
 import argparse
@@ -84,6 +85,16 @@ def run(script, args=()):
     command = [sys.executable, os.path.join("tools", script)] + list(args)
     result = subprocess.run(command, cwd=BASE, capture_output=True, text=True)
     return result.returncode, (result.stdout or "") + (result.stderr or "")
+
+
+def resolve_token():
+    """Return (token, error), minting from tools/play_token.py when not exported."""
+    sys.path.insert(0, os.path.join(BASE, "tools"))
+    try:
+        from play_token import get_token
+    except ImportError as error:
+        return None, "could not load tools/play_token.py: %s" % error
+    return get_token()
 
 
 def call(token, url, method="GET", body=None):
@@ -169,7 +180,7 @@ def main(argv=None):
     current_code = int(find_one(CODE_RE, text, "versionCode")[1])
     current_name = find_one(NAME_RE, text, "versionName")[1]
 
-    token = os.environ.get("PLAY_ACCESS_TOKEN") or os.environ.get("TH_TOKEN")
+    token, token_error = resolve_token()
     new_code = args.version_code
     if new_code is None:
         # Play rejects any versionCode it has ever seen, and custom tracks can
@@ -222,7 +233,8 @@ def main(argv=None):
             return 1
 
         if not token:
-            print("\nnot publishing: set PLAY_ACCESS_TOKEN (see README) and re-run")
+            print("\nnot publishing: no Play credential (%s)" % (token_error or "none found"))
+            print("see tools/play_token.py for where the key is looked for")
             return 2
 
         question = "Publish all %d listings to Play (%s)?" % (
@@ -240,7 +252,7 @@ def main(argv=None):
             return 1
         print("\npublished and verified: Play now serves the regenerated listings")
     else:
-        print("\ndrift check skipped: set PLAY_ACCESS_TOKEN to verify before uploading")
+        print("\ndrift check skipped: %s" % (token_error or "the check could not run"))
 
     print()
     print(NEXT_STEPS)

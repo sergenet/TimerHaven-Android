@@ -7,11 +7,14 @@ It opens a read-only Edit, reads each listing, and deletes the Edit again, so
 nothing is changed or submitted for review.
 
 Authentication is the same Play Developer API route the listings are published
-with. Mint a short-lived token and pass it in:
+with. The token is resolved automatically from the service-account key (see
+tools/play_token.py for the search order), so normally this is just:
 
-    export PLAY_ACCESS_TOKEN=$(gcloud auth print-access-token \
-        --scopes=https://www.googleapis.com/auth/androidpublisher \
-        --account=play-publisher-sa@timerhaven-translation.iam.gserviceaccount.com)
+    python tools/check_store_listings.py
+
+To supply a token you already hold, export it and this script uses it instead:
+
+    export PLAY_ACCESS_TOKEN=$(python tools/play_token.py)
     python tools/check_store_listings.py
 
 Each drifting locale lists every line that differs (repo text against live
@@ -88,6 +91,16 @@ def describe_http_error(error):
         detail = ""
     message = "Play rejected the request: HTTP %d %s" % (error.code, error.reason)
     return message + (" - " + detail if detail else "")
+
+
+def resolve_token():
+    """Return (token, error), using tools/play_token.py so no export is needed."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        from play_token import get_token
+    except ImportError as error:
+        return None, "could not load tools/play_token.py: %s" % error
+    return get_token()
 
 
 def report_unavailable(args, code, message):
@@ -200,12 +213,12 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
-    token = os.environ.get("PLAY_ACCESS_TOKEN") or os.environ.get("TH_TOKEN")
+    token, token_error = resolve_token()
     if not token:
         return report_unavailable(
             args,
             "missing_token",
-            "set PLAY_ACCESS_TOKEN (see the docstring for the gcloud command)",
+            token_error or "no Play credential available (see tools/play_token.py)",
         )
 
     try:
