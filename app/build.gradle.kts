@@ -39,8 +39,8 @@ android {
         applicationId = "com.sergenet.TimerHavenApp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 56
-        versionName = "1.1.8"
+        versionCode = 57
+        versionName = "1.1.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
