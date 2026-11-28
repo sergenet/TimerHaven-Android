@@ -262,6 +262,16 @@
 
     /* Pro Plan Banner */
 
+    /* A freshly saved alarm pulses so the save is visible on a phone, where
+       the list starts just below the fold. */
+    .alarm-item-new {
+      animation: alarm-new-flash 1.1s ease-out 2;
+    }
+    @keyframes alarm-new-flash {
+      0% { box-shadow: 0 0 0 0 rgba(67, 206, 162, 0.75); }
+      100% { box-shadow: 0 0 0 14px rgba(67, 206, 162, 0); }
+    }
+
     /* Ringing Alert Modal */
     .ringing-overlay {
       position: fixed;
@@ -273,11 +283,17 @@
       backdrop-filter: blur(8px);
       z-index: 99999;
       display: none;
-      align-items: center;
+      /* flex-start + a card with `margin: auto` centres the card when it fits
+         and keeps its top reachable, instead of clipping the buttons off a
+         short viewport where nothing can scroll them back into reach. */
+      align-items: flex-start;
       justify-content: center;
       padding: 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .ringing-modal-card {
+      margin: auto;
       background: #fff;
       border-radius: 20px;
       padding: 2.5rem;
@@ -501,17 +517,17 @@
   </div>
 
   <!-- Ringing Modal Overlay -->
-  <div class="ringing-overlay" id="ringingOverlay">
+  <div class="ringing-overlay" id="ringingOverlay" onclick="handleRingOverlayTap(event)">
     <div class="ringing-modal-card">
       <div class="ringing-icon mb-3"><i class="fa fa-bell"></i></div>
       <h2 style="font-size: 2.2rem; font-weight: 700; color: #0f172a;" id="ringTimeDisplay">07:00 AM</h2>
       <p style="font-size: 1.25rem; font-weight: 600; color: #ef4444; margin-bottom: 2rem;" id="ringLabelDisplay">Aufwachen!</p>
       
       <div class="d-grid gap-2">
-        <button type="button" class="btn btn-danger btn-lg py-3" style="font-weight: 700; border-radius: 12px; font-size: 1.2rem;" onclick="dismissAlarm()">
+        <button type="button" class="btn btn-danger btn-lg py-3" style="font-weight: 700; border-radius: 12px; font-size: 1.2rem;" data-ring-action="dismiss" onclick="dismissAlarm()">
           <i class="fa fa-check me-2"></i> Wecker ausschalten
         </button>
-        <button type="button" class="btn btn-outline-secondary py-2" style="font-weight: 600; border-radius: 12px;" onclick="snoozeActiveAlarm()">
+        <button type="button" class="btn btn-outline-secondary py-2" style="font-weight: 600; border-radius: 12px;" data-ring-action="snooze" onclick="snoozeActiveAlarm()">
           <i class="fa fa-clock me-1"></i> Schlummern (<span id="snoozeMinutesText">5</span> Min.)
         </button>
       </div>
@@ -764,6 +780,20 @@
 
       alarms.push(newAlarm);
       saveAlarms();
+
+      // The list sits below the form - off-screen on a phone - so without this
+      // the screen did not change after a successful save and the tap looked
+      // ignored. Bring the new alarm into view and pulse it once.
+      const savedCard = document.getElementById(newAlarm.id);
+      if (savedCard) {
+        try {
+          savedCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (e) {
+          savedCard.scrollIntoView();
+        }
+        savedCard.classList.add('alarm-item-new');
+        setTimeout(() => savedCard.classList.remove('alarm-item-new'), 2600);
+      }
     }
 
     function toggleAlarm(id) {
@@ -910,13 +940,31 @@
     function dismissAlarm() {
       if (alarmSoundInterval) clearInterval(alarmSoundInterval);
       alarmSoundInterval = null;
-      document.getElementById('ringingOverlay').style.display = 'none';
+      // Tones already handed to the audio thread keep sounding after their
+      // interval is cleared, so suspend the context: nothing scheduled can
+      // survive a dismissal. getAudioContext() resumes it for the next alarm.
+      if (audioCtx && audioCtx.state === 'running') {
+        try { audioCtx.suspend(); } catch (e) { /* not fatal */ }
+      }
+      const ringingOverlay = document.getElementById('ringingOverlay');
+      if (ringingOverlay) ringingOverlay.style.display = 'none';
       activeRingingAlarm = null;
+    }
+
+    // A ringing alarm fills the screen, so any tap on it stops the sound. Only
+    // the Snooze button keeps its own behaviour; it must not be swallowed here.
+    function handleRingOverlayTap(ev) {
+      if (ev.target && ev.target.closest && ev.target.closest('[data-ring-action="snooze"]')) return;
+      dismissAlarm();
     }
 
     function snoozeActiveAlarm() {
       if (!activeRingingAlarm) return;
-      const snoozeMins = activeRingingAlarm.snoozeMin || 5;
+      // dismissAlarm() clears activeRingingAlarm, so hold the ringing alarm
+      // first: reading it after the dismissal threw, which silently dropped
+      // every snooze instead of scheduling one.
+      const ringingAlarm = activeRingingAlarm;
+      const snoozeMins = ringingAlarm.snoozeMin || 5;
       dismissAlarm();
 
       // Schedule one-time snooze alarm
@@ -932,9 +980,9 @@
         minute: m,
         hour12: h12,
         ampm: ampm,
-        label: `[Schlummern] ${activeRingingAlarm.label}`,
+        label: `[Schlummern] ${ringingAlarm.label}`,
         days: [],
-        sound: activeRingingAlarm.sound,
+        sound: ringingAlarm.sound,
         snoozeMin: 5,
         enabled: true,
         lastTriggeredDate: null
@@ -943,6 +991,16 @@
       alarms.push(snoozed);
       saveAlarms();
     }
+
+    // A ringing alarm must never outlive its page: leaving the page, switching
+    // apps or reloading stops the sound instead of leaving an interval running
+    // in a document nobody can see or reach.
+    window.addEventListener('pagehide', function () {
+      if (activeRingingAlarm) dismissAlarm();
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && activeRingingAlarm) dismissAlarm();
+    });
 
     // Initialize: the markup ships Mon-Fri selected, so Weekdays starts highlighted.
     markActivePreset('weekdays');
