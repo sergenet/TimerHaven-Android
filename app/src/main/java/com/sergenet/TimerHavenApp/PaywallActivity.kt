@@ -104,12 +104,13 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(32.dp))
 
             // Features List
-            FeatureItem("☁️ Cloud Sync - Access data on all devices")
-            FeatureItem("🚫 Ad-Free Experience")
-            FeatureItem("🎨 Premium Themes")
-            FeatureItem("📊 Advanced Analytics Dashboard")
-            FeatureItem("🔄 Unlimited Clipboard History")
-            FeatureItem("💾 Priority Cloud Backup")
+            FeatureItem("⏰ Unlimited Alarms & Smart Recurring Schedules")
+            FeatureItem("🧠 Math / Puzzle Dismiss (Guaranteed Wake-Up)")
+            FeatureItem("🎵 15+ Focus Soundscapes & Binaural Beats")
+            FeatureItem("📊 Advanced Productivity Analytics & Heatmaps")
+            FeatureItem("🎨 AMOLED Pitch Black Theme & Custom Icons")
+            FeatureItem("☁️ Encrypted Cloud Sync Across All Devices")
+            FeatureItem("🚫 100% Ad-Free Forever")
 
             Spacer(modifier = Modifier.height(32.dp))
 
