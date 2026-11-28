@@ -68,6 +68,14 @@
             android:exported="false"
             android:enableOnBackInvokedCallback="true" />
 
+        <!-- Sign-in for cloud sync, launched from Settings. Not declared until now,
+             which is why starting it could only ever crash. -->
+        <activity
+            android:name=".AuthActivity"
+            android:exported="false"
+            android:enableOnBackInvokedCallback="true"
+            android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".WebViewActivity"
             android:exported="false"

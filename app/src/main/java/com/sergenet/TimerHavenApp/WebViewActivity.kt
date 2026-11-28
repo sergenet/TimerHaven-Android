@@ -77,6 +77,7 @@ class WebViewActivity : AppCompatActivity() {
     private lateinit var progress: ProgressBar
 
     private lateinit var permissionLauncher: ActivityResultLauncher<Array<String>>
+    private lateinit var settingsLauncher: ActivityResultLauncher<Intent>
     private var pendingGeoOrigin: String? = null
     private var pendingGeoCallback: GeolocationPermissions.Callback? = null
 
@@ -137,6 +138,24 @@ class WebViewActivity : AppCompatActivity() {
                 } finally {
                     pendingGeoOrigin = null
                     pendingGeoCallback = null
+                }
+            }
+        }
+
+        settingsLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+        ) { result ->
+            // Settings reports back when the account or subscription changed. Sync only
+            // starts when a page asks the bridge for it, so re-run that bootstrap now
+            // instead of making the user reload the tool they were using.
+            if (result.resultCode == RESULT_OK) {
+                try {
+                    webView.evaluateJavascript(
+                        "if (window.SyncManager && window.SyncManager.initialize) window.SyncManager.initialize();",
+                        null
+                    )
+                } catch (e: Exception) {
+                    Log.w(TAG, "Could not re-run the sync bootstrap", e)
                 }
             }
         }
@@ -834,9 +853,8 @@ if (disallowedToolMarkers.any { currentUrl.contains(it, ignoreCase = true) }) {
                 true
             }
             R.id.action_settings -> {
-                // Open SettingsActivity
-                val intent = Intent(this, SettingsActivity::class.java)
-                startActivity(intent)
+                // Opened for a result: signing in or out has to reach the open page.
+                settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
                 true
             }
             else -> super.onOptionsItemSelected(item)

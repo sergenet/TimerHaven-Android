@@ -1,6 +1,5 @@
 package com.sergenet.TimerHavenApp
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -25,11 +24,10 @@ class AuthActivity : ComponentActivity() {
         // Initialize Firebase Auth
         auth = Firebase.auth
         
-        // Check if user is already signed in
-        val currentUser = auth.currentUser
-        if (currentUser != null) {
-            // User is signed in, go to main app
-            navigateToMain()
+        // Already signed in (Firebase keeps the session): nothing to ask, just report
+        // success to the caller so it can pick the account up.
+        if (auth.currentUser != null) {
+            finishWithResult()
             return
         }
 
@@ -44,14 +42,12 @@ class AuthActivity : ComponentActivity() {
                     if (isSignUp) {
                         SignUpScreen(
                             onSignUpClick = { email, password -> signUp(email, password) },
-                            onSwitchToSignIn = { isSignUp = false },
-                            onGoogleSignIn = { signInWithGoogle() }
+                            onSwitchToSignIn = { isSignUp = false }
                         )
                     } else {
                         SignInScreen(
                             onSignInClick = { email, password -> signIn(email, password) },
-                            onSwitchToSignUp = { isSignUp = true },
-                            onGoogleSignIn = { signInWithGoogle() }
+                            onSwitchToSignUp = { isSignUp = true }
                         )
                     }
                 }
@@ -68,8 +64,8 @@ class AuthActivity : ComponentActivity() {
         auth.signInWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Sign in successful!", Toast.LENGTH_SHORT).show()
-                    navigateToMain()
+                    Toast.makeText(this, "Signed in. Cloud sync is ready.", Toast.LENGTH_SHORT).show()
+                    finishWithResult()
                 } else {
                     Toast.makeText(this, "Sign in failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                 }
@@ -90,22 +86,21 @@ class AuthActivity : ComponentActivity() {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show()
-                    navigateToMain()
+                    Toast.makeText(this, "Account created. Cloud sync is ready.", Toast.LENGTH_SHORT).show()
+                    finishWithResult()
                 } else {
                     Toast.makeText(this, "Sign up failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                 }
             }
     }
 
-    private fun signInWithGoogle() {
-        // Will implement Google Sign-In in next step
-        Toast.makeText(this, "Google Sign-In coming soon!", Toast.LENGTH_SHORT).show()
-    }
-
-    private fun navigateToMain() {
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
+    /**
+     * Hand the result back to whoever opened this screen. It used to relaunch
+     * MainActivity, which threw the user out of Settings and built a second WebView
+     * just to report that they had signed in.
+     */
+    private fun finishWithResult() {
+        setResult(RESULT_OK)
         finish()
     }
 }
@@ -113,8 +108,7 @@ class AuthActivity : ComponentActivity() {
 @Composable
 fun SignInScreen(
     onSignInClick: (String, String) -> Unit,
-    onSwitchToSignUp: () -> Unit,
-    onGoogleSignIn: () -> Unit
+    onSwitchToSignUp: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -162,17 +156,6 @@ fun SignInScreen(
             Text("Sign In")
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedButton(
-            onClick = onGoogleSignIn,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp)
-        ) {
-            Text("Sign in with Google")
-        }
-
         Spacer(modifier = Modifier.height(24.dp))
 
         TextButton(onClick = onSwitchToSignUp) {
@@ -184,8 +167,7 @@ fun SignInScreen(
 @Composable
 fun SignUpScreen(
     onSignUpClick: (String, String) -> Unit,
-    onSwitchToSignIn: () -> Unit,
-    onGoogleSignIn: () -> Unit
+    onSwitchToSignIn: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -248,17 +230,6 @@ fun SignUpScreen(
             enabled = password.isNotBlank() && password == confirmPassword
         ) {
             Text("Create Account")
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        OutlinedButton(
-            onClick = onGoogleSignIn,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp)
-        ) {
-            Text("Sign up with Google")
         }
 
         Spacer(modifier = Modifier.height(24.dp))
