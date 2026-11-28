@@ -193,6 +193,28 @@
       background: #cbd5e1;
     }
 
+    /* Once / Weekdays / Daily: the chosen preset is filled in the same green as
+       the selected day pills, so a tap gives visible feedback. */
+    .preset-link {
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-link + .preset-link {
+      margin-left: 6px;
+    }
+    .preset-link.active {
+      background: #43cea2;
+      border-color: #43cea2;
+      color: #fff;
+    }
+
     /* Alarms List */
     .alarms-list {
       display: flex;
@@ -406,9 +428,9 @@
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span style="font-size: 0.85rem; font-weight: 600; color: #475569;">أيام التكرار:</span>
               <div>
-                <button type="button" class="btn btn-link p-0 text-decoration-none" style="font-size: 0.78rem;" onclick="setDayPreset('once')">مرة واحدة</button> |
-                <button type="button" class="btn btn-link p-0 text-decoration-none" style="font-size: 0.78rem;" onclick="setDayPreset('weekdays')">أيام العمل</button> |
-                <button type="button" class="btn btn-link p-0 text-decoration-none" style="font-size: 0.78rem;" onclick="setDayPreset('all')">يوميًا</button>
+                <button type="button" class="preset-link" data-preset="once" aria-pressed="false" onclick="setDayPreset('once')">مرة واحدة</button>
+                <button type="button" class="preset-link active" data-preset="weekdays" aria-pressed="true" onclick="setDayPreset('weekdays')">أيام العمل</button>
+                <button type="button" class="preset-link" data-preset="all" aria-pressed="false" onclick="setDayPreset('all')">يوميًا</button>
               </div>
             </div>
             <div class="days-picker-row" id="daysPicker">
@@ -652,10 +674,37 @@
     }
 
     // Day Pills
-    document.querySelectorAll('.day-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        pill.classList.toggle('active');
+
+    const presetLinks = document.querySelectorAll('.preset-link');
+
+    // mode === null means the days are a hand-picked mix, so no preset is highlighted.
+
+    function markActivePreset(mode) {
+
+      presetLinks.forEach(btn => {
+
+        const on = mode !== null && btn.getAttribute('data-preset') === mode;
+
+        btn.classList.toggle('active', on);
+
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+
       });
+
+    }
+
+    document.querySelectorAll('.day-pill').forEach(pill => {
+
+      pill.addEventListener('click', () => {
+
+        pill.classList.toggle('active');
+
+        // A hand-picked selection no longer matches a preset; no repeat equals `Once`.
+
+        markActivePreset(getSelectedDays().length === 0 ? 'once' : null);
+
+      });
+
     });
 
     function setDayPreset(mode) {
@@ -670,6 +719,7 @@
           pill.classList.remove('active');
         }
       });
+      markActivePreset(mode);
     }
 
     function getSelectedDays() {
@@ -894,7 +944,8 @@
       saveAlarms();
     }
 
-    // Initialize
+    // Initialize: the markup ships Mon-Fri selected, so Weekdays starts highlighted.
+    markActivePreset('weekdays');
     loadAlarms();
   </script>
 <div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">المزيد من الأدلة والمقالات على timerhaven.com</a></div>
