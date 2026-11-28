@@ -96,21 +96,20 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(8.dp))
             
             Text(
-                text = "Unlock all premium features",
+                text = "All 16 tools are free. Pro removes the ads and unlocks the premium themes.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(32.dp))
 
-            // Features List
-            FeatureItem("⏰ Unlimited Alarms & Smart Recurring Schedules")
-            FeatureItem("🧠 Math / Puzzle Dismiss (Guaranteed Wake-Up)")
-            FeatureItem("🎵 15+ Focus Soundscapes & Binaural Beats")
-            FeatureItem("📊 Advanced Productivity Analytics & Heatmaps")
-            FeatureItem("🎨 AMOLED Pitch Black Theme & Custom Icons")
-            FeatureItem("☁️ Encrypted Cloud Sync Across All Devices")
-            FeatureItem("🚫 100% Ad-Free Forever")
+            // Features List. Offer only what the app actually does: the banner ad
+            // is the one thing gated in WebViewActivity, and ThemeManager locks
+            // these three themes. Anything else here is a promise the Play
+            // listing and paying users cannot redeem.
+            FeatureItem("🚫 No banner ads, in any of the 16 tools")
+            FeatureItem("🎨 Premium themes: Dark Ocean, Midnight Purple and Forest Green")
+            FeatureItem("❤️ Supports independent development of TimerHaven")
 
             Spacer(modifier = Modifier.height(32.dp))
 
