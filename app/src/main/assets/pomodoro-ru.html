@@ -196,8 +196,31 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-nav-style">
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
+</style></head>
 <body>
+<a class="th-appback" href="index-ru.html" data-timerhaven="app-nav">← Назад в меню</a>
+
     <div class="page-wrap">
     <div class="text-center mb-4">
       <h1 style="margin-bottom:.25rem;">Таймер Помодоро</h1>
@@ -207,10 +230,7 @@
     <div class="center-row">
       <div aria-label="Таймер Помодоро" class="tool-card" role="region">
         <!-- Back to main menu (localized to Russian) -->
-        <a aria-label="Назад в главное меню" class="d-block mb-2" href="index.html" id="backLink"
-          style="text-decoration:none; color:#0d6efd; font-weight:600;">
-          ← Назад в главное меню
-        </a>
+        
         <!-- Replaced Apple icon with Pomodoro visuals -->
         <h3><span class="pomodoro-emoji" aria-hidden="true">🍅</span><i class="fa fa-stopwatch pomodoro-fa"
             aria-hidden="true"></i> Таймер Помодоро</h3>
@@ -243,14 +263,7 @@
             <label style="display:flex; align-items:center; gap:.35rem;"><input id="autoStartToggle" type="checkbox" />
               Автозапуск следующего периода</label>
           </div>
-          <details class="faq-section" style="margin-top:1rem;">
-            <summary style="font-weight:700; font-size:1rem;">Часто задаваемые вопросы</summary>
-            <ul style="padding-left:1.1rem; color:#374151;">
-              <li><b>Что такое Помодоро?</b> Метод продуктивности с циклами работы и отдыха.</li>
-              <li><b>Можно ли настроить таймер?</b> Да — подстройте длительности под себя.</li>
-              <li><b>Сохраняются ли сессии?</b> Нет — после перезагрузки всё сбрасывается.</li>
-            </ul>
-          </details>
+          
         </div>
       </div>
     </div>
@@ -269,7 +282,6 @@
               aria-label="Email address">
             <button type="submit" class="newsletter-button">Подписаться</button>
           </div>
-          <p id="newsletterMessage" style="display: none;"></p>
           <p class="newsletter-privacy">
             <small>Мы уважаем вашу конфиденциальность. Ознакомьтесь с нашей <a href="privacy.html">Политикой
                 конфиденциальности</a>.</small>
@@ -308,31 +320,8 @@
     
 
     <!-- SEO Content Section -->
-    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
-        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">ذ¢ذ°ذ¹ذ¼ذµر€ Pomodoro (ذںذ¾ذ¼ذ¾ذ´ذ¾ر€ذ¾)</h2>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">ذœذµر‚ذ¾ذ´ Pomodoro â€” رچر‚ذ¾ رپذ¸رپر‚ذµذ¼ذ° رƒذ؟ر€ذ°ذ²ذ»ذµذ½ذ¸رڈ ذ²ر€ذµذ¼ذµذ½ذµذ¼, ذ؛ذ¾ر‚ذ¾ر€ذ°رڈ ذ¸رپذ؟ذ¾ذ»رŒذ·رƒذµر‚ ر‚ذ°ذ¹ذ¼ذµر€ ذ´ذ»رڈ ذ´ذµذ»ذµذ½ذ¸رڈ ر€ذ°ذ±ذ¾ر‚ر‹ ذ½ذ° ذ¸ذ½ر‚ذµر€ذ²ذ°ذ»ر‹, ر‚ر€ذ°ذ´ذ¸ر†ذ¸ذ¾ذ½ذ½ذ¾ 25 ذ¼ذ¸ذ½رƒر‚, ر€ذ°ذ·ذ´ذµذ»ذµذ½ذ½ر‹ذµ ذ؛ذ¾ر€ذ¾ر‚ذ؛ذ¸ذ¼ذ¸ ذ؟ذµر€ذµر€ر‹ذ²ذ°ذ¼ذ¸.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
-            <div>
-                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">История</h3>
-                <p style="line-height: 1.7; color: #4b5563;">ذ ذ°ذ·ر€ذ°ذ±ذ¾ر‚ذ°ذ½ ذ¤ر€ذ°ذ½ر‡ذµرپذ؛ذ¾ ذ§ذ¸ر€ذ¸ذ»ذ»ذ¾ ذ² ذ؛ذ¾ذ½ر†ذµ 1980-ر… ذ³ذ¾ذ´ذ¾ذ². ذ§ذ¸ر€ذ¸ذ»ذ»ذ¾ ذ¸رپذ؟ذ¾ذ»رŒذ·ذ¾ذ²ذ°ذ» ذ؛رƒر…ذ¾ذ½ذ½ر‹ذ¹ ر‚ذ°ذ¹ذ¼ذµر€ ذ² ذ²ذ¸ذ´ذµ ذ؟ذ¾ذ¼ذ¸ذ´ذ¾ر€ذ° (ذ¸ر‚ذ°ذ»رŒرڈر½رپذ؛ذ¸ذ¹: pomodoro) ذ´ذ»رڈ رƒر‡ذµذ±ر‹ ذ² رƒذ½ذ¸ذ²ذµر€رپذ¸ر‚ذµر‚ذµ ذ¸ ذ±ذ¾ر€رŒذ±ر‹ رپ ذ²ر‹ذ³ذ¾ر€ذ°ذ½ذ¸ذµذ¼.</p>
-            </div>
-            <div>
-                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Как пользоваться</h3>
-                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>ذ’ر‹ذ±ذµر€ذ¸ر‚ذµ ذ·ذ°ذ´ذ°ر‡رƒ, ذ؛ذ¾ر‚ذ¾ر€رƒرژ ذ½رƒذ¶ذ½ذ¾ ذ²ر‹ذ؟ذ¾ذ»ذ½ذ¸ر‚رŒ.</li><li>ذ£رپر‚ذ°ذ½ذ¾ذ²ذ¸ر‚ذµ ر‚ذ°ذ¹ذ¼ذµر€ ذ½ذ° 25 ذ¼ذ¸ذ½رƒر‚.</li><li>ذکذ½ر‚ذµذ½رپذ¸ذ²ذ½ذ¾ ر€ذ°ذ±ذ¾ر‚ذ°ذ¹ر‚ذµ ذ½ذ°ذ´ ذ·ذ°ذ´ذ°ر‡ذµذ¹, ذ؟ذ¾ذ؛ذ° ذ½ذµ ذ؟ر€ذ¾ذ·ذ²ذµذ½ذ¸ر‚ ر‚ذ°ذ¹ذ¼ذµر€.</li><li>ذ،ذ´ذµذ»ذ°ذ¹ر‚ذµ ذ؟ذµر€ذµر€ر‹ذ² ذ½ذ° 5 ذ¼ذ¸ذ½رƒر‚.</li><li>ذںذ¾رپذ»ذµ ذ؛ذ°ذ¶ذ´ر‹ر… ر‡ذµر‚ر‹ر€ذµر… 'ذ؟ذ¾ذ¼ذ¾ذ´ذ¾ر€ذ¾' رپذ´ذµذ»ذ°ذ¹ر‚ذµ ذ´ذ»ذ¸ر‚ذµذ»رŒذ½ر‹ذ¹ ذ؟ذµر€ذµر€ر‹ذ² ذ½ذ° 15-30 ذ¼ذ¸ذ½رƒر‚.</li></ul>
-            </div>
-        </div>
-        <pre style="display:none">Pro Tip Section</pre>
-        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
-            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
-            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"ذکرپذ؟ذ¾ذ»رŒذ·رƒذ¹ر‚ذµ ذ؟ذµر€ذµر€ر‹ذ²ر‹, ر‡ر‚ذ¾ذ±ر‹ ذ؟ذ¾ذ´ذ²ذ¸ذ³ذ°ر‚رŒرپرڈ ذ¸ذ»ذ¸ ذ؟ذ¾ذ؟ذ¸ر‚رŒ ذ²ذ¾ذ´ر‹ â€” رچر‚ذ¾ ذ؟ر€ذµذ´ذ¾ر‚ذ²ر€ذ°ر‚ذ¸ر‚ رƒذ¼رپر‚ذ²ذµذ½ذ½رƒرژ رƒرپر‚ذ°ذ»ذ¾رپر‚رŒ ذ¸ رپذ¾ر…ر€ذ°ذ½ذ¸ر‚ ذ؛ذ¾ذ½ر†ذµذ½ر‚ر€ذ°ر†ذ¸رژ."</p>
-        </div>
-        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
-            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Больше бесплатных инструментов</h4>
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Таймер задач</a> <a href="stopwatch-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Секуندوмер</a> <a href="pomodoro-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Помодоро</a> <a href="unit-converter-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Конвертер единиц</a> <a href="weather-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Погода</a> <a href="world-clock-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Мировые часы</a> <a href="calendar-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Календарь</a> <a href="clipboard-manager-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Буфер обмена</a> <a href="countdown-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Обратный отсчет</a> <a href="currency-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Валюта</a> <a href="focus-music-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Музыка Фокус</a> <a href="habit-tracker-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Привычки</a> <a href="meeting-planner-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Встречи</a> <a href="notes-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Заметки</a> <a href="password-generator-ru.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Пароли</a></div>
-        </div>
-    </section>
     
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Больше руководств и статей на timerhaven.com</a></div>
+    
 </footer>
   </div>
   <script>
@@ -427,24 +416,5 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
-</style>
-<nav class="th-appnav" data-timerhaven="app-nav">
-  <button type="button" id="th-appnav-back">← Назад</button>
-  <a href="index-ru.html" id="th-appnav-home">🏠 Домой</a>
-</nav>
-<script data-timerhaven="app-nav-script">
-(function () {
-  var home = "index-ru.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
-  });
-})();
-</script>
 </body>
 </html>

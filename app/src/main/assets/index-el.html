@@ -669,7 +669,24 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-launcher">
+  .app-promo-banner,.hero-app-promo,#header-subtitle,#header-desc,
+  .tools-heading,.tools-subheading,.tool-filter-wrapper,.tool-search-box,
+  .app-promo-section,.main-site-footer,.main-header h1{display:none !important}
+  html,body{margin:0 !important;padding:0 !important;background:#f8fafc !important}
+  .main-header{margin:0 !important;padding:0 !important;background:none !important;min-height:0 !important}
+  main,#tools-section{margin:0 !important;padding:0 !important}
+  .language-select{justify-content:flex-end !important;margin:6px 10px 6px !important;padding:0 !important;gap:4px !important}
+  .language-select label{display:none !important}
+  .language-select select{font-size:.78rem !important;padding:2px 6px !important;min-height:0 !important}
+  #tools.tool-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5px !important;max-width:none !important;margin:0 !important;padding:0 8px 8px !important}
+  #tools .menu-card{min-height:0 !important;height:auto !important;padding:7px 9px !important;border-radius:8px !important;border:1px solid #e2e8f0 !important;background:#fff !important;box-shadow:none !important;text-align:left !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:8px !important}
+  #tools .menu-card:hover{transform:none !important;box-shadow:none !important;border-color:#e2e8f0 !important}
+  #tools .menu-card .menu-description{display:none !important}
+  #tools .menu-card .menu-icon{font-size:.95rem !important;line-height:1 !important;padding:0 !important;margin:0 !important;background:none !important;color:#185a9d !important;width:18px !important;text-align:center !important}
+  #tools .menu-card .menu-icon img,#tools .menu-card .menu-icon .pomodoro-emoji{display:none !important}
+  #tools .menu-card .menu-title{font-size:.78rem !important;line-height:1.2 !important;margin:0 !important;color:#1e293b !important}
+</style></head>
 
 <body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="50">
   <div class="app-promo-banner" id="smart-app-banner">
@@ -840,7 +857,6 @@
   
 <footer class="main-site-footer">
 {% include "partials/main-footer.njk" %}
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Περισσότεροι οδηγοί και άρθρα στο timerhaven.com</a></div>
 </footer>
   <style>
     .main-site-footer {
@@ -1980,7 +1996,51 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
-</body>
+<script data-timerhaven="app-launcher-sort">
+(function () {
+  var grid = document.getElementById('tools');
+  if (!grid) return;
+  var lang = document.documentElement.lang || 'en';
+  function label(card) {
+    var t = card.querySelector('.menu-title');
+    return ((t && t.textContent) || '').trim();
+  }
+  function sort() {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.menu-card'));
+    if (cards.length < 2) return;
+    var ready = true;
+    for (var i = 0; i < cards.length; i++) if (!label(cards[i])) { ready = false; break; }
+    if (!ready) return;
+    var sorted = cards.slice().sort(function (a, b) {
+      return label(a).localeCompare(label(b), lang, { sensitivity: 'base', numeric: true });
+    });
+    var moved = false;
+    for (var j = 0; j < cards.length; j++) if (sorted[j] !== cards[j]) { moved = true; break; }
+    if (!moved) return;
+    var frag = document.createDocumentFragment();
+    sorted.forEach(function (c) { frag.appendChild(c); });
+    grid.appendChild(frag);
+  }
+  sort();
+  var tries = 0;
+  var timer = setInterval(function () {
+    sort();
+    if (++tries > 40) clearInterval(timer);
+  }, 120);
+  document.addEventListener('DOMContentLoaded', sort);
+  window.addEventListener('load', sort);
+  // The language picker swaps the titles in place rather than reloading, so the
+  // order has to follow every new set of names - English "Alarm Clock" sorts
+  // under A, Greek "Ξυπνητήρι" under Ξ.
+  if (window.MutationObserver) {
+    var pending = null;
+    new MutationObserver(function () {
+      if (pending) clearTimeout(pending);
+      pending = setTimeout(sort, 150);
+    }).observe(grid, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script></body>
 
 </html>
 

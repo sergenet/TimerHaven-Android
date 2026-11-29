@@ -66,4 +66,21 @@
     <string name="footer_privacy">Απόρρητο</string>
     <string name="footer_contact">Επικοινωνία</string>
     <string name="footer_credit">Δημιουργήθηκε από sergenet | Συνεργάτης Amazon</string>
+    <string name="tool_alarm_title">Ξυπνητήρι</string>
+    <string name="tool_alarm_short">Ξυπνητήρι</string>
+    <string name="tool_pomodoro_short">Pomodoro</string>
+    <string name="tool_countdown_short">Αντίστροφη</string>
+    <string name="tool_stopwatch_short">Χρονόμετρο</string>
+    <string name="tool_task_short">Εργασίες</string>
+    <string name="tool_calendar_short">Ημερολόγιο</string>
+    <string name="tool_habit_short">Συνήθειες</string>
+    <string name="tool_meeting_short">Συνάντηση</string>
+    <string name="tool_clipboard_short">Πρόχειρο</string>
+    <string name="tool_focus_short">Μουσική</string>
+    <string name="tool_notes_short">Σημειώσεις</string>
+    <string name="tool_currency_short">Νόμισμα</string>
+    <string name="tool_password_short">Κωδικοί</string>
+    <string name="tool_unit_short">Μονάδες</string>
+    <string name="tool_weather_short">Καιρός</string>
+    <string name="tool_world_short">Ρολόι</string>
 </resources>

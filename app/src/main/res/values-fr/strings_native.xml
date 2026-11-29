@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_pin_tool">Épingler l’outil à l’écran d’accueil</string>
+    <string name="action_pomodoro_widget">Ajouter le widget Pomodoro</string>
+    <string name="pin_tool_dialog_title">Quel outil doit avoir sa propre icône ?</string>
+    <string name="widget_needs_android8">Les widgets nécessitent Android 8 ou une version plus récente. Maintenez plutôt l’écran d’accueil enfoncé.</string>
+    <string name="widget_add_manually">Maintenez l’écran d’accueil enfoncé et choisissez Widgets pour ajouter le widget Pomodoro.</string>
+    <string name="pin_confirm">Confirmez « Ajouter à l’écran d’accueil » pour garder %1$s à portée de main.</string>
+    <string name="pin_unsupported">Ce lanceur ne prend pas en charge l’ajout de raccourcis. Appuyez longuement sur l’icône Timer Haven pour un accès rapide.</string>
+    <string name="pin_failed">Impossible d’ajouter le raccourci sur cet appareil.</string>
+    <string name="action_upgrade">Passer à Pro</string>
+    <string name="action_settings">Paramètres</string>
+    <string name="dialog_cancel">Annuler</string>
+</resources>

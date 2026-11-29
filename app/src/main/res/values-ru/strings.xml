@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">TimerHaven</string>
+    <string name="tool_alarm_title">Будильник</string>
+    <string name="tool_alarm_short">Будильник</string>
+    <string name="tool_pomodoro_title">Таймер Помодоро</string>
+    <string name="tool_pomodoro_short">Помодоро</string>
+    <string name="tool_countdown_title">Таймер обратного отсчёта</string>
+    <string name="tool_countdown_short">Отсчёт</string>
+    <string name="tool_stopwatch_title">Секундомер</string>
+    <string name="tool_stopwatch_short">Секундомер</string>
+    <string name="tool_task_title">Таймер задач</string>
+    <string name="tool_task_short">Задачи</string>
+    <string name="tool_calendar_title">Календарь</string>
+    <string name="tool_calendar_short">Календарь</string>
+    <string name="tool_habit_title">Трекер привычек</string>
+    <string name="tool_habit_short">Привычки</string>
+    <string name="tool_meeting_title">Планировщик встреч</string>
+    <string name="tool_meeting_short">Встречи</string>
+    <string name="tool_clipboard_title">Менеджер буфера обмена</string>
+    <string name="tool_clipboard_short">Буфер</string>
+    <string name="tool_focus_title">Музыка для концентрации</string>
+    <string name="tool_focus_short">Музыка</string>
+    <string name="tool_notes_title">Заметки</string>
+    <string name="tool_notes_short">Заметки</string>
+    <string name="tool_currency_title">Конвертер валют</string>
+    <string name="tool_currency_short">Валюты</string>
+    <string name="tool_password_title">Генератор паролей</string>
+    <string name="tool_password_short">Пароли</string>
+    <string name="tool_unit_title">Конвертер единиц</string>
+    <string name="tool_unit_short">Единицы</string>
+    <string name="tool_weather_title">Погода</string>
+    <string name="tool_weather_short">Погода</string>
+    <string name="tool_world_title">Мировые часы</string>
+    <string name="tool_world_short">Часы</string>
 </resources>

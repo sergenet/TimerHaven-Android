@@ -208,8 +208,31 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-nav-style">
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
+</style></head>
 <body>
+<a class="th-appback" href="index.html" data-timerhaven="app-nav">← Back to menu</a>
+
   <div class="pricing-wrapper">
     <div class="pricing-header">
       <h1 class="pricing-heading">Simple, Transparent Pricing</h1>
@@ -236,7 +259,7 @@
           </ul>
         </div>
 
-        <a href="index.html" class="plan-btn plan-btn-outline">Use Free Tools</a>
+        
       </div>
 
       <!-- Pro Plan -->
@@ -278,31 +301,11 @@
       </div>
 
       <div class="text-center mt-4">
-        <a href="index.html" class="back-btn"><i class="fa fa-arrow-left"></i> Back to TimerHaven Home</a>
+        
       </div>
     </div>
   </div>
 
   
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">More guides and articles on timerhaven.com</a></div>
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
-</style>
-<nav class="th-appnav" data-timerhaven="app-nav">
-  <button type="button" id="th-appnav-back">← Back</button>
-  <a href="index.html" id="th-appnav-home">🏠 Home</a>
-</nav>
-<script data-timerhaven="app-nav-script">
-(function () {
-  var home = "index.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
-  });
-})();
-</script>
 </body>
 </html>

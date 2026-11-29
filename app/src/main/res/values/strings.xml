@@ -66,4 +66,21 @@
     <string name="footer_contact">Contact</string>
     <string name="footer_credit">Built by sergenet | Amazon Partner</string>
     <string name="pomodoro_widget_description">Run a Pomodoro session from your home screen.</string>
+    <string name="tool_alarm_title">Alarm Clock</string>
+    <string name="tool_alarm_short">Alarm</string>
+    <string name="tool_pomodoro_short">Pomodoro</string>
+    <string name="tool_countdown_short">Countdown</string>
+    <string name="tool_stopwatch_short">Stopwatch</string>
+    <string name="tool_task_short">Task</string>
+    <string name="tool_calendar_short">Calendar</string>
+    <string name="tool_habit_short">Habits</string>
+    <string name="tool_meeting_short">Meeting</string>
+    <string name="tool_clipboard_short">Clipboard</string>
+    <string name="tool_focus_short">Focus</string>
+    <string name="tool_notes_short">Notes</string>
+    <string name="tool_currency_short">Currency</string>
+    <string name="tool_password_short">Passwords</string>
+    <string name="tool_unit_short">Units</string>
+    <string name="tool_weather_short">Weather</string>
+    <string name="tool_world_short">World Clock</string>
 </resources>

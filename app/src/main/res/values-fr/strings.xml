@@ -1,0 +1,34 @@
+<resources>
+    <string name="tool_alarm_title">Réveil</string>
+    <string name="tool_alarm_short">Réveil</string>
+    <string name="tool_pomodoro_title">Minuteur Pomodoro</string>
+    <string name="tool_pomodoro_short">Pomodoro</string>
+    <string name="tool_countdown_title">Minuteur de compte à rebours</string>
+    <string name="tool_countdown_short">Compte à rebours</string>
+    <string name="tool_stopwatch_title">Chronomètre</string>
+    <string name="tool_stopwatch_short">Chrono</string>
+    <string name="tool_task_title">Minuteur de tâches</string>
+    <string name="tool_task_short">Tâches</string>
+    <string name="tool_calendar_title">Calendrier</string>
+    <string name="tool_calendar_short">Calendrier</string>
+    <string name="tool_habit_title">Suivi d’habitudes</string>
+    <string name="tool_habit_short">Habitudes</string>
+    <string name="tool_meeting_title">Planificateur de réunions</string>
+    <string name="tool_meeting_short">Réunion</string>
+    <string name="tool_clipboard_title">Gestionnaire de presse-papiers</string>
+    <string name="tool_clipboard_short">Presse-papiers</string>
+    <string name="tool_focus_title">Musique de concentration</string>
+    <string name="tool_focus_short">Musique</string>
+    <string name="tool_notes_title">Notes</string>
+    <string name="tool_notes_short">Notes</string>
+    <string name="tool_currency_title">Convertisseur de devises</string>
+    <string name="tool_currency_short">Devises</string>
+    <string name="tool_password_title">Générateur de mots de passe</string>
+    <string name="tool_password_short">Mots de passe</string>
+    <string name="tool_unit_title">Convertisseur d’unités</string>
+    <string name="tool_unit_short">Unités</string>
+    <string name="tool_weather_title">Météo</string>
+    <string name="tool_weather_short">Météo</string>
+    <string name="tool_world_title">Horloge mondiale</string>
+    <string name="tool_world_short">Horloge</string>
+</resources>

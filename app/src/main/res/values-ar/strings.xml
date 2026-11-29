@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">TimerHaven</string>
+    <string name="tool_alarm_title">المنبه</string>
+    <string name="tool_alarm_short">المنبه</string>
+    <string name="tool_pomodoro_title">مؤقت بومودورو</string>
+    <string name="tool_pomodoro_short">بومودورو</string>
+    <string name="tool_countdown_title">مؤقت العد التنازلي</string>
+    <string name="tool_countdown_short">العد التنازلي</string>
+    <string name="tool_stopwatch_title">ساعة توقيت</string>
+    <string name="tool_stopwatch_short">ساعة توقيت</string>
+    <string name="tool_task_title">مؤقت المهام</string>
+    <string name="tool_task_short">المهام</string>
+    <string name="tool_calendar_title">التقويم</string>
+    <string name="tool_calendar_short">التقويم</string>
+    <string name="tool_habit_title">متتبع العادات</string>
+    <string name="tool_habit_short">العادات</string>
+    <string name="tool_meeting_title">مخطط الاجتماعات</string>
+    <string name="tool_meeting_short">اجتماع</string>
+    <string name="tool_clipboard_title">مدير الحافظة</string>
+    <string name="tool_clipboard_short">الحافظة</string>
+    <string name="tool_focus_title">موسيقى التركيز</string>
+    <string name="tool_focus_short">موسيقى</string>
+    <string name="tool_notes_title">ملاحظات</string>
+    <string name="tool_notes_short">ملاحظات</string>
+    <string name="tool_currency_title">محول العملات</string>
+    <string name="tool_currency_short">العملات</string>
+    <string name="tool_password_title">مولد كلمات المرور</string>
+    <string name="tool_password_short">كلمات المرور</string>
+    <string name="tool_unit_title">محول الوحدات</string>
+    <string name="tool_unit_short">الوحدات</string>
+    <string name="tool_weather_title">الطقس</string>
+    <string name="tool_weather_short">الطقس</string>
+    <string name="tool_world_title">ساعة عالمية</string>
+    <string name="tool_world_short">ساعة عالمية</string>
 </resources>

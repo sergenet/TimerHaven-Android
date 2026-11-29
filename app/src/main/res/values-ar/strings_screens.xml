@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الإعدادات -->
+    <string name="settings_back">→ رجوع</string>
+    <string name="settings_theme_heading">المظهر</string>
+    <string name="settings_cloud_sync">المزامنة السحابية</string>
+    <string name="settings_sign_in_desc">سجّل الدخول لتبقى ملاحظاتك والحافظة والعادات والتقويم كما هي على كل أجهزتك.</string>
+    <string name="settings_sign_in">تسجيل الدخول</string>
+    <string name="settings_sync_pro_only_short">المزامنة مشمولة في Pro.</string>
+    <string name="settings_signed_in_as">مسجّل الدخول باسم %1$s</string>
+    <string name="settings_sync_on">المزامنة السحابية مفعّلة. تُحفظ تغييراتك في حسابك فور إجرائها.</string>
+    <string name="settings_sync_needs_pro">المزامنة السحابية تتطلب Pro. أنت مسجّل الدخول؛ قم بالترقية لتفعيلها.</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_toast_signed_out">تم تسجيل الخروج. المزامنة السحابية متوقفة على هذا الجهاز.</string>
+    <string name="settings_toast_theme_applied">تم تطبيق المظهر! أعد تشغيل التطبيق لرؤية التغييرات.</string>
+
+    <!-- المظاهر -->
+    <string name="theme_default">الافتراضي</string>
+    <string name="theme_dark_ocean">المحيط الداكن</string>
+    <string name="theme_midnight_purple">البنفسجي الليلي</string>
+    <string name="theme_forest_green">الأخضر الغابي</string>
+
+    <!-- تسجيل الدخول / إنشاء حساب -->
+    <string name="auth_welcome">مرحبًا بك في TimerHaven Pro</string>
+    <string name="auth_email">البريد الإلكتروني</string>
+    <string name="auth_password">كلمة المرور</string>
+    <string name="auth_sign_in_action">تسجيل الدخول</string>
+    <string name="auth_switch_to_sign_up">ليس لديك حساب؟ إنشاء حساب</string>
+    <string name="auth_create_title">أنشئ حسابك</string>
+    <string name="auth_password_min">كلمة المرور (6 أحرف على الأقل)</string>
+    <string name="auth_confirm_password">تأكيد كلمة المرور</string>
+    <string name="auth_create_action">إنشاء حساب</string>
+    <string name="auth_switch_to_sign_in">لديك حساب بالفعل؟ تسجيل الدخول</string>
+    <string name="auth_err_enter_credentials">يرجى إدخال البريد الإلكتروني وكلمة المرور</string>
+    <string name="auth_err_password_short">يجب ألا تقل كلمة المرور عن 6 أحرف</string>
+    <string name="auth_toast_signed_in">تم تسجيل الدخول. المزامنة السحابية جاهزة.</string>
+    <string name="auth_toast_signed_up">تم إنشاء الحساب. المزامنة السحابية جاهزة.</string>
+    <string name="auth_err_sign_in">فشل تسجيل الدخول: %1$s</string>
+    <string name="auth_err_sign_up">فشل إنشاء الحساب: %1$s</string>
+
+    <!-- Paywall -->
+    <string name="paywall_toast_welcome">مرحبًا بك في TimerHaven Pro!</string>
+    <string name="paywall_intro">الأدوات الست عشرة كلها مجانية. يزيل Pro الإعلانات ويفتح المظاهر المميزة.</string>
+    <string name="paywall_feature_ads">🚫 لا إعلانات بانر في أي من الأدوات الست عشرة</string>
+    <string name="paywall_feature_themes">🎨 مظاهر مميزة: المحيط الداكن والبنفسجي الليلي والأخضر الغابي</string>
+    <string name="paywall_feature_support">❤️ يدعم التطوير المستقل لـ TimerHaven</string>
+    <string name="paywall_plan_annual">سنوي</string>
+    <string name="paywall_period_year">سنويًا</string>
+    <!-- No trailing "!" here: in RTL it reorders in front of the number and reads wrong. -->
+    <string name="paywall_savings">وفّر 30%</string>
+    <string name="paywall_plan_monthly">شهري</string>
+    <string name="paywall_period_month">شهريًا</string>
+    <string name="paywall_subscribe">اشترك الآن</string>
+    <string name="paywall_maybe_later">ربما لاحقًا</string>
+
+    <!-- الدفع -->
+    <string name="billing_err_canceled">تم إلغاء الشراء</string>
+    <string name="billing_err_failed">فشل الشراء. يرجى المحاولة مرة أخرى.</string>
+    <string name="billing_err_product_not_found">لم يتم العثور على المنتج</string>
+    <string name="billing_err_load_details">تعذّر تحميل تفاصيل المنتج</string>
+    <string name="billing_err_no_offer">لا يوجد عرض اشتراك متاح</string>
+    <string name="billing_err_complete">تعذّر إتمام الشراء</string>
+</resources>

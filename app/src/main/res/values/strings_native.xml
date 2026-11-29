@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Native chrome drawn around the WebView. The page's own language picker drives these, so they
+  are looked up through NativeLocale rather than the device locale.
+-->
+<resources>
+    <string name="action_pin_tool">Pin tool to home screen</string>
+    <string name="action_pomodoro_widget">Add Pomodoro widget</string>
+    <string name="pin_tool_dialog_title">Which tool should get its own icon?</string>
+    <string name="widget_needs_android8">Widgets need Android 8 or newer. Long-press your home screen instead.</string>
+    <string name="widget_add_manually">Long-press your home screen and pick Widgets to add the Pomodoro widget.</string>
+    <string name="pin_confirm">Confirm “Add to home screen” to keep %1$s one tap away.</string>
+    <string name="pin_unsupported">This launcher doesn’t support adding shortcuts. Long-press the Timer Haven icon for quick access.</string>
+    <string name="pin_failed">Couldn’t add the shortcut on this device.</string>
+    <string name="action_upgrade">Upgrade to Pro</string>
+    <string name="action_settings">Settings</string>
+    <string name="dialog_cancel">Cancel</string>
+</resources>

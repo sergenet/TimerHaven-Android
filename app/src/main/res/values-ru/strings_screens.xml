@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Настройки -->
+    <string name="settings_back">← Назад</string>
+    <string name="settings_theme_heading">Тема</string>
+    <string name="settings_cloud_sync">Облачная синхронизация</string>
+    <string name="settings_sign_in_desc">Войдите, чтобы заметки, буфер обмена, привычки и календарь были одинаковыми на всех устройствах.</string>
+    <string name="settings_sign_in">Войти</string>
+    <string name="settings_sync_pro_only_short">Синхронизация входит в Pro.</string>
+    <string name="settings_signed_in_as">Вы вошли как %1$s</string>
+    <string name="settings_sync_on">Облачная синхронизация включена. Изменения сразу сохраняются в вашем аккаунте.</string>
+    <string name="settings_sync_needs_pro">Для облачной синхронизации нужен Pro. Вы вошли в аккаунт; оформите подписку, чтобы включить её.</string>
+    <string name="settings_sign_out">Выйти</string>
+    <string name="settings_toast_signed_out">Вы вышли. Облачная синхронизация на этом устройстве отключена.</string>
+    <string name="settings_toast_theme_applied">Тема применена! Перезапустите приложение, чтобы увидеть изменения.</string>
+
+    <!-- Темы -->
+    <string name="theme_default">По умолчанию</string>
+    <string name="theme_dark_ocean">Тёмный океан</string>
+    <string name="theme_midnight_purple">Полночный фиолетовый</string>
+    <string name="theme_forest_green">Лесной зелёный</string>
+
+    <!-- Вход / регистрация -->
+    <string name="auth_welcome">Добро пожаловать в TimerHaven Pro</string>
+    <string name="auth_email">Эл. почта</string>
+    <string name="auth_password">Пароль</string>
+    <string name="auth_sign_in_action">Войти</string>
+    <string name="auth_switch_to_sign_up">Нет аккаунта? Зарегистрироваться</string>
+    <string name="auth_create_title">Создание аккаунта</string>
+    <string name="auth_password_min">Пароль (не менее 6 символов)</string>
+    <string name="auth_confirm_password">Подтвердите пароль</string>
+    <string name="auth_create_action">Создать аккаунт</string>
+    <string name="auth_switch_to_sign_in">Уже есть аккаунт? Войти</string>
+    <string name="auth_err_enter_credentials">Введите эл. почту и пароль</string>
+    <string name="auth_err_password_short">Пароль должен содержать не менее 6 символов</string>
+    <string name="auth_toast_signed_in">Вы вошли. Облачная синхронизация готова.</string>
+    <string name="auth_toast_signed_up">Аккаунт создан. Облачная синхронизация готова.</string>
+    <string name="auth_err_sign_in">Не удалось войти: %1$s</string>
+    <string name="auth_err_sign_up">Не удалось зарегистрироваться: %1$s</string>
+
+    <!-- Paywall -->
+    <string name="paywall_toast_welcome">Добро пожаловать в TimerHaven Pro!</string>
+    <string name="paywall_intro">Все 16 инструментов бесплатны. Pro убирает рекламу и открывает премиальные темы.</string>
+    <string name="paywall_feature_ads">🚫 Без баннерной рекламы во всех 16 инструментах</string>
+    <string name="paywall_feature_themes">🎨 Премиальные темы: Тёмный океан, Полночный фиолетовый и Лесной зелёный</string>
+    <string name="paywall_feature_support">❤️ Поддерживает независимую разработку TimerHaven</string>
+    <string name="paywall_plan_annual">Годовая</string>
+    <string name="paywall_period_year">в год</string>
+    <string name="paywall_savings">Экономия 30 %!</string>
+    <string name="paywall_plan_monthly">Месячная</string>
+    <string name="paywall_period_month">в месяц</string>
+    <string name="paywall_subscribe">Оформить подписку</string>
+    <string name="paywall_maybe_later">Может быть позже</string>
+
+    <!-- Платежи -->
+    <string name="billing_err_canceled">Покупка отменена</string>
+    <string name="billing_err_failed">Не удалось совершить покупку. Попробуйте ещё раз.</string>
+    <string name="billing_err_product_not_found">Товар не найден</string>
+    <string name="billing_err_load_details">Не удалось загрузить данные товара</string>
+    <string name="billing_err_no_offer">Предложение подписки недоступно</string>
+    <string name="billing_err_complete">Не удалось завершить покупку</string>
+</resources>

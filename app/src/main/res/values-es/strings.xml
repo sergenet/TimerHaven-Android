@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">TimerHaven</string>
+    <string name="tool_alarm_title">Despertador</string>
+    <string name="tool_alarm_short">Alarma</string>
+    <string name="tool_pomodoro_title">Temporizador Pomodoro</string>
+    <string name="tool_pomodoro_short">Pomodoro</string>
+    <string name="tool_countdown_title">Temporizador de cuenta regresiva</string>
+    <string name="tool_countdown_short">Cuenta regresiva</string>
+    <string name="tool_stopwatch_title">Cronómetro</string>
+    <string name="tool_stopwatch_short">Cronómetro</string>
+    <string name="tool_task_title">Temporizador de tareas</string>
+    <string name="tool_task_short">Tareas</string>
+    <string name="tool_calendar_title">Calendario</string>
+    <string name="tool_calendar_short">Calendario</string>
+    <string name="tool_habit_title">Rastreador de hábitos</string>
+    <string name="tool_habit_short">Hábitos</string>
+    <string name="tool_meeting_title">Planificador de reuniones</string>
+    <string name="tool_meeting_short">Reunión</string>
+    <string name="tool_clipboard_title">Administrador del portapapeles</string>
+    <string name="tool_clipboard_short">Portapapeles</string>
+    <string name="tool_focus_title">Música de concentración</string>
+    <string name="tool_focus_short">Música</string>
+    <string name="tool_notes_title">Notas</string>
+    <string name="tool_notes_short">Notas</string>
+    <string name="tool_currency_title">Convertidor de moneda</string>
+    <string name="tool_currency_short">Moneda</string>
+    <string name="tool_password_title">Generador de contraseñas</string>
+    <string name="tool_password_short">Contraseñas</string>
+    <string name="tool_unit_title">Convertidor de unidades</string>
+    <string name="tool_unit_short">Unidades</string>
+    <string name="tool_weather_title">Clima</string>
+    <string name="tool_weather_short">Clima</string>
+    <string name="tool_world_title">Reloj mundial</string>
+    <string name="tool_world_short">Reloj</string>
 </resources>

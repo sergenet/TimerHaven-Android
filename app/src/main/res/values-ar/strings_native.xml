@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_pin_tool">تثبيت الأداة على الشاشة الرئيسية</string>
+    <string name="action_pomodoro_widget">إضافة أداة Pomodoro</string>
+    <string name="pin_tool_dialog_title">أي أداة يجب أن تحصل على أيقونة خاصة بها؟</string>
+    <string name="widget_needs_android8">تحتاج الأدوات إلى Android 8 أو أحدث. اضغط مع الاستمرار على الشاشة الرئيسية بدلاً من ذلك.</string>
+    <string name="widget_add_manually">اضغط مع الاستمرار على الشاشة الرئيسية واختر الأدوات لإضافة أداة Pomodoro.</string>
+    <string name="pin_confirm">أكّد «إضافة إلى الشاشة الرئيسية» ليبقى %1$s على بُعد لمسة واحدة.</string>
+    <string name="pin_unsupported">هذا المشغّل لا يدعم إضافة الاختصارات. اضغط مطولًا على أيقونة Timer Haven للوصول السريع.</string>
+    <string name="pin_failed">تعذّرت إضافة الاختصار على هذا الجهاز.</string>
+    <string name="action_upgrade">الترقية إلى Pro</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="dialog_cancel">إلغاء</string>
+</resources>

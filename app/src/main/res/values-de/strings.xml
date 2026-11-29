@@ -1,3 +1,35 @@
 <resources>
     <string name="app_name">TimerHaven</string>
+    <string name="tool_alarm_title">Wecker</string>
+    <string name="tool_alarm_short">Wecker</string>
+    <string name="tool_pomodoro_title">Pomodoro-Timer</string>
+    <string name="tool_pomodoro_short">Pomodoro</string>
+    <string name="tool_countdown_title">Countdown-Timer</string>
+    <string name="tool_countdown_short">Countdown</string>
+    <string name="tool_stopwatch_title">Stoppuhr</string>
+    <string name="tool_stopwatch_short">Stoppuhr</string>
+    <string name="tool_task_title">Aufgaben-Timer</string>
+    <string name="tool_task_short">Aufgaben</string>
+    <string name="tool_calendar_title">Kalender</string>
+    <string name="tool_calendar_short">Kalender</string>
+    <string name="tool_habit_title">Gewohnheits-Tracker</string>
+    <string name="tool_habit_short">Gewohnheiten</string>
+    <string name="tool_meeting_title">Meeting-Planer</string>
+    <string name="tool_meeting_short">Meeting</string>
+    <string name="tool_clipboard_title">Zwischenablage-Manager</string>
+    <string name="tool_clipboard_short">Zwischenablage</string>
+    <string name="tool_focus_title">Konzentrationsmusik</string>
+    <string name="tool_focus_short">Musik</string>
+    <string name="tool_notes_title">Notizen</string>
+    <string name="tool_notes_short">Notizen</string>
+    <string name="tool_currency_title">Währungsrechner</string>
+    <string name="tool_currency_short">Währung</string>
+    <string name="tool_password_title">Passwortgenerator</string>
+    <string name="tool_password_short">Passwörter</string>
+    <string name="tool_unit_title">Einheitenrechner</string>
+    <string name="tool_unit_short">Einheiten</string>
+    <string name="tool_weather_title">Wetter</string>
+    <string name="tool_weather_short">Wetter</string>
+    <string name="tool_world_title">Weltuhr</string>
+    <string name="tool_world_short">Weltuhr</string>
 </resources>

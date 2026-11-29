@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_pin_tool">Fijar herramienta en la pantalla de inicio</string>
+    <string name="action_pomodoro_widget">Añadir widget Pomodoro</string>
+    <string name="pin_tool_dialog_title">¿Qué herramienta debería tener su propio icono?</string>
+    <string name="widget_needs_android8">Los widgets necesitan Android 8 o posterior. En su lugar, mantén pulsada la pantalla de inicio.</string>
+    <string name="widget_add_manually">Mantén pulsada la pantalla de inicio y elige Widgets para añadir el widget Pomodoro.</string>
+    <string name="pin_confirm">Confirma «Añadir a la pantalla de inicio» para tener %1$s a un toque.</string>
+    <string name="pin_unsupported">Este lanzador no admite añadir accesos directos. Mantén pulsado el icono de Timer Haven para acceder rápido.</string>
+    <string name="pin_failed">No se pudo añadir el acceso directo en este dispositivo.</string>
+    <string name="action_upgrade">Mejorar a Pro</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="dialog_cancel">Cancelar</string>
+</resources>

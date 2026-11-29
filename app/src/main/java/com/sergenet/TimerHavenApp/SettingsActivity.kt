@@ -1,5 +1,6 @@
 package com.sergenet.TimerHavenApp
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
@@ -18,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -49,6 +51,15 @@ class SettingsActivity : ComponentActivity() {
         refreshAccount()
     }
 
+    /**
+     * Compose resolves every string from this activity's resources, so the language picked on the
+     * page has to be applied to the activity itself. Without this the whole screen stayed English
+     * for a user running the app in Greek.
+     */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(NativeLocale.context(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         auth = Firebase.auth
@@ -69,14 +80,22 @@ class SettingsActivity : ComponentActivity() {
                         auth.signOut()
                         accountChanged = true
                         refreshAccount()
-                        Toast.makeText(this, "Signed out. Cloud sync is off on this device.", Toast.LENGTH_LONG).show()
+                        Toast.makeText(
+                            this,
+                            NativeLocale.string(this, R.string.settings_toast_signed_out),
+                            Toast.LENGTH_LONG
+                        ).show()
                     },
                     onUpgrade = {
                         startActivity(Intent(this, PaywallActivity::class.java))
                     },
                     onThemeSelected = { themeId ->
                         if (ThemeManager.setTheme(this, themeId)) {
-                            Toast.makeText(this, "Theme applied! Restart app to see changes.", Toast.LENGTH_LONG).show()
+                            Toast.makeText(
+                                this,
+                                NativeLocale.string(this, R.string.settings_toast_theme_applied),
+                                Toast.LENGTH_LONG
+                            ).show()
                             finish()
                         } else {
                             // Theme is locked, redirect to paywall
@@ -137,10 +156,10 @@ fun SettingsScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             TextButton(onClick = onBack) {
-                Text("← Back")
+                Text(stringResource(R.string.settings_back))
             }
             Text(
-                text = "Settings",
+                text = stringResource(R.string.action_settings),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -163,7 +182,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(28.dp))
 
                 Text(
-                    text = "Theme",
+                    text = stringResource(R.string.settings_theme_heading),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -204,7 +223,7 @@ fun AccountSection(
                 .padding(16.dp)
         ) {
             Text(
-                text = "Cloud sync",
+                text = stringResource(R.string.settings_cloud_sync),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -213,7 +232,7 @@ fun AccountSection(
 
             if (accountEmail == null) {
                 Text(
-                    text = "Sign in to keep your notes, clipboard, habits and calendar the same on every device.",
+                    text = stringResource(R.string.settings_sign_in_desc),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -222,19 +241,19 @@ fun AccountSection(
                     onClick = onSignIn,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Sign in")
+                    Text(stringResource(R.string.settings_sign_in))
                 }
                 if (!isPro) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Sync is included with Pro.",
+                        text = stringResource(R.string.settings_sync_pro_only_short),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else {
                 Text(
-                    text = "Signed in as $accountEmail",
+                    text = stringResource(R.string.settings_signed_in_as, accountEmail),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium
                 )
@@ -242,13 +261,13 @@ fun AccountSection(
 
                 if (isPro) {
                     Text(
-                        text = "Cloud sync is on. Changes are saved to your account as you make them.",
+                        text = stringResource(R.string.settings_sync_on),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     Text(
-                        text = "Cloud sync needs Pro. You are signed in; upgrade to turn syncing on.",
+                        text = stringResource(R.string.settings_sync_needs_pro),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -257,13 +276,13 @@ fun AccountSection(
                         onClick = onUpgrade,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Upgrade to Pro")
+                        Text(stringResource(R.string.action_upgrade))
                     }
                 }
 
                 Spacer(modifier = Modifier.height(4.dp))
                 TextButton(onClick = onSignOut) {
-                    Text("Sign out")
+                    Text(stringResource(R.string.settings_sign_out))
                 }
             }
         }
@@ -297,7 +316,7 @@ fun ThemeItem(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = theme.name,
+                    text = stringResource(theme.nameRes),
                     fontSize = 18.sp,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
                 )
@@ -305,6 +324,7 @@ fun ThemeItem(
                 if (theme.isLocked) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
+                        // A product name, so it stays the same in every language.
                         text = "PRO",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,

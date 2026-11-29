@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ρυθμίσεις -->
+    <string name="settings_back">← Πίσω</string>
+    <string name="settings_theme_heading">Θέμα</string>
+    <string name="settings_cloud_sync">Συγχρονισμός cloud</string>
+    <string name="settings_sign_in_desc">Συνδεθείτε για να μένουν ίδια σε όλες τις συσκευές οι σημειώσεις, το πρόχειρο, οι συνήθειες και το ημερολόγιό σας.</string>
+    <string name="settings_sign_in">Σύνδεση</string>
+    <string name="settings_sync_pro_only_short">Ο συγχρονισμός περιλαμβάνεται στο Pro.</string>
+    <string name="settings_signed_in_as">Συνδεδεμένος ως %1$s</string>
+    <string name="settings_sync_on">Ο συγχρονισμός cloud είναι ενεργός. Οι αλλαγές αποθηκεύονται στον λογαριασμό σας καθώς τις κάνετε.</string>
+    <string name="settings_sync_needs_pro">Ο συγχρονισμός cloud απαιτεί Pro. Έχετε συνδεθεί· κάντε αναβάθμιση για να τον ενεργοποιήσετε.</string>
+    <string name="settings_sign_out">Αποσύνδεση</string>
+    <string name="settings_toast_signed_out">Αποσυνδεθήκατε. Ο συγχρονισμός cloud είναι ανενεργός σε αυτή τη συσκευή.</string>
+    <string name="settings_toast_theme_applied">Το θέμα εφαρμόστηκε! Επανεκκινήστε την εφαρμογή για να δείτε τις αλλαγές.</string>
+
+    <!-- Θέματα -->
+    <string name="theme_default">Προεπιλογή</string>
+    <string name="theme_dark_ocean">Σκοτεινός Ωκεανός</string>
+    <string name="theme_midnight_purple">Μωβ του Μεσονυκτίου</string>
+    <string name="theme_forest_green">Πράσινο του Δάσους</string>
+
+    <!-- Σύνδεση / εγγραφή -->
+    <string name="auth_welcome">Καλώς ήρθατε στο TimerHaven Pro</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Κωδικός πρόσβασης</string>
+    <string name="auth_sign_in_action">Σύνδεση</string>
+    <string name="auth_switch_to_sign_up">Δεν έχετε λογαριασμό; Εγγραφή</string>
+    <string name="auth_create_title">Δημιουργία λογαριασμού</string>
+    <string name="auth_password_min">Κωδικός (τουλάχιστον 6 χαρακτήρες)</string>
+    <string name="auth_confirm_password">Επιβεβαίωση κωδικού</string>
+    <string name="auth_create_action">Δημιουργία λογαριασμού</string>
+    <string name="auth_switch_to_sign_in">Έχετε ήδη λογαριασμό; Σύνδεση</string>
+    <string name="auth_err_enter_credentials">Εισαγάγετε email και κωδικό πρόσβασης</string>
+    <string name="auth_err_password_short">Ο κωδικός πρέπει να έχει τουλάχιστον 6 χαρακτήρες</string>
+    <string name="auth_toast_signed_in">Συνδεθήκατε. Ο συγχρονισμός cloud είναι έτοιμος.</string>
+    <string name="auth_toast_signed_up">Ο λογαριασμός δημιουργήθηκε. Ο συγχρονισμός cloud είναι έτοιμος.</string>
+    <string name="auth_err_sign_in">Η σύνδεση απέτυχε: %1$s</string>
+    <string name="auth_err_sign_up">Η εγγραφή απέτυχε: %1$s</string>
+
+    <!-- Paywall -->
+    <string name="paywall_toast_welcome">Καλώς ήρθατε στο TimerHaven Pro!</string>
+    <string name="paywall_intro">Και τα 16 εργαλεία είναι δωρεάν. Το Pro αφαιρεί τις διαφημίσεις και ξεκλειδώνει τα premium θέματα.</string>
+    <string name="paywall_feature_ads">🚫 Χωρίς διαφημίσεις banner, σε κανένα από τα 16 εργαλεία</string>
+    <string name="paywall_feature_themes">🎨 Premium θέματα: Σκοτεινός Ωκεανός, Μωβ του Μεσονυκτίου και Πράσινο του Δάσους</string>
+    <string name="paywall_feature_support">❤️ Στηρίζει την ανεξάρτητη ανάπτυξη του TimerHaven</string>
+    <string name="paywall_plan_annual">Ετήσιο</string>
+    <string name="paywall_period_year">ανά έτος</string>
+    <string name="paywall_savings">Εξοικονομήστε 30%!</string>
+    <string name="paywall_plan_monthly">Μηνιαίο</string>
+    <string name="paywall_period_month">ανά μήνα</string>
+    <string name="paywall_subscribe">Εγγραφή τώρα</string>
+    <string name="paywall_maybe_later">Ίσως αργότερα</string>
+
+    <!-- Χρεώσεις -->
+    <string name="billing_err_canceled">Η αγορά ακυρώθηκε</string>
+    <string name="billing_err_failed">Η αγορά απέτυχε. Δοκιμάστε ξανά.</string>
+    <string name="billing_err_product_not_found">Το προϊόν δεν βρέθηκε</string>
+    <string name="billing_err_load_details">Αδυναμία φόρτωσης στοιχείων προϊόντος</string>
+    <string name="billing_err_no_offer">Δεν υπάρχει διαθέσιμη προσφορά συνδρομής</string>
+    <string name="billing_err_complete">Αδυναμία ολοκλήρωσης της αγοράς</string>
+</resources>

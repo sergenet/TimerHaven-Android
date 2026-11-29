@@ -1,5 +1,6 @@
 package com.sergenet.TimerHavenApp
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -9,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.google.firebase.auth.FirebaseAuth
@@ -17,6 +19,11 @@ import com.google.firebase.ktx.Firebase
 
 class AuthActivity : ComponentActivity() {
     private lateinit var auth: FirebaseAuth
+
+    /** Compose reads strings from this activity, so give it the language picked on the page. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(NativeLocale.context(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,41 +64,57 @@ class AuthActivity : ComponentActivity() {
 
     private fun signIn(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
-            Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+            toast(R.string.auth_err_enter_credentials, Toast.LENGTH_SHORT)
             return
         }
 
         auth.signInWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Signed in. Cloud sync is ready.", Toast.LENGTH_SHORT).show()
+                    toast(R.string.auth_toast_signed_in, Toast.LENGTH_SHORT)
                     finishWithResult()
                 } else {
-                    Toast.makeText(this, "Sign in failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                    // Firebase's own message stays in the system language, so translate the part
+                    // we own and append the server detail for support.
+                    Toast.makeText(
+                        this,
+                        NativeLocale.string(this, R.string.auth_err_sign_in)
+                            .format(task.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
     }
 
     private fun signUp(email: String, password: String) {
         if (email.isBlank() || password.isBlank()) {
-            Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show()
+            toast(R.string.auth_err_enter_credentials, Toast.LENGTH_SHORT)
             return
         }
 
         if (password.length < 6) {
-            Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show()
+            toast(R.string.auth_err_password_short, Toast.LENGTH_SHORT)
             return
         }
 
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Account created. Cloud sync is ready.", Toast.LENGTH_SHORT).show()
+                    toast(R.string.auth_toast_signed_up, Toast.LENGTH_SHORT)
                     finishWithResult()
                 } else {
-                    Toast.makeText(this, "Sign up failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this,
+                        NativeLocale.string(this, R.string.auth_err_sign_up)
+                            .format(task.exception?.message ?: ""),
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
+    }
+
+    private fun toast(resId: Int, duration: Int) {
+        Toast.makeText(this, NativeLocale.string(this, resId), duration).show()
     }
 
     /**
@@ -121,7 +144,7 @@ fun SignInScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Welcome to TimerHaven Pro",
+            text = stringResource(R.string.auth_welcome),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(bottom = 32.dp)
         )
@@ -129,7 +152,7 @@ fun SignInScreen(
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") },
+            label = { Text(stringResource(R.string.auth_email)) },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
@@ -139,7 +162,7 @@ fun SignInScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password") },
+            label = { Text(stringResource(R.string.auth_password)) },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier
                 .fillMaxWidth()
@@ -153,13 +176,13 @@ fun SignInScreen(
                 .fillMaxWidth()
                 .height(50.dp)
         ) {
-            Text("Sign In")
+            Text(stringResource(R.string.auth_sign_in_action))
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
         TextButton(onClick = onSwitchToSignUp) {
-            Text("Don't have an account? Sign Up")
+            Text(stringResource(R.string.auth_switch_to_sign_up))
         }
     }
 }
@@ -181,7 +204,7 @@ fun SignUpScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Create Your Account",
+            text = stringResource(R.string.auth_create_title),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(bottom = 32.dp)
         )
@@ -189,7 +212,7 @@ fun SignUpScreen(
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
-            label = { Text("Email") },
+            label = { Text(stringResource(R.string.auth_email)) },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 16.dp),
@@ -199,7 +222,7 @@ fun SignUpScreen(
         OutlinedTextField(
             value = password,
             onValueChange = { password = it },
-            label = { Text("Password (min 6 characters)") },
+            label = { Text(stringResource(R.string.auth_password_min)) },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier
                 .fillMaxWidth()
@@ -210,7 +233,7 @@ fun SignUpScreen(
         OutlinedTextField(
             value = confirmPassword,
             onValueChange = { confirmPassword = it },
-            label = { Text("Confirm Password") },
+            label = { Text(stringResource(R.string.auth_confirm_password)) },
             visualTransformation = PasswordVisualTransformation(),
             modifier = Modifier
                 .fillMaxWidth()
@@ -229,13 +252,13 @@ fun SignUpScreen(
                 .height(50.dp),
             enabled = password.isNotBlank() && password == confirmPassword
         ) {
-            Text("Create Account")
+            Text(stringResource(R.string.auth_create_action))
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
         TextButton(onClick = onSwitchToSignIn) {
-            Text("Already have an account? Sign In")
+            Text(stringResource(R.string.auth_switch_to_sign_in))
         }
     }
 }

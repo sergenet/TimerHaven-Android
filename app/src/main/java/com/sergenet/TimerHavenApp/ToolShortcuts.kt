@@ -35,7 +35,7 @@ object ToolShortcuts {
         if (!isPinSupported(activity)) {
             Toast.makeText(
                 activity,
-                "This launcher doesn't support adding shortcuts. Long-press the Timer Haven icon for quick access.",
+                NativeLocale.string(activity, R.string.pin_unsupported),
                 Toast.LENGTH_LONG
             ).show()
             return
@@ -47,8 +47,8 @@ object ToolShortcuts {
         }
 
         val shortcut = ShortcutInfoCompat.Builder(activity, shortcutId(tool))
-            .setShortLabel(tool.shortLabel)
-            .setLongLabel(tool.title)
+            .setShortLabel(tool.shortLabel(activity))
+            .setLongLabel(tool.title(activity))
             .setIcon(IconCompat.createWithResource(activity, tool.icon))
             .setIntent(launchIntent)
             .build()
@@ -56,14 +56,14 @@ object ToolShortcuts {
         try {
             val requested = ShortcutManagerCompat.requestPinShortcut(activity, shortcut, null)
             val message = if (requested) {
-                "Confirm \"Add to Home screen\" to keep ${tool.title} one tap away."
+                NativeLocale.string(activity, R.string.pin_confirm).format(tool.title(activity))
             } else {
-                "Couldn't add the shortcut on this device."
+                NativeLocale.string(activity, R.string.pin_failed)
             }
             Toast.makeText(activity, message, Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             Log.w(TAG, "requestPinShortcut failed for ${tool.id}", e)
-            Toast.makeText(activity, "Couldn't add the shortcut on this device.", Toast.LENGTH_LONG).show()
+            Toast.makeText(activity, NativeLocale.string(activity, R.string.pin_failed), Toast.LENGTH_LONG).show()
         }
     }
 }

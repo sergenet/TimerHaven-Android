@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Native screens around the WebView: Settings, the sign-in form and the paywall. Like
+  strings_native.xml these follow the language picked on the page, so the activities apply
+  NativeLocale.context() in attachBaseContext and Compose resolves them from there.
+-->
+<resources>
+    <!-- Settings -->
+    <string name="settings_back">← Back</string>
+    <string name="settings_theme_heading">Theme</string>
+    <string name="settings_cloud_sync">Cloud sync</string>
+    <string name="settings_sign_in_desc">Sign in to keep your notes, clipboard, habits and calendar the same on every device.</string>
+    <string name="settings_sign_in">Sign in</string>
+    <string name="settings_sync_pro_only_short">Sync is included with Pro.</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_sync_on">Cloud sync is on. Changes are saved to your account as you make them.</string>
+    <string name="settings_sync_needs_pro">Cloud sync needs Pro. You are signed in; upgrade to turn syncing on.</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_toast_signed_out">Signed out. Cloud sync is off on this device.</string>
+    <string name="settings_toast_theme_applied">Theme applied! Restart app to see changes.</string>
+
+    <!-- Themes -->
+    <string name="theme_default">Default</string>
+    <string name="theme_dark_ocean">Dark Ocean</string>
+    <string name="theme_midnight_purple">Midnight Purple</string>
+    <string name="theme_forest_green">Forest Green</string>
+
+    <!-- Sign in / sign up -->
+    <string name="auth_welcome">Welcome to TimerHaven Pro</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_sign_in_action">Sign In</string>
+    <string name="auth_switch_to_sign_up">Don’t have an account? Sign Up</string>
+    <string name="auth_create_title">Create Your Account</string>
+    <string name="auth_password_min">Password (min 6 characters)</string>
+    <string name="auth_confirm_password">Confirm Password</string>
+    <string name="auth_create_action">Create Account</string>
+    <string name="auth_switch_to_sign_in">Already have an account? Sign In</string>
+    <string name="auth_err_enter_credentials">Please enter email and password</string>
+    <string name="auth_err_password_short">Password must be at least 6 characters</string>
+    <string name="auth_toast_signed_in">Signed in. Cloud sync is ready.</string>
+    <string name="auth_toast_signed_up">Account created. Cloud sync is ready.</string>
+    <string name="auth_err_sign_in">Sign in failed: %1$s</string>
+    <string name="auth_err_sign_up">Sign up failed: %1$s</string>
+
+    <!-- Paywall -->
+    <string name="paywall_toast_welcome">Welcome to TimerHaven Pro!</string>
+    <string name="paywall_intro">All 16 tools are free. Pro removes the ads and unlocks the premium themes.</string>
+    <string name="paywall_feature_ads">🚫 No banner ads, in any of the 16 tools</string>
+    <string name="paywall_feature_themes">🎨 Premium themes: Dark Ocean, Midnight Purple and Forest Green</string>
+    <string name="paywall_feature_support">❤️ Supports independent development of TimerHaven</string>
+    <string name="paywall_plan_annual">Annual</string>
+    <string name="paywall_period_year">per year</string>
+    <string name="paywall_savings">Save 30%!</string>
+    <string name="paywall_plan_monthly">Monthly</string>
+    <string name="paywall_period_month">per month</string>
+    <string name="paywall_subscribe">Subscribe Now</string>
+    <string name="paywall_maybe_later">Maybe Later</string>
+
+    <!-- Billing errors -->
+    <string name="billing_err_canceled">Purchase canceled</string>
+    <string name="billing_err_failed">Purchase failed. Please try again.</string>
+    <string name="billing_err_product_not_found">Product not found</string>
+    <string name="billing_err_load_details">Failed to load product details</string>
+    <string name="billing_err_no_offer">No subscription offer available</string>
+    <string name="billing_err_complete">Failed to complete purchase</string>
+</resources>

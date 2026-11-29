@@ -199,17 +199,36 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-nav-style">
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
+</style></head>
 <body>
+<a class="th-appback" href="index-fr.html" data-timerhaven="app-nav">← Retour au menu</a>
+
     <script>try { localStorage.setItem('timerhavenLang', 'fr'); } catch (e) { };</script>
   <main class="container" role="main">
     <article class="card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link">&larr;&nbsp;Retour au menu principal</a>
+      
       <h3 id="tool-title" class="tool-title"><i class="fa fa-clock" aria-hidden="true"></i> Chronomètre</h3>
-      <p style="margin:0 0 .6rem 0;">
-        <a id="read-guide-btn" class="cta read-guide" href="https://timerhaven.com/fr/stopwatch/stopwatch-index.html"
-          role="button" aria-label="Lire l'article complet" target="_blank" rel="noopener">Lire l'article complet</a>
-      </p>
       <div class="stopwatch-section" aria-live="polite">
         <div id="swDisplay" class="stopwatch-display" aria-atomic="true">00:00:00</div>
         <div class="controls-row" role="toolbar" aria-label="Contrôles du chronomètre">
@@ -230,14 +249,7 @@
           <button id="swLapBtn" class="btn btn-info" type="button" aria-label="Tour">Tour</button>
         </div>
         <div id="lapList" class="lap-list" style="margin-top:.8rem;" aria-live="polite"></div>
-        <details class="faq-section" style="margin-top:1rem;">
-          <summary style="font-weight:700; font-size:1rem;">Foire aux questions</summary>
-          <ul style="padding-left:1.1rem; color:#374151;">
-            <li><strong>Puis-je suivre plusieurs tours ?</strong> Oui, utilisez le bouton "Tour".</li>
-            <li><strong>Le temps persiste-t-il ?</strong> Non, il est réinitialisé au rechargement de la page.</li>
-            <li><strong>Est-ce gratuit ?</strong> Oui, tous les outils TimerHaven sont gratuits.</li>
-          </ul>
-        </details>
+        
       </div>
     </article>
   </main>
@@ -338,31 +350,8 @@
     
 
     <!-- SEO Content Section -->
-    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
-        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Chronomأ¨tre en Ligne</h2>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Un chronomأ¨tre est un garde-temps de prأ©cision utilisأ© pour mesurer le temps qui s'أ©coule entre son activation et sa dأ©sactivation.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
-            <div>
-                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Histoire</h3>
-                <p style="line-height: 1.7; color: #4b5563;">Les premiers chronographes mأ©caniques ont أ©tأ© dأ©veloppأ©s au XIXe siأ¨cle pour les courses hippiques. Aujourd'hui, les chronomأ¨tres numأ©riques offrent une prأ©cision allant jusqu'au millissiأ¨me de seconde.</p>
-            </div>
-            <div>
-                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Comment utiliser</h3>
-                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Cliquez sur 'Dأ©marrer' pour commencer.</li><li>Utilisez 'Tour' pour enregistrer des temps intermأ©diaires sans arrأھter le chronomأ¨tre global.</li><li>Cliquez sur 'Arrأھter' pour geler le temps et 'Rأ©initialiser' pour effacer l'affichage.</li></ul>
-            </div>
-        </div>
-        <pre style="display:none">Pro Tip Section</pre>
-        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
-            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
-            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Utilisez la fonction 'Tour' pour l'entraأ®nement par intervalles ou les observations scientifiques multiclasses."</p>
-        </div>
-        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
-            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Plus d'Outils de Productivité Gratuits</h4>
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Minuteur de Tâches</a> <a href="stopwatch-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Chronomètre</a> <a href="pomodoro-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Convertisseur d'Unités</a> <a href="weather-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Météo</a> <a href="world-clock-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Horloge Mondiale</a> <a href="calendar-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Calendrier</a> <a href="clipboard-manager-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Presse-papiers</a> <a href="countdown-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Compte à Rebours</a> <a href="currency-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Devises</a> <a href="focus-music-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Musique Focus</a> <a href="habit-tracker-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habitudes</a> <a href="meeting-planner-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Réunions</a> <a href="notes-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Notes</a> <a href="password-generator-fr.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Mots de Passe</a></div>
-        </div>
-    </section>
     
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Plus de guides et d'articles sur timerhaven.com</a></div>
+    
 </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
@@ -389,25 +378,6 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
-</style>
-<nav class="th-appnav" data-timerhaven="app-nav">
-  <button type="button" id="th-appnav-back">← Retour</button>
-  <a href="index-fr.html" id="th-appnav-home">🏠 Accueil</a>
-</nav>
-<script data-timerhaven="app-nav-script">
-(function () {
-  var home = "index-fr.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
-  });
-})();
-</script>
 </body>
 </html>
 

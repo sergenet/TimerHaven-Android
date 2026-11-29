@@ -9,8 +9,4 @@
     <string name="shortcut_notes_short">Notes</string>
     <string name="shortcut_notes_long">Open your notes</string>
     <string name="shortcut_disabled">Shortcut unavailable</string>
-
-    <string name="action_pin_tool">Pin tool to home screen</string>
-    <string name="pin_tool_dialog_title">Which tool should get its own icon?</string>
-    <string name="action_pomodoro_widget">Add Pomodoro widget</string>
 </resources>

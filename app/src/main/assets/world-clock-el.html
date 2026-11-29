@@ -215,15 +215,35 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-nav-style">
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
+</style></head>
 <body>
+<a class="th-appback" href="index-el.html" data-timerhaven="app-nav">← Επιστροφή στο μενού</a>
+
     <main class="container" role="main">
     <article class="card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link">← Επιστροφή στο κύριο μενού</a>
+      
       <div id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Παγκόσμιο Ρολόι</div>
-      <p style="margin:0 0 .6rem 0;">
-        
-      </p>
       <p class="lead">Δείτε την ώρα σε όλο τον κόσμο άμεσα.</p>
       <form class="clock-form" id="clockForm" autocomplete="off">
         <div class="form-row-vertical">
@@ -241,16 +261,7 @@
       </form>
       <div id="errorMsg" style="color:#b00;margin-bottom:.6em;"></div>
       <div class="clock-list" id="clockList"></div>
-      <details class="faq-section">
-        <summary>Συχνές ερωτήσεις</summary>
-        <ul style="padding-left:1.1rem;">
-          <li><b>Προσθέστε πόλη:</b> Χρησιμοποιήστε τη λίστα ή ξεκινήστε να πληκτρολογείτε το όνομα.</li>
-          <li><b>Συγκρίνετε ώρες:</b> Προσθέστε πολλές πόλεις για σύγκριση.</li>
-          <li><b>Κατάργηση:</b> Κάντε κλικ για να διαγράψετε μία πόλη από τη λίστα σας.</li>
-          <li>Πλήρης λίστα ζωνών ώρας: <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones"
-              target="_blank" rel="noopener">Δείτε εδώ</a></li>
-        </ul>
-      </details>
+      
     </article>
   </main>
   
@@ -273,31 +284,8 @@
     
 
     <!-- SEO Content Section -->
-    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
-        <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Παγκόσμιο Ρολόι</h2>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">Ώρα σε όλο τον κόσμο και ζώνες ώρας.</p>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
-            <div>
-                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Ιστορία</h3>
-                <p style="line-height: 1.7; color: #4b5563;"></p>
-            </div>
-            <div>
-                <h3 style="color: #1e40af; font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Πώς να το χρησιμοποιήσετε</h3>
-                <ul style="line-height: 1.7; color: #4b5563; padding-left: 1.25rem;"><li>Προσθέστε πόλη.</li><li>Συγκρίνετε ώρες.</li><li>Δείτε θερινή ώρα.</li></ul>
-            </div>
-        </div>
-        <pre style="display:none">Pro Tip Section</pre>
-        <div style="margin-top:2rem;padding:1.5rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
-            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.1rem;">🚀 Pro Tip:</p>
-            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.6;font-style:italic;">"Χρησιμοποιήστε την UTC για διεθνή συντονισμό."</p>
-        </div>
-        <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid #e5e7eb;text-align:center;">
-            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Περισσότερα Δωρεάν Εργαλεία Παραγωγικότητας</h4>
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;"><a href="timer-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Task Timer</a> <a href="stopwatch-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Χρονόμετρο</a> <a href="pomodoro-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Pomodoro</a> <a href="unit-converter-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μετατροπέας Μονάδων</a> <a href="weather-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Καιρός</a> <a href="world-clock-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Παγκόσμιο Ρολόι</a> <a href="calendar-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Ημερολόιο</a> <a href="clipboard-manager-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Πρόχειρο</a> <a href="countdown-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Αντίστροφη Μέτρηση</a> <a href="currency-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Νόμισμα</a> <a href="focus-music-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Μουσική Focus</a> <a href="habit-tracker-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Habit Tracker</a> <a href="meeting-planner-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Meeting Planner</a> <a href="notes-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Σημειώσεις</a> <a href="password-generator-el.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;" onmouseover="this.style.background='#185a9d';this.style.color='#fff'" onmouseout="this.style.background='#f3f4f6';this.style.color='#374151'">Passwords</a></div>
-        </div>
-    </section>
     
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Περισσότεροι οδηγοί και άρθρα στο timerhaven.com</a></div>
+    
 </footer>
   <script>
     /*
@@ -591,24 +579,5 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
-</style>
-<nav class="th-appnav" data-timerhaven="app-nav">
-  <button type="button" id="th-appnav-back">← Πίσω</button>
-  <a href="index-el.html" id="th-appnav-home">🏠 Αρχική</a>
-</nav>
-<script data-timerhaven="app-nav-script">
-(function () {
-  var home = "index-el.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
-  });
-})();
-</script>
 </body>
 </html>

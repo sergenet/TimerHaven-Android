@@ -11,7 +11,9 @@ import kotlinx.coroutines.withContext
 class BillingManager(
     private val activity: Activity,
     private val onPurchaseSuccess: () -> Unit,
-    private val onPurchaseFailure: (String) -> Unit
+    // A string resource id, not a message: the failures surface on the paywall, which follows the
+    // language picked on the page rather than the device locale.
+    private val onPurchaseFailure: (Int) -> Unit
 ) {
     private lateinit var billingClient: BillingClient
     private val coroutineScope = CoroutineScope(Dispatchers.Main)
@@ -29,10 +31,10 @@ class BillingManager(
             }
         } else if (billingResult.responseCode == BillingClient.BillingResponseCode.USER_CANCELED) {
             Log.d(TAG, "User canceled purchase")
-            onPurchaseFailure("Purchase canceled")
+            onPurchaseFailure(R.string.billing_err_canceled)
         } else {
             Log.e(TAG, "Purchase failed: ${billingResult.debugMessage}")
-            onPurchaseFailure("Purchase failed: ${billingResult.debugMessage}")
+            onPurchaseFailure(R.string.billing_err_failed)
         }
     }
 
@@ -93,10 +95,11 @@ class BillingManager(
                 if (productDetails != null) {
                     launchPurchaseFlow(productDetails)
                 } else {
-                    onPurchaseFailure("Product not found")
+                    onPurchaseFailure(R.string.billing_err_product_not_found)
                 }
             } else {
-                onPurchaseFailure("Failed to load product details")
+                Log.e(TAG, "Product details failed: ${productDetailsResult.billingResult.debugMessage}")
+                onPurchaseFailure(R.string.billing_err_load_details)
             }
         }
     }
@@ -104,7 +107,7 @@ class BillingManager(
     private fun launchPurchaseFlow(productDetails: ProductDetails) {
         val offerToken = productDetails.subscriptionOfferDetails?.firstOrNull()?.offerToken
         if (offerToken == null) {
-            onPurchaseFailure("No subscription offer available")
+            onPurchaseFailure(R.string.billing_err_no_offer)
             return
         }
 
@@ -147,7 +150,7 @@ class BillingManager(
                 onPurchaseSuccess()
             } else {
                 Log.e(TAG, "Failed to acknowledge purchase: ${result.debugMessage}")
-                onPurchaseFailure("Failed to complete purchase")
+                onPurchaseFailure(R.string.billing_err_complete)
             }
         }
     }

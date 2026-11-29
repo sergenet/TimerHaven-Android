@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Einstellungen -->
+    <string name="settings_back">← Zurück</string>
+    <string name="settings_theme_heading">Design</string>
+    <string name="settings_cloud_sync">Cloud-Synchronisierung</string>
+    <string name="settings_sign_in_desc">Melde dich an, damit Notizen, Zwischenablage, Gewohnheiten und Kalender auf allen Geräten gleich bleiben.</string>
+    <string name="settings_sign_in">Anmelden</string>
+    <string name="settings_sync_pro_only_short">Die Synchronisierung ist in Pro enthalten.</string>
+    <string name="settings_signed_in_as">Angemeldet als %1$s</string>
+    <string name="settings_sync_on">Cloud-Synchronisierung ist aktiv. Änderungen werden sofort in deinem Konto gespeichert.</string>
+    <string name="settings_sync_needs_pro">Cloud-Synchronisierung erfordert Pro. Du bist angemeldet; schließe ein Upgrade ab, um sie zu aktivieren.</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_toast_signed_out">Abgemeldet. Die Cloud-Synchronisierung ist auf diesem Gerät aus.</string>
+    <string name="settings_toast_theme_applied">Design übernommen! Starte die App neu, um die Änderungen zu sehen.</string>
+
+    <!-- Designs -->
+    <string name="theme_default">Standard</string>
+    <string name="theme_dark_ocean">Dunkler Ozean</string>
+    <string name="theme_midnight_purple">Mitternachtslila</string>
+    <string name="theme_forest_green">Waldgrün</string>
+
+    <!-- Anmelden / Registrieren -->
+    <string name="auth_welcome">Willkommen bei TimerHaven Pro</string>
+    <string name="auth_email">E-Mail</string>
+    <string name="auth_password">Passwort</string>
+    <string name="auth_sign_in_action">Anmelden</string>
+    <string name="auth_switch_to_sign_up">Noch kein Konto? Registrieren</string>
+    <string name="auth_create_title">Konto erstellen</string>
+    <string name="auth_password_min">Passwort (mind. 6 Zeichen)</string>
+    <string name="auth_confirm_password">Passwort bestätigen</string>
+    <string name="auth_create_action">Konto erstellen</string>
+    <string name="auth_switch_to_sign_in">Schon ein Konto? Anmelden</string>
+    <string name="auth_err_enter_credentials">Bitte E-Mail und Passwort eingeben</string>
+    <string name="auth_err_password_short">Das Passwort muss mindestens 6 Zeichen haben</string>
+    <string name="auth_toast_signed_in">Angemeldet. Die Cloud-Synchronisierung ist bereit.</string>
+    <string name="auth_toast_signed_up">Konto erstellt. Die Cloud-Synchronisierung ist bereit.</string>
+    <string name="auth_err_sign_in">Anmeldung fehlgeschlagen: %1$s</string>
+    <string name="auth_err_sign_up">Registrierung fehlgeschlagen: %1$s</string>
+
+    <!-- Paywall -->
+    <string name="paywall_toast_welcome">Willkommen bei TimerHaven Pro!</string>
+    <string name="paywall_intro">Alle 16 Tools sind kostenlos. Pro entfernt die Werbung und schaltet die Premium-Designs frei.</string>
+    <string name="paywall_feature_ads">🚫 Keine Bannerwerbung, in keinem der 16 Tools</string>
+    <string name="paywall_feature_themes">🎨 Premium-Designs: Dunkler Ozean, Mitternachtslila und Waldgrün</string>
+    <string name="paywall_feature_support">❤️ Unterstützt die unabhängige Entwicklung von TimerHaven</string>
+    <string name="paywall_plan_annual">Jährlich</string>
+    <string name="paywall_period_year">pro Jahr</string>
+    <string name="paywall_savings">30 % sparen!</string>
+    <string name="paywall_plan_monthly">Monatlich</string>
+    <string name="paywall_period_month">pro Monat</string>
+    <string name="paywall_subscribe">Jetzt abonnieren</string>
+    <string name="paywall_maybe_later">Vielleicht später</string>
+
+    <!-- Abrechnung -->
+    <string name="billing_err_canceled">Kauf abgebrochen</string>
+    <string name="billing_err_failed">Kauf fehlgeschlagen. Bitte versuche es erneut.</string>
+    <string name="billing_err_product_not_found">Produkt nicht gefunden</string>
+    <string name="billing_err_load_details">Produktdetails konnten nicht geladen werden</string>
+    <string name="billing_err_no_offer">Kein Abo-Angebot verfügbar</string>
+    <string name="billing_err_complete">Kauf konnte nicht abgeschlossen werden</string>
+</resources>

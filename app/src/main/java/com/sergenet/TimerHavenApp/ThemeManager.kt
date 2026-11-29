@@ -42,10 +42,10 @@ object ThemeManager {
     fun getAvailableThemes(context: Context): List<ThemeOption> {
         val isPro = SubscriptionManager.isPremiumActive(context)
         return listOf(
-            ThemeOption("Default", THEME_DEFAULT, false),
-            ThemeOption("Dark Ocean", THEME_DARK_OCEAN, !isPro),
-            ThemeOption("Midnight Purple", THEME_MIDNIGHT_PURPLE, !isPro),
-            ThemeOption("Forest Green", THEME_FOREST_GREEN, !isPro)
+            ThemeOption(R.string.theme_default, THEME_DEFAULT, false),
+            ThemeOption(R.string.theme_dark_ocean, THEME_DARK_OCEAN, !isPro),
+            ThemeOption(R.string.theme_midnight_purple, THEME_MIDNIGHT_PURPLE, !isPro),
+            ThemeOption(R.string.theme_forest_green, THEME_FOREST_GREEN, !isPro)
         )
     }
     
@@ -68,7 +68,9 @@ object ThemeManager {
     }
     
     data class ThemeOption(
-        val name: String,
+        // A resource id, not a name: the theme list is shown on the Settings screen, which follows
+        // the language picked on the page rather than the device locale.
+        val nameRes: Int,
         val id: String,
         val isLocked: Boolean
     )

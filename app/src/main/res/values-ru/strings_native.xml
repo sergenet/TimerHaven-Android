@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_pin_tool">Закрепить инструмент на главном экране</string>
+    <string name="action_pomodoro_widget">Добавить виджет Pomodoro</string>
+    <string name="pin_tool_dialog_title">Какой инструмент получит свою иконку?</string>
+    <string name="widget_needs_android8">Виджеты требуют Android 8 или новее. Вместо этого удерживайте главный экран.</string>
+    <string name="widget_add_manually">Удерживайте главный экран и выберите «Виджеты», чтобы добавить виджет Pomodoro.</string>
+    <string name="pin_confirm">Подтвердите «Добавить на главный экран», чтобы %1$s открывался в одно касание.</string>
+    <string name="pin_unsupported">Эта оболочка не поддерживает ярлыки. Долгое нажатие на значок Timer Haven даёт быстрый доступ.</string>
+    <string name="pin_failed">Не удалось добавить ярлык на этом устройстве.</string>
+    <string name="action_upgrade">Перейти на Pro</string>
+    <string name="action_settings">Настройки</string>
+    <string name="dialog_cancel">Отмена</string>
+</resources>

@@ -4,13 +4,13 @@
 
     <item
         android:id="@+id/action_upgrade"
-        android:title="Upgrade to Pro"
+        android:title="@string/action_upgrade"
         android:icon="@android:drawable/btn_star_big_on"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/action_settings"
-        android:title="Settings"
+        android:title="@string/action_settings"
         android:icon="@android:drawable/ic_menu_preferences"
         app:showAsAction="always" />
 

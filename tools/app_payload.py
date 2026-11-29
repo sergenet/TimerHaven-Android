@@ -150,6 +150,31 @@ ARTICLES_SECTION_RE = re.compile(
 # cards headed by the articles-title heading and linked to guide pages.
 GUIDES_SECTION_RE = re.compile(
     r'<section\b[^>]*\baria-labelledby=["\']articles-title["\'][^>]*>', re.I)
+# Long-form reading material that sits beside and below every tool: the article
+# card ("How to use…" plus a tip of the day), the FAQ disclosure and the SEO
+# article. The app ships the tools, so these are removed outright instead of
+# padding the page - on a phone the article card is hidden by CSS anyway, which
+# left the FAQ and article as the only thing below the fold.
+ARTICLE_CARD_RE = re.compile(
+    r'<div\b[^>]*class=["\'][^"\']*\barticle-card\b[^"\']*["\'][^>]*>', re.I)
+FAQ_BLOCK_RE = re.compile(
+    r'<details\b[^>]*class=["\'][^"\']*\bfaq-section\b[^"\']*["\'][^>]*>', re.I)
+SEO_ARTICLE_RE = re.compile(
+    r'<section\b[^>]*class=["\'][^"\']*\bseo-content\b[^"\']*["\'][^>]*>', re.I)
+# A "more guides" footer line left over from an older payload: the app is the
+# tools plus the subscription window, so it is stripped if a page still has one.
+SITE_LINK_RE = re.compile(r'<div\b[^>]*\bdata-timerhaven=["\']site-link["\'][^>]*>[\s\S]*?</div>\s*', re.I)
+# The site's own "← Back to main menu" link at the top of every tool card. The
+# app draws a floating Back/Home pill on the same pages, and this one pointed at
+# index.html - the English launcher - from a Greek page, so it was both a
+# duplicate control and a language reset.
+BACK_LINK_RE = re.compile(
+    r'<a\b[^>]*class=["\'][^"\']*\bback-link\b[^"\']*["\'][^>]*>', re.I)
+# "Read the article": a link out to the blog guide for the tool. It leaves the
+# app for a page the payload does not contain, and it sits directly under the
+# title on every tool.
+READ_GUIDE_RE = re.compile(r'<a\b[^>]*\bid=["\']read-guide-btn["\'][^>]*>', re.I)
+EMPTY_P_RE = re.compile(r'<p\b[^>]*>\s*</p>\s*', re.I)
 FOOTER_COLUMN_RE = re.compile(
     r'<div\b[^>]*class=["\'][^"\']*\bfooter-column\b[^"\']*["\'][^>]*>', re.I)
 FOOTER_LINKS_RE = re.compile(
@@ -308,36 +333,175 @@ PRO_MODAL_JS_RE = re.compile(
     r'\n[ \t]*// --- Pro Modal Trigger ---\n'
     r'[ \t]*let proModalInstance = null;\n')
 
-# One small pointer to the content the app deliberately leaves on the website.
-SITE_LINK_URL = 'https://timerhaven.com/guides.html'
-SITE_LINK_TEXT = {
-    'en': 'More guides and articles on timerhaven.com',
-    'ar': 'المزيد من الأدلة والمقالات على timerhaven.com',
-    'de': 'Weitere Anleitungen und Artikel auf timerhaven.com',
-    'el': 'Περισσότεροι οδηγοί και άρθρα στο timerhaven.com',
-    'es': 'Más guías y artículos en timerhaven.com',
-    'fr': "Plus de guides et d'articles sur timerhaven.com",
-    'ru': 'Больше руководств и статей на timerhaven.com',
-}
-
 # Floating Back/Home for every page that is not the launcher. The WebView has no
 # chrome of its own, so without this a tool page was a one-way trip: a locale
 # build of 1.1.6 left its testers with nothing to tap.
+# The launcher inside the app: sixteen plain menu rows on one screen. The website
+# keeps its coloured cards, promo banner and hero; in a 360dp-wide WebView those
+# cards run past the fold, so the app gets a flat two-column menu instead.
+APP_LAUNCHER_STYLE = """<style data-timerhaven="app-launcher">
+  .app-promo-banner,.hero-app-promo,#header-subtitle,#header-desc,
+  .tools-heading,.tools-subheading,.tool-filter-wrapper,.tool-search-box,
+  .app-promo-section,.main-site-footer,.main-header h1{display:none !important}
+  html,body{margin:0 !important;padding:0 !important;background:#f8fafc !important}
+  .main-header{margin:0 !important;padding:0 !important;background:none !important;min-height:0 !important}
+  main,#tools-section{margin:0 !important;padding:0 !important}
+  .language-select{justify-content:flex-end !important;margin:6px 10px 6px !important;padding:0 !important;gap:4px !important}
+  .language-select label{display:none !important}
+  .language-select select{font-size:.78rem !important;padding:2px 6px !important;min-height:0 !important}
+  #tools.tool-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5px !important;max-width:none !important;margin:0 !important;padding:0 8px 8px !important}
+  #tools .menu-card{min-height:0 !important;height:auto !important;padding:7px 9px !important;border-radius:8px !important;border:1px solid #e2e8f0 !important;background:#fff !important;box-shadow:none !important;text-align:left !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:8px !important}
+  #tools .menu-card:hover{transform:none !important;box-shadow:none !important;border-color:#e2e8f0 !important}
+  #tools .menu-card .menu-description{display:none !important}
+  #tools .menu-card .menu-icon{font-size:.95rem !important;line-height:1 !important;padding:0 !important;margin:0 !important;background:none !important;color:#185a9d !important;width:18px !important;text-align:center !important}
+  #tools .menu-card .menu-icon img,#tools .menu-card .menu-icon .pomodoro-emoji{display:none !important}
+  #tools .menu-card .menu-title{font-size:.78rem !important;line-height:1.2 !important;margin:0 !important;color:#1e293b !important}
+</style>"""
+
+# The website orders its cards by theme (focus tools, then clocks, then
+# converters). Inside the app the menu is a flat list, and a flat list is read by
+# name - so the launcher sorts itself into the reader's own alphabet. Sorting at
+# run time rather than in the build keeps the order right in all seven locales:
+# the titles are filled in from the i18n table after load, and Greek "Ξυπνητήρι"
+# only lands where Greek sorts it if the browser does the comparing.
+# The alarm's hour and minute boxes are <input type="number">, which a desktop
+# browser gives spinner arrows and a phone WebView does not - so the one control
+# a tester reaches for to nudge the time was missing on the device and present on
+# the site. These are real buttons: they wrap 12 -> 1 and 59 -> 0, and they fire
+# input/change so the page's own handlers see the new value.
+APP_STEPPER = """<style data-timerhaven="app-stepper">
+  .th-step{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+  .th-step .time-input-box{-moz-appearance:textfield;appearance:textfield}
+  .th-step .time-input-box::-webkit-outer-spin-button,
+  .th-step .time-input-box::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .th-step-btn{width:44px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;
+    font-size:11px;line-height:1;color:#185a9d;background:#fff;border:2px solid #cbd5e1;
+    border-radius:8px;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .th-step-btn:active{background:#e2e8f0;border-color:#185a9d}
+</style>
+<script data-timerhaven="app-stepper-script">
+(function () {
+  var inputs = document.querySelectorAll('input.time-input-box');
+  if (!inputs.length) return;
+  var words = { en: ['Increase', 'Decrease'], ar: ['زيادة', 'إنقاص'], de: ['Erhöhen', 'Verringern'],
+    el: ['Αύξηση', 'Μείωση'], es: ['Aumentar', 'Disminuir'], fr: ['Augmenter', 'Diminuer'],
+    ru: ['Увеличить', 'Уменьшить'] };
+  var lang = document.documentElement.lang || 'en';
+  var w = words[lang] || words.en;
+  Array.prototype.forEach.call(inputs, function (input) {
+    if (input.parentNode && input.parentNode.className === 'th-step') return;
+    var wrap = document.createElement('span');
+    wrap.className = 'th-step';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    function press(delta) {
+      var min = parseInt(input.getAttribute('min'), 10);
+      var max = parseInt(input.getAttribute('max'), 10);
+      if (isNaN(min)) min = 0;
+      if (isNaN(max)) max = 59;
+      var v = parseInt(input.value, 10);
+      if (isNaN(v)) v = min;
+      v += delta;
+      if (v > max) v = min;
+      if (v < min) v = max;
+      input.value = (v < 10 ? '0' : '') + v;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function button(label, delta, glyph) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'th-step-btn';
+      b.setAttribute('aria-label', label);
+      b.textContent = glyph;
+      b.addEventListener('click', function (e) { e.preventDefault(); press(delta); });
+      return b;
+    }
+    var down = button(w[1], -1, '\u25BC');
+    var up = button(w[0], 1, '\u25B2');
+    wrap.insertBefore(up, input);
+    wrap.appendChild(down);
+  });
+})();
+</script>"""
+
+APP_LAUNCHER_SORT = """<script data-timerhaven="app-launcher-sort">
+(function () {
+  var grid = document.getElementById('tools');
+  if (!grid) return;
+  var lang = document.documentElement.lang || 'en';
+  function label(card) {
+    var t = card.querySelector('.menu-title');
+    return ((t && t.textContent) || '').trim();
+  }
+  function sort() {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.menu-card'));
+    if (cards.length < 2) return;
+    var ready = true;
+    for (var i = 0; i < cards.length; i++) if (!label(cards[i])) { ready = false; break; }
+    if (!ready) return;
+    var sorted = cards.slice().sort(function (a, b) {
+      return label(a).localeCompare(label(b), lang, { sensitivity: 'base', numeric: true });
+    });
+    var moved = false;
+    for (var j = 0; j < cards.length; j++) if (sorted[j] !== cards[j]) { moved = true; break; }
+    if (!moved) return;
+    var frag = document.createDocumentFragment();
+    sorted.forEach(function (c) { frag.appendChild(c); });
+    grid.appendChild(frag);
+  }
+  sort();
+  var tries = 0;
+  var timer = setInterval(function () {
+    sort();
+    if (++tries > 40) clearInterval(timer);
+  }, 120);
+  document.addEventListener('DOMContentLoaded', sort);
+  window.addEventListener('load', sort);
+  // The language picker swaps the titles in place rather than reloading, so the
+  // order has to follow every new set of names - English "Alarm Clock" sorts
+  // under A, Greek "Ξυπνητήρι" under Ξ.
+  if (window.MutationObserver) {
+    var pending = null;
+    new MutationObserver(function () {
+      if (pending) clearTimeout(pending);
+      pending = setTimeout(sort, 150);
+    }).observe(grid, { childList: true, subtree: true, characterData: true });
+  }
+})();
+</script>"""
+
 NAV_LABELS = {
-    'en': ('Back', 'Home'),
-    'ar': ('رجوع', 'الرئيسية'),
-    'de': ('Zurück', 'Start'),
-    'el': ('Πίσω', 'Αρχική'),
-    'es': ('Atrás', 'Inicio'),
-    'fr': ('Retour', 'Accueil'),
-    'ru': ('Назад', 'Домой'),
+    'en': ('Back to menu', 'Home'),
+    'ar': ('رجوع إلى القائمة', 'الرئيسية'),
+    'de': ('Zurück zum Menü', 'Start'),
+    'el': ('Επιστροφή στο μενού', 'Αρχική'),
+    'es': ('Volver al menú', 'Inicio'),
+    'fr': ('Retour au menu', 'Accueil'),
+    'ru': ('Назад в меню', 'Домой'),
 }
 
 APP_NAV_STYLE = """<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
 </style>"""
 
 MANIFEST_EXTS = {'.html', '.htm', '.css', '.asset', '.woff2', '.woff', '.ttf', '.otf',
@@ -713,6 +877,12 @@ def strip_site_chrome(build, text, page):
     text = remove_element(text, ARTICLES_SECTION_RE, 'section')
     text = remove_element(text, ARTICLES_SECTION_RE, 'div')
     text = remove_element(text, GUIDES_SECTION_RE, 'section')
+    # Guides and FAQs belong on timerhaven.com; inside the app they were the whole
+    # of the page below the tool.
+    text = remove_all_elements(text, ARTICLE_CARD_RE, 'div')
+    text = remove_all_elements(text, FAQ_BLOCK_RE, 'details')
+    text = remove_all_elements(text, SEO_ARTICLE_RE, 'section')
+    text = SITE_LINK_RE.sub('', text)
     text = remove_all_elements(text, AD_SLOT_RE, 'div')
     text = remove_all_elements(text, AD_WRAPPER_RE, 'div')
 
@@ -725,10 +895,20 @@ def strip_site_chrome(build, text, page):
             return m.group(0)                # external, #anchor, mailto: - kept
         if REMOVED_PAGE_RE.match(target) and target not in build.shipped:
             return ''
+        # Any in-page link back to the launcher is the site's own breadcrumb. The
+        # app draws a floating Back/Home pill on the same page, and these links
+        # point at index.html - the English launcher - even on a Greek page.
+        if re.match(r'^index(?:-[a-z]{2})?\.html$', target, re.I):
+            return ''
         if build.is_article(target):
             return ''
         return m.group(0)
 
+    text = remove_all_elements(text, READ_GUIDE_RE, 'a')
+    text = remove_all_elements(text, BACK_LINK_RE, 'a')
+    # The removed guide link sat alone in a paragraph of its own; an empty one
+    # would leave a gap under the tool's title.
+    text = EMPTY_P_RE.sub('', text)
     text = ANCHOR_RE.sub(one, text)
     text = drop_non_tool_data_tools(text)
     text = drop_empty_blocks(text, FOOTER_COLUMN_RE, 'div')
@@ -754,21 +934,19 @@ def drop_non_tool_data_tools(text):
     return DATA_TOOL_RE.sub(one, text)
 
 
-def inject_site_link(text, lang):
-    """One small pointer to the guides and articles that live on the website."""
-    if 'data-timerhaven="site-link"' in text:
+def inject_launcher_style(text, page):
+    """One screen, sixteen tools, no scrolling: app-only launcher styling."""
+    if 'data-timerhaven="app-launcher"' in text:
         return text
-    block = ('<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;'
-             'text-align:center;font-size:0.9rem;">'
-             '<a href="%s" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">%s</a>'
-             '</div>\n' % (SITE_LINK_URL, SITE_LINK_TEXT.get(lang, SITE_LINK_TEXT['en'])))
-    i = text.lower().rfind('</footer>')
-    if i >= 0:
-        return text[:i] + block + text[i:]
-    i = text.lower().rfind('</body>')
-    if i >= 0:
-        return text[:i] + block + text[i:]
-    return text + block
+    if not re.match(r'^index(?:-[a-z]{2})?\.html$', page, re.I):
+        return text
+    j = text.lower().rfind('</body>')
+    if j >= 0:
+        text = text[:j] + APP_LAUNCHER_SORT + text[j:]
+    i = text.lower().rfind('</head>')
+    if i < 0:
+        return text
+    return text[:i] + APP_LAUNCHER_STYLE + text[i:]
 
 
 def inject_app_nav(text, page, build):
@@ -778,28 +956,28 @@ def inject_app_nav(text, page, build):
     if re.match(r'^index(?:-[a-z]{2})?\.html$', page, re.I):
         return text                         # the launcher is Home already
     lang = build.lang_of(page)
-    back, home = NAV_LABELS.get(lang, NAV_LABELS['en'])
+    back = NAV_LABELS.get(lang, NAV_LABELS['en'])[0]
     home_page = 'index-%s.html' % lang if lang != 'en' else 'index.html'
     if not build.available(home_page):
         home_page = 'index.html'
-    block = (APP_NAV_STYLE + '\n'
-             '<nav class="th-appnav" data-timerhaven="app-nav">\n'
-             '  <button type="button" id="th-appnav-back">← ' + back + '</button>\n'
-             '  <a href="' + home_page + '" id="th-appnav-home">🏠 ' + home + '</a>\n'
-             '</nav>\n'
-             '<script data-timerhaven="app-nav-script">\n'
-             '(function () {\n'
-             '  var home = ' + json.dumps(home_page) + ';\n'
-             '  var back = document.getElementById("th-appnav-back");\n'
-             '  if (back) back.addEventListener("click", function () {\n'
-             '    if (history.length > 1) history.back(); else location.href = home;\n'
-             '  });\n'
-             '})();\n'
-             '</script>\n')
-    i = text.lower().rfind('</body>')
-    if i >= 0:
-        return text[:i] + block + text[i:]
-    return text + block
+    style = APP_NAV_STYLE
+    j = text.lower().rfind('</head>')
+    if j >= 0:
+        text = text[:j] + style + text[j:]
+    bar = ('<a class="th-appback" href="' + home_page + '" data-timerhaven="app-nav">'
+           '← ' + back + '</a>\n')
+    m = re.search(r'<body\b[^>]*>', text, re.I)
+    if m:
+        text = text[:m.end()] + '\n' + bar + text[m.end():]
+    else:
+        text = bar + text
+    if 'time-input-box' in text:
+        i = text.lower().rfind('</body>')
+        if i >= 0:
+            text = text[:i] + APP_STEPPER + text[i:]
+        else:
+            text += APP_STEPPER
+    return text
 
 
 def fix_tool_count(text):
@@ -1145,7 +1323,8 @@ def bundle(build, rel):
     # payload, and rewrite_refs leaves it untouched, which is what this needs.
     text = inject_shim(absolutise_endpoints(rewrite_refs(build, text, rel)))
     text = fix_tool_count(text)
-    text = inject_site_link(text, build.lang_of(rel))
+    # No "more guides" line: the app is the tools and the subscription window.
+    text = inject_launcher_style(text, rel)
     text = inject_app_nav(text, rel, build)
     if before:
         build.stripped.append(rel)

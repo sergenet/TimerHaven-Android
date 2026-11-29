@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_pin_tool">Werkzeug auf dem Startbildschirm anheften</string>
+    <string name="action_pomodoro_widget">Pomodoro-Widget hinzufügen</string>
+    <string name="pin_tool_dialog_title">Welches Werkzeug soll ein eigenes Symbol bekommen?</string>
+    <string name="widget_needs_android8">Widgets benötigen Android 8 oder neuer. Halten Sie stattdessen den Startbildschirm gedrückt.</string>
+    <string name="widget_add_manually">Halten Sie den Startbildschirm gedrückt und wählen Sie Widgets, um das Pomodoro-Widget hinzuzufügen.</string>
+    <string name="pin_confirm">Bestätige „Zum Startbildschirm hinzufügen“, um %1$s mit einem Tippen zu öffnen.</string>
+    <string name="pin_unsupported">Dieser Launcher unterstützt keine Verknüpfungen. Halte das Timer-Haven-Symbol gedrückt für schnellen Zugriff.</string>
+    <string name="pin_failed">Die Verknüpfung konnte auf diesem Gerät nicht hinzugefügt werden.</string>
+    <string name="action_upgrade">Auf Pro upgraden</string>
+    <string name="action_settings">Einstellungen</string>
+    <string name="dialog_cancel">Abbrechen</string>
+</resources>

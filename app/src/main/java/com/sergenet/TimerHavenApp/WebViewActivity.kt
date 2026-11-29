@@ -70,6 +70,35 @@ class WebViewActivity : AppCompatActivity() {
 
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         private const val REQ_NOTIFICATIONS = 9137
+
+        /**
+         * Mirrors the page's language choice into the native chrome. The picker writes
+         * localStorage without navigating, so a read on page load alone would go stale: the
+         * setItem hook reports later changes and the trailing report() seeds the first value.
+         */
+        private const val LANGUAGE_PROBE = """
+            (function () {
+              function report() {
+                try {
+                  var lang = localStorage.getItem('timerhavenLang');
+                  if (window.AndroidBridge && window.AndroidBridge.onLanguageChanged) {
+                    window.AndroidBridge.onLanguageChanged(lang ? String(lang) : '');
+                  }
+                } catch (e) {}
+              }
+              try {
+                if (!window.__timerHavenLangHook) {
+                  window.__timerHavenLangHook = true;
+                  var setItem = localStorage.setItem.bind(localStorage);
+                  localStorage.setItem = function (key, value) {
+                    setItem(key, value);
+                    if (key === 'timerhavenLang') report();
+                  };
+                }
+              } catch (e) {}
+              report();
+            })();
+        """
     }
 
     private lateinit var webView: WebView
@@ -248,6 +277,7 @@ class WebViewActivity : AppCompatActivity() {
                 val u = url ?: ""
                 lastLoadedUrl = u
                 Log.d(TAG, "Page finished loading: $u")
+                view?.evaluateJavascript(LANGUAGE_PROBE, null)
             }
         }
 
@@ -548,6 +578,13 @@ if (disallowedToolMarkers.any { currentUrl.contains(it, ignoreCase = true) }) {
             }
         }
 
+        /** The page switched language: keep the native menu and its dialogs in step. */
+        @JavascriptInterface
+        fun onLanguageChanged(lang: String) {
+            if (!NativeLocale.update(this@WebViewActivity, lang)) return
+            runOnUiThread { invalidateOptionsMenu() }
+        }
+
         @JavascriptInterface
         fun onTimerEnd(title: String, message: String) {
             runOnUiThread {
@@ -621,23 +658,23 @@ if (disallowedToolMarkers.any { currentUrl.contains(it, ignoreCase = true) }) {
 
     private fun requestPomodoroWidget() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            Toast.makeText(this, "Widgets need Android 8 or newer. Long-press your home screen instead.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, NativeLocale.string(this, R.string.widget_needs_android8), Toast.LENGTH_LONG).show()
             return
         }
         try {
             val manager = android.appwidget.AppWidgetManager.getInstance(this)
             val provider = android.content.ComponentName(this, PomodoroWidgetProvider::class.java)
             if (!manager.isRequestPinAppWidgetSupported) {
-                Toast.makeText(this, "Long-press your home screen and pick Widgets to add the Pomodoro widget.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, NativeLocale.string(this, R.string.widget_add_manually), Toast.LENGTH_LONG).show()
                 return
             }
             val added = manager.requestPinAppWidget(provider, null, null)
             if (!added) {
-                Toast.makeText(this, "Long-press your home screen and pick Widgets to add the Pomodoro widget.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, NativeLocale.string(this, R.string.widget_add_manually), Toast.LENGTH_LONG).show()
             }
         } catch (e: Exception) {
             Log.w(TAG, "requestPinAppWidget failed", e)
-            Toast.makeText(this, "Long-press your home screen and pick Widgets to add the Pomodoro widget.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, NativeLocale.string(this, R.string.widget_add_manually), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -814,19 +851,27 @@ if (disallowedToolMarkers.any { currentUrl.contains(it, ignoreCase = true) }) {
         }
 
         val tools = ToolCatalog.tools
-        val labels = tools.map { it.title }.toTypedArray()
+        val labels = tools.map { it.title(this) }.toTypedArray()
         AlertDialog.Builder(this)
-            .setTitle(R.string.pin_tool_dialog_title)
+            .setTitle(NativeLocale.string(this, R.string.pin_tool_dialog_title))
             .setItems(labels) { _, which ->
                 tools.getOrNull(which)?.let { ToolShortcuts.requestPin(this, it) }
             }
-            .setNegativeButton(android.R.string.cancel, null)
+            .setNegativeButton(NativeLocale.string(this, R.string.dialog_cancel), null)
             .show()
     }
 
     // injectContactFormInterceptorToView removed - no longer needed
     override fun onCreateOptionsMenu(menu: android.view.Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_webview, menu)
+
+        // The page's picker decides the app's language, so the menu titles follow it instead of
+        // the device locale the XML was inflated with.
+        menu?.findItem(R.id.action_pin_tool)?.title = NativeLocale.string(this, R.string.action_pin_tool)
+        menu?.findItem(R.id.action_pomodoro_widget)?.title =
+            NativeLocale.string(this, R.string.action_pomodoro_widget)
+        menu?.findItem(R.id.action_upgrade)?.title = NativeLocale.string(this, R.string.action_upgrade)
+        menu?.findItem(R.id.action_settings)?.title = NativeLocale.string(this, R.string.action_settings)
 
         // Hide upgrade button if user is already Pro
         val upgradeItem = menu?.findItem(R.id.action_upgrade)

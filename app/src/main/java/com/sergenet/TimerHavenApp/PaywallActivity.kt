@@ -1,5 +1,6 @@
 package com.sergenet.TimerHavenApp
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -15,6 +16,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -23,17 +25,26 @@ import androidx.compose.ui.unit.sp
 class PaywallActivity : ComponentActivity() {
     private lateinit var billingManager: BillingManager
 
+    /** Compose reads strings from this activity, so give it the language picked on the page. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(NativeLocale.context(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         billingManager = BillingManager(
             activity = this,
             onPurchaseSuccess = {
-                Toast.makeText(this, "Welcome to TimerHaven Pro!", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this,
+                    NativeLocale.string(this, R.string.paywall_toast_welcome),
+                    Toast.LENGTH_LONG
+                ).show()
                 finish()
             },
-            onPurchaseFailure = { error ->
-                Toast.makeText(this, error, Toast.LENGTH_LONG).show()
+            onPurchaseFailure = { errorRes ->
+                Toast.makeText(this, NativeLocale.string(this, errorRes), Toast.LENGTH_LONG).show()
             }
         )
         billingManager.initialize()
@@ -88,7 +99,7 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(16.dp))
             
             Text(
-                text = "Upgrade to Pro",
+                text = stringResource(R.string.action_upgrade),
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -96,7 +107,7 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(8.dp))
             
             Text(
-                text = "All 16 tools are free. Pro removes the ads and unlocks the premium themes.",
+                text = stringResource(R.string.paywall_intro),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -107,18 +118,18 @@ fun PaywallScreen(
             // is the one thing gated in WebViewActivity, and ThemeManager locks
             // these three themes. Anything else here is a promise the Play
             // listing and paying users cannot redeem.
-            FeatureItem("🚫 No banner ads, in any of the 16 tools")
-            FeatureItem("🎨 Premium themes: Dark Ocean, Midnight Purple and Forest Green")
-            FeatureItem("❤️ Supports independent development of TimerHaven")
+            FeatureItem(stringResource(R.string.paywall_feature_ads))
+            FeatureItem(stringResource(R.string.paywall_feature_themes))
+            FeatureItem(stringResource(R.string.paywall_feature_support))
 
             Spacer(modifier = Modifier.height(32.dp))
 
             // Pricing Cards
             PricingCard(
-                title = "Annual",
+                title = stringResource(R.string.paywall_plan_annual),
                 price = "$24.99",
-                period = "per year",
-                savings = "Save 30%!",
+                period = stringResource(R.string.paywall_period_year),
+                savings = stringResource(R.string.paywall_savings),
                 isSelected = selectedPlan == "annual",
                 onClick = { selectedPlan = "annual" }
             )
@@ -126,9 +137,9 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             PricingCard(
-                title = "Monthly",
+                title = stringResource(R.string.paywall_plan_monthly),
                 price = "$2.99",
-                period = "per month",
+                period = stringResource(R.string.paywall_period_month),
                 savings = null,
                 isSelected = selectedPlan == "monthly",
                 onClick = { selectedPlan = "monthly" }
@@ -153,7 +164,7 @@ fun PaywallScreen(
                 )
             ) {
                 Text(
-                    text = "Subscribe Now",
+                    text = stringResource(R.string.paywall_subscribe),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -162,7 +173,7 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             TextButton(onClick = onClose) {
-                Text("Maybe Later")
+                Text(stringResource(R.string.paywall_maybe_later))
             }
 
             Spacer(modifier = Modifier.height(16.dp))

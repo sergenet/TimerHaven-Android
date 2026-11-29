@@ -372,35 +372,40 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-nav-style">
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
+</style></head>
 
 <body>
+<a class="th-appback" href="index-fr.html" data-timerhaven="app-nav">← Retour au menu</a>
+
   <div class="main-container">
     <div class="center-row">
       <!-- Article 1 (Desktop side panel) -->
-      <div class="article-card">
-        <div>
-          
-          <h2 style="color:#185a9d; font-size: 1.25rem;"><i class="fa fa-bell"></i> Comment utiliser le réveil</h2>
-          <ol style="padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.6; color: #475569;">
-            <li><b>Choisir l’heure :</b> Sélectionnez l’heure, les minutes et AM/PM.</li>
-            <li><b>Choisir les jours :</b> Choisissez une fois, les jours ouvrés ou une répétition quotidienne.</li>
-            <li><b>Personnaliser le son :</b> Testez et choisissez parmi des carillons doux, des bips numériques ou des alertes radar.</li>
-            <li><b>Garder l’onglet ouvert :</b> L’alarme sonne de façon fiable même si vous changez d’onglet ou verrouillez votre appareil dans l’application mobile.</li>
-          </ol>
-
-          <hr style="border-color: #e2e8f0; margin: 1.2rem 0;">
-
-          <h3 style="font-size: 1.1rem; color: #185a9d;"><i class="fa fa-lightbulb"></i> Astuce du matin</h3>
-          <p style="font-size: 0.9rem; line-height: 1.6; color: #475569;">
-            Évitez les bruits brusques et soudains qui font grimper le cortisol. Utilisez <em>Carillons doux</em> ou <em>Mélodie du matin</em> pour vous réveiller en douceur et enchaîner immédiatement sur votre premier bloc Pomodoro de 25 minutes.
-          </p>
-        </div>
-      </div>
+      
 
       <!-- Main Tool Card -->
       <div class="tool-card">
-        <a href="index.html" class="btn btn-outline-secondary btn-sm mb-3" style="border-radius: 20px;"><i class="fa fa-arrow-left"></i> Retour au menu principal</a>
+        
         
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h2 style="font-size: 1.6rem; font-weight: 700; color: #185a9d; margin: 0;"><i class="fa fa-bell text-warning"></i> Réveil</h2>
@@ -436,7 +441,7 @@
           <!-- Label -->
           <div class="mb-3">
             <label for="alarmLabel" class="form-label mb-1" style="font-size: 0.85rem; font-weight: 600; color: #475569;">Nom de l’alarme :</label>
-            <input type="text" id="alarmLabel" class="form-control" placeholder="ex. Réveil, Travail profond, Réunion" value="Wake Up" style="border-radius: 8px;">
+            <input type="text" id="alarmLabel" class="form-control" placeholder="ex. Réveil, Travail profond, Réunion" value="Réveil" style="border-radius: 8px;">
           </div>
 
           <!-- Repeat Days -->
@@ -504,14 +509,7 @@
         
 
         <!-- FAQs -->
-        <details class="faq-section mt-4" style="background: #f8fafc; border-radius: 10px; padding: 1rem; border: 1px solid #e2e8f0;">
-          <summary style="font-weight: 700; cursor: pointer; color: #1e293b;">Questions fréquentes</summary>
-          <ul style="padding-left: 1.2rem; margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.6; color: #475569;">
-            <li><b>L’alarme sonne-t-elle si mon écran se verrouille ?</b> Dans notre application native iOS et Android, les alertes en arrière-plan et les notifications haptiques se déclenchent même écran verrouillé. Sur le web, gardez l’onglet du navigateur ouvert.</li>
-            <li><b>Puis-je configurer des alarmes différentes le week-end ?</b> Oui ! Utilisez les sélecteurs de jours ci-dessus pour créer des heures de réveil distinctes en semaine et le week-end.</li>
-            <li><b>Mes alarmes sont-elles conservées si je ferme la page ?</b> Oui, toutes les alarmes configurées sont stockées en sécurité sur votre appareil.</li>
-          </ul>
-        </details>
+        
       </div>
     </div>
   </div>
@@ -537,27 +535,7 @@
   
 
   <!-- SEO Content Section -->
-  <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: sans-serif; text-align: left;">
-    <h2 style="color: #185a9d; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">Le réveil en ligne ultime sans distraction</h2>
-    <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem;">
-            Le <strong>réveil en ligne</strong> de TimerHaven est conçu pour celles et ceux qui exigent de la ponctualité sans publicité intrusive, sans paywalls pénibles et sans traçage attentatoire à la vie privée. Qu’il s’agisse d’un réveil en douceur, d’un rappel de médicament ou d’une limite ferme pour vos sessions de travail profond, notre réveil offre une fiabilité à toute épreuve dans votre navigateur et sur mobile.
-          </p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-      <div>
-        <h3 style="color: #1e40af; font-size: 1.15rem; font-weight: 600;">Synthèse sonore personnalisée</h3>
-        <p style="color: #4b5563; line-height: 1.6; font-size: 0.95rem;">
-          Grâce à l’API Web Audio moderne, nos alarmes génèrent des tonalités harmoniques pures et agréables directement dans votre appareil, sans aucun délai de chargement de fichier audio.
-        </p>
-      </div>
-      <div>
-        <h3 style="color: #1e40af; font-size: 1.15rem; font-weight: 600;">Synchronisation mobile complète</h3>
-        <p style="color: #4b5563; line-height: 1.6; font-size: 0.95rem;">
-          TimerHaven s’intègre parfaitement à nos applications iOS et Android, en se connectant directement aux moteurs haptiques et aux canaux de notification natifs de l’appareil pour que vous ne manquiez aucune alerte.
-        </p>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- Navigation Footer -->
   
@@ -645,20 +623,34 @@
       renderAlarmsList();
     }
 
+    // --- Language ---
+    // Times are written in the language of the page. Passing `undefined` as the
+    // locale made the date follow the device instead, so a Greek page showed
+    // "Sunday, Nov 29, 2026"; and the AM/PM labels were hardcoded English, so the
+    // live clock and the +5m/+15m presets fell back to English the moment they ran.
+    // 'AM'/'PM' stay the stored value - only the display is translated.
+    const I18N = {
+      locale: 'fr-FR',
+      am: 'AM',
+      pm: 'PM',
+      alarmFallback: 'Alarme'
+    };
+    const ampmText = v => (v === 'PM' ? I18N.pm : I18N.am);
+
     // --- UI Clock Update Loop ---
     function updateClock() {
       const now = new Date();
       let hours = now.getHours();
       const minutes = String(now.getMinutes()).padStart(2, '0');
       const seconds = String(now.getSeconds()).padStart(2, '0');
-      const ampm = hours >= 12 ? 'PM' : 'AM';
+      const ampm = ampmText(hours >= 12 ? 'PM' : 'AM');
       const hours12 = String(hours % 12 || 12).padStart(2, '0');
 
       const timeStr = `${hours12}:${minutes}:${seconds} ${ampm}`;
       document.getElementById('liveClockDisplay').textContent = timeStr;
 
       const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
-      document.getElementById('liveDateDisplay').textContent = now.toLocaleDateString(undefined, options);
+      document.getElementById('liveDateDisplay').textContent = now.toLocaleDateString(I18N.locale, options);
 
       // Check Alarms
       checkAlarmsTrigger(now);
@@ -673,7 +665,7 @@
     function toggleAmPm() {
       currentAmPm = currentAmPm === 'AM' ? 'PM' : 'AM';
       const btn = document.getElementById('ampmBtn');
-      btn.textContent = currentAmPm;
+      btn.textContent = ampmText(currentAmPm);
     }
 
     function setQuickAlarm(minutesToAdd) {
@@ -686,7 +678,7 @@
       document.getElementById('alarmHour').value = String(h).padStart(2, '0');
       document.getElementById('alarmMinute').value = String(m).padStart(2, '0');
       currentAmPm = ampm;
-      document.getElementById('ampmBtn').textContent = ampm;
+      document.getElementById('ampmBtn').textContent = ampmText(ampm);
     }
 
     // Day Pills
@@ -759,7 +751,7 @@
       if (currentAmPm === 'PM' && hour !== 12) hour24 += 12;
       if (currentAmPm === 'AM' && hour === 12) hour24 = 0;
 
-      const label = document.getElementById('alarmLabel').value.trim() || 'Alarme';
+      const label = document.getElementById('alarmLabel').value.trim() || I18N.alarmFallback;
       const days = getSelectedDays();
       const sound = document.getElementById('alarmSound').value;
       const snoozeMin = parseInt(document.getElementById('alarmSnooze').value, 10) || 5;
@@ -818,8 +810,8 @@
         container.innerHTML = `
           <div class="text-center p-4 border rounded-3 text-muted" style="background:#f8fafc;">
             <i class="fa fa-bell-slash mb-2" style="font-size: 1.8rem; color:#cbd5e1;"></i>
-            <p class="mb-0 fw-semibold">No alarms scheduled.</p>
-            <small>Set a time above to get started.</small>
+            <p class="mb-0 fw-semibold">Aucun réveil programmé.</p>
+            <small>Choisissez une heure ci-dessus pour commencer.</small>
           </div>
         `;
         return;
@@ -827,7 +819,7 @@
 
       const dayNames = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
       container.innerHTML = alarms.map(a => {
-        const timeDisplay = `${String(a.hour12).padStart(2, '0')}:${String(a.minute).padStart(2, '0')} ${a.ampm}`;
+        const timeDisplay = `${String(a.hour12).padStart(2, '0')}:${String(a.minute).padStart(2, '0')} ${ampmText(a.ampm)}`;
         let daysText = 'Une fois';
         if (a.days && a.days.length === 7) daysText = 'Tous les jours';
         else if (a.days && a.days.length === 5 && !a.days.includes(0) && !a.days.includes(6)) daysText = 'Jours ouvrés';
@@ -836,7 +828,7 @@
         return `
           <div class="alarm-item-card ${a.enabled ? '' : 'disabled'}" id="${a.id}">
             <div>
-              <div class="alarm-item-time">${timeDisplay} <span class="alarm-item-countdown" id="cd_${a.id}">calculating...</span></div>
+              <div class="alarm-item-time">${timeDisplay} <span class="alarm-item-countdown" id="cd_${a.id}">calcul en cours…</span></div>
               <div class="alarm-item-meta"><i class="fa fa-tag me-1"></i>${escapeHtml(a.label)} • <i class="fa fa-repeat me-1"></i>${daysText}</div>
             </div>
             <div class="d-flex align-items-center gap-3">
@@ -918,7 +910,7 @@
     function triggerAlarmRing(alarm) {
       activeRingingAlarm = alarm;
       const overlay = document.getElementById('ringingOverlay');
-      const timeStr = `${String(alarm.hour12).padStart(2, '0')}:${String(alarm.minute).padStart(2, '0')} ${alarm.ampm}`;
+      const timeStr = `${String(alarm.hour12).padStart(2, '0')}:${String(alarm.minute).padStart(2, '0')} ${ampmText(alarm.ampm)}`;
       document.getElementById('ringTimeDisplay').textContent = timeStr;
       document.getElementById('ringLabelDisplay').textContent = alarm.label || 'Alarme !';
       document.getElementById('snoozeMinutesText').textContent = alarm.snoozeMin || 5;
@@ -1006,25 +998,59 @@
     markActivePreset('weekdays');
     loadAlarms();
   </script>
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">Plus de guides et d'articles sur timerhaven.com</a></div>
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
+<style data-timerhaven="app-stepper">
+  .th-step{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+  .th-step .time-input-box{-moz-appearance:textfield;appearance:textfield}
+  .th-step .time-input-box::-webkit-outer-spin-button,
+  .th-step .time-input-box::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .th-step-btn{width:44px;height:26px;padding:0;display:flex;align-items:center;justify-content:center;
+    font-size:11px;line-height:1;color:#185a9d;background:#fff;border:2px solid #cbd5e1;
+    border-radius:8px;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .th-step-btn:active{background:#e2e8f0;border-color:#185a9d}
 </style>
-<nav class="th-appnav" data-timerhaven="app-nav">
-  <button type="button" id="th-appnav-back">← Retour</button>
-  <a href="index-fr.html" id="th-appnav-home">🏠 Accueil</a>
-</nav>
-<script data-timerhaven="app-nav-script">
+<script data-timerhaven="app-stepper-script">
 (function () {
-  var home = "index-fr.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
+  var inputs = document.querySelectorAll('input.time-input-box');
+  if (!inputs.length) return;
+  var words = { en: ['Increase', 'Decrease'], ar: ['زيادة', 'إنقاص'], de: ['Erhöhen', 'Verringern'],
+    el: ['Αύξηση', 'Μείωση'], es: ['Aumentar', 'Disminuir'], fr: ['Augmenter', 'Diminuer'],
+    ru: ['Увеличить', 'Уменьшить'] };
+  var lang = document.documentElement.lang || 'en';
+  var w = words[lang] || words.en;
+  Array.prototype.forEach.call(inputs, function (input) {
+    if (input.parentNode && input.parentNode.className === 'th-step') return;
+    var wrap = document.createElement('span');
+    wrap.className = 'th-step';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    function press(delta) {
+      var min = parseInt(input.getAttribute('min'), 10);
+      var max = parseInt(input.getAttribute('max'), 10);
+      if (isNaN(min)) min = 0;
+      if (isNaN(max)) max = 59;
+      var v = parseInt(input.value, 10);
+      if (isNaN(v)) v = min;
+      v += delta;
+      if (v > max) v = min;
+      if (v < min) v = max;
+      input.value = (v < 10 ? '0' : '') + v;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function button(label, delta, glyph) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'th-step-btn';
+      b.setAttribute('aria-label', label);
+      b.textContent = glyph;
+      b.addEventListener('click', function (e) { e.preventDefault(); press(delta); });
+      return b;
+    }
+    var down = button(w[1], -1, '▼');
+    var up = button(w[0], 1, '▲');
+    wrap.insertBefore(up, input);
+    wrap.appendChild(down);
   });
 })();
-</script>
-</body>
+</script></body>
 </html>

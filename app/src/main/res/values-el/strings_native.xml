@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_pin_tool">Καρφίτσωμα εργαλείου στην αρχική οθόνη</string>
+    <string name="action_pomodoro_widget">Προσθήκη widget Pomodoro</string>
+    <string name="pin_tool_dialog_title">Ποιο εργαλείο να αποκτήσει δικό του εικονίδιο;</string>
+    <string name="widget_needs_android8">Τα widget χρειάζονται Android 8 ή νεότερο. Πατήστε παρατεταμένα στην αρχική οθόνη.</string>
+    <string name="widget_add_manually">Πατήστε παρατεταμένα στην αρχική οθόνη και επιλέξτε Widget για να προσθέσετε το widget Pomodoro.</string>
+    <string name="pin_confirm">Επιβεβαιώστε «Προσθήκη στην αρχική οθόνη» για να έχετε το %1$s με ένα πάτημα.</string>
+    <string name="pin_unsupported">Αυτός ο εκκινητής δεν υποστηρίζει προσθήκη συντομεύσεων. Πατήστε παρατεταμένα στο εικονίδιο του Timer Haven για γρήγορη πρόσβαση.</string>
+    <string name="pin_failed">Δεν ήταν δυνατή η προσθήκη της συντόμευσης σε αυτή τη συσκευή.</string>
+    <string name="action_upgrade">Αναβάθμιση σε Pro</string>
+    <string name="action_settings">Ρυθμίσεις</string>
+    <string name="dialog_cancel">Άκυρο</string>
+</resources>

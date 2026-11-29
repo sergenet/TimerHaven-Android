@@ -244,14 +244,37 @@
   window.__thFetchShim = true;
 })();
 </script>
-</head>
+<style data-timerhaven="app-nav-style">
+  /* The way back to the menu is an ordinary link at the top of the page, in the
+     flow, where the site already put one: a floating pill sat over the form and
+     the WebView placed it mid-page rather than at the bottom edge. */
+  .th-appback{display:inline-flex;align-items:center;gap:6px;margin:8px 10px 2px;padding:9px 14px;
+    border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#185a9d;
+    font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .th-appback:active{background:#eef2f7}
+  /* The site's tool card is sized to its contents inside a page that keeps a
+     2rem body padding, which is wider than a phone: the card ran off the right
+     edge and the WebView zoomed the whole page out to fit it. Inside the app the
+     padding goes and the card fills the screen. */
+  body{padding:0 0 12px !important}
+  main.container{max-width:100% !important;padding:8px 10px !important}
+  .card,.tool-card{width:auto !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+  /* A tool's title row pairs the heading with a "Private & offline" badge; on a
+     phone the pair was wider than the card and the badge was cut off. */
+  .card .d-flex,.tool-card .d-flex{flex-wrap:wrap !important;row-gap:6px !important}
+  .card .badge,.tool-card .badge{font-size:.72rem !important;padding:.2rem .45rem !important;white-space:normal !important}
+  .card h2,.tool-card h2{font-size:1.35rem !important}
+</style></head>
 
 <body>
+<a class="th-appback" href="index.html" data-timerhaven="app-nav">← Back to menu</a>
+
     <script>try { localStorage.setItem('timerhavenLang', 'en'); } catch (e) { };</script>
   <main class="main-container" role="main">
     <!-- Tool card centered -->
     <section class="tool-card" aria-labelledby="tool-title">
-      <a href="index.html" class="back-link" id="back-link">&larr; Back to Main Menu</a>
+      
       <!-- Replaced Apple icon with Pomodoro-related visuals (tomato emoji + stopwatch icon) -->
       <h3 id="tool-title" class="tool-title"><span class="pomodoro-emoji" aria-hidden="true">🍅</span><i class="fa fa-stopwatch pomodoro-fa" aria-hidden="true"></i> Aesthetic Pomodoro Timer for ADHD Focus</h3>
       <div class="mobile-summary">Pomodoro quick start — </div>
@@ -292,14 +315,7 @@
             <input type="checkbox" id="autoStartToggle"> Auto-start next period
           </label>
         </div>
-        <details class="faq-section" style="margin-top:1rem;">
-          <summary style="font-weight:700; font-size:1rem;">FAQs</summary>
-          <ul style="padding-left:1.1rem; color:#374151;">
-            <li><b>What is Pomodoro?</b> A productivity technique using timed focus/break cycles.</li>
-            <li><b>Can I adjust the timer?</b> Yes — set durations to fit your workflow.</li>
-            <li><b>Does this save sessions?</b> No — sessions reset after page reload.</li>
-          </ul>
-        </details>
+        
       </div>
     </section>
         <!-- Mobile App Promo Card -->
@@ -324,7 +340,6 @@
               aria-label="Email address">
             <button type="submit" class="newsletter-button">Join Now</button>
           </div>
-          <p id="newsletterMessage" style="display: none;"></p>
           <p class="newsletter-privacy">
             <small>Respectful of your inbox. View our <a href="privacy.html">Privacy Policy</a>.</small>
           </p>
@@ -603,75 +618,8 @@
     
 
     <!-- SEO Content Section -->
-    <section class="seo-content mt-5" dir="ltr" style="max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); font-family: 'Montserrat', sans-serif; text-align: left;">
-        <h2 style="color: #185a9d; font-size: 2.2rem; font-weight: 800; margin-bottom: 1.25rem; border-bottom: 3px solid #f0f7ff; padding-bottom: 0.5rem;">The Ultimate Guide to the Pomodoro Technique</h2>
-        
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.1rem; margin-bottom: 1.5rem;">
-            In today's hyper-connected world, maintaining deep focus can feel like an impossible task. Whether you are studying for a massive exam, trying to write code without distraction, or managing ADHD, traditional time management advice often falls short. Enter the <strong>Pomodoro Technique</strong>—a scientifically backed, time-blocking framework that transforms how you approach work. 
-        </p>
-
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.1rem; margin-bottom: 2rem;">
-            By using our free, aesthetic Pomodoro Timer above, you can instantly apply this method to your daily workflow. Below, we dive deep into the history, psychology, and advanced strategies of the Pomodoro method to help you achieve peak productivity.
-        </p>
-
-        <h3 style="color: #1e40af; font-size: 1.6rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem;">What is the Pomodoro Technique?</h3>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 1.5rem;">
-            The Pomodoro Technique is a time management philosophy that breaks your workday into highly focused intervals (traditionally 25 minutes) separated by short, mandatory breaks (usually 5 minutes). These intervals are called <em>Pomodoros</em>, named after the Italian word for tomato.
-        </p>
-
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 2rem;">
-            It was developed in the late 1980s by Francesco Cirillo. As a university student struggling to concentrate on his studies, Cirillo grabbed a tomato-shaped kitchen timer and challenged himself to focus on a single task for just 10 minutes. The profound impact of that simple constraint led him to formalize the method that millions of professionals use today.
-        </p>
-
-        <h3 style="color: #1e40af; font-size: 1.6rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem;">How to Use the Pomodoro Timer</h3>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 1rem;">
-            Implementing the technique is incredibly simple. Using our digital timer at the top of the page, follow these six steps:
-        </p>
-        <ol style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 2rem; padding-left: 1.5rem;">
-            <li style="margin-bottom: 0.5rem;"><strong>Choose a single task:</strong> Write it down. Multitasking is the enemy of the Pomodoro method.</li>
-            <li style="margin-bottom: 0.5rem;"><strong>Set the timer for 25 minutes:</strong> Make a commitment to work on the task without any interruptions. Close your email, silence your phone, and dive in.</li>
-            <li style="margin-bottom: 0.5rem;"><strong>Work until the timer rings:</strong> If a distracting thought pops into your head, write it down on a piece of paper and immediately return to the task.</li>
-            <li style="margin-bottom: 0.5rem;"><strong>When the session ends, mark one Pomodoro:</strong> Congratulations, you have completed one uninterrupted block of deep work.</li>
-            <li style="margin-bottom: 0.5rem;"><strong>Take a short break (5 minutes):</strong> Step away from your screen. Stretch, drink water, or look out a window. This allows your brain to assimilate the information you just processed.</li>
-            <li style="margin-bottom: 0.5rem;"><strong>Every four Pomodoros, take a long break (15-30 minutes):</strong> Your brain needs a genuine reset to maintain stamina over an 8-hour workday.</li>
-        </ol>
-
-        <h3 style="color: #1e40af; font-size: 1.6rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem;">Why the Pomodoro Technique Works for ADHD</h3>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 1.5rem;">
-            While the method is great for everyone, it is particularly celebrated in the ADHD community. People with Attention Deficit Hyperactivity Disorder often struggle with executive dysfunction and task initiation. Looking at a massive project can trigger "ADHD paralysis."
-        </p>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 2rem;">
-            The Pomodoro Technique bypasses this paralysis by lowering the barrier to entry. You aren't committing to finishing the massive project; you are only committing to 25 minutes of effort. Furthermore, the ticking timer creates a sense of urgency (which often stimulates dopamine production), and the frequent, scheduled breaks prevent the rapid mental burnout that often accompanies hyper-focus.
-        </p>
-
-        <h3 style="color: #1e40af; font-size: 1.6rem; font-weight: 700; margin-top: 2.5rem; margin-bottom: 1rem;">Advanced Strategies: The 50/10 Rule</h3>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 1.5rem;">
-            The traditional 25/5 split is just a baseline. Many developers, writers, and designers find that 25 minutes isn't enough time to achieve a true state of "flow." For these deep-work tasks, the <strong>50/10 Pomodoro variation</strong> is highly recommended. 
-        </p>
-        <p style="line-height: 1.8; color: #4b5563; font-size: 1.05rem; margin-bottom: 2rem;">
-            In this model, you work for 50 uninterrupted minutes, followed by a 10-minute break. This allows you to dive deep into complex problem-solving while still enforcing a strict break schedule to protect your posture and eye health. Our customizable timer allows you to easily adjust the "Work" and "Break" lengths to experiment and find the ratio that fits your unique cognitive rhythm.
-        </p>
-
-        <div style="margin-top:3rem;padding:2rem;background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);border-radius:12px;border-left:6px solid #0284c7;">
-            <p style="margin:0;font-weight:700;color:#0369a1;font-size:1.2rem;">🚀 Productivity Pro Tip:</p>
-            <p style="margin:0.75rem 0 0 0;color:#075985;line-height:1.7;font-style:italic;">"Never spend your 5-minute break scrolling social media. The purpose of the break is to rest your prefrontal cortex. Checking Instagram or TikTok floods your brain with cheap dopamine and context-switching fatigue, ruining your focus for the next Pomodoro. Instead, stand up, stretch, get a glass of water, or simply close your eyes."</p>
-        </div>
-
-        <div style="margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid #e5e7eb;text-align:center;">
-            <h4 style="color:#6b7280;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;">Explore More TimerHaven Tools</h4>
-            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
-                <a href="timer-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">Task Timer</a>
-                <a href="stopwatch-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">Stopwatch</a>
-                <a href="unit-converter-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">Unit Converter</a>
-                <a href="weather-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">Weather</a>
-                <a href="world-clock-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">World Clock</a>
-                <a href="calendar-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">Calendar</a>
-                <a href="clipboard-manager-en.html" style="text-decoration:none;padding:0.5rem 1rem;background:#f3f4f6;color:#374151;border-radius:20px;font-size:0.85rem;font-weight:500;transition:all 0.2s;">Clipboard</a>
-            </div>
-        </div>
-    </section>
     
-<div data-timerhaven="site-link" style="max-width:900px;margin:1.5rem auto;padding:0 1rem;text-align:center;font-size:0.9rem;"><a href="https://timerhaven.com/guides.html" target="_blank" rel="noopener" style="color:#185a9d;font-weight:600;">More guides and articles on timerhaven.com</a></div>
+    
 </footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
@@ -708,25 +656,6 @@
 <!-- th-pwa:begin -->
 
 <!-- th-pwa:end -->
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
-</style>
-<nav class="th-appnav" data-timerhaven="app-nav">
-  <button type="button" id="th-appnav-back">← Back</button>
-  <a href="index.html" id="th-appnav-home">🏠 Home</a>
-</nav>
-<script data-timerhaven="app-nav-script">
-(function () {
-  var home = "index.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
-  });
-})();
-</script>
 </body>
 
 </html>
