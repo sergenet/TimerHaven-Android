@@ -91,9 +91,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -207,25 +212,10 @@
   }
 })();
 </script>
-<style data-timerhaven="app-nav-style">
-  .th-appnav{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;gap:8px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .th-appnav a,.th-appnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(24,90,157,.94);color:#fff;font-size:15px;font-weight:700;line-height:1;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  .th-appnav a:active,.th-appnav button:active{transform:scale(.96)}
-  body{padding-bottom:76px !important}
-</style>
 <nav class="th-appnav" data-timerhaven="app-nav">
   <button type="button" id="th-appnav-back">← Back</button>
   
 </nav>
-<script data-timerhaven="app-nav-script">
-(function () {
-  var home = "index.html";
-  var back = document.getElementById("th-appnav-back");
-  if (back) back.addEventListener("click", function () {
-    if (history.length > 1) history.back(); else location.href = home;
-  });
-})();
-</script>
 </body>
 
 </html>

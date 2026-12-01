@@ -234,9 +234,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -279,8 +284,6 @@
       
       <h3 id="tool-title" class="tool-title"><i class="fa fa-users"></i> Προγραμματιστής Συνάντησης</h3>
       <!-- Read full guide (canonical Greek path) -->
-      <div class="tool-help" id="tool-help">Προγραμματίστε συναντήσεις σε ζώνες ώρας, προσθέστε συμμετέχοντες και βρείτε
-        την καλύτερη ώρα.</div>
       <!-- Participants -->
       <form id="meetingForm" onsubmit="return false;">
         <div class="meeting-form-row">
@@ -354,26 +357,7 @@
       
     </section>
     <!-- Newsletter Signup Section -->
-    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
-      <div class="newsletter-container">
-        <div class="newsletter-icon">📬</div>
-        <h3 class="newsletter-title">Κατακτήστε την Υβριδική Εργασία</h3>
-        <p class="newsletter-description">
-          Λάβετε εβδομαδιαίες αναλύσεις για απομακρυσμένες ομάδες, ασύγχρονες ροές εργασίας και εργαλεία
-          παραγωγικότητας.
-        </p>
-        <form class="newsletter-form" id="newsletterForm">
-          <div class="form-group">
-            <input type="email" name="email" class="newsletter-input" placeholder="To email σας" required
-              aria-label="Email address">
-            <button type="submit" class="newsletter-button">Εγγραφή</button>
-          </div>
-          <p class="newsletter-privacy">
-            <small>Σεβόμαστε την ιδιωτικότητά σας. Δείτε την <a href="privacy.html">Πολιτική Απορρήτου</a> μας.</small>
-          </p>
-        </form>
-      </div>
-    </div>
+    <p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">Εβδομαδιαίες συμβουλές παραγωγικότητας: εγγραφείτε στο timerhaven.com</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
   <script>

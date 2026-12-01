@@ -217,9 +217,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -275,27 +280,7 @@
       
     </section>
     <!-- Newsletter Signup Section -->
-    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
-      <div class="newsletter-container">
-        <div class="newsletter-icon">📬</div>
-        <h3 class="newsletter-title">Développez de Meilleures Habitudes</h3>
-        <p class="newsletter-description">
-          Rejoignez plus de 50 000 lecteurs recevant chaque semaine des stratégies fondées sur la recherche et des mises
-          à jour d'outils.
-        </p>
-        <form class="newsletter-form" id="newsletterForm">
-          <div class="form-group">
-            <input type="email" name="email" class="newsletter-input" placeholder="Votre adresse e-mail" required
-              aria-label="Email address">
-            <button type="submit" class="newsletter-button">S'abonner</button>
-          </div>
-          <p class="newsletter-privacy">
-            <small>Respectueux de votre vie privée. Consultez notre <a href="privacy.html">Politique de
-                confidentialité</a>.</small>
-          </p>
-        </form>
-      </div>
-    </div>
+    <p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">Conseils de productivité hebdomadaires : abonnez-vous sur timerhaven.com</p>
   </main>
   <script>
     const habitTranslations = {

@@ -253,9 +253,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -299,23 +304,7 @@
       
       <h3 id="tool-title" class="tool-title"><i class="fa fa-users"></i> Remote Team Timezone Overlap Calculator</h3>
       <!-- Improved visible editorial intro + author/date -->
-      <div class="tool-intro" id="tool-help" style="margin-bottom:.8rem;color:#374151;line-height:1.5;">
-        <p><strong>Plan meetings that respect participants' time</strong> — Use this planner to collect participant
-          cities/time zones, propose 23 candidate windows, and present each option as organizer-local ?
-          participant-local times to avoid confusion. Small choices (23 slots) speed decisions and reduce
-          back-and-forth scheduling.</p>
-        <p>Practical workflow: add participants with their preferred local city, pick a candidate date & preferred time,
-          then share the top 23 options. When you confirm a slot, send an ICS/calendar invite with the agenda and a
-          short "what to prepare" note. For distributed teams, prefer midday windows or rotate meeting times to share
-          inconvenience fairly.</p>
-        <p style="margin-top:.6rem;color:#51606b;font-size:.95rem;">
-          <strong>By Serge Shammas ·</strong> — meetings &amp; collaboration writer — Last updated: <time
-            datetime="2026-01-06">Jan 6, 2026</time>
-        </p>
-        <p style="margin-top:.6rem;font-size:.95rem;color:#51606b;">
-          Want the full handbook? Read the guide: .
-        </p>
-      </div>
+      
       
       <!-- Participants -->
       <form id="meetingForm" onsubmit="return false;">
@@ -389,26 +378,7 @@
       
     </section>
     <!-- Newsletter Signup Section -->
-    <div class="newsletter-signup" style="width: 100%; max-width: 600px; margin: 0;">
-      <div class="newsletter-container">
-        <div class="newsletter-icon">📬</div>
-        <h3 class="newsletter-title">Master Remote Collaboration</h3>
-        <p class="newsletter-description">
-          Join 50,000+ remote leaders. Get weekly insights on distributed teams, async workflows, and time-zone
-          management.
-        </p>
-        <form class="newsletter-form" id="newsletterForm">
-          <div class="form-group">
-            <input type="email" name="email" class="newsletter-input" placeholder="Your leadership email" required
-              aria-label="Email address">
-            <button type="submit" class="newsletter-button">Join Now</button>
-          </div>
-          <p class="newsletter-privacy">
-            <small>Respectful of your inbox. View our <a href="privacy.html">Privacy Policy</a>.</small>
-          </p>
-        </form>
-      </div>
-    </div>
+    <p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">Weekly productivity tips: subscribe at timerhaven.com</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
   <script>

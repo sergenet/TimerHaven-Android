@@ -96,9 +96,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -143,11 +148,7 @@
       <div id="tool-title" class="tool-title"><i class="fa fa-dollar-sign"></i> Currency Converter</div>
       <div class="mobile-summary">Quick currency checks — </div>
       
-      <div class="tool-intro" id="tool-help" data-preserve="true" style="margin-top:.6rem;margin-bottom:.9rem;color:#374151;line-height:1.45;">
-        <p><strong>How to use the Currency Converter</strong> — Enter an amount, pick the source and target currencies, and click Convert. The tool fetches live rates and shows the converted amount and the exchange rate used. Use it for quick checks when budgeting or shopping abroad.</p>
-        <p>Note: For large transfers or business decisions, confirm rates with your bank (provider fees and timing can affect the final amount). This tool is for fast, everyday checks.</p>
-        <p style="margin-top:.6rem;color:#51606b;font-size:.95rem;"><strong>By Serge Shammas ·</strong> · Last updated: <time datetime="2026-01-06">Jan 6, 2026</time></p>
-      </div>
+      
       <div class="converter-section">
         <form class="converter-form" id="currencyForm">
           <input type="number" min="0" step="any" id="amount" class="form-control" placeholder="" style="max-width:100px;">

@@ -660,9 +660,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -685,7 +690,7 @@
   .language-select{justify-content:flex-end !important;margin:6px 10px 6px !important;padding:0 !important;gap:4px !important}
   .language-select label{display:none !important}
   .language-select select{font-size:.78rem !important;padding:2px 6px !important;min-height:0 !important}
-  #tools.tool-grid{display:grid !important;grid-template-columns:1fr 1fr !important;gap:5px !important;max-width:none !important;margin:0 !important;padding:0 8px 8px !important}
+  #tools.tool-grid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr)) !important;gap:5px !important;max-width:none !important;margin:0 !important;padding:0 8px 8px !important}
   #tools .menu-card{min-height:0 !important;height:auto !important;padding:7px 9px !important;border-radius:8px !important;border:1px solid #e2e8f0 !important;background:#fff !important;box-shadow:none !important;text-align:left !important;display:flex !important;flex-direction:row !important;align-items:center !important;justify-content:flex-start !important;gap:8px !important}
   #tools .menu-card:hover{transform:none !important;box-shadow:none !important;border-color:#e2e8f0 !important}
   #tools .menu-card .menu-description{display:none !important}
@@ -899,26 +904,7 @@
   </main>
   
 <footer class="main-site-footer">
-<div class="newsletter-signup" style="max-width: 1100px; margin: 0 auto 3rem auto;">
-    <div class="newsletter-container">
-        <div class="newsletter-icon">📬</div>
-        <h3 class="newsletter-title">Get Productivity Tips Delivered</h3>
-        <p class="newsletter-description">
-            Join our newsletter for weekly productivity insights, new tool announcements, and exclusive tips. No spam, unsubscribe anytime.
-        </p>
-        <form class="newsletter-form" id="newsletterForm">
-            <div class="form-group">
-                <input type="email" name="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email address">
-                <button type="submit" class="newsletter-button">
-                    Subscribe
-                </button>
-            </div>
-            <p class="newsletter-privacy">
-                <small>We respect your privacy. View our <a href="privacy.html" style="color: white; text-decoration: underline;">Privacy Policy</a>.</small>
-            </p>
-        </form>
-    </div>
-</div>
+<p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">Weekly productivity tips: subscribe at timerhaven.com</p>
 <div class="footer-container">
     <div class="footer-brand">
       <h3>TimerHaven</h3>

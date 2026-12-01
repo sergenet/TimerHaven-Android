@@ -234,9 +234,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -279,8 +284,6 @@
       
       <h3 id="tool-title" class="tool-title"><i class="fa fa-users"></i> Meeting-Planer</h3>
       <!-- Read full guide button (canonical German path) -->
-      <div class="tool-help" id="tool-help">Plane Meetings über Zeitzonen hinweg, füge Teilnehmer hinzu und finde die
-        beste Zeit.</div>
       <!-- Participants -->
       <form id="meetingForm" onsubmit="return false;">
         <div class="meeting-form-row">
@@ -354,26 +357,7 @@
       
     </section>
     <!-- Newsletter Signup Section -->
-    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
-      <div class="newsletter-container">
-        <div class="newsletter-icon">📬</div>
-        <h3 class="newsletter-title">Hybrid-Arbeit Meistern</h3>
-        <p class="newsletter-description">
-          Erhalten Sie wöchentlich Einblicke in verteilte Teams, asynchrone Arbeitsabläufe und Produktivitäts-Tools.
-        </p>
-        <form class="newsletter-form" id="newsletterForm">
-          <div class="form-group">
-            <input type="email" name="email" class="newsletter-input" placeholder="Ihre E-Mail-Adresse" required
-              aria-label="Email address">
-            <button type="submit" class="newsletter-button">Jetzt Beitreten</button>
-          </div>
-          <p class="newsletter-privacy">
-            <small>Wir respektieren Ihren Posteingang. Siehe unsere <a
-                href="privacy.html">Datenschutzerklärung</a>.</small>
-          </p>
-        </form>
-      </div>
-    </div>
+    <p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">Wöchentliche Produktivitätstipps: timerhaven.com abonnieren</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.3/build/global/luxon.min.js"></script>
   <script>

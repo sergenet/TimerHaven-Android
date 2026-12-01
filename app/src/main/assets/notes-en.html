@@ -197,9 +197,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -243,15 +248,7 @@
       <h3 id="tool-title" class="tool-title"><i class="fa fa-note-sticky"></i> Distraction-Free Auto-Saving Browser Notepad</h3>
       <div class="mobile-summary">Quick notes — </div>
       
-      <div class="tool-intro" id="tool-help" data-preserve="true"
-        style="margin-top:.6rem;margin-bottom:.9rem;color:#374151;line-height:1.45;">
-        <p><strong>Quick notes that stay with you</strong> — Use Notes for short reminders, ideas or session logs. Notes
-          are saved locally in your browser so they remain private to your device unless you export them. Pin important
-          items to keep them at the top.</p>
-        <p style="margin-top:.6rem;color:#51606b;font-size:.95rem;"><strong>By Serge Shammas ·</strong> — Last updated:
-          <time datetime="2026-01-08">Jan 8, 2026</time>
-        </p>
-      </div>
+      
       <div class="notes-section">
         <form class="notes-form" id="notesForm">
           <input type="text" id="noteInput" class="form-control" placeholder="Type your note..."
@@ -263,25 +260,7 @@
       
     </section>
     <!-- Newsletter Signup Section -->
-    <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 0;">
-      <div class="newsletter-container">
-        <div class="newsletter-icon">📬</div>
-        <h3 class="newsletter-title">Capture Your Ideas</h3>
-        <p class="newsletter-description">
-          Master your knowledge management. Weekly tips on PKM, second brain systems, and productivity workflows.
-        </p>
-        <form class="newsletter-form" id="newsletterForm">
-          <div class="form-group">
-            <input type="email" name="email" class="newsletter-input" placeholder="Your email address" required
-              aria-label="Email address">
-            <button type="submit" class="newsletter-button">Join Now</button>
-          </div>
-          <p class="newsletter-privacy">
-            <small>Respectful of your inbox. View our <a href="privacy.html">Privacy Policy</a>.</small>
-          </p>
-        </form>
-      </div>
-    </div>
+    <p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">Weekly productivity tips: subscribe at timerhaven.com</p>
   </main>
   <script>
     window.onerror = function (msg, url, line) {

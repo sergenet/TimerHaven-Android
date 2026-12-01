@@ -166,9 +166,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -210,16 +215,7 @@
     <section class="tool-card" aria-labelledby="tool-title">
       
       <div class="mobile-summary">Quick world clock — </div>
-      <div class="tool-intro" id="tool-help" data-preserve="true"
-        style="margin-bottom:.8rem;color:#374151;line-height:1.5;">
-        <p><strong>Quick guide — compare times across zones</strong> — Add cities or paste an IANA time zone to
-          instantly compare local times. Use this when scheduling meetings across regions: prefer 23 candidate slots
-          and present them in both organizer and participant local time to avoid confusion. The tool is lightweight and
-          stores your selected clocks locally for quick reuse.</p>
-        <p style="margin-top:.5rem;color:#51606b;font-size:.95rem;"><strong>By Serge Shammas ·</strong> · Last updated:
-          Jan 6, 2026</p>
-        <p style="margin-top:.5rem;font-size:.95rem;color:#51606b;">Full guide and best practices: .</p>
-      </div>
+      
       
       <h3 id="tool-title" class="tool-title"><i class="fa fa-globe"></i> Digital Nomad Dual Timezone Clock</h3>
       <div class="clock-main">

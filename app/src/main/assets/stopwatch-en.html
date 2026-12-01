@@ -177,9 +177,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -226,14 +231,7 @@
       <!-- Updated: Read full guide link now points to the actual guide file in /en/stopwatch/ ·-->
       
       <!-- Server-rendered editorial intro (preserved by data-preserve) -->
-      <div class="tool-intro" id="tool-help" data-preserve="true"
-        style="margin-top:.6rem;margin-bottom:.9rem;color:#374151;line-height:1.45;">
-        <p><strong>Using the Stopwatch effectively</strong>  The Stopwatch is ideal for measuring elapsed time and
-          recording laps. Use it for testing sequences, timing short experiments, or tracking workouts. Press Start to
-          begin timing, Lap to record intermediate times, Pause to stop the clock and Reset to clear.</p>
-        <p style="margin-top:.6rem;color:#51606b;font-size:.95rem;"><strong>By Serge Shammas ·</strong> · Last updated:
-          <time datetime="2026-01-06">Jan 6, 2026</time></p>
-      </div>
+      
       <div class="stopwatch-section" aria-live="polite">
         <div id="swDisplay" class="stopwatch-display">00:00:00</div>
         <div class="controls-row">

@@ -180,9 +180,14 @@
       catch (e) { reject(e); return; }
       x.onload = function () {
         var body = x.responseText;
+        // A file:// read answers with status 0 in WKWebView even when the body
+        // arrived, so a zero status plus a body is a hit. Judging success by the
+        // status alone rejected every good read, and the city pickers in weather,
+        // world clock and meeting planner dropped to their stub lists on iOS.
+        var ok = (x.status >= 200 && x.status < 300) || (x.status === 0 && !!body);
         resolve({
-          ok: x.status >= 200 && x.status < 300,
-          status: x.status,
+          ok: ok,
+          status: ok && !x.status ? 200 : x.status,
           url: url,
           text: function () { return Promise.resolve(body); },
           json: function () { return Promise.resolve(JSON.parse(body)); }
@@ -266,25 +271,7 @@
         </div>
       </div>
       <!-- Newsletter Signup Section -->
-      <div class="newsletter-signup" style="width: 100%; max-width: 500px; margin: 2rem auto;">
-        <div class="newsletter-container">
-          <div class="newsletter-icon">📬</div>
-          <h3 class="newsletter-title">ابقَ على تركيزك</h3>
-          <p class="newsletter-description">
-            احصل على تحليلات أسبوعية للإنتاجية وملخصات الكتب ونصائح أدوات حصرية في بريدك الوارد.
-          </p>
-          <form class="newsletter-form" id="newsletterForm">
-            <div class="form-group">
-              <input type="email" name="email" class="newsletter-input" placeholder="بريدك الإلكتروني" required
-                aria-label="Email address">
-              <button type="submit" class="newsletter-button">انضم الآن</button>
-            </div>
-            <p class="newsletter-privacy">
-              <small>نحن نحترم خصوصيتك. اطلع على <a href="privacy.html">سياسة الخصوصية</a>.</small>
-            </p>
-          </form>
-        </div>
-      </div>
+      <p style="margin:14px 10px 6px;font-size:.8rem;line-height:1.4;color:#64748b;text-align:center">نصائح إنتاجية أسبوعية: اشترك على timerhaven.com</p>
       
 <footer style="text-align:center;margin-top:1.2rem;color:var(--muted,#6b7c89);padding-bottom:2rem;">
         &copy; 2025 تايمرهافن. جميع الأدوات مجانية وتحترم الخصوصية.<br>
