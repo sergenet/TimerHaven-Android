@@ -1054,6 +1054,31 @@ def fix_tool_count(text):
                   text, flags=re.I)
 
 
+VIEWPORT_RE = re.compile(r'<meta[^>]+name=["\']viewport["\']', re.I)
+VIEWPORT_META = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+
+
+def ensure_viewport(text):
+    """Give the page a device-width viewport, which one page was missing.
+
+    A page without it is laid out at 980 CSS px and scaled to fit the screen, so
+    it opens zoomed out with tiny text - what "the tool opens minimized" means on
+    iOS. Android's WebView leaves useWideViewPort off, so it lays such a page out
+    at the device width and the tag is never needed there; that is why only the
+    iPhone showed it. The page that lacked it was the English meeting planner.
+    """
+    if VIEWPORT_RE.search(text):
+        return text
+    head = re.search(r'<head[^>]*>', text, re.I)
+    if not head:
+        return text
+    # After <meta charset>: browsers only honour a charset within the first 1024
+    # bytes, so the new tag goes behind it rather than in front.
+    charset = re.search(r'<meta[^>]+charset[^>]*>', text[head.end():head.end() + 1024], re.I)
+    at = head.end() + (charset.end() if charset else 0)
+    return text[:at] + '\n  ' + VIEWPORT_META + text[at:]
+
+
 def drop_store_promos(text, cfg):
     """Remove the store promotion this app cannot honour."""
     text = remove_div_block(text, CHROME_EXT_BANNER_RE)
@@ -1386,6 +1411,7 @@ def bundle(build, rel):
     # payload, and rewrite_refs leaves it untouched, which is what this needs.
     text = inject_shim(absolutise_endpoints(rewrite_refs(build, text, rel)))
     text = fix_tool_count(text)
+    text = ensure_viewport(text)
     # No "more guides" line: the app is the tools and the subscription window.
     text = inject_launcher_style(text, rel)
     text = inject_app_nav(text, rel, build)
