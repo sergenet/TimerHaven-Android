@@ -23,15 +23,17 @@ text), capped at 12 lines per field so a full rewrite stays readable. Pass
 cap) so a script or CI summary can consume it.
 
 Exit status is 0 when every locale matches, 1 when anything has drifted, and 2
-when the check could not run at all: no token, or Play refused the request.
-This script is what .github/workflows/store-listings-drift.yml runs daily, so
-the distinction matters: a rejected token must not look like drift.
+when the check could not run at all: no token, a rejected token, or Play being
+unavailable. This script is what .github/workflows/store-listings-drift.yml
+runs daily, so the distinction matters: neither a rejected token nor a Play
+outage may look like drift.
 """
 import argparse
 import io
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -62,17 +64,37 @@ FIELDS = (
 )
 
 
+# Play answers 503 (and the odd 429) during its own outages. A run on
+# 2026-12-10 died on one and the report blamed PLAY_SERVICE_ACCOUNT_JSON, which
+# was wrong: only 401/403 mean the credential is the problem. The transient
+# statuses are retried a few times before the run gives up on them.
+TRANSIENT_STATUS = (429, 500, 502, 503, 504)
+AUTH_STATUS = (401, 403)
+ATTEMPTS = 4
+BACKOFF_SECONDS = (2, 5, 10)
+
+
 def call(token, url, method="GET", body=None):
     data = json.dumps(body).encode() if body is not None else None
-    request = urllib.request.Request(
-        url,
-        data=data,
-        method=method,
-        headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(request) as response:
-        raw = response.read()
-        return response.status, (json.loads(raw) if raw else None)
+    for attempt in range(ATTEMPTS):
+        last = attempt == ATTEMPTS - 1
+        request = urllib.request.Request(
+            url,
+            data=data,
+            method=method,
+            headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(request) as response:
+                raw = response.read()
+                return response.status, (json.loads(raw) if raw else None)
+        except urllib.error.HTTPError as error:
+            if last or error.code not in TRANSIENT_STATUS:
+                raise
+        except urllib.error.URLError:
+            if last:
+                raise
+        time.sleep(BACKOFF_SECONDS[min(attempt, len(BACKOFF_SECONDS) - 1)])
 
 
 def read_expected(folder, filename):
@@ -224,9 +246,16 @@ def main(argv=None):
     try:
         results = check_listings(token)
     except urllib.error.HTTPError as error:
-        return report_unavailable(args, "play_rejected", describe_http_error(error))
+        if error.code in AUTH_STATUS:
+            return report_unavailable(args, "play_rejected", describe_http_error(error))
+        note = " after %d attempts" % ATTEMPTS if error.code in TRANSIENT_STATUS else ""
+        return report_unavailable(args, "play_unavailable", describe_http_error(error) + note)
     except urllib.error.URLError as error:
-        return report_unavailable(args, "play_unreachable", "cannot reach the Play API: %s" % error.reason)
+        return report_unavailable(
+            args,
+            "play_unreachable",
+            "cannot reach the Play API after %d attempts: %s" % (ATTEMPTS, error.reason),
+        )
     drifted = [entry["locale"] for entry in results if entry["status"] == "DRIFT"]
 
     if args.json:

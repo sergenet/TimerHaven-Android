@@ -109,7 +109,10 @@ jobs:
           # Advisory on pull requests, blocking everywhere else.
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then level=warning; else level=error; fi
           if [ "$status" -eq 2 ]; then
-            echo "::$level title=Drift check could not run::No listing was compared. Check PLAY_SERVICE_ACCOUNT_JSON and the service account's access to the app in Play Console."
+            # Exit 2 is "nothing compared", not "drift": either the credential was
+            # missing or rejected, or Play was unavailable after its retries. The
+            # report names which, so do not guess here.
+            echo "::$level title=Drift check could not run::No listing was compared. The report above says why: check PLAY_SERVICE_ACCOUNT_JSON and the service account's app access if it names the credential, or re-run if Play was unavailable."
           fi
 
       - name: Write the drift summary
