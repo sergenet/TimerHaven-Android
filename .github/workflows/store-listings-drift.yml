@@ -12,6 +12,12 @@ name: Store listing drift
 # "Store listing drift detected" (and comments on that same issue instead of
 # filing another). The next run that matches fastlane closes it again.
 #
+# Before anything talks to Play, the job re-runs tools/write_store_listings.py
+# and fails if the committed fastlane files differ from what it generates: an
+# edit to the generator that was never run would otherwise look like Play
+# drift. This needs no credentials and blocks every event, pull requests
+# included.
+#
 # Credentials the runner needs
 # ---------------------------
 # One repository secret:
@@ -72,6 +78,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      # The committed copy and its generator must agree before Play is asked
+      # anything: a listing edited in write_store_listings.py without running
+      # it would otherwise be reported as live Play drift. No credentials are
+      # needed here, so this runs before the auth step and fails fast.
+      - name: Check fastlane matches the listing generator
+        run: |
+          python tools/write_store_listings.py
+          if [ -n "$(git status --porcelain -- fastlane/metadata/android)" ]; then
+            echo "::error title=Fastlane listings out of sync::fastlane/metadata/android differs from what tools/write_store_listings.py generates. Run that script and commit the resulting files."
+            git diff --stat -- fastlane/metadata/android
+            git diff -- fastlane/metadata/android
+            git status --porcelain -- fastlane/metadata/android
+            exit 1
+          fi
 
       - id: auth
         name: Load the Play service account

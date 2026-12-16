@@ -100,6 +100,10 @@ looks like drift.
 [.github/workflows/store-listings-drift.yml](.github/workflows/store-listings-drift.yml) runs
 the check daily at 06:17 UTC, on demand, and on every pull request into `main`.
 
+- **Every run** first re-runs `tools/write_store_listings.py` and fails if the committed
+  `fastlane/metadata/android` files differ from its output, so an edit to the generator that was
+  never run cannot be mistaken for Play drift. This needs no credentials and applies to pull
+  requests too.
 - **Pull requests** report drift as a warning and stay green: a PR that changes listing copy is
   expected to differ from Play until that copy is published.
 - **Scheduled and on-demand runs** fail on drift. They also open a single issue titled
