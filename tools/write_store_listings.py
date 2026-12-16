@@ -226,8 +226,8 @@ TimerHaven уважает приватность: без регистрации,
 يحترم TimerHaven خصوصيتك: دون تسجيل أو ملف شخصي، وتبقى ملاحظاتك لديك.""",
     },
     "en-US": {
-        "title": "TimerHaven — Pomodoro & Focus",
-        "short": "Privacy-first, Pomodoro, Stopwatch, Countdown, and Global Weather.",
+        "title": "TimerHaven: Pomodoro & Timers",
+        "short": "Free Pomodoro timer, countdown, alarm, stopwatch & 16 offline focus tools.",
         "full": """🚀 TimerHaven (Timer Haven) is your ultimate productivity toolkit, specially designed to help you stay on top of your tasks, work smarter, and live a more organized life!
 
 With a single app, you get powerful tools for time management, productivity, and organization — all in one place. Whether you're planning your day, tracking your tasks, or staying focused with the Pomodoro method, TimerHaven has everything you need.
